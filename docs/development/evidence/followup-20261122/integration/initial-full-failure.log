@@ -1,0 +1,736 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 6] ForgetfulChatApp-product
+[3 / 12] ForgetfulChatApp
+[9 / 18] ForgetfulChatApp-product
+[13 / 23] ForgetfulChatApp-product
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+[13 / 23] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[17 / 25] ForgetfulChatApp-product
+[20 / 25] ForgetfulChatTests-product
+[22 / 27] ForgetfulChatTests-product
+[27 / 31] ForgetfulChatTests-product<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (5,24 sec)
+ForgetfulChatTests.AdversarialTransportSocketTests/testChunkedSSEBodyWithoutContentLength()
+ForgetfulChatTests.AdversarialTransportSocketTests/testCoordinatorCompletesOnDoneBeforeKeepAliveClose()
+ForgetfulChatTests.AdversarialTransportSocketTests/testDelayedFirstResponseByteIsBounded()
+ForgetfulChatTests.AdversarialTransportSocketTests/testSlowSSEFrameCadenceRemainsWithinDeadlines()
+ForgetfulChatTests.AppShellTests/activityTicksRefreshOnlyDuringAndOnceAfterActivity()
+ForgetfulChatTests.AppShellTests/attachmentChipRemovalFiltersOnlyTheRequestedIdentity()
+ForgetfulChatTests.AppShellTests/attachmentDropDecisionMatrixAndNoSelectionNoOp()
+ForgetfulChatTests.AppShellTests/attachmentDropStoresTextByBasenameAndRejectsDirectory()
+ForgetfulChatTests.AppShellTests/attachmentOnlyDraftCanBeSent()
+ForgetfulChatTests.AppShellTests/composerReturnCanQueueDuringActiveSelectedChatOperation()
+ForgetfulChatTests.AppShellTests/composerReturnDispositionMatchesSendGateAndEditorState()
+ForgetfulChatTests.AppShellTests/compositionDoesNotCreateChatOrPersistDefaults()
+ForgetfulChatTests.AppShellTests/defaultQuitConfirmationCanBeCancelled()
+ForgetfulChatTests.AppShellTests/eligibleModelsIncludeAllCapabilitiesInListOrder()
+ForgetfulChatTests.AppShellTests/endSessionClearsChatContentAndSelection()
+ForgetfulChatTests.AppShellTests/fastReplyRefreshesOnFirstIdleTick()
+ForgetfulChatTests.AppShellTests/missingProviderRequiresReselectionAfterModelDeletion()
+ForgetfulChatTests.AppShellTests/missingProviderRequiresReselectionAfterProviderDeletion()
+ForgetfulChatTests.AppShellTests/modelOverrideCanChangeChatEligibility()
+ForgetfulChatTests.AppShellTests/newChatWorksWithoutAConfiguredEndpoint()
+ForgetfulChatTests.AppShellTests/openNewChatSelectsAndRoutesToFreshChat()
+ForgetfulChatTests.AppShellTests/openSettingsPublishesSettingsRoute()
+ForgetfulChatTests.AppShellTests/renameChatAppliesTrimmedTitleAndMarksItManual()
+ForgetfulChatTests.AppShellTests/renameChatRejectsUnknownChatID()
+ForgetfulChatTests.AppShellTests/renameChatRejectsWhitespaceAndPreservesTitle()
+ForgetfulChatTests.AppShellTests/renameChatWithSameTitleMarksManualWithoutRefreshing()
+ForgetfulChatTests.AppShellTests/sendWithoutSelectionIsNotAcceptedAndStartsNoRequest()
+ForgetfulChatTests.AppShellTests/stopChatCancelsDelayedStreamAndRetainsPartialAnswer()
+ForgetfulChatTests.AppShellTests/stopWithoutActiveOperationIsANoOp()
+ForgetfulChatTests.AppShellTests/thoughtDisclosureDecisionMatrix()
+ForgetfulChatTests.AppShellTests/transcriptAutoFollowDecisionMatrix()
+ForgetfulChatTests.AppShellTests/unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible()
+ForgetfulChatTests.AppShellTests/welcomeMessageHasExactPrivacyText()
+ForgetfulChatTests.ApplicationMaintenanceTests/appearanceFacadePreviewsAndCancelRestoresCommittedValues()
+ForgetfulChatTests.ApplicationMaintenanceTests/assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission()
+ForgetfulChatTests.ApplicationMaintenanceTests/atomicAssetWriterRefusesSymlinkDestination()
+ForgetfulChatTests.ApplicationMaintenanceTests/atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode()
+ForgetfulChatTests.ApplicationMaintenanceTests/explicitFileFetchUsesAndReleasesSharedBudget()
+ForgetfulChatTests.ApplicationMaintenanceTests/fileAndImageSaveLimitsMatchSpecification()
+ForgetfulChatTests.ApplicationMaintenanceTests/fileCardParserDecodesDataURIs()
+ForgetfulChatTests.ApplicationMaintenanceTests/fileCardParserFindsCompanionsWithoutFetchingOrDuplicating()
+ForgetfulChatTests.ApplicationMaintenanceTests/fileCardParserRejectsMalformedDataAndUnsupportedSchemes()
+ForgetfulChatTests.ApplicationMaintenanceTests/inlineCardMaterializesUnderSharedBudgetAndReleases()
+ForgetfulChatTests.ApplicationMaintenanceTests/providerConnectionPreviewIsRedactedAndOffline()
+ForgetfulChatTests.ApplicationMaintenanceTests/providerConnectionTestUsesSyntheticRequestAndNoChatState()
+ForgetfulChatTests.AttachmentProcessorTests/cancelsBeforeAdmissionAndDuringRead()
+ForgetfulChatTests.AttachmentProcessorTests/convertsGIFAndAvailableWebPAndHEICInputs()
+ForgetfulChatTests.AttachmentProcessorTests/enforcesCountAndAggregateBoundaries()
+ForgetfulChatTests.AttachmentProcessorTests/notesOversizedBinaryWithoutReadingContents()
+ForgetfulChatTests.AttachmentProcessorTests/rejectsFileMutatedDuringRead()
+ForgetfulChatTests.AttachmentProcessorTests/rejectsImageAboveDecodedPixelLimit()
+ForgetfulChatTests.AttachmentProcessorTests/rejectsImageAboveSourceByteLimitBeforeRead()
+ForgetfulChatTests.AttachmentProcessorTests/rejectsInvalidKnownTextAndEncodesSmallBinaryExactly()
+ForgetfulChatTests.AttachmentProcessorTests/rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons()
+ForgetfulChatTests.AttachmentProcessorTests/stripsBOMAndTruncatesOnUTF8Boundary()
+ForgetfulChatTests.AttachmentProcessorTests/transformsSupportedImagesAndReportsOutputMIME()
+ForgetfulChatTests.AttachmentProcessorTests/usesNoDiskStaging()
+ForgetfulChatTests.AttachmentProcessorTests/validatesEncodedRequestCapacityWithOverflowSafeBase64Length()
+ForgetfulChatTests.AudioControllerTests/testDictateAppendsToLatestComposerDraft()
+ForgetfulChatTests.AudioControllerTests/testEmptyRecognitionDoesNotSendVoiceTurn()
+ForgetfulChatTests.AudioControllerTests/testFailedAssistantTurnDoesNotStartSpeech()
+ForgetfulChatTests.AudioControllerTests/testHeldPermissionCancellationAndRestartIgnoresLateCallback()
+ForgetfulChatTests.AudioControllerTests/testIncrementalSpeechKeepsRemainderAndParagraphs()
+ForgetfulChatTests.AudioControllerTests/testLongManualSpeechUsesBoundedOrderedChunks()
+ForgetfulChatTests.AudioControllerTests/testNativeCaptureSilenceEndpointAndDurationLimit()
+ForgetfulChatTests.AudioControllerTests/testNativePCMDownmixClampAndWAVBytes()
+ForgetfulChatTests.AudioControllerTests/testPermissionDenialDoesNotCallProvider()
+ForgetfulChatTests.AudioControllerTests/testStaleCaptureCompletionCannotAffectReplacementGeneration()
+ForgetfulChatTests.AudioControllerTests/testStopChatStopsAudioWithoutChatRequest()
+ForgetfulChatTests.AudioControllerTests/testStopDuringSynthesisCancelsRequestAndReleasesBudget()
+ForgetfulChatTests.AudioControllerTests/testVoiceModeDoesNotRecordDuringPlayback()
+ForgetfulChatTests.AudioProviderTests/testAudioAndTranscriptCaps()
+ForgetfulChatTests.AudioProviderTests/testAudioClientBudgetAdmissionUsesOwnedBufferPeak()
+ForgetfulChatTests.AudioProviderTests/testAudioClientBudgetReservationsReleaseOnAllTerminals()
+ForgetfulChatTests.AudioProviderTests/testAudioSettingsDraftCRUDAndDefaults()
+ForgetfulChatTests.AudioProviderTests/testAudioSettingsSemanticValidation()
+ForgetfulChatTests.AudioProviderTests/testCancellationCancelsActiveHandle()
+ForgetfulChatTests.AudioProviderTests/testLegacySettingsDefaultAudioProfilesAndRoundTrip()
+ForgetfulChatTests.AudioProviderTests/testProviderErrorsAreSanitized()
+ForgetfulChatTests.AudioProviderTests/testSynthesisPayloadAuthenticationAndBinaryResponse()
+ForgetfulChatTests.AudioProviderTests/testTranscriptionMultipartAndResponseText()
+ForgetfulChatTests.AudioSettingsTests/audioMenuAddsTypedProfilesToDraft()
+ForgetfulChatTests.AudioSettingsTests/audioMenuProfilesCommitWithIndependentDefaults()
+ForgetfulChatTests.ChatExportTests/exportNamesUseChatAndTimestamp()
+ForgetfulChatTests.ChatExportTests/offlineHTMLRetainsContentAndEscapesMarkup()
+ForgetfulChatTests.ChatExportTests/oversizedChatIsRejected()
+ForgetfulChatTests.ChatsStoreTests/testAlternatingStreamingFragmentsCoalesceByChannel()
+ForgetfulChatTests.ChatsStoreTests/testAttachCancellationBeforeAdmissionReturnsEmptyOutcome()
+ForgetfulChatTests.ChatsStoreTests/testAttachCommitsAcceptedFilesOnlyToTargetDraft()
+ForgetfulChatTests.ChatsStoreTests/testAttachIsNoOpForMissingChatAndEndedSession()
+ForgetfulChatTests.ChatsStoreTests/testAttachReplacesRejectionsWithLatestDrop()
+ForgetfulChatTests.ChatsStoreTests/testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers()
+ForgetfulChatTests.ChatsStoreTests/testAutoNamingUnicodeAttachmentsAndManualLock()
+ForgetfulChatTests.ChatsStoreTests/testCallbacksAfterDeletionAreIgnored()
+ForgetfulChatTests.ChatsStoreTests/testCapabilityMetadataDoesNotBlockSelectionAndRequests()
+ForgetfulChatTests.ChatsStoreTests/testDeletingSelectedLastRowSelectsPreviousRow()
+ForgetfulChatTests.ChatsStoreTests/testEndSessionCancelsAndInvalidatesCallbacks()
+ForgetfulChatTests.ChatsStoreTests/testGeneratedTitleBoundsUnbrokenUnicodeAndKeepsManualName()
+ForgetfulChatTests.ChatsStoreTests/testGeneratedTitleUsesBriefWordBoundaryPrefix()
+ForgetfulChatTests.ChatsStoreTests/testGlobalConcurrencyCapQueuesFifthRequest()
+ForgetfulChatTests.ChatsStoreTests/testManualChatNumberIsNotReusedAfterDeletion()
+ForgetfulChatTests.ChatsStoreTests/testNumericTitleDoesNotOverflow()
+ForgetfulChatTests.ChatsStoreTests/testProviderDeletionReplacementAndDisconnectChoices()
+ForgetfulChatTests.ChatsStoreTests/testRegenerationFailureKeepsOldResultAndDiscardsCandidate()
+ForgetfulChatTests.ChatsStoreTests/testRegenerationStopKeepsOriginalResult()
+ForgetfulChatTests.ChatsStoreTests/testRegenerationSuccessReplacesOldPartsAtomically()
+ForgetfulChatTests.ChatsStoreTests/testRenameAndDraftIsolation()
+ForgetfulChatTests.ChatsStoreTests/testReplayUsesSnapshotAndRequiresExplicitCurrentSettings()
+ForgetfulChatTests.ChatsStoreTests/testRetryReusesSnapshotWithoutAddingUserMessage()
+ForgetfulChatTests.ChatsStoreTests/testSelectionChangeDoesNotMutateInflightSnapshot()
+ForgetfulChatTests.ChatsStoreTests/testSendAcceptsEncodedBodyAtLimit()
+ForgetfulChatTests.ChatsStoreTests/testSendIncludesSentUserTurnInBuilderInput()
+ForgetfulChatTests.ChatsStoreTests/testSendRejectsOversizedEncodedBodyAndPreservesDraft()
+ForgetfulChatTests.ChatsStoreTests/testSendValidationAndLocalErrorPreserveDraft()
+ForgetfulChatTests.ChatsStoreTests/testSentUserMessageRetainsAttachments()
+ForgetfulChatTests.ChatsStoreTests/testStopInvalidatesLateFragmentsAndFinish()
+ForgetfulChatTests.CombinedImageRequestTests/completedPromptStartsCapturedImageOnce()
+ForgetfulChatTests.CombinedImageRequestTests/compoundGrammarRequiresBothExplicitCommands()
+ForgetfulChatTests.CombinedImageRequestTests/incompleteOrCancelledPromptsNeverStartImages()
+ForgetfulChatTests.CombinedImageRequestTests/missingImageConfigurationExposesNoTool()
+ForgetfulChatTests.CompactImagePresentationTests/enlargedImageDismissesOnClickEscapeAndAccessibilityPress()
+ForgetfulChatTests.CompactImagePresentationTests/shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText()
+ForgetfulChatTests.ComposerLayoutSettingsTests/dividerSaveDoesNotCommitUnrelatedDraft()
+ForgetfulChatTests.ComposerLayoutSettingsTests/dividerSaveSerializesAfterExplicitSettingsCommit()
+ForgetfulChatTests.ComposerLayoutSettingsTests/draftEditsRemainAvailableDuringLayoutSave()
+ForgetfulChatTests.ComposerLayoutSettingsTests/legacySettingsDecodeAndValidateNewPreferences()
+ForgetfulChatTests.ComposerLayoutSettingsTests/stagedDividerDoesNotWrite()
+ForgetfulChatTests.ComposerLayoutSettingsTests/visibleInputHeightRemainsBoundedByWindow()
+ForgetfulChatTests.ConcurrentDropBudgetTests/concurrentDropsUseSharedBudgetAndReleaseOnRemovalCancellationAndReset()
+ForgetfulChatTests.ConfigModelsTests/testAllTransportHeadersProtectedAndInjectionRejected()
+ForgetfulChatTests.ConfigModelsTests/testAppearanceValidationAndSettingsAggregate()
+ForgetfulChatTests.ConfigModelsTests/testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip()
+ForgetfulChatTests.ConfigModelsTests/testBaseURLNormalizationAndOperationAppend()
+ForgetfulChatTests.ConfigModelsTests/testCaseInsensitiveHeaderReplacementAndDuplicates()
+ForgetfulChatTests.ConfigModelsTests/testConfiguredHTTPNeedsNoAcknowledgement()
+ForgetfulChatTests.ConfigModelsTests/testExtraJSONReservedFieldsTypesAndSizeDepth()
+ForgetfulChatTests.ConfigModelsTests/testGlobalImageProviderValidation()
+ForgetfulChatTests.ConfigModelsTests/testImageResolutionSettingsMigration()
+ForgetfulChatTests.ConfigModelsTests/testModelListPathDefaultsRoundTripsAndDecodesOldSettings()
+ForgetfulChatTests.ConfigModelsTests/testModelListPathValidation()
+ForgetfulChatTests.ConfigModelsTests/testParametersValidateAllOverridesAndBoundaryValues()
+ForgetfulChatTests.ConfigModelsTests/testPathTraversalAndDuplicateSuffix()
+ForgetfulChatTests.ConfigModelsTests/testSensitiveHeaderDefaults()
+ForgetfulChatTests.ConfigModelsTests/testThoughtProfileValidationAndWireFormats()
+ForgetfulChatTests.ConfigRepositoryTests/guiSmokeFixtureLoadsWithBothMockProviders()
+ForgetfulChatTests.ConfigRepositoryTests/testAbsentLoadCreatesNothing()
+ForgetfulChatTests.ConfigRepositoryTests/testCleanStaleTempFilesUsesNarrowPattern()
+ForgetfulChatTests.ConfigRepositoryTests/testConcurrentSavesAreSerializedAndValid()
+ForgetfulChatTests.ConfigRepositoryTests/testInvalidSettingsEnterRecoveryWithoutModification()
+ForgetfulChatTests.ConfigRepositoryTests/testLoadedRoundTrip()
+ForgetfulChatTests.ConfigRepositoryTests/testMalformedJSONIsNotModified()
+ForgetfulChatTests.ConfigRepositoryTests/testNonRegularConfigIsRejected()
+ForgetfulChatTests.ConfigRepositoryTests/testOversizedConfigRecovery()
+ForgetfulChatTests.ConfigRepositoryTests/testResetReplacesMalformedConfigWithDefaults()
+ForgetfulChatTests.ConfigRepositoryTests/testSaveCreatesPrivateDirectoryAndFile()
+ForgetfulChatTests.ConfigRepositoryTests/testSymlinkedFileAndDirectoryRecovery()
+ForgetfulChatTests.ConfigRepositoryTests/testUnknownSchemaVersionRecovery()
+ForgetfulChatTests.ConfigRepositoryTests/testWriteFailureLeavesPreviousFileIntact()
+ForgetfulChatTests.ContextualImageBatchTests/butterflyStoryProducesThreeImagesFromOnePreparedPrompt()
+ForgetfulChatTests.ContextualImageBatchTests/chatRequestsAnalyzeConversationBeforeGenerating()
+ForgetfulChatTests.ContextualImageBatchTests/invalidToolCountsNeverStartImages()
+ForgetfulChatTests.ContextualImageBatchTests/newChatsUseDefaultsWhenPreviousChoicesAreUnavailable()
+ForgetfulChatTests.ContextualImageBatchTests/stoppingOrFailingSecondImageDropsRemainder()
+ForgetfulChatTests.ConversationalImageUATTests/butterflyDescriptionThenNaturalImageRequest()
+ForgetfulChatTests.ConversationalImageUATTests/descriptionAndDiscussionAreNotImageCommands()
+ForgetfulChatTests.ConversationalImageUATTests/missingReferencesStayChatScopedAndMissingProviderExposesNoTool()
+ForgetfulChatTests.ConversationalImageUATTests/partialAndThoughtOnlyAnswersCannotSupplyDescription()
+ForgetfulChatTests.ConversationalImageUATTests/retryKeepsDescriptionAndImageTurnsStayOutOfChatContext()
+ForgetfulChatTests.EphemeralTransportTests/testAssetByteCap()
+ForgetfulChatTests.EphemeralTransportTests/testAssetCancellationBeforeStart()
+ForgetfulChatTests.EphemeralTransportTests/testAssetGetHasNoCredentialsOrReferer()
+ForgetfulChatTests.EphemeralTransportTests/testBodyTooLarge()
+ForgetfulChatTests.EphemeralTransportTests/testCancelIsIdempotent()
+ForgetfulChatTests.EphemeralTransportTests/testEventOrderAndResponseHeaders()
+ForgetfulChatTests.EphemeralTransportTests/testFirstByteTimeout()
+ForgetfulChatTests.EphemeralTransportTests/testGetRedirectBudgetAndCrossOriginRejection()
+ForgetfulChatTests.EphemeralTransportTests/testIdleTimeout()
+ForgetfulChatTests.EphemeralTransportTests/testInactivityBackstopRespectsLongerFirstByteDeadline()
+ForgetfulChatTests.EphemeralTransportTests/testNonSuccessBodyIsCappedAt64KiB()
+ForgetfulChatTests.EphemeralTransportTests/testPostRedirectRejected()
+ForgetfulChatTests.EphemeralTransportTests/testStreamTimeoutConfigurationUsesIdleAndTotalLimits()
+ForgetfulChatTests.EphemeralTransportTests/testTotalTimeout()
+ForgetfulChatTests.FileDropFollowupTests/nativeEditorRoutesFileURLs()
+ForgetfulChatTests.FileDropFollowupTests/settingsDetectEffectiveChanges()
+ForgetfulChatTests.FileDropFollowupTests/textAndPDFContentsAreExtracted()
+ForgetfulChatTests.HTTPProviderPolicyTests/configuredRemoteHTTPBuildsChatAndImageRequests()
+ForgetfulChatTests.HTTPProviderPolicyTests/currentSettingsOmitRetiredHTTPFlag()
+ForgetfulChatTests.HTTPProviderPolicyTests/legacyHTTPFlagsAreIgnoredWhenLoadingSettings()
+ForgetfulChatTests.ImageActionSettingsTests/actionPolicyUsesUTF8ByteLimit()
+ForgetfulChatTests.ImageActionSettingsTests/actionProtocolAndEditedPolicyRoundTrip()
+ForgetfulChatTests.ImageActionSettingsTests/legacySettingsDefaultActionPolicyAndProviderProtocol()
+ForgetfulChatTests.ImageActionSettingsTests/unknownActionProtocolIsRejected()
+ForgetfulChatTests.ImageBatchMemoryTests/decodingEnforcesReservedPixelCapacity()
+ForgetfulChatTests.ImageBatchMemoryTests/imageRequestAdmitsAfterRetainedPayload()
+ForgetfulChatTests.ImageDecodingTests/convertsFirstGIFFrameToPNG()
+ForgetfulChatTests.ImageDecodingTests/convertsHEICToPNG()
+ForgetfulChatTests.ImageDecodingTests/preservesPNGJPEGAndWebPBytes()
+ForgetfulChatTests.ImageDecodingTests/rejectsDecodedPixelCountAboveLimit()
+ForgetfulChatTests.ImageDecodingTests/rejectsPayloadAboveAssetLimit()
+ForgetfulChatTests.ImageDecodingTests/rejectsUnsupportedAndInvalidImageData()
+ForgetfulChatTests.ImageGalleryNavigationTests/dismissalAndWindowCloseReleaseGalleryContent()
+ForgetfulChatTests.ImageGalleryNavigationTests/gallerySelectionPreservesRequestedIndexAndBounds()
+ForgetfulChatTests.ImageGalleryNavigationTests/imageResponderRoutesArrowsAndEscapeSeparately()
+ForgetfulChatTests.ImageGalleryNavigationTests/invalidGalleryCannotLeavePriorImagesRetained()
+ForgetfulChatTests.ImageGalleryNavigationTests/nativeButtonsAndFocusedArrowKeysBrowseSameGallery()
+ForgetfulChatTests.ImageGalleryNavigationTests/openGalleryReceivesNewImages()
+ForgetfulChatTests.ImageResultContractTests/testBase64ImageBytesAreDeliveredThroughEngineExistential()
+ForgetfulChatTests.ImageResultContractTests/testChatCompletionRemainsCompletedFinishReason()
+ForgetfulChatTests.ImageResultContractTests/testInvalidMissingAndOversizedImagePayloadsFailWithoutBytes()
+ForgetfulChatTests.ImageResultContractTests/testStopBeforeImageWorkProducesStoppedOutcomeWithoutBytes()
+ForgetfulChatTests.ImageResultContractTests/testStopDuringImageGenerationProducesStoppedOutcomeWithoutBytes()
+ForgetfulChatTests.ImageResultContractTests/testStoreDecodesImageResultsAndClearsOneShotOwnership()
+ForgetfulChatTests.ImageResultContractTests/testURLImageBytesAreDeliveredThroughEngineExistential()
+ForgetfulChatTests.ImageScenePlanTests/countedDirectSubjectDoesNotRequirePriorConversation()
+ForgetfulChatTests.ImageScenePlanTests/distinctPlanAcceptsOnlyTheRequestedNumberOfNonemptyDifferentPrompts()
+ForgetfulChatTests.ImageScenePlanTests/sharedPlanIsOneBoundedPromptRepeated()
+ForgetfulChatTests.ImageScenePlanTests/sixteenImagesAndWrittenCountsRespectTheNewBoundary()
+ForgetfulChatTests.ImageScenePlanTests/storySubjectAndParallelLocationsRemainInThePreparationRequest()
+ForgetfulChatTests.ImageSeedUATTests/imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest()
+ForgetfulChatTests.ImageSeedUATTests/openAISeedIsOnlySentWhenConfigured()
+ForgetfulChatTests.ImageSeedUATTests/stableDiffusionRequestsReceiveDistinctSeeds()
+ForgetfulChatTests.ImageStoreWiringTests/failedRegenerationPreservesPreviousImage()
+ForgetfulChatTests.ImageStoreWiringTests/generateImageBuildsImageOperationAndPresentsDecodedPart()
+ForgetfulChatTests.ImageStoreWiringTests/imageGuardsPreserveDraftAndCreateNoTurns()
+ForgetfulChatTests.ImageStoreWiringTests/imagineRoutingAndContextExcludeBothImageTurns()
+ForgetfulChatTests.ImageStoreWiringTests/invalidImageCompletionFailsVisibleMessage()
+ForgetfulChatTests.ImageStoreWiringTests/retryUsesCapturedImageKindAndSnapshot()
+ForgetfulChatTests.ImageStoreWiringTests/stoppingImageGenerationProducesNoImagePart()
+ForgetfulChatTests.ImageStoreWiringTests/successfulRegenerationReplacesPreviousImage()
+ForgetfulChatTests.ImageToolAccumulatorTests/accumulatedArgumentsHaveByteLimit()
+ForgetfulChatTests.ImageToolAccumulatorTests/additionalCallsAreRejected()
+ForgetfulChatTests.ImageToolAccumulatorTests/onlyCompleteExpectedObjectCanExecute()
+ForgetfulChatTests.ImageToolAccumulatorTests/splitFunctionFragmentsProduceExactArguments()
+ForgetfulChatTests.ImageToolStreamTests/invalidOrIncompleteCallsNeverReachObserver()
+ForgetfulChatTests.ImageToolStreamTests/splitNativeCallDeliversOnceAtTerminal()
+ForgetfulChatTests.ImageToolStreamTests/stopBeforeToolTerminalDiscardsArguments()
+ForgetfulChatTests.ImageToolStreamTests/unsolicitedToolRemainsUnsupported()
+ForgetfulChatTests.ImplicitImageFollowupTests/antLookingForHomeThenMakeThreeImages()
+ForgetfulChatTests.ImplicitImageFollowupTests/bareCommandsCanClarifyMissingContext()
+ForgetfulChatTests.ImplicitImageFollowupTests/ordinaryTextAndExplicitSubjectsAreNotBareFollowups()
+ForgetfulChatTests.JsonHelpersTests/testBase64WhitespaceStrictValidationAndLimit()
+ForgetfulChatTests.JsonHelpersTests/testDottedPathsRejectEmptyComponents()
+ForgetfulChatTests.JsonHelpersTests/testErrorMessagePriority()
+ForgetfulChatTests.JsonHelpersTests/testNumbersAndBooleansAreDistinctAndRoundTrip()
+ForgetfulChatTests.JsonHelpersTests/testScalarSerializationAndNonFiniteRejection()
+ForgetfulChatTests.JsonHelpersTests/testSizeDepthAndObjectGuards()
+ForgetfulChatTests.JsonHelpersTests/testTextDataURIAndExactBase64Parameter()
+ForgetfulChatTests.LocalProviderCompatibilityTests/testSingleGatedProductionChatCompletion()
+ForgetfulChatTests.LocalUATProviderTests/customZImageEndpointIsReusedAsDefault()
+ForgetfulChatTests.LocalUATProviderTests/testAddingPresetsPreservesExistingConfiguration()
+ForgetfulChatTests.LocalUATProviderTests/testLegacyImageSettingsDefaultToOpenAI()
+ForgetfulChatTests.LocalUATProviderTests/testNativeImageEnvelopeIsDelivered()
+ForgetfulChatTests.LocalUATProviderTests/testNativeParametersRejectPersistenceAndOversizedImages()
+ForgetfulChatTests.LocalUATProviderTests/testNativeRequestAndReplayKeepProtocol()
+ForgetfulChatTests.LocalUATProviderTests/testPresetsAreValidAndCredentialFree()
+ForgetfulChatTests.LocalUATProviderTests/zImagePresetAndDefault()
+ForgetfulChatTests.MarkdownTests/testHugeSingleFragmentRemainsPlainAndExact()
+ForgetfulChatTests.MarkdownTests/testInlineEmphasisAndStrongAttributes()
+ForgetfulChatTests.MarkdownTests/testListDepthIsBounded()
+ForgetfulChatTests.MarkdownTests/testMD01HeadingsParagraphsAndQuotes()
+ForgetfulChatTests.MarkdownTests/testMD01NestedOrderedAndUnorderedLists()
+ForgetfulChatTests.MarkdownTests/testMD01PipeTableHeaderRowsAndAlignment()
+ForgetfulChatTests.MarkdownTests/testMD02FencedCodeLongLinesAndLiteralTags()
+ForgetfulChatTests.MarkdownTests/testMD02FencedCodeWithAndWithoutLanguage()
+ForgetfulChatTests.MarkdownTests/testMD03IncompleteFencePrefixesAcrossChunkSizes()
+ForgetfulChatTests.MarkdownTests/testMD03IncompleteInlineCodeAndCompletedInlineCode()
+ForgetfulChatTests.MarkdownTests/testMD03TableHeaderAndBodySplitAcrossChunks()
+ForgetfulChatTests.MarkdownTests/testMD04LinksAndImagesDoNotTriggerFetches()
+ForgetfulChatTests.MarkdownTests/testMalformedAndUnsupportedMarkupDoesNotCrash()
+ForgetfulChatTests.MarkdownTests/testPlainTextPassesThroughUnchanged()
+ForgetfulChatTests.MarkdownTests/testReparseDeterminismForAccumulatedText()
+ForgetfulChatTests.MemoryBudgetTests/testConcurrentReservesNeverExceedBudget()
+ForgetfulChatTests.MemoryBudgetTests/testImageDecodePeakShrinksBeforeLargeRetainedTransfer()
+ForgetfulChatTests.MemoryBudgetTests/testOverBudgetAndPerKindCaps()
+ForgetfulChatTests.MemoryBudgetTests/testReserveReleaseAndDoubleRelease()
+ForgetfulChatTests.MemoryBudgetTests/testRetainedAndActiveReservationsShareOneCeiling()
+ForgetfulChatTests.MessageBlockActionTests/editableMenusKeepComposerBoundaries()
+ForgetfulChatTests.MessageBlockActionTests/galleryUsesExactClickedMessageAndPartOrder()
+ForgetfulChatTests.MessageBlockActionTests/outputSelectionClearsOutsideClickButComposerSelectionIsUntouched()
+ForgetfulChatTests.MessageBlockActionTests/selectedContextActionsUseExactSelection()
+ForgetfulChatTests.MessageBlockActionTests/selectedCopyAndKeyboardCopyKeepExactSelection()
+ForgetfulChatTests.MessageBlockActionTests/unselectedContextActionsUseOwningAnswer()
+ForgetfulChatTests.ModelDiscoveryTests/testAllInvalidEntriesKeepExistingModels()
+ForgetfulChatTests.ModelDiscoveryTests/testBareArrayEnvelope()
+ForgetfulChatTests.ModelDiscoveryTests/testBodyTooLargeDoesNotReplaceExistingModels()
+ForgetfulChatTests.ModelDiscoveryTests/testChunkBoundaryReassembly()
+ForgetfulChatTests.ModelDiscoveryTests/testDefaultEnvelopeAndRequestContract()
+ForgetfulChatTests.ModelDiscoveryTests/testDuplicateDiscoveredIDsAreFirstWins()
+ForgetfulChatTests.ModelDiscoveryTests/testEmptyDataList()
+ForgetfulChatTests.ModelDiscoveryTests/testHTTPFailureIsSanitized()
+ForgetfulChatTests.ModelDiscoveryTests/testInvalidIDsAreSkipped()
+ForgetfulChatTests.ModelDiscoveryTests/testInvalidListPathDoesNotStartRequest()
+ForgetfulChatTests.ModelDiscoveryTests/testLatestDiscoveryWinsAndMergeIsIdempotent()
+ForgetfulChatTests.ModelDiscoveryTests/testManualPrecedenceAndStableMerge()
+ForgetfulChatTests.ModelDiscoveryTests/testNonJSONBody()
+ForgetfulChatTests.ModelDiscoveryTests/testSelectionPresenceIsReportedWithoutClearingID()
+ForgetfulChatTests.ModelDiscoveryTests/testTransportFailureIsSanitized()
+ForgetfulChatTests.OutputControlsTests/calibratedTokenConversion()
+ForgetfulChatTests.OutputControlsTests/clearStartsFreshChat()
+ForgetfulChatTests.OutputControlsTests/codeSaveExtensions()
+ForgetfulChatTests.OutputControlsTests/vectorSourceDoesNotDelegate()
+ForgetfulChatTests.OutputControlsTests/yearTableFitsViewport()
+ForgetfulChatTests.PrivacyScenarioTests/cancelQuitPreservesSessionAndClipboard()
+ForgetfulChatTests.PrivacyScenarioTests/endSessionClearsOwnedPasteboardExactlyOnce()
+ForgetfulChatTests.PrivacyScenarioTests/loadRemovesOnlyQualifyingSettingsTemps()
+ForgetfulChatTests.PrivacyScenarioTests/pasteboardOwnerClearsOwnedGenerationOnly()
+ForgetfulChatTests.ProviderControlUATTests/additionalStableDiffusionTestsDirectlyWithFreshSeeds()
+ForgetfulChatTests.ProviderControlUATTests/selectedChatTestIgnoresUnrelatedInvalidDraft()
+ForgetfulChatTests.ProviderDefaultsPromptTests/defaultDraftSaveCancelAndRemovalAreCoherent()
+ForgetfulChatTests.ProviderDefaultsPromptTests/exclusiveDefaultsDetermineFirstSelectionAndRoundTrip()
+ForgetfulChatTests.ProviderDefaultsPromptTests/legacySettingsDecodeWithVisibleInstructionDefaults()
+ForgetfulChatTests.ProviderDefaultsPromptTests/localDefaultsReuseConfiguredEndpointsAndKeepExplicitChoices()
+ForgetfulChatTests.ProviderDefaultsPromptTests/requestIncludesOnlyVisibleGlobalAndEffectiveScopedPrompt()
+ForgetfulChatTests.ProviderSettingsUATTests/chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel()
+ForgetfulChatTests.ProviderSettingsUATTests/imageAdditionPreservesExistingImageProvider()
+ForgetfulChatTests.ProviderSettingsUATTests/presetChoicesAreIndependentDraftTransactions()
+ForgetfulChatTests.ProviderSettingsUATTests/presetChoicesPreserveConfiguredProviders()
+ForgetfulChatTests.ProviderSettingsUATTests/providerAdditionRespectsCancelAndSave()
+ForgetfulChatTests.ProviderStartupIntegrationTests/loadedMockSettingsExposeQwenToNewChat()
+ForgetfulChatTests.RealTransportHangTests/testCoordinatorCompletesAfterPriv01ShapedHTTP10Response()
+ForgetfulChatTests.RealTransportHangTests/testCoordinatorCompletesAfterPriv01ShapedHTTP11Response()
+ForgetfulChatTests.RealTransportHangTests/testCoordinatorCompletesAfterRealClosedSSEResponse()
+ForgetfulChatTests.RealTransportHangTests/testRealURLSessionCompletesAfterClosedSSEResponse()
+ForgetfulChatTests.RepeatImageAndDeleteTests/anotherImageUsesCapturedExactPrompt()
+ForgetfulChatTests.RepeatImageAndDeleteTests/deletingActiveAnswerCancelsBeforeRemoval()
+ForgetfulChatTests.RepeatImageAndDeleteTests/deletingCompletedReplyRemovesFutureContext()
+ForgetfulChatTests.RepeatImageAndDeleteTests/deletingRegenerationInputInvalidatesCandidate()
+ForgetfulChatTests.RepeatImageAndDeleteTests/outputLimitRetainsStoryAsCompletedWarning()
+ForgetfulChatTests.RepeatImageAndDeleteTests/queuedRepeatUsesJustCompletedImageAndCanRepeatThree()
+ForgetfulChatTests.RepeatImageAndDeleteTests/repeatPlanBoundsAndExactSourceContract()
+ForgetfulChatTests.RepeatImageAndDeleteTests/repeatWithoutSourceCannotGenerate()
+ForgetfulChatTests.RequestBuilderTests/testBinaryBlockAndOversizedNote()
+ForgetfulChatTests.RequestBuilderTests/testBothOutputLimitsFail()
+ForgetfulChatTests.RequestBuilderTests/testContextFilteringKeepsUsersAndOnlyCompletedAnswers()
+ForgetfulChatTests.RequestBuilderTests/testEncodedRequestBodyLimit()
+ForgetfulChatTests.RequestBuilderTests/testFixedModelStreamAndChoiceCount()
+ForgetfulChatTests.RequestBuilderTests/testImageRequestBodyAndAccept()
+ForgetfulChatTests.RequestBuilderTests/testImageResolutionOverrideAndProviderDefault()
+ForgetfulChatTests.RequestBuilderTests/testParameterPrecedenceStopAndOmission()
+ForgetfulChatTests.RequestBuilderTests/testStableDiffusionResolutionOverrideAndProviderDefault()
+ForgetfulChatTests.RequestBuilderTests/testStringAndImageArrayContent()
+ForgetfulChatTests.RequestBuilderTests/testSystemOverrideAndProviderDefault()
+ForgetfulChatTests.RequestBuilderTests/testTextAttachmentFenceAndTruncationNote()
+ForgetfulChatTests.RequestBuilderTests/testVisionMetadataDoesNotBlockImages()
+ForgetfulChatTests.RequestCoordinatorTests/testCancellationBeforeAdmissionReleasesBudgetExactlyOnce()
+ForgetfulChatTests.RequestCoordinatorTests/testCancellationDuringStreamingHasOneStoppedTerminal()
+ForgetfulChatTests.RequestCoordinatorTests/testEOFWithoutTerminalFailsAndRetainsPartial()
+ForgetfulChatTests.RequestCoordinatorTests/testErrorMappingIsStableAndHTTPTextIsRedacted()
+ForgetfulChatTests.RequestCoordinatorTests/testFinishReasonAllowsEOFWithoutDone()
+ForgetfulChatTests.RequestCoordinatorTests/testImageBase64ResultAndWireCap()
+ForgetfulChatTests.RequestCoordinatorTests/testImageResponseCapIsEnforced()
+ForgetfulChatTests.RequestCoordinatorTests/testImageURLFetchUsesUnauthenticatedAssetTransfer()
+ForgetfulChatTests.RequestCoordinatorTests/testImageURLPerAssetCapIsEnforced()
+ForgetfulChatTests.RequestCoordinatorTests/testImageURLRejectsInsecureDowngrade()
+ForgetfulChatTests.RequestCoordinatorTests/testImageURLWithoutAssetTransferFailsStably()
+ForgetfulChatTests.RequestCoordinatorTests/testOversizedAnswerRetainsBoundedPartialText()
+ForgetfulChatTests.RequestCoordinatorTests/testReserveFailureIsImmediateAndDoesNotStartTransport()
+ForgetfulChatTests.RequestCoordinatorTests/testStreamingThoughtSplitAndDoneSynthesis()
+ForgetfulChatTests.RequestCoordinatorTests/testToolCallDeltaFailsActionably()
+ForgetfulChatTests.RequestedControlsTests/copyNamesSkipExistingProfiles()
+ForgetfulChatTests.RequestedControlsTests/deletingImageDefaultClearsReference()
+ForgetfulChatTests.RequestedControlsTests/galleryContextSaveDispatches()
+ForgetfulChatTests.RequestedControlsTests/historyPreferenceDisablesRecallAndRoundTrips()
+ForgetfulChatTests.RequestedControlsTests/promptRecallReturnsToEmpty()
+ForgetfulChatTests.RequestedControlsTests/recallRestoresDraftAndHomeEndMoveCaret()
+ForgetfulChatTests.RetainedMemoryTests/testCoordinatorDecodesGeneratedImageBeforeStoreCommit()
+ForgetfulChatTests.RetainedMemoryTests/testCoordinatorPeakAndRetainedStreamContentShareBudget()
+ForgetfulChatTests.RetainedMemoryTests/testDraftSnapshotsStreamingAndResetShareRetainedBudget()
+ForgetfulChatTests.RetainedMemoryTests/testImageRetentionAndDeleteEndRelease()
+ForgetfulChatTests.SceneBatchIntegrationTests/butterflyForestAndFieldUseTwoPrompts()
+ForgetfulChatTests.SceneBatchIntegrationTests/directSubjectAndSixteenImageLimit()
+ForgetfulChatTests.SelectedTextActionTests/markdownSelectionDoesNotActivateRemoteLinks()
+ForgetfulChatTests.SelectedTextActionTests/nativeMenuDisablesSystemInsertions()
+ForgetfulChatTests.SelectedTextActionTests/searchEncodesOnlySelectedText()
+ForgetfulChatTests.SelectedTextActionTests/selectionMenusAreRestricted()
+ForgetfulChatTests.SelectedTextActionTests/thoughtsStayVisibleUnlessConfiguredOtherwise()
+ForgetfulChatTests.SelectedTextActionTests/unicodeSelectionUsesNativeRanges()
+ForgetfulChatTests.SettingsApiTests/testBareArrayDiscovery()
+ForgetfulChatTests.SettingsApiTests/testBodyTooLargeErrorIsSanitized()
+ForgetfulChatTests.SettingsApiTests/testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty()
+ForgetfulChatTests.SettingsApiTests/testCoordinatorReleasesBudgetAfterFailure()
+ForgetfulChatTests.SettingsApiTests/testCoordinatorReleasesBudgetAfterSuccess()
+ForgetfulChatTests.SettingsApiTests/testDataEnvelopeDiscovery()
+ForgetfulChatTests.SettingsApiTests/testEmptyListErrorIsSanitized()
+ForgetfulChatTests.SettingsApiTests/testInvalidListPathIsSanitizedAndPrevalidated()
+ForgetfulChatTests.SettingsApiTests/testNotJSONErrorIsSanitized()
+ForgetfulChatTests.SettingsStoreTests/testCommitBlockedByWholeDraftValidation()
+ForgetfulChatTests.SettingsStoreTests/testDraftBeginCancelAndAppearancePreview()
+ForgetfulChatTests.SettingsStoreTests/testLoadStatesControlNetworking()
+ForgetfulChatTests.SettingsStoreTests/testProviderDeletionChoicesAreExplicitOnlyWhenReferenced()
+ForgetfulChatTests.SettingsStoreTests/testRecoveryPreventsOrdinarySave()
+ForgetfulChatTests.SettingsStoreTests/testSaveFailureRetainsCommittedAndDraft()
+ForgetfulChatTests.SseParserTests/testBOMAndBareCRAtEveryByteSplit()
+ForgetfulChatTests.SseParserTests/testChunkIndexZeroFinishReasonAndUsage()
+ForgetfulChatTests.SseParserTests/testColonAndExactlyOneOptionalSpace()
+ForgetfulChatTests.SseParserTests/testDoneStopsFurtherEvents()
+ForgetfulChatTests.SseParserTests/testMalformedAndProviderErrorChunks()
+ForgetfulChatTests.SseParserTests/testMalformedUTF8IsTerminal()
+ForgetfulChatTests.SseParserTests/testMultilineBudgetCannotBeResetWithoutEventBoundary()
+ForgetfulChatTests.SseParserTests/testOversizedUnterminatedAndUnknownLinesFailOnce()
+ForgetfulChatTests.SseParserTests/testStandardFramingAtEveryByteSplit()
+ForgetfulChatTests.SseParserTests/testUnterminatedFinalEventIsDiscardedAndNoInventedDone()
+ForgetfulChatTests.StatusAndSessionSettingsTests/estimatedTokenSpeedIsExplicitAndFrozen()
+ForgetfulChatTests.StatusAndSessionSettingsTests/legacyDefaultsAndSettingsRoundTrip()
+ForgetfulChatTests.StatusAndSessionSettingsTests/memoryLimitCanGrowAndShrinkWithoutLosingAccounting()
+ForgetfulChatTests.StatusAndSessionSettingsTests/nativeStatusHoverTrackingIsStable()
+ForgetfulChatTests.StatusAndSessionSettingsTests/queuedElapsedIncludesWaiting()
+ForgetfulChatTests.StatusAndSessionSettingsTests/settingsStayPendingUntilSave()
+ForgetfulChatTests.StatusAndSessionSettingsTests/statusLifecycleIsPerAttemptAndClearedOnDeletion()
+ForgetfulChatTests.SubmissionQueueTests/cancellingQueuedTurnPreservesFIFOAndVisibleIdentity()
+ForgetfulChatTests.SubmissionQueueTests/destructiveSessionActionsDropQueuedWork()
+ForgetfulChatTests.SubmissionQueueTests/fullQueuePreservesRejectedDraft()
+ForgetfulChatTests.SubmissionQueueTests/imageActionQueuesDuringImageGeneration()
+ForgetfulChatTests.SubmissionQueueTests/queuedChatWaitsForGlobalExecutionSlot()
+ForgetfulChatTests.SubmissionQueueTests/queuedRequestKeepsCapturedProviderSettings()
+ForgetfulChatTests.SubmissionQueueTests/queuedStoryFollowupUsesCompletedContextAndSerialBatch()
+ForgetfulChatTests.SubmissionQueueTests/stopResumesQueueOnlyAfterTerminalAcknowledgement()
+ForgetfulChatTests.SubmissionQueueTests/voiceReceiptPreservesComposerThroughQueueExecution()
+ForgetfulChatTests.ThoughtExtractorTests/testAutoMarkerSourceIgnoresLaterNativeFields()
+ForgetfulChatTests.ThoughtExtractorTests/testBothNativeOnlyMarkersOnlyAndOff()
+ForgetfulChatTests.ThoughtExtractorTests/testInlineCodeAndFencesRemainLiteral()
+ForgetfulChatTests.ThoughtExtractorTests/testLiteralCustomMarkersAndOrderedOverlappingPairs()
+ForgetfulChatTests.ThoughtExtractorTests/testLongLineDoesNotWaitForNewline()
+ForgetfulChatTests.ThoughtExtractorTests/testNativeAliasPriorityAndAnswerDoesNotSelectSource()
+ForgetfulChatTests.ThoughtExtractorTests/testNativeWinsSameDeltaAndDedupRemainsAtFinish()
+ForgetfulChatTests.ThoughtExtractorTests/testOnlyMatchingBlankFenceLineClosesCode()
+ForgetfulChatTests.ThoughtExtractorTests/testOrdinaryTildeIsNotInlineCode()
+ForgetfulChatTests.ThoughtExtractorTests/testPlainTextStreamsWithoutNewline()
+ForgetfulChatTests.ThoughtExtractorTests/testRepeatedPairsOrphanCloseAndNestedOpener()
+ForgetfulChatTests.ThoughtExtractorTests/testThoughtNeverLeaksIntoAnswer()
+ForgetfulChatTests.ThoughtExtractorTests/testUnclosedThoughtAndOpeningPrefixAtEOF()
+ForgetfulChatTests.TokenBudgetControlsTests/contextTrimsOldestCompleteExchangeWithoutMutatingChat()
+ForgetfulChatTests.TokenBudgetControlsTests/discoveryAdoptsReportedLimitsButKeepsManualCapabilities()
+ForgetfulChatTests.TokenBudgetControlsTests/discoveryDoesNotInventMissingOrInvalidCapacities()
+ForgetfulChatTests.TokenBudgetControlsTests/essentialContentOverBudgetFailsActionably()
+ForgetfulChatTests.TokenBudgetControlsTests/legacySettingsAndNewLimitsRoundTrip()
+ForgetfulChatTests.TokenBudgetControlsTests/omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics()
+ForgetfulChatTests.TokenBudgetControlsTests/outputLimitsRespectReportedCapsAndContextReservation()
+ForgetfulChatTests.TokenBudgetControlsTests/validationAndLongStoryPresetPreserveUserChoices()
+ForgetfulChatTests.TranscriptStreamingTests/answerActionsUseStableMessageIdentifiers()
+ForgetfulChatTests.TranscriptStreamingTests/completedBlocksRemainStableAsTailGrows()
+ForgetfulChatTests.TranscriptStreamingTests/fencedCodeCommitsAtItsMatchingClose()
+ForgetfulChatTests.TranscriptStreamingTests/partialInlineMarkdownDoesNotAlternateBlockKinds()
+ForgetfulChatTests.TranscriptStreamingTests/terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace()
+ForgetfulChatTests.UATChatBehaviorTests/explicitPromptUsesSelectedImageProviderAndPreservesDraft()
+ForgetfulChatTests.UATChatBehaviorTests/generateThisImageUsesLastCompletedDescription()
+ForgetfulChatTests.UATChatBehaviorTests/historicalRegenerationKeepsLaterTurnsAndOriginalOnFailure()
+ForgetfulChatTests.UATChatBehaviorTests/legacySettingsRetainPrimaryAndVisibleThoughts()
+ForgetfulChatTests.UATChatBehaviorTests/multipleImageProfilesAndThoughtPreferenceRoundTrip()
+ForgetfulChatTests.UATChatBehaviorTests/newChatsInheritDisplayedProviderChoices()
+ForgetfulChatTests.UATDefaultsTests/absentSettingsUsePresetsWithoutWriting()
+ForgetfulChatTests.UATDefaultsTests/existingSettingsAndRecoveryArePreserved()
+ForgetfulChatTests.UATDefaultsTests/legacySettingsGainLocalProvidersWithoutWriting()
+ForgetfulChatTests.UATDefaultsTests/startupPreservesCustomizedProfilesAndRecovery()
+ForgetfulChatTests.UATDefaultsTests/startupProviderDraftCancelPreservesCommittedProfiles()
+ForgetfulChatTests.UATSettingsPresentationTests/imageMenuAddsIndependentProfiles()
+ForgetfulChatTests.UATSettingsPresentationTests/localImagePresetPreservesCustomService()
+ForgetfulChatTests.UATSettingsPresentationTests/thoughtVisibilityUsesSaveAndCancel()
+ForgetfulChatTests.UATSettingsPresentationTests/zImagePresetBecomesDefault()
+ForgetfulChatTests.UniversalImageActionTests/chatImageActionUsesDefaultOrRequestedResolution()
+ForgetfulChatTests.UniversalImageActionTests/currentSettingsPlanningRegenerationRestoresOriginalUserTurn()
+ForgetfulChatTests.UniversalImageActionTests/disabledModeStaysOrdinaryChat()
+ForgetfulChatTests.UniversalImageActionTests/exactPlanBoundariesAndRepeatedScene()
+ForgetfulChatTests.UniversalImageActionTests/imageActionResolutionMustComeFromCurrentUserRequest()
+ForgetfulChatTests.UniversalImageActionTests/invalidDecisionRepairsOnceThenFailsClearly()
+ForgetfulChatTests.UniversalImageActionTests/regenerationRetainsActionContract()
+ForgetfulChatTests.UniversalImageActionTests/repeatPreviousPlanAcceptsResolutionOverride()
+ForgetfulChatTests.UniversalImageActionTests/reportedStoryRequestUsesToolsAndContext()
+ForgetfulChatTests.UniversalImageActionTests/retryKeepsToolDestinationAndOriginalRequest()
+ForgetfulChatTests.UniversalImageActionTests/sceneModeRejectsConflictingPromptLists()
+ForgetfulChatTests.UniversalImageActionTests/stopInvalidatesReceivedToolArguments()
+ForgetfulChatTests.UniversalImageActionTests/structuredImageDecisionStartsCapturedDestination()
+ForgetfulChatTests.UniversalImageActionTests/structuredReplyAndClarificationStayTextOnly()
+Running test suite: ForgetfulChatTests.AdversarialTransportSocketTests (4 tests)
+Building for debugging...
+[1 / 11]
+Build complete! (0,25 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AdversarialTransportSocketTests started.
+◇ Test testDelayedFirstResponseByteIsBounded() started.
+◇ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() started.
+◇ Test testChunkedSSEBodyWithoutContentLength() started.
+◇ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() started.
+✔ Test testChunkedSSEBodyWithoutContentLength() passed after 0.010 seconds.
+✔ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() passed after 0.023 seconds.
+✔ Test testDelayedFirstResponseByteIsBounded() passed after 0.367 seconds.
+✔ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() passed after 0.566 seconds.
+✔ Suite AdversarialTransportSocketTests passed after 0.567 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.567 seconds.
+Running test suite: ForgetfulChatTests.AppShellTests (29 tests)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AppShellTests started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test composerReturnCanQueueDuringActiveSelectedChatOperation() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test renameChatWithSameTitleMarksManualWithoutRefreshing() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+◇ Test eligibleModelsIncludeAllCapabilitiesInListOrder() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+✔ Test composerReturnCanQueueDuringActiveSelectedChatOperation() passed after 0.007 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 0.013 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 0.013 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 0.013 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 0.013 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 0.013 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 0.013 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 0.013 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 0.014 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.013 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 0.013 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 0.013 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 0.013 seconds.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 0.013 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 0.013 seconds.
+✔ Test renameChatWithSameTitleMarksManualWithoutRefreshing() passed after 0.013 seconds.
+✔ Test eligibleModelsIncludeAllCapabilitiesInListOrder() passed after 0.013 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 0.013 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 0.013 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 0.013 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 0.014 seconds.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 0.014 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 0.013 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 0.013 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 0.014 seconds.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 0.014 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 0.018 seconds.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 0.019 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 0.025 seconds.
+✔ Suite AppShellTests passed after 0.025 seconds.
+✔ Test run with 29 tests in 1 suite passed after 0.025 seconds.
+Running test suite: ForgetfulChatTests.ApplicationMaintenanceTests (12 tests)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ApplicationMaintenanceTests started.
+◇ Test fileAndImageSaveLimitsMatchSpecification() started.
+✔ Test fileAndImageSaveLimitsMatchSpecification() passed after 0.001 seconds.
+◇ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() started.
+✔ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() passed after 0.001 seconds.
+◇ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() started.
+✔ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() passed after 0.001 seconds.
+◇ Test fileCardParserDecodesDataURIs() started.
+✔ Test fileCardParserDecodesDataURIs() passed after 0.001 seconds.
+◇ Test inlineCardMaterializesUnderSharedBudgetAndReleases() started.
+✔ Test inlineCardMaterializesUnderSharedBudgetAndReleases() passed after 0.001 seconds.
+◇ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() started.
+✔ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() passed after 0.001 seconds.
+◇ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() started.
+✔ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() passed after 0.002 seconds.
+◇ Test atomicAssetWriterRefusesSymlinkDestination() started.
+✔ Test atomicAssetWriterRefusesSymlinkDestination() passed after 0.001 seconds.
+◇ Test explicitFileFetchUsesAndReleasesSharedBudget() started.
+✔ Test explicitFileFetchUsesAndReleasesSharedBudget() passed after 0.001 seconds.
+◇ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() started.
+✔ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() passed after 0.002 seconds.
+◇ Test providerConnectionPreviewIsRedactedAndOffline() started.
+✔ Test providerConnectionPreviewIsRedactedAndOffline() passed after 0.001 seconds.
+◇ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() started.
+✔ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() passed after 0.001 seconds.
+✔ Suite ApplicationMaintenanceTests passed after 0.008 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.008 seconds.
+Running test suite: ForgetfulChatTests.AttachmentProcessorTests (13 tests)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AttachmentProcessorTests started.
+◇ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() started.
+◇ Test transformsSupportedImagesAndReportsOutputMIME() started.
+◇ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() started.
+◇ Test usesNoDiskStaging() started.
+◇ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() started.
+◇ Test rejectsFileMutatedDuringRead() started.
+◇ Test enforcesCountAndAggregateBoundaries() started.
+◇ Test convertsGIFAndAvailableWebPAndHEICInputs() started.
+◇ Test stripsBOMAndTruncatesOnUTF8Boundary() started.
+◇ Test cancelsBeforeAdmissionAndDuringRead() started.
+◇ Test rejectsImageAboveSourceByteLimitBeforeRead() started.
+◇ Test notesOversizedBinaryWithoutReadingContents() started.
+◇ Test rejectsImageAboveDecodedPixelLimit() started.
+✔ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() passed after 0.295 seconds.
+✔ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() passed after 0.296 seconds.
+✔ Test rejectsFileMutatedDuringRead() passed after 0.296 seconds.
+✔ Test transformsSupportedImagesAndReportsOutputMIME() passed after 0.298 seconds.
+✔ Test usesNoDiskStaging() passed after 0.298 seconds.
+✔ Test stripsBOMAndTruncatesOnUTF8Boundary() passed after 0.317 seconds.
+✔ Test convertsGIFAndAvailableWebPAndHEICInputs() passed after 0.317 seconds.
+✔ Test rejectsImageAboveDecodedPixelLimit() passed after 0.317 seconds.
+✔ Test enforcesCountAndAggregateBoundaries() passed after 0.319 seconds.
+✔ Test rejectsImageAboveSourceByteLimitBeforeRead() passed after 0.319 seconds.
+✔ Test notesOversizedBinaryWithoutReadingContents() passed after 0.319 seconds.
+✔ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() passed after 0.319 seconds.
+✔ Test cancelsBeforeAdmissionAndDuringRead() passed after 0.354 seconds.
+✔ Suite AttachmentProcessorTests passed after 0.354 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.354 seconds.
+Running test suite: ForgetfulChatTests.AudioControllerTests (13 tests)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioControllerTests started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.001 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.007 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.007 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.007 seconds.
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.012 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.012 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.012 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.013 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.013 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.013 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.018 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.025 seconds.
+✘ Test testVoiceModeDoesNotRecordDuringPlayback() recorded an issue at AudioControllerTests.swift:178:6: Caught error: .timedOut
+✘ Test testVoiceModeDoesNotRecordDuringPlayback() failed after 1.263 seconds with 1 issue.
+↳ /// A first sentence starts playback before feed completion, and preempted silent capture never reaches STT.
+✘ Suite AudioControllerTests failed after 1.263 seconds with 1 issue.
+✘ Test run with 13 tests in 1 suite failed after 1.263 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

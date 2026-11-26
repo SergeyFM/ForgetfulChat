@@ -1,0 +1,11 @@
+{
+  "generation_token_limit": 16384,
+  "context_override": 65536,
+  "reported_context_window": 131072,
+  "reported_output_maximum": null,
+  "explicit_real_discovery": true,
+  "native_fields_saved": true,
+  "manual_model_identity_and_capabilities_preserved": true,
+  "initial_immediate_file_read_raced_async_save": true,
+  "committed_value_confirmed_in_next_request": true
+}

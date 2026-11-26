@@ -1,0 +1,11 @@
+{
+  "version": "0.2.4",
+  "archive_sha256": "bc7179dcbb832477bceb252d30d0f16be58b51394387fc44c3d023aeda57e71c",
+  "payload_hashes": 12,
+  "zip_crc": true,
+  "fresh_signature": true,
+  "executable_modes": "0755",
+  "cli_help_exit": 0,
+  "accepted_unsigned_executable_identical": true,
+  "gui_screenshot_unsigned_executable_identical": true
+}

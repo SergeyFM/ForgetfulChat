@@ -1,0 +1,117 @@
+{
+  "image_generation": {
+    "artifact": {
+      "byte_count": 518515,
+      "file": "generated.png",
+      "height": 512,
+      "ihdr_dimensions_verified": true,
+      "magic_bytes_verified": true,
+      "sha256": "455006de03273dabdfea53143f7eab1ed72517c0937a029ff89f9ea91ed4b284",
+      "width": 512
+    },
+    "checkpoint_list_http_status": 200,
+    "classification": "compatible",
+    "current_checkpoint": "CyberRealistic_FINAL_FP16",
+    "duration_seconds": 16.713928708,
+    "elapsed_seconds": 16.705152625,
+    "ended_at": "2026-11-08T15:02:32.868+00:00",
+    "http_status": 200,
+    "options_http_status": 200,
+    "reason": "png-magic-and-ihdr-verified",
+    "requested_checkpoint": "Realistic_Vision_V6.0_NV_B1_fp16",
+    "selected_checkpoint": "CyberRealistic_FINAL_FP16",
+    "started_at": "2026-11-08T15:02:16.154+00:00",
+    "target": "http://127.0.0.1:1237/sdapi/v1/txt2img",
+    "terminal_state": "png_verified"
+  },
+  "provider_chat": {
+    "classification": "compatible",
+    "duration_seconds": 1.4222985415253788,
+    "ended_at": "2026-11-08T15:01:44Z",
+    "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "prompt": "Reply with exactly: PONG",
+    "reason": "stop",
+    "response": "\n\nPONG",
+    "response_matches_expected": true,
+    "started_at": "2026-11-08T15:01:43Z",
+    "stream": true,
+    "target": "http://127.0.0.1:1235/v1/chat/completions",
+    "terminal_state": "completed"
+  },
+  "provider_vision": {
+    "classification": "provider-output-or-vision-capability-unresolved",
+    "duration_seconds": 2.873145959,
+    "elapsed_seconds": 2.872406542,
+    "ended_at": "2026-11-08T15:01:55.905+00:00",
+    "finish_reason": "length",
+    "fixture_sha256": "38f87a38f60a3c99a1a66a84076bc49122e9aa22ff6a468085bca989cf4ade04",
+    "http_status": 200,
+    "image_input_verified": false,
+    "input_fixture": "vision-fixture.png",
+    "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "reason": "http-200-without-assistant-text; image-input-result-unresolvable",
+    "response": "",
+    "response_body": {
+      "choices": [
+        {
+          "finish_reason": "length",
+          "index": 0,
+          "message": {
+            "reasoning_content": "The user wants the four quadrant colors named in a short phrase, in order: top-left, top-right, bottom-left, bottom-right. Looking at the image: top-left is red, top-right",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1794150115,
+      "id": "chatcmpl-570459b5",
+      "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 40,
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "generation_duration": 1.87,
+        "generation_tokens_per_second": 21.44,
+        "input_tokens": 133,
+        "output_tokens": 40,
+        "prompt_eval_duration": 1.0,
+        "prompt_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_tokens_per_second": 133.61,
+        "time_to_first_token": 1.0,
+        "total_time": 2.86,
+        "total_tokens": 173
+      }
+    },
+    "response_shape": {
+      "body_keys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "body_type": "dict",
+      "choices_count": 1,
+      "content_type": "NoneType",
+      "finish_reason": "length",
+      "first_choice_keys": [
+        "finish_reason",
+        "index",
+        "message"
+      ],
+      "message_keys": [
+        "reasoning_content",
+        "role"
+      ]
+    },
+    "served_model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "started_at": "2026-11-08T15:01:53.032+00:00",
+    "target": "http://127.0.0.1:1235/v1/chat/completions",
+    "terminal_state": "response_received"
+  }
+}

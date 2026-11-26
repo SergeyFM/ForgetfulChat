@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-31T11:35:56.628221+03:00",
+  "resolved_local_context": 65535,
+  "cloud_workers": 2,
+  "worker_automatic_local_fallback": false,
+  "native_child_fallback_resolves_to_no_chain": true,
+  "local_takeover": "coordinator sequentially after collecting/stopping workers",
+  "configured_compression_threshold": 0.5,
+  "effective_compression_threshold": 0.75,
+  "compression_trigger_by_output_reservation": {
+    "0": 55704,
+    "4096": 52223,
+    "8192": 48741
+  },
+  "other_profile_config_preserved": true,
+  "fresh_agent_context_required": true,
+  "model_api_requests": 0,
+  "observed_rejections": [
+    {
+      "timestamp": "2026-10-31 08:58:47",
+      "request_tokens": 70497,
+      "limit": 65535
+    },
+    {
+      "timestamp": "2026-10-31 11:27:30",
+      "request_tokens": 75050,
+      "limit": 65535
+    }
+  ]
+}

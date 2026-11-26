@@ -1,0 +1,121 @@
+{
+  "additional_probe_performed": false,
+  "app": {
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_path_matches": true,
+    "pid": 29200
+  },
+  "app_pids_after_teardown": [],
+  "assistant_canary_observed": null,
+  "candidate": {
+    "bundle": "release/0.1.0-dev.20261112/ForgetfulChat.app",
+    "expected_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+  },
+  "cleanup_actions": [
+    {
+      "exit": 2,
+      "operation": "driver_quit_attempt",
+      "result": "usage error: invocation used action before PID"
+    },
+    {
+      "operation": "bounded_signal_fallback",
+      "result": "SIGTERM sent only to probe PID; app process exited"
+    },
+    {
+      "observed": true,
+      "operation": "launchservices_termination_event"
+    },
+    {
+      "connect_ex": 61,
+      "operation": "mock_loopback_port_freed",
+      "verified": true
+    },
+    {
+      "operation": "all_temporary_home_and_work_removed",
+      "verified": true
+    }
+  ],
+  "completed_at_utc": "2026-11-13T09:40:26Z",
+  "crash_reports_after_app_exit": {
+    "console_home": {},
+    "temporary_home": {}
+  },
+  "crash_reports_after_mock_exit": {
+    "console_home": {},
+    "temporary_home": {}
+  },
+  "crash_reports_before": {
+    "console_home": {},
+    "temporary_home": {}
+  },
+  "driver_action_trace": [
+    {
+      "accessibility_nodes": 34,
+      "exit": 0,
+      "operation": "wait_for_app_window_ax_dump",
+      "output": "WAIT app window\\nAX_DUMP path=[TEMP]/window.ax.txt nodes=34"
+    }
+  ],
+  "driver_preflight": {
+    "exit": 0,
+    "result": "passed"
+  },
+  "failure": "Probe orchestration stopped after successful AX window dump because the node-count regex was over-escaped. The clean-quit driver call also used the wrong argument order; bounded SIGTERM fallback stopped only the launched candidate PID.",
+  "findings": [
+    {
+      "id": "probe_harness_false_negative",
+      "result": "The AX dump succeeded (34 nodes), but the orchestration regex was over-escaped and failed to parse the node count; no fill/send/wait action ran. This is a probe-driver orchestration error, not an observed app failure."
+    },
+    {
+      "id": "send_fix_unverified",
+      "result": "The sole allowed launch did not reach AX fill, Send press, or canary wait; do not infer success or failure from this probe."
+    }
+  ],
+  "launch_count": 1,
+  "mock": {
+    "bind_host": "127.0.0.1",
+    "host_verified_by_loopback_connect": true,
+    "journal_summary": null,
+    "metadata_only": true,
+    "payloads_recorded": false,
+    "port": 60763,
+    "request_count": null,
+    "request_observation_status": "not sampled before the harness aborted and its temporary work directory was removed",
+    "requested_port": 0
+  },
+  "preflight": {
+    "active_console": true,
+    "existing_app_pids": []
+  },
+  "probe_label": "probe",
+  "probe_status": "incomplete_harness_error",
+  "record_type": "probe",
+  "request_observation_status": "not_observed; the harness stopped at successful window dump before fill/send/wait and before reading the mock journal",
+  "scenario_id": null,
+  "send_fix_verified": null,
+  "started_at_utc": "2026-11-13T09:39:16Z",
+  "stop_point": {
+    "accessibility_nodes": 34,
+    "description": "AX window dump returned exit 0 and reported 34 nodes. The harness stopped before filling the prompt, pressing Send, waiting for the assistant canary, or any save-panel action because its node-count regex rejected the successful output.",
+    "dump_exit": 0,
+    "exact_stdout": "WAIT app window\\nAX_DUMP path=[TEMP]/window.ax.txt nodes=34",
+    "save_panel_action_performed": false
+  },
+  "teardown": {
+    "app_process_exited": true,
+    "crash_reports_added": false,
+    "graceful_quit_verified": false,
+    "mock_port_freed": true,
+    "signal_fallback_used": true,
+    "temporary_home_removed": true,
+    "temporary_work_removed": true
+  },
+  "temporary_home": {
+    "isolated_home_and_fixed_home": true,
+    "path": "[TEMP]/home",
+    "path_redacted": true,
+    "removed_after_probe": true
+  },
+  "temporary_work_removed": true
+}

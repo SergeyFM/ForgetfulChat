@@ -1,0 +1,4 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+FAIL composer readback

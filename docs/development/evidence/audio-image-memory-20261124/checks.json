@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.2-uat.20261124.2",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "initial-release-build.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter <focused audio/image/count suites>",
+      "exit": 0,
+      "tests": 71,
+      "suites": 10,
+      "artifact": "focused-71.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 1,
+      "artifact": "core-initial-failure.log",
+      "note": "Intermittent failed-voice-turn timeout; isolated diagnostic and capture-admission audit followed."
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter AudioControllerTests/testFailedAssistantTurnDoesNotStartSpeech",
+      "exit": 0,
+      "tests": 1,
+      "artifact": "voice-isolated-diagnostic.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "tests": 485,
+      "isolated_runs": 71,
+      "artifact": "core-485.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter AudioImageMemoryTests",
+      "exit": 0,
+      "tests": 3,
+      "artifact": "final-fixture-3.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.2-uat.20261124.2",
+      "exit": 0,
+      "note": "Includes final release rebuild/signatures/ZIP validation",
+      "artifact": "package.log"
+    },
+    {
+      "command": "fresh extraction/signatures/modes/CLI help/ZIP CRC/12 manifest hashes",
+      "exit": 0,
+      "artifact": "package.json"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --validate-harness",
+      "exit": 0,
+      "artifact": "harness-check.log"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 1,
+      "artifact": "gui-initial.log"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 1,
+      "artifact": "gui-stale-process.log"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 1,
+      "artifact": "gui-composer-selector.log"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 1,
+      "artifact": "gui-image-selector.log"
+    },
+    {
+      "command": "python3 scripts/audio-image-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 0,
+      "artifact": "gui-final.log",
+      "trace_rows": 3861
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0,
+      "artifact": "docs-check.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/audio-image-smoke.py scripts/audio-smoke.py scripts/audio-trace.py scripts/package_release.py",
+      "exit": 0
+    }
+  ]
+}

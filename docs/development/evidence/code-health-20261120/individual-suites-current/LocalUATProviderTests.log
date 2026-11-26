@@ -1,0 +1,35 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalUATProviderTests started.
+◇ Test customZImageEndpointIsReusedAsDefault() started.
+◇ Test zImagePresetAndDefault() started.
+◇ Test testAddingPresetsPreservesExistingConfiguration() started.
+◇ Test testNativeRequestAndReplayKeepProtocol() started.
+◇ Test testNativeImageEnvelopeIsDelivered() started.
+◇ Test testNativeParametersRejectPersistenceAndOversizedImages() started.
+◇ Test testPresetsAreValidAndCredentialFree() started.
+◇ Test testLegacyImageSettingsDefaultToOpenAI() started.
+✔ Test customZImageEndpointIsReusedAsDefault() passed after 0.001 seconds.
+✔ Test testAddingPresetsPreservesExistingConfiguration() passed after 0.001 seconds.
+✔ Test testPresetsAreValidAndCredentialFree() passed after 0.001 seconds.
+✔ Test testLegacyImageSettingsDefaultToOpenAI() passed after 0.001 seconds.
+✔ Test testNativeParametersRejectPersistenceAndOversizedImages() passed after 0.001 seconds.
+✔ Test testNativeRequestAndReplayKeepProtocol() passed after 0.003 seconds.
+✔ Test zImagePresetAndDefault() passed after 0.003 seconds.
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unrecognized colorspace number -2
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unknown number of components for colorspace model -1
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unrecognized colorspace number -2
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unknown number of components for colorspace model -1
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unrecognized colorspace number -2
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unknown number of components for colorspace model -1
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unrecognized colorspace number -2
+2026-11-20 16:46:49.021 swiftpm-testing-helper[69884:27307278] Unknown number of components for colorspace model -1
+✔ Test testNativeImageEnvelopeIsDelivered() passed after 0.048 seconds.
+✔ Suite LocalUATProviderTests passed after 0.048 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.048 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

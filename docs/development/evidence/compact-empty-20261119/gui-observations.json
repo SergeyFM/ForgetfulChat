@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-19",
+  "build": "0.1.0-uat.20261119.2",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "bundle_path": "release/0.1.0-uat.20261119.2/ForgetfulChat.app",
+  "pid": 28186,
+  "os": {
+    "product_version": "26.7.1",
+    "build": "25G241",
+    "architecture": "arm64",
+    "console_account_matched_invoking_account": true
+  },
+  "permissions": {
+    "AXIsProcessTrusted": true,
+    "CGPreflightPostEventAccess": true,
+    "permissions_changed": false
+  },
+  "temporary_app_home": true,
+  "saved_config_written": false,
+  "operator_actions": [
+    "Launched the packaged app with LaunchServices using HOME and CFFIXED_USER_HOME set to a fresh temporary home.",
+    "Created Chat 1 without sending a request; inspected the compact empty-chat prompt and sidebar alignment.",
+    "Opened Rename, cleared the title through Accessibility, and pressed Return.",
+    "Confirmed Chat 1 remained the title, rename editing ended, and Open/Rename/Delete actions were available.",
+    "Clicked the Chat 1 title and confirmed the chat opened without entering rename mode.",
+    "Quit through Cmd+Q and confirmed the app process exited."
+  ],
+  "observed": {
+    "empty_transcript_prompt_visible": true,
+    "empty_transcript_prompt_height_points": 88,
+    "composer_stays_available": true,
+    "new_chat_aligned_with_chat_row_icons": true,
+    "blank_rename_preserved_old_title": true,
+    "blank_rename_exited_edit_mode": true,
+    "blank_rename_restored_open_rename_delete": true,
+    "clicking_title_opened_chat_without_editing": true,
+    "network_requests": 0,
+    "clipboard_changed": false
+  },
+  "cleanup": {
+    "app_process_remaining": false,
+    "temporary_home_files": 0,
+    "settings_saved": false,
+    "temporary_home_removed": true
+  },
+  "scope_limit": "No request/stream was sent. Full UI/privacy, active Stop/status overflow, IME, macOS 14, Intel, quarantine and notarization acceptance remain open.",
+  "screenshot": "gui-empty-chat.png",
+  "tooling_note": "Native QwenBuilder ledger/spec submission tools were unavailable. This directory preserves the evidence packet; no external ledger database was modified."
+}

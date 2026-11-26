@@ -1,0 +1,13 @@
+{
+  "app_exited": true,
+  "launcher_timed_out_during_interruption": true,
+  "relay_stopped_port_closed": true,
+  "temporary_home_removed": true,
+  "temporary_home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "personal_settings_unchanged": true,
+  "clipboard_changed": false,
+  "driver_wrong_quit_arguments_exit": 2,
+  "corrected_quit_exit": 0
+}

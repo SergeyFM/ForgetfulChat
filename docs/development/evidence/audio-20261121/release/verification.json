@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-21",
+  "os": "macOS 26.7.1 (25G241)",
+  "architecture": "arm64",
+  "core_command": "sh scripts/test-core.sh",
+  "core_exit": 0,
+  "passing_tests": 463,
+  "isolated_runs": 68,
+  "worker_outage": "usage limit; source frozen and coordinator continued sequentially",
+  "release_build_exit": 0,
+  "final_package_exit": 0,
+  "final_gui_trace_exit": 0,
+  "final_gui_pid": 14537,
+  "final_gui_liveness_seconds": 19.25,
+  "final_trace_rows": 3479,
+  "docs_check_exit": 0,
+  "diff_check_exit": 0,
+  "private_scratch_removed": true
+}

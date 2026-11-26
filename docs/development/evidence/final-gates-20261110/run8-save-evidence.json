@@ -1,0 +1,191 @@
+{
+  "assignment_id": "gui-priv-p03a-20261111a",
+  "run": "run 8",
+  "outcome": "partial",
+  "case_root_relative_to_TMPDIR": "fc-priv03-20261111",
+  "runtime": {
+    "os": "macOS 26.7.1 (25G241)",
+    "architecture": "arm64",
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_version": "0.1.0",
+    "app_executable_relative": "app-run4/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "app_executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "app_pids": [68815, 68966],
+    "temporary_HOME_set": true,
+    "temporary_home_relative": "home",
+    "application_support_resolved_under_temporary_HOME": true,
+    "application_support_config": {
+      "exists": true,
+      "mode": "0o600",
+      "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+      "provider_count": 1,
+      "provider_allowInsecureHTTP": true,
+      "imageProvider_allowInsecureHTTP": false
+    },
+    "launch_modes": ["direct executable", "direct executable after documented reachability fallback"],
+    "fallback_used": true,
+    "restart": {
+      "prior_pid_terminated": true,
+      "health_probe_before_restart": {
+        "http_status": "200",
+        "byte_length": 3,
+        "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "wall_clock": "2026-11-11T16:59:30.421942+03:00"
+      }
+    }
+  },
+  "protected_file": {
+    "path": "/System/Library/CoreServices/SystemVersion.plist",
+    "before_sha256": "7a2c974b631091abac8bceac8b96b7411c10b5ddd68e44ac37ed1dd2826fc89c",
+    "before_wall_clock": "2026-11-11T16:57:51.392698+03:00",
+    "after_sha256": "7a2c974b631091abac8bceac8b96b7411c10b5ddd68e44ac37ed1dd2826fc89c",
+    "matches": true
+  },
+  "worker_probes": {
+    "health": {
+      "http_status": "200",
+      "curl_exit": 0,
+      "byte_length": 3,
+      "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "wall_clock": "2026-11-11T16:57:52.071060+03:00"
+    },
+    "streaming_chat": {
+      "http_status": "200",
+      "curl_exit": 0,
+      "byte_length": 777,
+      "sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2",
+      "expected_sha256_match": true,
+      "wall_clock": "2026-11-11T16:57:52.088236+03:00"
+    }
+  },
+  "canary_ui": {
+    "submitted_text": "FC_PRIV03_CANARY_A8_7F2E",
+    "attempts": 2,
+    "request_result": "failed on both attempts",
+    "exact_visible_error_text": "Request failed, The provider could not be reached. Check the",
+    "capture_note": "The preserved capture showed this visible text prefix; remaining text was not captured in the recorded excerpt.",
+    "expected_file_and_image_cards_rendered": false,
+    "save_actions_available": false,
+    "retry_after_health_probe": true,
+    "mock_log_app_request_count": 0
+  },
+  "mock_run8": {
+    "pid": 68804,
+    "ready_line": "READY 8899",
+    "stderr_empty": true,
+    "log_path_relative": "mock-request-log-run8.txt",
+    "line_count": 4,
+    "exact_request_log_lines": [
+      "GET\t/__health\t200",
+      "POST\t/v1/chat/completions\t200",
+      "SSE_BODY_SENT\t777\t22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2\t1794405472.096740",
+      "GET\t/__health\t200"
+    ],
+    "line_order_explanation": "Line 1 is the worker health probe. Lines 2-3 are the worker streaming-chat probe and its SSE body. Line 4 is the worker health re-probe before the documented app restart. No app-originated POST or SSE line was recorded; neither app canary reached the mock."
+  },
+  "flows": {
+    "image_save": {
+      "status": "UNVERIFIED",
+      "expected_disk_result": {
+        "filename": "generated-image.png",
+        "bytes": 124,
+        "sha256": "d510442084d2777b60bfb9be1a0ba7ae79bd3404092b2d330fd0dc27998fc361"
+      },
+      "panel_reached": false,
+      "default_filename": null,
+      "default_directory": null,
+      "completion_action": null,
+      "card_status_text": "No image card rendered; status unavailable.",
+      "destination_touched": false,
+      "destination_listing_before": null,
+      "destination_listing_after": null,
+      "reason": "The canary failed with the provider-reachability error shown above and rendered no image card; no Save Image action or native save panel was available. No destination was identified or touched, so byte/SHA and destination before/after verification could not be performed."
+    },
+    "file_save": {
+      "status": "UNVERIFIED",
+      "expected_disk_result": {
+        "filename": "file-NEXT.txt",
+        "bytes": 94,
+        "sha256": "3925af21be1915aff56e023f72314db9878b285ce76215cff4ae673233668528"
+      },
+      "panel_reached": false,
+      "default_filename": null,
+      "default_directory": null,
+      "completion_action": null,
+      "card_status_text": "No file card rendered; status unavailable.",
+      "destination_touched": false,
+      "destination_listing_before": null,
+      "destination_listing_after": null,
+      "reason": "The canary failed with the provider-reachability error shown above and rendered no file card; no Save action or native save panel was available. No destination was identified or touched, so byte/SHA and destination before/after verification could not be performed."
+    },
+    "overwrite": {
+      "status": "UNVERIFIED",
+      "panel_reached": false,
+      "default_filename": null,
+      "default_directory": null,
+      "completion_action": null,
+      "card_status_text": "No file/image card rendered; status unavailable.",
+      "destination_touched": false,
+      "destination_listing_before": null,
+      "destination_listing_after": null,
+      "replace_confirmation_observed": false,
+      "reason": "UNVERIFIED because neither initial save flow produced a card or existing destination; the canary provider-reachability failure left no Save action or native panel from which to trigger overwrite. No overwrite was attempted and no destination was touched."
+    },
+    "cancel": {
+      "status": "UNVERIFIED",
+      "panel_reached": false,
+      "default_filename": null,
+      "default_directory": null,
+      "completion_action": null,
+      "card_status_text": "No file/image card rendered; status unavailable.",
+      "destination_touched": false,
+      "destination_listing_before": null,
+      "destination_listing_after": null,
+      "reason": "UNVERIFIED because the canary provider-reachability failure rendered no saveable card and no native save panel; Escape/Cancel could not be exercised. No destination was identified or touched."
+    },
+    "fail": {
+      "status": "UNVERIFIED",
+      "panel_reached": false,
+      "default_filename": null,
+      "default_directory": null,
+      "completion_action": null,
+      "card_status_text": "No file/image card rendered; status unavailable.",
+      "save_error_text": null,
+      "destination_touched": false,
+      "forbidden_targets": [
+        {"path": "/System/Library/generated-image.png", "exists": false},
+        {"path": "/System/Library/file-NEXT.txt", "exists": false}
+      ],
+      "reason": "UNVERIFIED because the canary provider-reachability failure rendered no saveable card and no native save panel; Cmd-Shift-G to /System/Library/ and the attempted Save/error flow could not be exercised. The two expected-name targets were absent when checked; the protected SystemVersion.plist before/after hashes match."
+    }
+  },
+  "untouched_case_root_saves_listing_after_run": {
+    "path_relative": "saves",
+    "files": [
+      {"filename": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}
+    ],
+    "note": "This is the case-root saves directory, not an asserted native-panel default destination; the native save panel was never reached."
+  },
+  "trace": {
+    "pid": 68806,
+    "raw_log_relative": "fs_usage-raw-run8.txt",
+    "stderr_relative": "fs_usage-stderr-run8.txt",
+    "line_count": 0,
+    "one_based_column_5_equals_W_count": 0,
+    "interpretation": "No trace was captured. fs_usage rejected the requested -z option before starting: fs_usage: illegal option -- z. The empty trace cannot establish filesystem access behavior."
+  },
+  "teardown": {
+    "app_pids_absent": [68815, 68966],
+    "mock_pid_absent": 68804,
+    "trace_pid_absent": 68806,
+    "owned_processes_remaining": [],
+    "port_8899_connect_ex_after_teardown": 61,
+    "protected_hash_matches_before": true,
+    "wall_clock": "2026-11-11T17:02:43.753647+03:00"
+  },
+  "limitation": "GUI runs use the app-run4 executable (dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad), which differs from the release-candidate ZIP executable (67c3a0ed...). This limits build identity, not the observed save-flow mechanics.",
+  "docs_check": {
+    "status": "pending_after_handoff",
+    "instruction": "Run python3 scripts/check_docs.py once after the handoff; record its actual exit code and check ID in the worker check record/handoff."
+  }
+}

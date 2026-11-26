@@ -1,0 +1,1339 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 10] ForgetfulChat
+Build complete! (0,25 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ThoughtExtractorTests started.
+◇ Suite FileDropFollowupTests started.
+◇ Suite MarkdownTests started.
+◇ Suite SubmissionQueueTests started.
+◇ Suite HTTPProviderPolicyTests started.
+◇ Suite RequestCoordinatorTests started.
+◇ Suite RepeatImageAndDeleteTests started.
+◇ Suite CompactImagePresentationTests started.
+◇ Suite ImageDecodingTests started.
+◇ Suite StatusAndSessionSettingsTests started.
+◇ Suite ConcurrentDropBudgetTests started.
+◇ Suite ImageBatchMemoryTests started.
+◇ Suite ImageToolStreamTests started.
+◇ Suite RetainedMemoryTests started.
+◇ Suite SseParserTests started.
+◇ Suite RequestBuilderTests started.
+◇ Suite ConfigRepositoryTests started.
+◇ Suite ImageSeedUATTests started.
+◇ Suite AppShellTests started.
+◇ Suite ChatExportTests started.
+◇ Suite ImageStoreWiringTests started.
+◇ Suite PrivacyScenarioTests started.
+◇ Suite UniversalImageActionTests started.
+◇ Suite MemoryBudgetTests started.
+◇ Suite UATChatBehaviorTests started.
+◇ Suite MessageBlockActionTests started.
+◇ Suite SceneBatchIntegrationTests started.
+◇ Suite ImageScenePlanTests started.
+◇ Suite ProviderDefaultsPromptTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Suite AttachmentProcessorTests started.
+◇ Suite ImageToolAccumulatorTests started.
+◇ Suite ImageGalleryNavigationTests started.
+◇ Suite ContextualImageBatchTests started.
+◇ Suite ConfigModelsTests started.
+◇ Suite ImageResultContractTests started.
+◇ Suite JsonHelpersTests started.
+◇ Suite ProviderStartupIntegrationTests started.
+◇ Suite ImageActionSettingsTests started.
+◇ Suite SettingsStoreTests started.
+◇ Suite ImplicitImageFollowupTests started.
+◇ Suite ComposerLayoutSettingsTests started.
+◇ Suite AdversarialTransportSocketTests started.
+◇ Suite UATSettingsPresentationTests started.
+◇ Suite OutputControlsTests started.
+◇ Suite LocalProviderCompatibilityTests started.
+◇ Suite TokenBudgetControlsTests started.
+◇ Suite ChatsStoreTests started.
+◇ Suite ConversationalImageUATTests started.
+◇ Suite SettingsApiTests started.
+◇ Suite ModelDiscoveryTests started.
+◇ Suite UATDefaultsTests started.
+◇ Suite EphemeralTransportTests started.
+◇ Suite RequestedControlsTests started.
+◇ Suite ProviderControlUATTests started.
+◇ Suite CombinedImageRequestTests started.
+◇ Suite ApplicationMaintenanceTests started.
+◇ Suite SelectedTextActionTests started.
+◇ Suite LocalUATProviderTests started.
+◇ Suite RealTransportHangTests started.
+◇ Test testUnclosedThoughtAndOpeningPrefixAtEOF() started.
+◇ Test testLongLineDoesNotWaitForNewline() started.
+◇ Test testInlineCodeAndFencesRemainLiteral() started.
+◇ Test testOnlyMatchingBlankFenceLineClosesCode() started.
+◇ Test textAndPDFContentsAreExtracted() started.
+◇ Test testMD01NestedOrderedAndUnorderedLists() started.
+◇ Test testThoughtNeverLeaksIntoAnswer() started.
+◇ Test testListDepthIsBounded() started.
+◇ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() started.
+◇ Test testInlineEmphasisAndStrongAttributes() started.
+◇ Test testHugeSingleFragmentRemainsPlainAndExact() started.
+◇ Test testPlainTextStreamsWithoutNewline() started.
+◇ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() started.
+◇ Test testOrdinaryTildeIsNotInlineCode() started.
+◇ Test nativeEditorRoutesFileURLs() started.
+◇ Test settingsDetectEffectiveChanges() started.
+◇ Test testMD02FencedCodeLongLinesAndLiteralTags() started.
+◇ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() started.
+◇ Test testRepeatedPairsOrphanCloseAndNestedOpener() started.
+◇ Test testPlainTextPassesThroughUnchanged() started.
+◇ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() started.
+◇ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() started.
+◇ Test testMD01PipeTableHeaderRowsAndAlignment() started.
+◇ Test testMalformedAndUnsupportedMarkupDoesNotCrash() started.
+◇ Test legacyHTTPFlagsAreIgnoredWhenLoadingSettings() started.
+◇ Test testBothNativeOnlyMarkersOnlyAndOff() started.
+◇ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() started.
+◇ Test testMD01HeadingsParagraphsAndQuotes() started.
+◇ Test deletingRegenerationInputInvalidatesCandidate() started.
+◇ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() started.
+◇ Test convertsFirstGIFFrameToPNG() started.
+◇ Test queuedRequestKeepsCapturedProviderSettings() started.
+◇ Test testAutoMarkerSourceIgnoresLaterNativeFields() started.
+◇ Test testStreamingThoughtSplitAndDoneSynthesis() started.
+◇ Test repeatPlanBoundsAndExactSourceContract() started.
+◇ Test destructiveSessionActionsDropQueuedWork() started.
+◇ Test legacyDefaultsAndSettingsRoundTrip() started.
+◇ Test currentSettingsOmitRetiredHTTPFlag() started.
+◇ Test imageActionQueuesDuringImageGeneration() started.
+◇ Test settingsStayPendingUntilSave() started.
+◇ Test fullQueuePreservesRejectedDraft() started.
+◇ Test rejectsUnsupportedAndInvalidImageData() started.
+◇ Test convertsHEICToPNG() started.
+◇ Test rejectsPayloadAboveAssetLimit() started.
+◇ Test nativeStatusHoverTrackingIsStable() started.
+◇ Test preservesPNGJPEGAndWebPBytes() started.
+◇ Test testDraftSnapshotsStreamingAndResetShareRetainedBudget() started.
+◇ Test decodingEnforcesReservedPixelCapacity() started.
+◇ Test imageRequestAdmitsAfterRetainedPayload() started.
+◇ Test estimatedTokenSpeedIsExplicitAndFrozen() started.
+◇ Test anotherImageUsesCapturedExactPrompt() started.
+◇ Test concurrentDropsUseSharedBudgetAndReleaseOnRemovalCancellationAndReset() started.
+◇ Test testMD02FencedCodeWithAndWithoutLanguage() started.
+◇ Test testSymlinkedFileAndDirectoryRecovery() started.
+◇ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() started.
+◇ Test testCoordinatorDecodesGeneratedImageBeforeStoreCommit() started.
+◇ Test offlineHTMLRetainsContentAndEscapesMarkup() started.
+◇ Test testBinaryBlockAndOversizedNote() started.
+◇ Test rejectsDecodedPixelCountAboveLimit() started.
+◇ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test guiSmokeFixtureLoadsWithBothMockProviders() started.
+◇ Test generateImageBuildsImageOperationAndPresentsDecodedPart() started.
+◇ Test testBOMAndBareCRAtEveryByteSplit() started.
+◇ Test testImageRetentionAndDeleteEndRelease() started.
+◇ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() started.
+◇ Test splitNativeCallDeliversOnceAtTerminal() started.
+◇ Test testCoordinatorPeakAndRetainedStreamContentShareBudget() started.
+◇ Test queuedElapsedIncludesWaiting() started.
+◇ Test exportNamesUseChatAndTimestamp() started.
+◇ Test testResetReplacesMalformedConfigWithDefaults() started.
+◇ Test testConcurrentSavesAreSerializedAndValid() started.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+◇ Test retryUsesCapturedImageKindAndSnapshot() started.
+◇ Test endSessionClearsOwnedPasteboardExactlyOnce() started.
+◇ Test openAISeedIsOnlySentWhenConfigured() started.
+◇ Test deletingCompletedReplyRemovesFutureContext() started.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+◇ Test successfulRegenerationReplacesPreviousImage() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test testMalformedAndProviderErrorChunks() started.
+◇ Test imageGuardsPreserveDraftAndCreateNoTurns() started.
+◇ Test testNonRegularConfigIsRejected() started.
+◇ Test testVisionMetadataDoesNotBlockImages() started.
+◇ Test testMD03TableHeaderAndBodySplitAcrossChunks() started.
+◇ Test testMD04LinksAndImagesDoNotTriggerFetches() started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+◇ Test failedRegenerationPreservesPreviousImage() started.
+◇ Test loadRemovesOnlyQualifyingSettingsTemps() started.
+◇ Test invalidImageCompletionFailsVisibleMessage() started.
+◇ Test testDoneStopsFurtherEvents() started.
+◇ Test exactPlanBoundariesAndRepeatedScene() started.
+◇ Test disabledModeStaysOrdinaryChat() started.
+◇ Test testEncodedRequestBodyLimit() started.
+◇ Test outputLimitRetainsStoryAsCompletedWarning() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test structuredReplyAndClarificationStayTextOnly() started.
+◇ Test deletingActiveAnswerCancelsBeforeRemoval() started.
+◇ Test invalidDecisionRepairsOnceThenFailsClearly() started.
+◇ Test testImageDecodePeakShrinksBeforeLargeRetainedTransfer() started.
+◇ Test testOversizedUnterminatedAndUnknownLinesFailOnce() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+◇ Test testMalformedUTF8IsTerminal() started.
+◇ Test stoppingImageGenerationProducesNoImagePart() started.
+◇ Test testReserveReleaseAndDoubleRelease() started.
+◇ Test testChunkIndexZeroFinishReasonAndUsage() started.
+◇ Test stopInvalidatesReceivedToolArguments() started.
+◇ Test testConcurrentReservesNeverExceedBudget() started.
+◇ Test multipleImageProfilesAndThoughtPreferenceRoundTrip() started.
+◇ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() started.
+◇ Test testRetainedAndActiveReservationsShareOneCeiling() started.
+◇ Test testWriteFailureLeavesPreviousFileIntact() started.
+◇ Test sceneModeRejectsConflictingPromptLists() started.
+◇ Test regenerationRetainsActionContract() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+◇ Test testImageRequestBodyAndAccept() started.
+◇ Test directSubjectAndSixteenImageLimit() started.
+◇ Test pasteboardOwnerClearsOwnedGenerationOnly() started.
+◇ Test wholeBlockCopyAndDeleteNeedNoSelection() started.
+◇ Test butterflyForestAndFieldUseTwoPrompts() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+◇ Test testReparseDeterminismForAccumulatedText() started.
+◇ Test configuredRemoteHTTPBuildsChatAndImageRequests() started.
+◇ Test testInvalidSettingsEnterRecoveryWithoutModification() started.
+◇ Test cancelQuitPreservesSessionAndClipboard() started.
+◇ Test structuredImageDecisionStartsCapturedDestination() started.
+◇ Test distinctPlanAcceptsOnlyTheRequestedNumberOfNonemptyDifferentPrompts() started.
+◇ Test testStringAndImageArrayContent() started.
+◇ Test testOverBudgetAndPerKindCaps() started.
+◇ Test testColonAndExactlyOneOptionalSpace() started.
+◇ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() started.
+◇ Test explicitPromptUsesSelectedImageProviderAndPreservesDraft() started.
+◇ Test exclusiveDefaultsDetermineFirstSelectionAndRoundTrip() started.
+◇ Test defaultDraftSaveCancelAndRemovalAreCoherent() started.
+◇ Test testSaveCreatesPrivateDirectoryAndFile() started.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+◇ Test newChatsInheritDisplayedProviderChoices() started.
+◇ Test storySubjectAndParallelLocationsRemainInThePreparationRequest() started.
+◇ Test reportedStoryRequestUsesToolsAndContext() started.
+◇ Test imagineRoutingAndContextExcludeBothImageTurns() started.
+◇ Test testUnknownSchemaVersionRecovery() started.
+◇ Test historicalRegenerationKeepsLaterTurnsAndOriginalOnFailure() started.
+◇ Test testLoadedRoundTrip() started.
+◇ Test selectedCopyAndKeyboardCopyKeepExactSelection() started.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+◇ Test testBothOutputLimitsFail() started.
+◇ Test galleryUsesExactClickedMessageAndPartOrder() started.
+◇ Test retryKeepsToolDestinationAndOriginalRequest() started.
+◇ Test sixteenImagesAndWrittenCountsRespectTheNewBoundary() started.
+◇ Test accumulatedArgumentsHaveByteLimit() started.
+◇ Test rejectsImageAboveSourceByteLimitBeforeRead() started.
+◇ Test testAbsentLoadCreatesNothing() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test eligibleModelsIncludeAllCapabilitiesInListOrder() started.
+◇ Test testMalformedJSONIsNotModified() started.
+◇ Test testBase64WhitespaceStrictValidationAndLimit() started.
+◇ Test legacySettingsRetainPrimaryAndVisibleThoughts() started.
+◇ Test legacySettingsDefaultActionPolicyAndProviderProtocol() started.
+◇ Test requestIncludesOnlyVisibleGlobalAndEffectiveScopedPrompt() started.
+◇ Test unknownActionProtocolIsRejected() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test localDefaultsReuseConfiguredEndpointsAndKeepExplicitChoices() started.
+◇ Test chatRequestsAnalyzeConversationBeforeGenerating() started.
+◇ Test testBase64ImageBytesAreDeliveredThroughEngineExistential() started.
+◇ Test testCleanStaleTempFilesUsesNarrowPattern() started.
+◇ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() started.
+◇ Test editableMenusKeepComposerBoundaries() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+◇ Test testDraftBeginCancelAndAppearancePreview() started.
+◇ Test testScalarSerializationAndNonFiniteRejection() started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test testSaveFailureRetainsCommittedAndDraft() started.
+◇ Test testSizeDepthAndObjectGuards() started.
+◇ Test testAppearanceValidationAndSettingsAggregate() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test testDottedPathsRejectEmptyComponents() started.
+◇ Test legacySettingsDecodeWithVisibleInstructionDefaults() started.
+◇ Test actionProtocolAndEditedPolicyRoundTrip() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test generateThisImageUsesLastCompletedDescription() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test testErrorMessagePriority() started.
+◇ Test testLoadStatesControlNetworking() started.
+◇ Test imageMenuAddsIndependentProfiles() started.
+◇ Test testTextDataURIAndExactBase64Parameter() started.
+◇ Test zImagePresetBecomesDefault() started.
+◇ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() started.
+◇ Test oversizedChatIsRejected() started.
+◇ Test rejectsImageAboveDecodedPixelLimit() started.
+◇ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test splitFunctionFragmentsProduceExactArguments() started.
+◇ Test renameChatWithSameTitleMarksManualWithoutRefreshing() started.
+◇ Test testRecoveryPreventsOrdinarySave() started.
+◇ Test repeatWithoutSourceCannotGenerate() started.
+◇ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test calibratedTokenConversion() started.
+◇ Test testSingleGatedProductionChatCompletion() started.
+◇ Test testOversizedConfigRecovery() started.
+◇ Test bareCommandsCanClarifyMissingContext() started.
+◇ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() started.
+◇ Test antLookingForHomeThenMakeThreeImages() started.
+◇ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() started.
+◇ Test localImagePresetPreservesCustomService() started.
+◇ Test testCommitBlockedByWholeDraftValidation() started.
+◇ Test testSentUserMessageRetainsAttachments() started.
+◇ Test composerReturnCanQueueDuringActiveSelectedChatOperation() started.
+◇ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() started.
+◇ Test loadedMockSettingsExposeQwenToNewChat() started.
+◇ Test yearTableFitsViewport() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test testParametersValidateAllOverridesAndBoundaryValues() started.
+◇ Test queuedChatWaitsForGlobalExecutionSlot() started.
+◇ Test codeSaveExtensions() started.
+◇ Test sharedPlanIsOneBoundedPromptRepeated() started.
+◇ Test vectorSourceDoesNotDelegate() started.
+◇ Test legacySettingsAndNewLimitsRoundTrip() started.
+◇ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() started.
+◇ Test actionPolicyUsesUTF8ByteLimit() started.
+◇ Test clearStartsFreshChat() started.
+◇ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() started.
+◇ Test testCancelIsIdempotent() started.
+◇ Test descriptionAndDiscussionAreNotImageCommands() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test countedDirectSubjectDoesNotRequirePriorConversation() started.
+◇ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test stableDiffusionRequestsReceiveDistinctSeeds() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test testFirstByteTimeout() started.
+◇ Test testTotalTimeout() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test stoppingOrFailingSecondImageDropsRemainder() started.
+◇ Test invalidToolCountsNeverStartImages() started.
+◇ Test testStandardFramingAtEveryByteSplit() started.
+◇ Test butterflyDescriptionThenNaturalImageRequest() started.
+◇ Test transformsSupportedImagesAndReportsOutputMIME() started.
+◇ Test dividerSaveDoesNotCommitUnrelatedDraft() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+◇ Test thoughtVisibilityUsesSaveAndCancel() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test essentialContentOverBudgetFailsActionably() started.
+◇ Test additionalCallsAreRejected() started.
+◇ Test testManualChatNumberIsNotReusedAfterDeletion() started.
+◇ Test historyPreferenceDisablesRecallAndRoundTrips() started.
+◇ Test testBodyTooLarge() started.
+◇ Test butterflyStoryProducesThreeImagesFromOnePreparedPrompt() started.
+◇ Test testEventOrderAndResponseHeaders() started.
+◇ Test testIdleTimeout() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test stagedDividerDoesNotWrite() started.
+◇ Test testPostRedirectRejected() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() started.
+◇ Test completedPromptStartsCapturedImageOnce() started.
+◇ Test legacySettingsGainLocalProvidersWithoutWriting() started.
+◇ Test testNonSuccessBodyIsCappedAt64KiB() started.
+◇ Test validationAndLongStoryPresetPreserveUserChoices() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() started.
+◇ Test promptRecallReturnsToEmpty() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test visibleInputHeightRemainsBoundedByWindow() started.
+◇ Test testGetRedirectBudgetAndCrossOriginRejection() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+◇ Test testDataEnvelopeDiscovery() started.
+◇ Test testAttachReplacesRejectionsWithLatestDrop() started.
+◇ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() started.
+◇ Test thoughtDisclosureTerminalDelayIsTwoSeconds() started.
+◇ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+◇ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() started.
+◇ Test testAssetCancellationBeforeStart() started.
+◇ Test testModelListPathValidation() started.
+◇ Test discoveryDoesNotInventMissingOrInvalidCapacities() started.
+◇ Test testChunkedSSEBodyWithoutContentLength() started.
+◇ Test testGlobalImageProviderValidation() started.
+◇ Test missingImageConfigurationExposesNoTool() started.
+◇ Test startupProviderDraftCancelPreservesCommittedProfiles() started.
+◇ Test incompleteOrCancelledPromptsNeverStartImages() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test testConfiguredHTTPNeedsNoAcknowledgement() started.
+◇ Test galleryContextSaveDispatches() started.
+◇ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() started.
+◇ Test copyNamesSkipExistingProfiles() started.
+◇ Test testRegenerationStopKeepsOriginalResult() started.
+◇ Test startupPreservesCustomizedProfilesAndRecovery() started.
+◇ Test testCaseInsensitiveHeaderReplacementAndDuplicates() started.
+◇ Test testNumbersAndBooleansAreDistinctAndRoundTrip() started.
+◇ Test testSendAcceptsEncodedBodyAtLimit() started.
+◇ Test testNumericTitleDoesNotOverflow() started.
+◇ Test onlyCompleteExpectedObjectCanExecute() started.
+◇ Test fileAndImageSaveLimitsMatchSpecification() started.
+◇ Test rejectsFileMutatedDuringRead() started.
+◇ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test outputLimitsRespectReportedCapsAndContextReservation() started.
+◇ Test dividerSaveSerializesAfterExplicitSettingsCommit() started.
+◇ Test testAssetGetHasNoCredentialsOrReferer() started.
+◇ Test testAllTransportHeadersProtectedAndInjectionRejected() started.
+◇ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() started.
+◇ Test testStopInvalidatesLateFragmentsAndFinish() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test testAssetByteCap() started.
+◇ Test testCapabilityMetadataDoesNotBlockSelectionAndRequests() started.
+◇ Test newChatsUseDefaultsWhenPreviousChoicesAreUnavailable() started.
+◇ Test testInactivityBackstopRespectsLongerFirstByteDeadline() started.
+◇ Test selectedChatTestIgnoresUnrelatedInvalidDraft() started.
+◇ Test recallRestoresDraftAndHomeEndMoveCaret() started.
+◇ Test testSendValidationAndLocalErrorPreserveDraft() started.
+◇ Test deletingImageDefaultClearsReference() started.
+◇ Test stripsBOMAndTruncatesOnUTF8Boundary() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test compoundGrammarRequiresBothExplicitCommands() started.
+◇ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() started.
+◇ Test testGlobalConcurrencyCapQueuesFifthRequest() started.
+◇ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() started.
+◇ Test testAlternatingStreamingFragmentsCoalesceByChannel() started.
+◇ Test testGeneratedTitleUsesBriefWordBoundaryPrefix() started.
+◇ Test testNonJSONBody() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test testEmptyDataList() started.
+◇ Test testRegenerationSuccessReplacesOldPartsAtomically() started.
+◇ Test testSensitiveHeaderDefaults() started.
+◇ Test testBaseURLNormalizationAndOperationAppend() started.
+◇ Test testDelayedFirstResponseByteIsBounded() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+◇ Test testAddingPresetsPreservesExistingConfiguration() started.
+◇ Test draftEditsRemainAvailableDuringLayoutSave() started.
+◇ Test legacySettingsDecodeAndValidateNewPreferences() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test testExtraJSONReservedFieldsTypesAndSizeDepth() started.
+◇ Test testThoughtProfileValidationAndWireFormats() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test testRenameAndDraftIsolation() started.
+◇ Test testAutoNamingUnicodeAttachmentsAndManualLock() started.
+◇ Test enforcesCountAndAggregateBoundaries() started.
+◇ Test testDeletingSelectedLastRowSelectsPreviousRow() started.
+◇ Test testPresetsAreValidAndCredentialFree() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test testLegacyImageSettingsDefaultToOpenAI() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test testRetryReusesSnapshotWithoutAddingUserMessage() started.
+◇ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() started.
+◇ Test testSelectionChangeDoesNotMutateInflightSnapshot() started.
+◇ Test additionalStableDiffusionTestsDirectlyWithFreshSeeds() started.
+◇ Test testSendIncludesSentUserTurnInBuilderInput() started.
+◇ Test testNativeRequestAndReplayKeepProtocol() started.
+◇ Test cancelsBeforeAdmissionAndDuringRead() started.
+◇ Test testGeneratedTitleBoundsUnbrokenUnicodeAndKeepsManualName() started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+◇ Test testCoordinatorCompletesAfterPriv01ShapedHTTP11Response() started.
+◇ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() started.
+◇ Test notesOversizedBinaryWithoutReadingContents() started.
+◇ Test testNativeImageEnvelopeIsDelivered() started.
+◇ Test zImagePresetAndDefault() started.
+◇ Test testAttachIsNoOpForMissingChatAndEndedSession() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test usesNoDiskStaging() started.
+◇ Test testCallbacksAfterDeletionAreIgnored() started.
+◇ Test testRealURLSessionCompletesAfterClosedSSEResponse() started.
+◇ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() started.
+◇ Test testNativeParametersRejectPersistenceAndOversizedImages() started.
+◇ Test convertsGIFAndAvailableWebPAndHEICInputs() started.
+◇ Test testCoordinatorCompletesAfterRealClosedSSEResponse() started.
+◇ Test testProviderDeletionReplacementAndDisconnectChoices() started.
+◇ Test testEndSessionCancelsAndInvalidatesCallbacks() started.
+◇ Test customZImageEndpointIsReusedAsDefault() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test testPathTraversalAndDuplicateSuffix() started.
+◇ Test testCoordinatorCompletesAfterPriv01ShapedHTTP10Response() started.
+◇ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() started.
+✔ Test testListDepthIsBounded() passed after 0.016 seconds.
+✔ Test testPlainTextStreamsWithoutNewline() passed after 0.016 seconds.
+✔ Test testMD01NestedOrderedAndUnorderedLists() passed after 0.017 seconds.
+✔ Test testInlineEmphasisAndStrongAttributes() passed after 0.017 seconds.
+✔ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() passed after 0.017 seconds.
+✔ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() passed after 0.017 seconds.
+✔ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() passed after 0.017 seconds.
+✔ Test testMalformedAndUnsupportedMarkupDoesNotCrash() passed after 0.017 seconds.
+✔ Test testMD01HeadingsParagraphsAndQuotes() passed after 0.017 seconds.
+✔ Test testAutoMarkerSourceIgnoresLaterNativeFields() passed after 0.017 seconds.
+✔ Test testBothNativeOnlyMarkersOnlyAndOff() passed after 0.017 seconds.
+✔ Test testPlainTextPassesThroughUnchanged() passed after 0.017 seconds.
+✔ Test testMD01PipeTableHeaderRowsAndAlignment() passed after 0.017 seconds.
+✔ Test testMD02FencedCodeWithAndWithoutLanguage() passed after 0.017 seconds.
+✔ Test offlineHTMLRetainsContentAndEscapesMarkup() passed after 0.017 seconds.
+✔ Test guiSmokeFixtureLoadsWithBothMockProviders() passed after 0.017 seconds.
+✔ Test testBOMAndBareCRAtEveryByteSplit() passed after 0.018 seconds.
+✔ Test testMD02FencedCodeLongLinesAndLiteralTags() passed after 0.019 seconds.
+✔ Test testDoneStopsFurtherEvents() passed after 0.018 seconds.
+✔ Test currentSettingsOmitRetiredHTTPFlag() passed after 0.018 seconds.
+✔ Test testMD04LinksAndImagesDoNotTriggerFetches() passed after 0.019 seconds.
+✔ Test testMalformedAndProviderErrorChunks() passed after 0.018 seconds.
+✔ Test testImageDecodePeakShrinksBeforeLargeRetainedTransfer() passed after 0.018 seconds.
+✔ Test testMalformedUTF8IsTerminal() passed after 0.018 seconds.
+✔ Test legacyHTTPFlagsAreIgnoredWhenLoadingSettings() passed after 0.019 seconds.
+✔ Test testReserveReleaseAndDoubleRelease() passed after 0.018 seconds.
+✔ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() passed after 0.019 seconds.
+✔ Test testChunkIndexZeroFinishReasonAndUsage() passed after 0.018 seconds.
+✔ Test testRetainedAndActiveReservationsShareOneCeiling() passed after 0.018 seconds.
+✔ Test testNonRegularConfigIsRejected() passed after 0.018 seconds.
+✔ Test exportNamesUseChatAndTimestamp() passed after 0.019 seconds.
+✔ Test testOrdinaryTildeIsNotInlineCode() passed after 0.019 seconds.
+✔ Test testUnclosedThoughtAndOpeningPrefixAtEOF() passed after 0.020 seconds.
+✔ Test testSymlinkedFileAndDirectoryRecovery() passed after 0.019 seconds.
+✔ Test testMD03TableHeaderAndBodySplitAcrossChunks() passed after 0.018 seconds.
+✔ Test testOverBudgetAndPerKindCaps() passed after 0.018 seconds.
+✔ Test testColonAndExactlyOneOptionalSpace() passed after 0.018 seconds.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.019 seconds.
+✔ Test testInvalidSettingsEnterRecoveryWithoutModification() passed after 0.019 seconds.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.019 seconds.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.019 seconds.
+✔ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() passed after 0.018 seconds.
+✔ Test configuredRemoteHTTPBuildsChatAndImageRequests() passed after 0.018 seconds.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.018 seconds.
+✔ Test testVisionMetadataDoesNotBlockImages() passed after 0.019 seconds.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.018 seconds.
+✔ Test testStringAndImageArrayContent() passed after 0.018 seconds.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.019 seconds.
+✔ Test testOversizedUnterminatedAndUnknownLinesFailOnce() passed after 0.019 seconds.
+✔ Test testImageRequestBodyAndAccept() passed after 0.018 seconds.
+✔ Test testBothOutputLimitsFail() passed after 0.018 seconds.
+✔ Test testBase64WhitespaceStrictValidationAndLimit() passed after 0.018 seconds.
+✔ Test testWriteFailureLeavesPreviousFileIntact() passed after 0.019 seconds.
+✔ Test testSizeDepthAndObjectGuards() passed after 0.018 seconds.
+✔ Test testResetReplacesMalformedConfigWithDefaults() passed after 0.019 seconds.
+✔ Test testAppearanceValidationAndSettingsAggregate() passed after 0.018 seconds.
+✔ Test testDottedPathsRejectEmptyComponents() passed after 0.018 seconds.
+✔ Test testScalarSerializationAndNonFiniteRejection() passed after 0.018 seconds.
+✔ Test testErrorMessagePriority() passed after 0.018 seconds.
+✔ Test legacySettingsDefaultActionPolicyAndProviderProtocol() passed after 0.018 seconds.
+✔ Test splitFunctionFragmentsProduceExactArguments() passed after 0.018 seconds.
+✔ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() passed after 0.019 seconds.
+✔ Test testAbsentLoadCreatesNothing() passed after 0.018 seconds.
+✔ Test testTextDataURIAndExactBase64Parameter() passed after 0.018 seconds.
+✔ Test storySubjectAndParallelLocationsRemainInThePreparationRequest() passed after 0.018 seconds.
+✔ Test unknownActionProtocolIsRejected() passed after 0.018 seconds.
+✔ Test testUnknownSchemaVersionRecovery() passed after 0.019 seconds.
+✔ Test sixteenImagesAndWrittenCountsRespectTheNewBoundary() passed after 0.019 seconds.
+✔ Test testParametersValidateAllOverridesAndBoundaryValues() passed after 0.018 seconds.
+✔ Test legacySettingsAndNewLimitsRoundTrip() passed after 0.018 seconds.
+✔ Test sharedPlanIsOneBoundedPromptRepeated() passed after 0.018 seconds.
+✔ Test testSaveCreatesPrivateDirectoryAndFile() passed after 0.019 seconds.
+✔ Test testFirstByteTimeout() passed after 0.018 seconds.
+✔ Test additionalCallsAreRejected() passed after 0.017 seconds.
+✔ Test actionProtocolAndEditedPolicyRoundTrip() passed after 0.018 seconds.
+✔ Test essentialContentOverBudgetFailsActionably() passed after 0.017 seconds.
+✔ Test countedDirectSubjectDoesNotRequirePriorConversation() passed after 0.019 seconds.
+✔ Test actionPolicyUsesUTF8ByteLimit() passed after 0.018 seconds.
+✔ Test testMalformedJSONIsNotModified() passed after 0.019 seconds.
+✔ Test testIdleTimeout() passed after 0.017 seconds.
+✔ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() passed after 0.017 seconds.
+✔ Test testOversizedConfigRecovery() passed after 0.018 seconds.
+✔ Test validationAndLongStoryPresetPreserveUserChoices() passed after 0.017 seconds.
+✔ Test testLoadedRoundTrip() passed after 0.019 seconds.
+✔ Test testThoughtNeverLeaksIntoAnswer() passed after 0.021 seconds.
+✔ Test testCleanStaleTempFilesUsesNarrowPattern() passed after 0.019 seconds.
+✔ Test testGlobalImageProviderValidation() passed after 0.017 seconds.
+✔ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() passed after 0.017 seconds.
+✔ Test testModelListPathValidation() passed after 0.017 seconds.
+✔ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() passed after 0.017 seconds.
+✔ Test testCaseInsensitiveHeaderReplacementAndDuplicates() passed after 0.017 seconds.
+✔ Test testNumbersAndBooleansAreDistinctAndRoundTrip() passed after 0.017 seconds.
+✔ Test onlyCompleteExpectedObjectCanExecute() passed after 0.017 seconds.
+✔ Test testConfiguredHTTPNeedsNoAcknowledgement() passed after 0.017 seconds.
+✔ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() passed after 0.017 seconds.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.016 seconds.
+✔ Test testAllTransportHeadersProtectedAndInjectionRejected() passed after 0.017 seconds.
+✔ Test outputLimitsRespectReportedCapsAndContextReservation() passed after 0.017 seconds.
+✔ Test testReparseDeterminismForAccumulatedText() passed after 0.020 seconds.
+✔ Test testSensitiveHeaderDefaults() passed after 0.016 seconds.
+✔ Test testStandardFramingAtEveryByteSplit() passed after 0.018 seconds.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.015 seconds.
+✔ Test testAddingPresetsPreservesExistingConfiguration() passed after 0.015 seconds.
+✔ Test testBaseURLNormalizationAndOperationAppend() passed after 0.016 seconds.
+✔ Test testInactivityBackstopRespectsLongerFirstByteDeadline() passed after 0.017 seconds.
+✔ Test testThoughtProfileValidationAndWireFormats() passed after 0.015 seconds.
+✔ Test testExtraJSONReservedFieldsTypesAndSizeDepth() passed after 0.015 seconds.
+✔ Test testLegacyImageSettingsDefaultToOpenAI() passed after 0.014 seconds.
+✔ Test testPresetsAreValidAndCredentialFree() passed after 0.014 seconds.
+✔ Test zImagePresetAndDefault() passed after 0.010 seconds.
+✔ Test testRepeatedPairsOrphanCloseAndNestedOpener() passed after 0.021 seconds.
+✔ Test testNativeRequestAndReplayKeepProtocol() passed after 0.012 seconds.
+✔ Test customZImageEndpointIsReusedAsDefault() passed after 0.008 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.010 seconds.
+✔ Test distinctPlanAcceptsOnlyTheRequestedNumberOfNonemptyDifferentPrompts() passed after 0.020 seconds.
+✔ Test testNativeParametersRejectPersistenceAndOversizedImages() passed after 0.009 seconds.
+✔ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() passed after 0.008 seconds.
+✔ Suite SseParserTests passed after 0.025 seconds.
+✔ Suite HTTPProviderPolicyTests passed after 0.025 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.019 seconds.
+✔ Suite JsonHelpersTests passed after 0.025 seconds.
+✔ Suite ImageActionSettingsTests passed after 0.025 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.019 seconds.
+✔ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() passed after 0.019 seconds.
+✔ Test testPostRedirectRejected() passed after 0.018 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.019 seconds.
+✔ Test testAssetCancellationBeforeStart() passed after 0.018 seconds.
+✔ Test discoveryDoesNotInventMissingOrInvalidCapacities() passed after 0.018 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.018 seconds.
+✔ Test testPathTraversalAndDuplicateSuffix() passed after 0.008 seconds.
+✔ Test testNonJSONBody() passed after 0.017 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.019 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.018 seconds.
+✔ Test testEmptyDataList() passed after 0.016 seconds.
+✔ Suite ImageScenePlanTests passed after 0.025 seconds.
+✔ Test testAssetGetHasNoCredentialsOrReferer() passed after 0.018 seconds.
+✔ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() passed after 0.007 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.014 seconds.
+✔ Suite TokenBudgetControlsTests passed after 0.025 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.016 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.011 seconds.
+✔ Suite ConfigModelsTests passed after 0.025 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.019 seconds.
+✔ Test testBodyTooLarge() passed after 0.019 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.025 seconds.
+✔ Test testNonSuccessBodyIsCappedAt64KiB() passed after 0.019 seconds.
+✔ Test testAssetByteCap() passed after 0.018 seconds.
+✔ Test testEventOrderAndResponseHeaders() passed after 0.019 seconds.
+✔ Test testConcurrentReservesNeverExceedBudget() passed after 0.022 seconds.
+✔ Suite MemoryBudgetTests passed after 0.026 seconds.
+✔ Test testGetRedirectBudgetAndCrossOriginRejection() passed after 0.021 seconds.
+✔ Test testRealURLSessionCompletesAfterClosedSSEResponse() passed after 0.013 seconds.
+✔ Test accumulatedArgumentsHaveByteLimit() passed after 0.024 seconds.
+✔ Suite ImageToolAccumulatorTests passed after 0.029 seconds.
+✔ Test testChunkedSSEBodyWithoutContentLength() passed after 0.022 seconds.
+✔ Test testOnlyMatchingBlankFenceLineClosesCode() passed after 0.027 seconds.
+✔ Test testInlineCodeAndFencesRemainLiteral() passed after 0.029 seconds.
+✔ Test testConcurrentSavesAreSerializedAndValid() passed after 0.029 seconds.
+✔ Suite ConfigRepositoryTests passed after 0.033 seconds.
+✔ Test settingsStayPendingUntilSave() passed after 0.109 seconds.
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:16.235 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.238 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test defaultDraftSaveCancelAndRemovalAreCoherent() passed after 0.112 seconds.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.112 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test testHugeSingleFragmentRemainsPlainAndExact() passed after 0.177 seconds.
+✔ Suite MarkdownTests passed after 0.180 seconds.
+✔ Test testEncodedRequestBodyLimit() passed after 0.187 seconds.
+✔ Suite RequestBuilderTests passed after 0.192 seconds.
+✔ Test testLongLineDoesNotWaitForNewline() passed after 0.261 seconds.
+✔ Suite ThoughtExtractorTests passed after 0.264 seconds.
+✔ Test oversizedChatIsRejected() passed after 0.275 seconds.
+✔ Suite ChatExportTests passed after 0.281 seconds.
+✔ Test testRecoveryPreventsOrdinarySave() passed after 0.306 seconds.
+✔ Test testSingleGatedProductionChatCompletion() passed after 0.306 seconds.
+✔ Suite LocalProviderCompatibilityTests passed after 0.311 seconds.
+✔ Test composerReturnCanQueueDuringActiveSelectedChatOperation() passed after 0.307 seconds.
+✔ Test testCommitBlockedByWholeDraftValidation() passed after 0.307 seconds.
+✔ Test thoughtVisibilityUsesSaveAndCancel() passed after 0.326 seconds.
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.460 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:16.461 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:16.461 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:16.461 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test testAttachIsNoOpForMissingChatAndEndedSession() passed after 0.324 seconds.
+✔ Test testDelayedFirstResponseByteIsBounded() passed after 0.375 seconds.
+✔ Test testTotalTimeout() passed after 0.539 seconds.
+✔ Test testCancelIsIdempotent() passed after 0.540 seconds.
+✔ Suite EphemeralTransportTests passed after 0.545 seconds.
+✔ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() passed after 0.569 seconds.
+✔ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() passed after 1.465 seconds.
+✔ Test testSaveFailureRetainsCommittedAndDraft() passed after 1.465 seconds.
+✔ Test rejectsImageAboveDecodedPixelLimit() passed after 1.466 seconds.
+✔ Test loadedMockSettingsExposeQwenToNewChat() passed after 1.466 seconds.
+✔ Suite ProviderStartupIntegrationTests passed after 1.471 seconds.
+✔ Test stagedDividerDoesNotWrite() passed after 1.465 seconds.
+✔ Test testDataEnvelopeDiscovery() passed after 1.465 seconds.
+◇ Test testBareArrayDiscovery() started.
+✔ Test rejectsFileMutatedDuringRead() passed after 1.465 seconds.
+✔ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() passed after 1.464 seconds.
+✔ Test usesNoDiskStaging() passed after 1.459 seconds.
+✔ Test stripsBOMAndTruncatesOnUTF8Boundary() passed after 1.485 seconds.
+✔ Test transformsSupportedImagesAndReportsOutputMIME() passed after 1.487 seconds.
+✔ Test textAndPDFContentsAreExtracted() passed after 1.491 seconds.
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.619 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.649 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.665 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.666 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.667 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.726 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.726 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.986 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.987 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.987 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.987 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.989 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.991 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.992 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:17.998 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.001 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.006 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.007 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test convertsGIFAndAvailableWebPAndHEICInputs() passed after 1.872 seconds.
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.012 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test rejectsImageAboveSourceByteLimitBeforeRead() passed after 1.896 seconds.
+2026-11-19 15:12:18.030 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.030 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.030 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.030 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.031 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.031 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.031 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.031 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.040 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.050 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.051 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.052 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.055 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.059 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -1
+2026-11-19 15:12:18.060 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() passed after 2.236 seconds.
+✔ Test notesOversizedBinaryWithoutReadingContents() passed after 2.236 seconds.
+✔ Test enforcesCountAndAggregateBoundaries() passed after 2.241 seconds.
+✔ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() passed after 2.250 seconds.
+✔ Test nativeEditorRoutesFileURLs() passed after 2.250 seconds.
+✔ Test settingsDetectEffectiveChanges() passed after 2.250 seconds.
+✔ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() passed after 2.250 seconds.
+✔ Test repeatPlanBoundsAndExactSourceContract() passed after 2.249 seconds.
+✔ Test deletingRegenerationInputInvalidatesCandidate() passed after 2.249 seconds.
+✔ Test destructiveSessionActionsDropQueuedWork() passed after 2.249 seconds.
+✔ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() passed after 2.249 seconds.
+✔ Test convertsFirstGIFFrameToPNG() passed after 2.249 seconds.
+✔ Test fullQueuePreservesRejectedDraft() passed after 2.249 seconds.
+✔ Test nativeStatusHoverTrackingIsStable() passed after 2.249 seconds.
+✔ Test queuedRequestKeepsCapturedProviderSettings() passed after 2.249 seconds.
+✔ Suite FileDropFollowupTests passed after 2.254 seconds.
+✔ Test rejectsPayloadAboveAssetLimit() passed after 2.249 seconds.
+✔ Test imageActionQueuesDuringImageGeneration() passed after 2.249 seconds.
+✔ Test estimatedTokenSpeedIsExplicitAndFrozen() passed after 2.249 seconds.
+✔ Test convertsHEICToPNG() passed after 2.250 seconds.
+✔ Test legacyDefaultsAndSettingsRoundTrip() passed after 2.250 seconds.
+✔ Test anotherImageUsesCapturedExactPrompt() passed after 2.250 seconds.
+✔ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() passed after 2.250 seconds.
+✔ Test rejectsDecodedPixelCountAboveLimit() passed after 2.250 seconds.
+✔ Test preservesPNGJPEGAndWebPBytes() passed after 2.250 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 2.250 seconds.
+✔ Test generateImageBuildsImageOperationAndPresentsDecodedPart() passed after 2.250 seconds.
+✔ Test decodingEnforcesReservedPixelCapacity() passed after 2.250 seconds.
+✔ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() passed after 2.250 seconds.
+✔ Test deletingCompletedReplyRemovesFutureContext() passed after 2.250 seconds.
+✔ Test openAISeedIsOnlySentWhenConfigured() passed after 2.250 seconds.
+✔ Test rejectsUnsupportedAndInvalidImageData() passed after 2.250 seconds.
+✔ Test successfulRegenerationReplacesPreviousImage() passed after 2.250 seconds.
+✔ Test imageGuardsPreserveDraftAndCreateNoTurns() passed after 2.250 seconds.
+✔ Test retryUsesCapturedImageKindAndSnapshot() passed after 2.250 seconds.
+✔ Test queuedElapsedIncludesWaiting() passed after 2.250 seconds.
+✔ Test disabledModeStaysOrdinaryChat() passed after 2.250 seconds.
+✔ Test outputLimitRetainsStoryAsCompletedWarning() passed after 2.250 seconds.
+✔ Test loadRemovesOnlyQualifyingSettingsTemps() passed after 2.250 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 2.249 seconds.
+✔ Test directSubjectAndSixteenImageLimit() passed after 2.249 seconds.
+✔ Test deletingActiveAnswerCancelsBeforeRemoval() passed after 2.250 seconds.
+✔ Test butterflyForestAndFieldUseTwoPrompts() passed after 2.249 seconds.
+✔ Test endSessionClearsOwnedPasteboardExactlyOnce() passed after 2.250 seconds.
+✔ Test invalidDecisionRepairsOnceThenFailsClearly() passed after 2.250 seconds.
+✔ Test invalidImageCompletionFailsVisibleMessage() passed after 2.250 seconds.
+✔ Test cancelQuitPreservesSessionAndClipboard() passed after 2.250 seconds.
+✔ Test multipleImageProfilesAndThoughtPreferenceRoundTrip() passed after 2.250 seconds.
+✔ Test explicitPromptUsesSelectedImageProviderAndPreservesDraft() passed after 2.249 seconds.
+✔ Test sceneModeRejectsConflictingPromptLists() passed after 2.250 seconds.
+✔ Test galleryUsesExactClickedMessageAndPartOrder() passed after 2.249 seconds.
+✔ Test imagineRoutingAndContextExcludeBothImageTurns() passed after 2.250 seconds.
+✔ Test stoppingImageGenerationProducesNoImagePart() passed after 2.250 seconds.
+✔ Test regenerationRetainsActionContract() passed after 2.250 seconds.
+✔ Test requestIncludesOnlyVisibleGlobalAndEffectiveScopedPrompt() passed after 2.249 seconds.
+✔ Test failedRegenerationPreservesPreviousImage() passed after 2.250 seconds.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 2.249 seconds.
+✔ Test selectedCopyAndKeyboardCopyKeepExactSelection() passed after 2.250 seconds.
+✔ Test exactPlanBoundariesAndRepeatedScene() passed after 2.250 seconds.
+✔ Test legacySettingsRetainPrimaryAndVisibleThoughts() passed after 2.250 seconds.
+✔ Test reportedStoryRequestUsesToolsAndContext() passed after 2.249 seconds.
+✔ Test stopInvalidatesReceivedToolArguments() passed after 2.250 seconds.
+✔ Test testDraftBeginCancelAndAppearancePreview() passed after 2.249 seconds.
+✔ Test structuredImageDecisionStartsCapturedDestination() passed after 2.250 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 2.250 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 2.250 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 2.249 seconds.
+✔ Test imageMenuAddsIndependentProfiles() passed after 2.249 seconds.
+✔ Test exclusiveDefaultsDetermineFirstSelectionAndRoundTrip() passed after 2.250 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 2.250 seconds.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 2.249 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 2.250 seconds.
+✔ Test localDefaultsReuseConfiguredEndpointsAndKeepExplicitChoices() passed after 2.249 seconds.
+✔ Test legacySettingsDecodeWithVisibleInstructionDefaults() passed after 2.249 seconds.
+✔ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() passed after 2.250 seconds.
+✔ Test renameChatWithSameTitleMarksManualWithoutRefreshing() passed after 2.249 seconds.
+✔ Test zImagePresetBecomesDefault() passed after 2.249 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 2.250 seconds.
+✔ Test calibratedTokenConversion() passed after 2.249 seconds.
+✔ Test testLoadStatesControlNetworking() passed after 2.249 seconds.
+✔ Test historicalRegenerationKeepsLaterTurnsAndOriginalOnFailure() passed after 2.250 seconds.
+✔ Test eligibleModelsIncludeAllCapabilitiesInListOrder() passed after 2.250 seconds.
+✔ Test editableMenusKeepComposerBoundaries() passed after 2.250 seconds.
+✔ Test repeatWithoutSourceCannotGenerate() passed after 2.249 seconds.
+✔ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() passed after 2.251 seconds.
+✔ Test pasteboardOwnerClearsOwnedGenerationOnly() passed after 2.251 seconds.
+✔ Test retryKeepsToolDestinationAndOriginalRequest() passed after 2.250 seconds.
+✔ Suite ImageDecodingTests passed after 2.256 seconds.
+✔ Test generateThisImageUsesLastCompletedDescription() passed after 2.250 seconds.
+✔ Test structuredReplyAndClarificationStayTextOnly() passed after 2.251 seconds.
+✔ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() passed after 2.250 seconds.
+✔ Test wholeBlockCopyAndDeleteNeedNoSelection() passed after 2.251 seconds.
+✔ Test newChatsInheritDisplayedProviderChoices() passed after 2.251 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 2.251 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 2.251 seconds.
+✔ Test chatRequestsAnalyzeConversationBeforeGenerating() passed after 2.251 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 2.251 seconds.
+✔ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() passed after 2.251 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 2.251 seconds.
+✔ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() passed after 2.251 seconds.
+✔ Test testSentUserMessageRetainsAttachments() passed after 2.251 seconds.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 2.251 seconds.
+✔ Test bareCommandsCanClarifyMissingContext() passed after 2.251 seconds.
+✔ Test vectorSourceDoesNotDelegate() passed after 2.251 seconds.
+✔ Test codeSaveExtensions() passed after 2.251 seconds.
+✔ Test localImagePresetPreservesCustomService() passed after 2.251 seconds.
+✔ Test descriptionAndDiscussionAreNotImageCommands() passed after 2.251 seconds.
+✔ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() passed after 2.251 seconds.
+✔ Test yearTableFitsViewport() passed after 2.251 seconds.
+✔ Test queuedChatWaitsForGlobalExecutionSlot() passed after 2.253 seconds.
+✔ Test antLookingForHomeThenMakeThreeImages() passed after 2.251 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 2.251 seconds.
+✔ Test stoppingOrFailingSecondImageDropsRemainder() passed after 2.251 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 2.251 seconds.
+◇ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() started.
+✔ Test invalidToolCountsNeverStartImages() passed after 2.251 seconds.
+✔ Test dividerSaveDoesNotCommitUnrelatedDraft() passed after 2.251 seconds.
+✔ Test stableDiffusionRequestsReceiveDistinctSeeds() passed after 2.253 seconds.
+✔ Test promptRecallReturnsToEmpty() passed after 2.251 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 2.251 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 2.251 seconds.
+✔ Test butterflyStoryProducesThreeImagesFromOnePreparedPrompt() passed after 2.251 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 2.251 seconds.
+✔ Test clearStartsFreshChat() passed after 2.251 seconds.
+✔ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() passed after 2.252 seconds.
+✔ Test visibleInputHeightRemainsBoundedByWindow() passed after 2.251 seconds.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 2.251 seconds.
+✔ Test legacySettingsGainLocalProvidersWithoutWriting() passed after 2.251 seconds.
+✔ Test startupProviderDraftCancelPreservesCommittedProfiles() passed after 2.251 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 2.251 seconds.
+✔ Test testManualChatNumberIsNotReusedAfterDeletion() passed after 2.251 seconds.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 2.250 seconds.
+✔ Test incompleteOrCancelledPromptsNeverStartImages() passed after 2.251 seconds.
+✔ Test startupPreservesCustomizedProfilesAndRecovery() passed after 2.251 seconds.
+✔ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() passed after 2.251 seconds.
+✔ Test testSendAcceptsEncodedBodyAtLimit() passed after 2.250 seconds.
+✔ Test thoughtDisclosureTerminalDelayIsTwoSeconds() passed after 2.251 seconds.
+✔ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() passed after 2.250 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 2.251 seconds.
+✔ Test testRegenerationStopKeepsOriginalResult() passed after 2.250 seconds.
+✔ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() passed after 2.251 seconds.
+✔ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() passed after 2.251 seconds.
+✔ Test testBareArrayDiscovery() passed after 0.785 seconds.
+✔ Test fileAndImageSaveLimitsMatchSpecification() passed after 2.250 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 2.249 seconds.
+✔ Test testNumericTitleDoesNotOverflow() passed after 2.251 seconds.
+✔ Test testRegenerationSuccessReplacesOldPartsAtomically() passed after 2.249 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 2.251 seconds.
+✔ Suite UniversalImageActionTests passed after 2.258 seconds.
+✔ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() passed after 2.251 seconds.
+✔ Test testCapabilityMetadataDoesNotBlockSelectionAndRequests() passed after 2.250 seconds.
+✔ Test testAutoNamingUnicodeAttachmentsAndManualLock() passed after 2.248 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 2.250 seconds.
+✔ Suite PrivacyScenarioTests passed after 2.258 seconds.
+✔ Suite SceneBatchIntegrationTests passed after 2.258 seconds.
+✔ Test completedPromptStartsCapturedImageOnce() passed after 2.251 seconds.
+✔ Test legacySettingsDecodeAndValidateNewPreferences() passed after 2.249 seconds.
+✔ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() passed after 2.251 seconds.
+✔ Test testRetryReusesSnapshotWithoutAddingUserMessage() passed after 2.247 seconds.
+✔ Test testStopInvalidatesLateFragmentsAndFinish() passed after 2.250 seconds.
+✔ Test testGeneratedTitleBoundsUnbrokenUnicodeAndKeepsManualName() passed after 2.244 seconds.
+✔ Suite RepeatImageAndDeleteTests passed after 2.258 seconds.
+✔ Test butterflyDescriptionThenNaturalImageRequest() passed after 2.252 seconds.
+✔ Test testEndSessionCancelsAndInvalidatesCallbacks() passed after 2.242 seconds.
+✔ Test testCallbacksAfterDeletionAreIgnored() passed after 2.243 seconds.
+✔ Test compoundGrammarRequiresBothExplicitCommands() passed after 2.251 seconds.
+✔ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() passed after 2.242 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 2.241 seconds.
+✔ Suite ImageStoreWiringTests passed after 2.258 seconds.
+✔ Suite ProviderDefaultsPromptTests passed after 2.258 seconds.
+✔ Test testAlternatingStreamingFragmentsCoalesceByChannel() passed after 2.249 seconds.
+✔ Test recallRestoresDraftAndHomeEndMoveCaret() passed after 2.250 seconds.
+✔ Test testRenameAndDraftIsolation() passed after 2.248 seconds.
+✔ Test historyPreferenceDisablesRecallAndRoundTrips() passed after 2.251 seconds.
+✔ Test deletingImageDefaultClearsReference() passed after 2.250 seconds.
+✔ Test newChatsUseDefaultsWhenPreviousChoicesAreUnavailable() passed after 2.251 seconds.
+✔ Suite UATChatBehaviorTests passed after 2.258 seconds.
+✔ Test testSendIncludesSentUserTurnInBuilderInput() passed after 2.246 seconds.
+✔ Test missingImageConfigurationExposesNoTool() passed after 2.251 seconds.
+✔ Test testGlobalConcurrencyCapQueuesFifthRequest() passed after 2.250 seconds.
+✔ Test testImageRetentionAndDeleteEndRelease() passed after 2.254 seconds.
+✔ Test copyNamesSkipExistingProfiles() passed after 2.251 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 2.241 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 2.241 seconds.
+✔ Test galleryContextSaveDispatches() passed after 2.251 seconds.
+✔ Test testSelectionChangeDoesNotMutateInflightSnapshot() passed after 2.247 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 2.247 seconds.
+✔ Test testProviderDeletionReplacementAndDisconnectChoices() passed after 2.242 seconds.
+✔ Test cancelsBeforeAdmissionAndDuringRead() passed after 2.246 seconds.
+✔ Test testSendValidationAndLocalErrorPreserveDraft() passed after 2.252 seconds.
+✔ Test selectionMenusAreRestricted() passed after 2.249 seconds.
+✔ Test testGeneratedTitleUsesBriefWordBoundaryPrefix() passed after 2.250 seconds.
+✔ Suite SubmissionQueueTests passed after 2.259 seconds.
+✔ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() passed after 2.254 seconds.
+✔ Suite ImageSeedUATTests passed after 2.259 seconds.
+✔ Test testDeletingSelectedLastRowSelectsPreviousRow() passed after 2.248 seconds.
+✔ Suite UATDefaultsTests passed after 2.258 seconds.
+✔ Suite CombinedImageRequestTests passed after 2.258 seconds.
+✔ Test presetChoicesPreserveConfiguredProviders() passed after 2.141 seconds.
+✔ Suite ContextualImageBatchTests passed after 2.258 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+✔ Suite StatusAndSessionSettingsTests passed after 2.259 seconds.
+◇ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() started.
+✔ Suite AttachmentProcessorTests passed after 2.258 seconds.
+◇ Test testInvalidListPathIsSanitizedAndPrevalidated() started.
+✔ Suite ConversationalImageUATTests passed after 2.258 seconds.
+✔ Suite SelectedTextActionTests passed after 2.257 seconds.
+✔ Suite ImplicitImageFollowupTests passed after 2.258 seconds.
+✔ Suite UATSettingsPresentationTests passed after 2.258 seconds.
+✔ Test testDraftSnapshotsStreamingAndResetShareRetainedBudget() passed after 2.255 seconds.
+✔ Suite MessageBlockActionTests passed after 2.258 seconds.
+✔ Suite OutputControlsTests passed after 2.258 seconds.
+✔ Suite SettingsStoreTests passed after 2.258 seconds.
+✔ Suite RequestedControlsTests passed after 2.258 seconds.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.383 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test selectedChatTestIgnoresUnrelatedInvalidDraft() passed after 2.253 seconds.
+✔ Test testInvalidListPathIsSanitizedAndPrevalidated() passed after 0.002 seconds.
+◇ Test testNotJSONErrorIsSanitized() started.
+✔ Test draftEditsRemainAvailableDuringLayoutSave() passed after 2.252 seconds.
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.385 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() passed after 0.048 seconds.
+✔ Suite CompactImagePresentationTests passed after 2.306 seconds.
+✔ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() passed after 0.047 seconds.
+◇ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() started.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 2.304 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 2.304 seconds.
+✔ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() passed after 2.302 seconds.
+✔ Test testNativeImageEnvelopeIsDelivered() passed after 2.295 seconds.
+✔ Test testCoordinatorCompletesAfterPriv01ShapedHTTP11Response() passed after 2.296 seconds.
+✔ Test testCoordinatorCompletesAfterPriv01ShapedHTTP10Response() passed after 2.293 seconds.
+✔ Suite LocalUATProviderTests passed after 2.309 seconds.
+✔ Suite AdversarialTransportSocketTests passed after 2.310 seconds.
+✔ Test testCoordinatorCompletesAfterRealClosedSSEResponse() passed after 2.294 seconds.
+✔ Suite RealTransportHangTests passed after 2.309 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 2.305 seconds.
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.052 seconds.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.051 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Suite AppShellTests passed after 2.311 seconds.
+✔ Test testAttachReplacesRejectionsWithLatestDrop() passed after 2.305 seconds.
+✔ Test testNotJSONErrorIsSanitized() passed after 0.049 seconds.
+◇ Test testEmptyListErrorIsSanitized() started.
+✔ Suite ChatsStoreTests passed after 2.311 seconds.
+✔ Test splitNativeCallDeliversOnceAtTerminal() passed after 2.307 seconds.
+✔ Test dividerSaveSerializesAfterExplicitSettingsCommit() passed after 2.304 seconds.
+◇ Test unsolicitedToolRemainsUnsupported() started.
+✔ Suite ComposerLayoutSettingsTests passed after 2.311 seconds.
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.434 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.455 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.455 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.455 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test imageRequestAdmitsAfterRetainedPayload() passed after 2.343 seconds.
+✔ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() passed after 0.041 seconds.
+✔ Suite ImageBatchMemoryTests passed after 2.347 seconds.
+◇ Test fileCardParserDecodesDataURIs() started.
+✔ Test testCoordinatorPeakAndRetainedStreamContentShareBudget() passed after 2.343 seconds.
+✔ Test testEmptyListErrorIsSanitized() passed after 0.036 seconds.
+✔ Test testBase64ImageBytesAreDeliveredThroughEngineExistential() passed after 2.342 seconds.
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.036 seconds.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.036 seconds.
+◇ Test testBodyTooLargeErrorIsSanitized() started.
+✔ Test testStreamingThoughtSplitAndDoneSynthesis() passed after 2.344 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+◇ Test testURLImageBytesAreDeliveredThroughEngineExistential() started.
+◇ Test testFinishReasonAllowsEOFWithoutDone() started.
+✔ Test testCoordinatorDecodesGeneratedImageBeforeStoreCommit() passed after 2.344 seconds.
+✔ Suite RetainedMemoryTests passed after 2.349 seconds.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 2.348 seconds.
+✔ Test fileCardParserDecodesDataURIs() passed after 0.001 seconds.
+✔ Test testBodyTooLargeErrorIsSanitized() passed after 0.001 seconds.
+◇ Test inlineCardMaterializesUnderSharedBudgetAndReleases() started.
+◇ Test testCoordinatorReleasesBudgetAfterSuccess() started.
+2026-11-19 15:12:18.471 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.471 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.471 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test additionalStableDiffusionTestsDirectlyWithFreshSeeds() passed after 2.361 seconds.
+✔ Suite ProviderControlUATTests passed after 2.372 seconds.
+✔ Test unsolicitedToolRemainsUnsupported() passed after 0.061 seconds.
+✔ Test invalidGalleryCannotLeavePriorImagesRetained() passed after 0.025 seconds.
+◇ Test invalidOrIncompleteCallsNeverReachObserver() started.
+◇ Test imageResponderRoutesArrowsAndEscapeSeparately() started.
+✔ Test inlineCardMaterializesUnderSharedBudgetAndReleases() passed after 0.024 seconds.
+◇ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() started.
+✔ Test imageResponderRoutesArrowsAndEscapeSeparately() passed after 0.001 seconds.
+◇ Test openGalleryReceivesNewImages() started.
+✔ Test testCoordinatorReleasesBudgetAfterSuccess() passed after 0.025 seconds.
+✔ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterFailure() started.
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+◇ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() started.
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Bad colorspace name NSNamedColorSpace
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unrecognized colorspace number -2
+2026-11-19 15:12:18.496 swiftpm-testing-helper[26301:25990996] Unknown number of components for colorspace model -1
+✔ Test openGalleryReceivesNewImages() passed after 0.009 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 2.383 seconds.
+✔ Test testFinishReasonAllowsEOFWithoutDone() passed after 0.035 seconds.
+◇ Test testEOFWithoutTerminalFailsAndRetainsPartial() started.
+✔ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() passed after 0.011 seconds.
+◇ Test atomicAssetWriterRefusesSymlinkDestination() started.
+✔ Test testCoordinatorReleasesBudgetAfterFailure() passed after 0.011 seconds.
+◇ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() started.
+✔ Test atomicAssetWriterRefusesSymlinkDestination() passed after 0.001 seconds.
+◇ Test explicitFileFetchUsesAndReleasesSharedBudget() started.
+✔ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() passed after 0.001 seconds.
+✔ Suite SettingsApiTests passed after 2.386 seconds.
+✔ Test explicitFileFetchUsesAndReleasesSharedBudget() passed after 0.001 seconds.
+◇ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() started.
+✔ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() passed after 0.001 seconds.
+◇ Test providerConnectionPreviewIsRedactedAndOffline() started.
+✔ Test providerConnectionPreviewIsRedactedAndOffline() passed after 0.001 seconds.
+◇ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() started.
+✔ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() passed after 0.001 seconds.
+✔ Suite ApplicationMaintenanceTests passed after 2.387 seconds.
+✔ Test testEOFWithoutTerminalFailsAndRetainsPartial() passed after 0.014 seconds.
+◇ Test testCancellationBeforeAdmissionReleasesBudgetExactlyOnce() started.

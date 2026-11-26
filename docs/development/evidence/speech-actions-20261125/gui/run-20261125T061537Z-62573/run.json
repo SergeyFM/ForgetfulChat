@@ -1,0 +1,44 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.4",
+    "executable_sha256": "ba21887d1c63cad7d81099fa3e9ef6faa163ac5a9628c63247603855d9f032c6",
+    "short_version": "0.2.4"
+  },
+  "failure_stage": "driver-play-playback-start",
+  "host": {
+    "os": {
+      "architecture": "arm64",
+      "build": "25G241",
+      "product": "macOS",
+      "version": "26.7.1"
+    }
+  },
+  "preflight": {
+    "account": {
+      "process_uid_matches_active_console": true
+    },
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.4",
+    "event": "PREFLIGHT",
+    "executable_sha256": "ba21887d1c63cad7d81099fa3e9ef6faa163ac5a9628c63247603855d9f032c6",
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "keyboard_event_posting": true,
+      "microphone_authorized": true,
+      "microphone_permission_requested": false
+    },
+    "short_version": "0.2.4"
+  },
+  "started_utc": "2026-11-25T06:15:37.076382+00:00",
+  "status": "failed",
+  "trace": {
+    "reason": "process-filtered tracing is run by scripts/audio-trace.py",
+    "status": "not-run"
+  }
+}

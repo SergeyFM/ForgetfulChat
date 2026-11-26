@@ -1,0 +1,37 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MarkdownTests started.
+◇ Test testMD02FencedCodeWithAndWithoutLanguage() started.
+◇ Test testMD03TableHeaderAndBodySplitAcrossChunks() started.
+◇ Test testInlineEmphasisAndStrongAttributes() started.
+◇ Test testReparseDeterminismForAccumulatedText() started.
+◇ Test testHugeSingleFragmentRemainsPlainAndExact() started.
+◇ Test testMD01PipeTableHeaderRowsAndAlignment() started.
+◇ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() started.
+◇ Test testListDepthIsBounded() started.
+◇ Test testMalformedAndUnsupportedMarkupDoesNotCrash() started.
+◇ Test testMD02FencedCodeLongLinesAndLiteralTags() started.
+◇ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() started.
+◇ Test testMD01HeadingsParagraphsAndQuotes() started.
+◇ Test testMD04LinksAndImagesDoNotTriggerFetches() started.
+◇ Test testMD01NestedOrderedAndUnorderedLists() started.
+◇ Test testPlainTextPassesThroughUnchanged() started.
+✔ Test testListDepthIsBounded() passed after 0.001 seconds.
+✔ Test testMD02FencedCodeWithAndWithoutLanguage() passed after 0.001 seconds.
+✔ Test testMalformedAndUnsupportedMarkupDoesNotCrash() passed after 0.001 seconds.
+✔ Test testPlainTextPassesThroughUnchanged() passed after 0.001 seconds.
+✔ Test testMD01HeadingsParagraphsAndQuotes() passed after 0.001 seconds.
+✔ Test testMD01NestedOrderedAndUnorderedLists() passed after 0.001 seconds.
+✔ Test testInlineEmphasisAndStrongAttributes() passed after 0.001 seconds.
+✔ Test testMD04LinksAndImagesDoNotTriggerFetches() passed after 0.001 seconds.
+✔ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() passed after 0.001 seconds.
+✔ Test testMD01PipeTableHeaderRowsAndAlignment() passed after 0.001 seconds.
+✔ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() passed after 0.001 seconds.
+✔ Test testMD03TableHeaderAndBodySplitAcrossChunks() passed after 0.002 seconds.
+✔ Test testMD02FencedCodeLongLinesAndLiteralTags() passed after 0.003 seconds.
+✔ Test testReparseDeterminismForAccumulatedText() passed after 0.003 seconds.
+✔ Test testHugeSingleFragmentRemainsPlainAndExact() passed after 0.177 seconds.
+✔ Suite MarkdownTests passed after 0.177 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.177 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

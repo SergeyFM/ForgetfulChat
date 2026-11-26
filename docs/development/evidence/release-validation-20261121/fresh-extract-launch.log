@@ -1,0 +1,11 @@
+[archive_extract] ditto_exit=0
+[extracted_executable_mode] 0755
+[archive] sha256=f3ce6a44fd5fe8fb4b8969959e8b5ad184ccd32e288ce873de9bfd94e8c2082f
+[fresh_signature] exit=0
+[binary_arch] exit=0
+Non-fat file: <TEMP>/extract/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp is architecture: arm64
+[launchservices_open] exit=0
+[launchservices_pid] exact_bundle=yes pid=99599 command=<TEMP>/extract/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp
+[liveness_5s] alive=true
+[termination] signal=SIGTERM exited=true
+[fresh_home] file_count=0

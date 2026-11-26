@@ -1,0 +1,55 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_tree_sha256": "4d60c3020eb171351d696f87fccb71f727ccab8e51ec7bb1adeab0df4ac96fc1",
+    "bundle_version": "0.2.4",
+    "executable_sha256": "ba21887d1c63cad7d81099fa3e9ef6faa163ac5a9628c63247603855d9f032c6",
+    "short_version": "0.2.4"
+  },
+  "child": {
+    "bundle_argument_was_absolute": true,
+    "command": "python3 scripts/speech-actions-smoke.py --bundle <absolute bundle path>",
+    "executable_hash_matches": true,
+    "normal_quit_observed": false,
+    "result": {
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_version": "0.2.4",
+      "evidence": "docs/development/evidence/speech-actions-20261125/gui/run-20261125T061537Z-62573/run.json",
+      "executable_sha256": "ba21887d1c63cad7d81099fa3e9ef6faa163ac5a9628c63247603855d9f032c6",
+      "failure_stage": "driver-play-playback-start",
+      "status": "failed"
+    },
+    "returncode": 1,
+    "run_record": {
+      "failure_stage": "driver-play-playback-start",
+      "smoke_status": "failed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "duration_seconds": 66.61,
+  "host": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "os_version": "26.7.1"
+  },
+  "outcome": "audio_smoke_failed",
+  "schema": "audio-trace-v1",
+  "scope_note": "Process-attributed filesystem trace only; not a full privacy matrix or proof of OS/provider erasure.",
+  "setup_failure_stage": null,
+  "started_utc": "2026-11-25T06:14:59.690972+00:00",
+  "trace": {
+    "app_attributed_rows": 3239,
+    "artifact": "fs_usage.txt",
+    "method": "fs_usage",
+    "process_filter": "ForgetfulChatApp",
+    "raw_trace_retained": false,
+    "started_before_audio_smoke": true,
+    "status": "observed",
+    "summary_artifact": "trace-summary.json",
+    "trace_process_stopped": true,
+    "tracer_returncode": 0
+  }
+}

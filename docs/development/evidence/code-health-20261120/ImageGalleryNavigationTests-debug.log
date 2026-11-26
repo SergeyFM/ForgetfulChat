@@ -1,0 +1,47 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 15]
+[2 / 16] ForgetfulChat
+[27 / 41] ForgetfulChat
+[32 / 46] ForgetfulChat
+[45 / 60] ForgetfulChatApp-product
+[55 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChat
+[58 / 72] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[64 / 76] ForgetfulChat
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[102 / 105] ForgetfulChatTests-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[104 / 108] ForgetfulChatTests-product
+Build complete! (8,41 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 0.001 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.148 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.040 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+gallery-invalid: begin
+gallery-invalid: image ready
+gallery-invalid: first show
+gallery-invalid: invalid index
+gallery-invalid: empty show
+gallery-invalid: native image
+gallery-invalid: native show
+gallery-invalid: next image
+gallery-invalid: dismissed

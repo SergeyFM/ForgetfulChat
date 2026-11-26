@@ -1,0 +1,479 @@
+{
+  "STATE-01": {
+    "stimulus": "Add two chats, edit independent drafts/chips, rename, switch, delete active/inactive/last",
+    "expected": "IDs unique; drafts isolated; naming rules deterministic; correct survivor selected; last returns Welcome",
+    "probe": null,
+    "fixture": {
+      "name": "no-provider-request",
+      "response_shape": "No HTTP response; this state-only case must not need inference."
+    }
+  },
+  "STATE-02": {
+    "stimulus": "Change model/provider; remove referenced provider; edit defaults during a request",
+    "expected": "Next new send uses new choice; captured request unchanged; disconnected chats disabled; no silent reroute",
+    "probe": "Send one synthetic chat request; provider-settings mutation and in-flight request mutation are not automated.",
+    "fixture": {
+      "name": "state-settings-sse",
+      "response_shape": "HTTP 200 text/event-stream; content delta, finish_reason stop, and [DONE]."
+    }
+  },
+  "STATE-03": {
+    "stimulus": "Empty/attachment-only send, repeated Enter during request, four busy chats then fifth; selected-chat Stop",
+    "expected": "Empty blocked; attachment-only allowed; no duplicate sends; fifth retains draft; only selected operation canceled within 2 s",
+    "probe": "Send one synthetic chat request; the immediate fixture does not hold a request open for busy/Stop inspection.",
+    "fixture": {
+      "name": "state-busy-single-shot",
+      "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+    }
+  },
+  "STATE-04": {
+    "stimulus": "Switch/delete chat during stream, callbacks after cancellation, concurrent image/text in same chat",
+    "expected": "Other chat runs independently; deleted chat is not recreated; stale chunks ignored; only one operation per chat",
+    "probe": "Send one synthetic chat request; the immediate fixture does not exercise cancellation or late callbacks.",
+    "fixture": {
+      "name": "state-late-single-shot",
+      "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+    }
+  },
+  "STATE-05": {
+    "stimulus": "Retry failed stream; Stop partial; regenerate success/failure/Stop; delete old provider",
+    "expected": "Same user turn, snapshot reused; partial excluded from context; success replaces all old parts; failure keeps old result; missing provider needs explicit choice",
+    "probe": "Send two synthetic chat turns to exercise the queued 503-then-200 fixture; this does not automate Retry or regeneration.",
+    "fixture": {
+      "name": "retry-regenerate-sequence",
+      "response_shape": "First chat POST returns synthetic HTTP 503 JSON; subsequent chat POSTs return synthetic HTTP 200 SSE; no live provider retry."
+    }
+  },
+  "STATE-06": {
+    "stimulus": "Serialize multi-turn native/tag thoughts, errors, file cards, images and attachments; system override empty/set",
+    "expected": "Only eligible chat turns, original answer once, attachments once; no thought/error/image-generation replay; one or zero system messages with correct precedence",
+    "probe": "Send one synthetic chat request with a reasoning delta for request-context inspection.",
+    "fixture": {
+      "name": "context-serialization-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content delta, content delta, finish_reason stop, and [DONE]."
+    }
+  },
+  "API-01": {
+    "stimulus": "Base `/v1/`, custom relative paths, duplicated suffix, userinfo/query/traversal, remote HTTP",
+    "expected": "Correct URL joining; invalid values rejected; remote HTTP needs explicit opt-in; no TLS bypass",
+    "probe": "Send one synthetic chat request to the loopback endpoint and record its observed path.",
+    "fixture": {
+      "name": "url-join-chat-sse",
+      "response_shape": "HTTP 200 SSE; request path recorded without query/body."
+    }
+  },
+  "API-02": {
+    "stimulus": "none/bearer/header auth; custom Authorization casing; duplicate/CRLF/protected headers",
+    "expected": "Exact merge policy; empty required secret invalid; no duplicate case-folded headers or header injection; protected transport fields blocked",
+    "probe": "Send one synthetic chat request and record header names/presence only; never persist a secret value.",
+    "fixture": {
+      "name": "auth-header-chat-sse",
+      "response_shape": "HTTP 200 SSE; mock observes authorization presence and header names only, never values."
+    }
+  },
+  "API-03": {
+    "stimulus": "Standard models envelope, bare-array opt-in, duplicates, malformed entries, TTS/ASR metadata, unknown capabilities",
+    "expected": "Correct list path; manual list preserved; known non-chat not defaulted; unknown labeled; no billable probes; failed discovery preserves old list",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; provider model discovery and manual-list preservation are not automated.",
+    "fixture": {
+      "name": "models-list-and-chat-sse",
+      "response_shape": "GET /v1/models returns a synthetic model-list JSON envelope if requested; chat POST returns HTTP 200 SSE."
+    }
+  },
+  "API-04": {
+    "stimulus": "Typed defaults/model overrides/extra JSON/omissions/UI values; reserved fields, depth/size overflow",
+    "expected": "Documented precedence and omissions; reserved payload/credential injection rejected; unknown optional provider parameters preserved",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; settings-field edits, typed-value validation, and request-parameter precedence are not automated.",
+    "fixture": {
+      "name": "typed-defaults-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no typed parameter override is submitted by this probe."
+    }
+  },
+  "API-05": {
+    "stimulus": "first-byte/idle/total deadlines; endless keepalive; operation POST redirect; external signed asset",
+    "expected": "Correct independent deadlines; keepalive cannot defeat total limit; POST redirect rejected; asset request sends no provider headers/cookies/query in errors",
+    "probe": "Send one synthetic chat request; the mock returns the scripted POST redirect and records any follow-up route; timeout, keepalive, and external-asset controls are not automated.",
+    "fixture": {
+      "name": "post-redirect-302",
+      "response_shape": "Chat POST returns HTTP 302 with a loopback Location; GET /redirect-target returns HTTP 200 if requested."
+    }
+  },
+  "API-06": {
+    "stimulus": "Four parallel operations reaching RAM/request limits; cancellation/failure/success cleanup",
+    "expected": "Shared budget reserved before decode/allocation; byte/request caps reject incrementally; all terminal paths release reservations",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; concurrency, bounded-buffer pressure, and cancellation cleanup are not automated.",
+    "fixture": {
+      "name": "bounded-operation-chat-sse",
+      "response_shape": "HTTP 200 SSE completion with synthetic content, finish_reason stop, and [DONE]."
+    }
+  },
+  "SSE-01": {
+    "stimulus": "Valid events split at every UTF-8/JSON/CRLF boundary",
+    "expected": "Same exact answer as unsplit source, no dropped bytes or replacement characters",
+    "probe": "Send one synthetic chat request against the standard completion stream; arbitrary UTF-8, JSON, and CRLF chunk-boundary fragmentation is not scripted.",
+    "fixture": {
+      "name": "standard-sse-completion",
+      "response_shape": "HTTP 200 SSE with content, finish_reason stop, and [DONE]."
+    }
+  },
+  "SSE-02": {
+    "stimulus": "Multiline data event, comments, role-only/keepalive, empty choices usage",
+    "expected": "SSE event assembly correct; no blank assistant bubble; heartbeat resets idle only",
+    "probe": "Send one synthetic chat request against a stream containing a comment, a multiline data event, a role-only delta, content, finish_reason, and [DONE]; heartbeat-timeout behavior is not automated.",
+    "fixture": {
+      "name": "multiline-comment-role-sse",
+      "response_shape": "HTTP 200 SSE with comment, multiline JSON data, role-only and content deltas, finish_reason, and [DONE]."
+    }
+  },
+  "SSE-03": {
+    "stimulus": "Choice index 0/1, finish_reason sibling, stop/length/content_filter/tool_calls",
+    "expected": "Only index 0 output; appropriate completion/truncation/filter/unsupported notices; no tool execution",
+    "probe": "Send one synthetic chat request against a two-choice stream; only the resulting visible reply is waited for, not every index/finish-reason policy.",
+    "fixture": {
+      "name": "multi-choice-index-sse",
+      "response_shape": "HTTP 200 SSE with index 0 and index 1 content choices, followed by index 0 stop and [DONE]."
+    }
+  },
+  "SSE-04": {
+    "stimulus": "EOF with finish_reason, EOF without terminal, DONE without finish_reason",
+    "expected": "First/third complete; second interrupted failure retaining partial text",
+    "probe": "Send one synthetic chat request against an SSE stream that ends after a stop finish_reason without [DONE]; the other documented EOF/terminal combinations are not automated.",
+    "fixture": {
+      "name": "finish-reason-eof-sse",
+      "response_shape": "HTTP 200 SSE with a content delta and finish_reason stop, ending at EOF without [DONE]."
+    }
+  },
+  "SSE-05": {
+    "stimulus": "Invalid JSON/UTF-8, oversized event/answer, provider error midstream",
+    "expected": "Bounded terminal error, no swallowed event or unlimited buffer; partial visible but excluded from future context",
+    "probe": "Send one synthetic chat request against an HTTP 200 stream with malformed JSON data; the runner records fixture delivery but does not assert the app error presentation.",
+    "fixture": {
+      "name": "invalid-json-sse",
+      "response_shape": "HTTP 200 text/event-stream containing malformed JSON data followed by [DONE]."
+    }
+  },
+  "SSE-06": {
+    "stimulus": "Cancel at headers/thought/answer/DONE races; late chunks",
+    "expected": "Task token invalidated, local completion <=2 s; no failed notice for normal Stop, no subsequent mutation",
+    "probe": "Send one synthetic chat request against the standard completion stream; user cancellation, late callbacks, and cleanup timing are not automated.",
+    "fixture": {
+      "name": "cancellation-completion-sse",
+      "response_shape": "HTTP 200 SSE with content, finish_reason stop, and [DONE]; no deliberate cancellation is triggered."
+    }
+  },
+  "THOUGHT-01": {
+    "stimulus": "Each default native alias, two aliases in same delta, custom nested string path",
+    "expected": "First matching field per delta only, complete streamed thought; invalid/nonstring fields safely ignored",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-02": {
+    "stimulus": "Both default tag pairs, delimiters split at every character, repeated pairs",
+    "expected": "Same exact separated thought/answer independent of chunk boundaries",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-03": {
+    "stimulus": "Unclosed opener, orphan closer, incomplete opener prefix at end, nested opener",
+    "expected": "Unclosed body stays thought; orphan closer/prefix literal answer; nested opener literal thought; no completion-time rerouting",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-04": {
+    "stimulus": "Markers inside inline/fenced code with streaming fence splits",
+    "expected": "Code content stays code/answer, never extracted as thoughts",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-05": {
+    "stimulus": "auto native-first/marker-first, both, native, markers, off",
+    "expected": "Exact source selection policy; auto strips duplicate marker channel when native wins; both may append duplicates by explicit choice",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-06": {
+    "stimulus": "Per-model override vs provider profile; invalid/duplicate/oversized delimiters/paths",
+    "expected": "Exact model match overrides; validation failure prevents Save; no regex/code evaluation",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "THOUGHT-07": {
+    "stimulus": "Thought-only response, Stop/error during thought, regenerate failure/success",
+    "expected": "Display retained; no empty assistant context; old thought survives failed candidate, replaced with answer on success",
+    "probe": "Send one synthetic chat request with one synthetic reasoning_content delta and a visible content delta; native/tagged aliases, ordering variants, and persistence are not automated.",
+    "fixture": {
+      "name": "reasoning-content-sse",
+      "response_shape": "HTTP 200 SSE with reasoning_content, content, finish_reason stop, and [DONE]."
+    }
+  },
+  "MD-01": {
+    "stimulus": "ATX 1–6, paragraphs, quotes, ordered/unordered nested lists, pipe tables/alignment",
+    "expected": "Native block structure matches fixtures; lists capped at four levels; table cells/inline text exact",
+    "probe": "Send one synthetic chat request whose response contains the scripted Markdown sample; rendered layout, copy behavior, and related UI controls are not asserted.",
+    "fixture": {
+      "name": "markdown-heading-list",
+      "response_shape": "HTTP 200 SSE whose content delta contains the scripted Markdown sample and normal terminal frames."
+    }
+  },
+  "MD-02": {
+    "stimulus": "Backtick/tilde fences with language, long lines, literal tags, Copy",
+    "expected": "Code preserved exactly, label correct, horizontal scroll; explicit Copy only",
+    "probe": "Send one synthetic chat request whose response contains the scripted Markdown sample; rendered layout, copy behavior, and related UI controls are not asserted.",
+    "fixture": {
+      "name": "markdown-fenced-code",
+      "response_shape": "HTTP 200 SSE whose content delta contains the scripted Markdown sample and normal terminal frames."
+    }
+  },
+  "MD-03": {
+    "stimulus": "Incomplete fences/tables/inline constructs during streaming",
+    "expected": "Incomplete text stays readable literal; completed blocks reparse without duplicate content",
+    "probe": "Send one synthetic chat request whose response contains the scripted Markdown sample; rendered layout, copy behavior, and related UI controls are not asserted.",
+    "fixture": {
+      "name": "markdown-table",
+      "response_shape": "HTTP 200 SSE whose content delta contains the scripted Markdown sample and normal terminal frames."
+    }
+  },
+  "MD-04": {
+    "stimulus": "Raw HTML, scripts, markdown images, unsupported math, links",
+    "expected": "Literal unsupported content; no script/remote image fetch; link opens only on click",
+    "probe": "Send one synthetic chat request whose response contains the scripted Markdown sample; rendered layout, copy behavior, and related UI controls are not asserted.",
+    "fixture": {
+      "name": "markdown-literal-html-math",
+      "response_shape": "HTTP 200 SSE whose content delta contains the scripted Markdown sample and normal terminal frames."
+    }
+  },
+  "IMG-01": {
+    "stimulus": "b64_json/url results, response_format omitted, custom auth/headers, omitted size",
+    "expected": "Correct configured request; first image decoded in RAM; actual MIME/extension retained",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; no image-generation control is invoked, so the b64_json response route is exercised only by the unit fixture check.",
+    "fixture": {
+      "name": "image-b64-json",
+      "response_shape": "POST /v1/images/generations returns HTTP 200 JSON with data[0].b64_json containing a synthetic PNG data string; IMG-02 uses malformed base64."
+    }
+  },
+  "IMG-02": {
+    "stimulus": "Malformed base64, wrong magic/MIME, excessive pixels/bytes, chunked URL",
+    "expected": "Safe inline error with bounded reads/allocation; no temp file or oversized decode",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; no image-generation control is invoked, so the b64_json response route is exercised only by the unit fixture check.",
+    "fixture": {
+      "name": "image-b64-json-invalid-payload",
+      "response_shape": "POST /v1/images/generations returns HTTP 200 JSON with data[0].b64_json containing a synthetic PNG data string; IMG-02 uses malformed base64."
+    }
+  },
+  "IMG-03": {
+    "stimulus": "Generate header and /imagine; empty prompt; pending attachments",
+    "expected": "Same prompt-only request; empty blocked; attachments retained and excluded; generated turn excluded from later chat context",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; no image-generation control is invoked, so the b64_json response route is exercised only by the unit fixture check.",
+    "fixture": {
+      "name": "image-b64-json",
+      "response_shape": "POST /v1/images/generations returns HTTP 200 JSON with data[0].b64_json containing a synthetic PNG data string; IMG-02 uses malformed base64."
+    }
+  },
+  "IMG-04": {
+    "stimulus": "Stop, timeout, Retry, regenerate failure/success",
+    "expected": "Shared lifecycle semantics; no duplicate user prompt; previous image kept on failed regeneration",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; no image-generation control is invoked, so the b64_json response route is exercised only by the unit fixture check.",
+    "fixture": {
+      "name": "image-b64-json",
+      "response_shape": "POST /v1/images/generations returns HTTP 200 JSON with data[0].b64_json containing a synthetic PNG data string; IMG-02 uses malformed base64."
+    }
+  },
+  "FILE-01": {
+    "stimulus": "Filename fence vs `swift` fence, open fence completed incrementally",
+    "expected": "File only for valid basename/extension; code unchanged; card appears on completed fence once",
+    "probe": "Send one synthetic chat request whose response contains the scripted file/link sample; opening, downloading, and saving a file are not automated.",
+    "fixture": {
+      "name": "file-file-card-code",
+      "response_shape": "HTTP 200 SSE with the scripted file/link sample in the content delta and normal terminal frames."
+    }
+  },
+  "FILE-02": {
+    "stimulus": "base64 with/without name, data URI, whitespace, invalid padding",
+    "expected": "Exact decoded bytes/safe fallback name; invalid encoding is card error, not crash",
+    "probe": "Send one synthetic chat request whose response contains the scripted file/link sample; opening, downloading, and saving a file are not automated.",
+    "fixture": {
+      "name": "file-data-url",
+      "response_shape": "HTTP 200 SSE with the scripted file/link sample in the content delta and normal terminal frames."
+    }
+  },
+  "FILE-03": {
+    "stimulus": "File URL with query/trailing punctuation, ordinary link, unsupported scheme",
+    "expected": "Suffix/punctuation rules; URL card has no size fetch; unsupported scheme ignored; no automatic network",
+    "probe": "Send one synthetic chat request whose response contains the scripted file/link sample; opening, downloading, and saving a file are not automated.",
+    "fixture": {
+      "name": "file-ordinary-link",
+      "response_shape": "HTTP 200 SSE with the scripted file/link sample in the content delta and normal terminal frames."
+    }
+  },
+  "FILE-04": {
+    "stimulus": "Duplicate incremental parses, unsafe path/control/long filename",
+    "expected": "Stable source-range identity; one companion per match; sanitized basename <=128 characters",
+    "probe": "Send one synthetic chat request whose response contains the scripted file/link sample; opening, downloading, and saving a file are not automated.",
+    "fixture": {
+      "name": "file-unsafe-filename",
+      "response_shape": "HTTP 200 SSE with the scripted file/link sample in the content delta and normal terminal frames."
+    }
+  },
+  "FILE-05": {
+    "stimulus": "Download beyond cap, expired URL, cross-origin/downgrade redirect, error echo",
+    "expected": "Cancel safely with actionable card error; no credential forwarding or raw sensitive error body",
+    "probe": "Send one synthetic chat request whose response contains the scripted file/link sample; opening, downloading, and saving a file are not automated.",
+    "fixture": {
+      "name": "file-expired-file-link",
+      "response_shape": "HTTP 200 SSE with the scripted file/link sample in the content delta and normal terminal frames."
+    }
+  },
+  "ATT-01": {
+    "stimulus": "PNG/JPEG/WebP, GIF, HEIC with metadata",
+    "expected": "Vision parts match converted MIME; GIF first frame; bounded resize/pixels; metadata removed in RAM",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "ATT-02": {
+    "stimulus": "UTF-8/BOM, multibyte character at 512 KiB boundary, embedded backticks",
+    "expected": "Valid UTF-8 truncation and note; wrapping fence cannot be broken by source text",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "ATT-03": {
+    "stimulus": "Invalid UTF-8 known-text file, small binary, oversized binary",
+    "expected": "Invalid text explained; <=1 MiB exact base64; larger binary name/size note with no full read",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "ATT-04": {
+    "stimulus": "Directory/package/symlink/unreadable/changing file",
+    "expected": "Per-file rejection, no crash, no bookmark or retained private path",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "ATT-05": {
+    "stimulus": "Count 10/11, image >20 MiB, aggregate >40 MiB, encoded body >10 MiB",
+    "expected": "Exact boundaries; excess rejected before send; accepted chips/draft preserved",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "ATT-06": {
+    "stimulus": "Remove chip/delete chat/quit while reading",
+    "expected": "Canceled read/access released; no late chip resurrection or disk staging",
+    "probe": "Send one synthetic chat request with the existing fill-then-press path; attachment selection/drop and attachment-specific request inspection are not automated.",
+    "fixture": {
+      "name": "attachment-unexercised-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no attachment is supplied by the current driver."
+    },
+    "partial_reason": "Attachment selection/drop and attachment-specific payload inspection are outside the current driver; this execution is partial by design."
+  },
+  "CFG-01": {
+    "stimulus": "Codable round-trip, missing config, schema newer than 1, malformed/oversized JSON",
+    "expected": "Round-trip settings only; missing defaults/no write; unsupported/corrupt disabled networking and recovery UI",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; settings editing, save/reload, and configuration-field assertions are not automated.",
+    "fixture": {
+      "name": "settings-unmodified-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; the case-specific settings mutation is not applied by this probe."
+    }
+  },
+  "CFG-02": {
+    "stimulus": "Edit settings and appearance preview; Cancel/Save; invalid field; failed write",
+    "expected": "Cancel restores committed config/theme; valid Save atomic; invalid Save disabled; failure keeps old config and draft",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; settings editing, save/reload, and configuration-field assertions are not automated.",
+    "fixture": {
+      "name": "settings-unmodified-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; the case-specific settings mutation is not applied by this probe."
+    },
+    "partial_reason": "The required settings-field edit/save control is outside the current driver; this execution is partial by design."
+  },
+  "CFG-03": {
+    "stimulus": "File/dir symlinks, permissions, interrupted temp write, next launch",
+    "expected": "Symlinks rejected; dir 0700/file and temps 0600; stale app-owned settings temps safely removed; no personal data backup",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; settings editing, save/reload, and configuration-field assertions are not automated.",
+    "fixture": {
+      "name": "settings-unmodified-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; the case-specific settings mutation is not applied by this probe."
+    }
+  },
+  "CFG-04": {
+    "stimulus": "Unknown fonts, missing selected model, provider removed during request",
+    "expected": "Font fallback; disconnected selection visible; in-flight snapshot stable; retry requires valid explicit provider choice",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; settings editing, save/reload, and configuration-field assertions are not automated.",
+    "fixture": {
+      "name": "settings-unmodified-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; the case-specific settings mutation is not applied by this probe."
+    },
+    "partial_reason": "The required settings-field edit/save control is outside the current driver; this execution is partial by design."
+  },
+  "ERR-01": {
+    "stimulus": "400/401/403/429/500, JSON/HTML errors containing credentials and sent text",
+    "expected": "Bounded sanitized <=1024-character notice; no raw body/headers/query; corrective vs retry actions as specified",
+    "probe": "Send one synthetic chat request and record the scripted HTTP 401 response; authentication-error UI and recovery behavior are not asserted.",
+    "fixture": {
+      "name": "http-401-auth-error",
+      "response_shape": "Chat POST returns HTTP 401 application/json with a synthetic error envelope."
+    }
+  },
+  "ERR-02": {
+    "stimulus": "Offline/DNS/TLS/deadline/stream interruption",
+    "expected": "Stable safe error; no crash/content log; partial retained; no automatic POST replay",
+    "probe": "Send one synthetic chat request and record the scripted HTTP 503 response; transport-error UI and retry behavior are not asserted.",
+    "fixture": {
+      "name": "http-503-transport-error",
+      "response_shape": "Chat POST returns HTTP 503 application/json with a synthetic error envelope."
+    }
+  },
+  "ERR-03": {
+    "stimulus": "429 Retry-After; repeated Retry click; image retry",
+    "expected": "Suggested wait only; one attempt at a time; user prompted about possible new billable request",
+    "probe": "Send one synthetic chat request and record the scripted HTTP 429 response and Retry-After header name; rate-limit UI and retry behavior are not asserted.",
+    "fixture": {
+      "name": "http-429-retry-after",
+      "response_shape": "Chat POST returns HTTP 429 application/json with Retry-After response header."
+    }
+  },
+  "ERR-04": {
+    "stimulus": "Save/config/local validation failure",
+    "expected": "Error remains at relevant control; chat unaffected; old settings/file preserved",
+    "probe": "Send one synthetic chat request through the existing fill-then-press path; the save-failure control and user-visible local-save failure are not automated.",
+    "fixture": {
+      "name": "save-failure-unmodified-chat-sse",
+      "response_shape": "HTTP 200 SSE completion; no save-failure control is activated by this probe."
+    },
+    "partial_reason": "The save-failure control is outside the current driver; this execution is partial by design."
+  }
+}

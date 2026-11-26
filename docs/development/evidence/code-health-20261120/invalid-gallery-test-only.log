@@ -1,0 +1,41 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 15]
+[2 / 16] ForgetfulChat
+[27 / 41] ForgetfulChat
+[32 / 46] ForgetfulChat
+[32 / 46] ForgetfulChatApp
+[54 / 72] ForgetfulChatApp-product
+[57 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[64 / 76] ForgetfulChat
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+[65 / 78] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[67 / 78] ForgetfulChatApp-product
+[69 / 78] ForgetfulChatApp-product<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[73 / 78] ForgetfulChatTests-product
+[97 / 103] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,52 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+2026-11-20 16:48:51.012 swiftpm-testing-helper[70889:27313297] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:48:51.012 swiftpm-testing-helper[70889:27313297] Unrecognized colorspace number -2
+2026-11-20 16:48:51.012 swiftpm-testing-helper[70889:27313297] Unknown number of components for colorspace model -1
+✔ Test invalidGalleryCannotLeavePriorImagesRetained() passed after 0.129 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 0.129 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.130 seconds.

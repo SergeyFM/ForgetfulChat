@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-15",
+  "build": "0.1.0-uat.20261115.8",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "checks": {
+    "focused": {
+      "exit": 0,
+      "tests": 24,
+      "suites": 4
+    },
+    "integration": {
+      "exit": 0,
+      "tests": 70,
+      "suites": 5
+    },
+    "full_final": {
+      "exit": 0,
+      "tests": 359,
+      "suites": 48
+    },
+    "release_build_exit": 0,
+    "packaging_exit": 0,
+    "docs_check_exit": 0,
+    "diff_whitespace_exit": 0,
+    "stable_archive_hash_matches": true
+  },
+  "gui": {
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_path_matches": true,
+    "diagnostic_7_pid": 75267,
+    "delivery_8_pid": 75642,
+    "restart_8_pid": 75754,
+    "existing_permissions": true,
+    "permissions_changed": false,
+    "active_console_matches": true,
+    "clipboard_changed": false,
+    "queue_marker_and_delete_link": true,
+    "deleted_task_not_sent_to_model": true,
+    "return_queues_llm_during_image_generation": true,
+    "send_queues_image_plan_during_generation": true,
+    "fifo_followup_context": true,
+    "unsent_draft_preserved": true,
+    "llm_and_image_provider_labels": true,
+    "divider_before": 150,
+    "divider_after": 230,
+    "native_composer_height_after_restart": 230,
+    "different_scene_instructions_visible": true
+  },
+  "real_models": {
+    "qwen": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "sd_checkpoint": "CyberRealistic_FINAL_FP16",
+    "dimensions": "512x512",
+    "steps": 8,
+    "qwen_requests": 3,
+    "image_requests": 4,
+    "prompt_hashes": [
+      "993a161e1099142a01e32390f3ab2ce95d1d03f04d71f38b23f0c6cf710ad434",
+      "993a161e1099142a01e32390f3ab2ce95d1d03f04d71f38b23f0c6cf710ad434",
+      "d65eac7e5e83863301afcceec92eea5cb7cfbecef2ed127074c8832c646d85df",
+      "3b074b519a804a3fc0c9720523e373d1e649c54157304fdd4f4672862edf2c40"
+    ],
+    "seeds": [
+      439037025,
+      439037026,
+      439037028,
+      439037029
+    ],
+    "dog_prompts_shared": true,
+    "butterfly_scene_prompts_different": true,
+    "all_seeds_distinct": true
+  },
+  "cleanup": {
+    "owned_apps_exited": true,
+    "personal_settings_unchanged": true,
+    "temporary_home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "relay_stopped": true,
+    "real_services_left_running": true,
+    "temporary_home_removed": true,
+    "relay_port_closed": true
+  },
+  "diagnostic_findings": [
+    "Transcript initially referenced internal snapshot operationKind; switched to public message property",
+    "Old busy/draft assertions updated to authorized FIFO contract; fake cancellation tests now acknowledge stop",
+    "Native AX Delete helper expected button but link exposed AXLink; generic action succeeded in final run",
+    "Local-coordinate drag moved divider under its own pointer; global coordinates fixed exact80point drag",
+    "Basic AX text dump did not expose divider value; native editable composer size measured230points after restart"
+  ],
+  "limits": [
+    "16-image batch and bound cases covered by executable store tests; live test generated4images",
+    "No continuous OS/filesystem privacy trace",
+    "Minimum macOS14/Intel, quarantine and real IME acceptance remain open",
+    "Unspecified/unsupported API seed fields are not invented"
+  ]
+}

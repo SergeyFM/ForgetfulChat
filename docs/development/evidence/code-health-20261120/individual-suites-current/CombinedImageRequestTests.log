@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite CombinedImageRequestTests started.
+◇ Test incompleteOrCancelledPromptsNeverStartImages() started.
+◇ Test compoundGrammarRequiresBothExplicitCommands() started.
+◇ Test missingImageConfigurationExposesNoTool() started.
+◇ Test completedPromptStartsCapturedImageOnce() started.
+✔ Test missingImageConfigurationExposesNoTool() passed after 0.006 seconds.
+✔ Test compoundGrammarRequiresBothExplicitCommands() passed after 0.006 seconds.
+✔ Test incompleteOrCancelledPromptsNeverStartImages() passed after 0.006 seconds.
+✔ Test completedPromptStartsCapturedImageOnce() passed after 0.008 seconds.
+✔ Suite CombinedImageRequestTests passed after 0.009 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.009 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

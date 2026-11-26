@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-22",
+  "build": "0.2.1",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "zip_crc_passed": true,
+  "manifest_members_verified": 10,
+  "original_and_fresh_signature_passed": true,
+  "executable_mode": "0755",
+  "executable_sha256": "b2eb6d199cadedd245f239f23e455e0c14b42e102b8c95e132091e38fcc88c33",
+  "archive_sha256": "7aaee3c2bc45c83f16d005ecb54a7896621dfcfd741e4b2386729b6a850a4f66",
+  "artifact": "release/0.2.1/ForgetfulChat-0.2.1-arm64.zip",
+  "app_payload_identical_to_both_passed_GUI_runs": true
+}

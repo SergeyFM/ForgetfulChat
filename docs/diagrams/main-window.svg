@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1064" role="img">
+<title>Main window — sidebar and selected chat (schematic)</title>
+<rect width="100%" height="100%" fill="#f4f8fa" />
+<g data-node="brand"><title>Sidebar heading: ForgetfulChat above Chats</title><rect x="40" y="40" width="370" height="65" rx="12" fill="#123d4a" /><text x="58" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Sidebar heading: ForgetfulChat above Chats</tspan>
+</text></g>
+<g data-node="new"><title>Sidebar New Chat (Cmd+N)</title><rect x="40" y="140" width="370" height="65" rx="12" fill="#123d4a" /><text x="58" y="169" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Sidebar New Chat (Cmd+N)</tspan>
+</text></g>
+<g data-node="chat1"><title>Select chats | Rename/Delete icons | confirmation follows saved preference</title><rect x="40" y="250" width="370" height="86" rx="12" fill="#123d4a" /><text x="58" y="279" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Select chats | Rename/Delete icons |</tspan>
+<tspan x="58" dy="21">confirmation follows saved preference</tspan>
+</text></g>
+<g data-node="chat2"><title>Other chats keep drafts and operations; switching cancels audio</title><rect x="40" y="410" width="370" height="86" rx="12" fill="#123d4a" /><text x="58" y="439" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Other chats keep drafts and operations;</tspan>
+<tspan x="58" dy="21">switching cancels audio</tspan>
+</text></g>
+<g data-node="settings"><title>Settings (Cmd+,): LLM/image/TTS/STT providers; prompts, appearance and behavior</title><rect x="40" y="700" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="729" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Settings (Cmd+,): LLM/image/TTS/STT</tspan>
+<tspan x="58" dy="21">providers; prompts, appearance and</tspan>
+<tspan x="58" dy="21">behavior</tspan>
+</text></g>
+<g data-node="header"><title>Chat title | Clear/Export | LLM/image | STT/TTS and thought-voicing toggle</title><rect x="530" y="40" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Chat title | Clear/Export | LLM/image |</tspan><tspan x="548" dy="21">STT/TTS and thought-voicing toggle</tspan></text></g>
+<g data-node="thought"><title>Thought — grey and compact; answer edge newlines hidden; exact text retained</title><rect x="530" y="205" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="234" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Thought — grey and compact; answer edge</tspan>
+<tspan x="548" dy="21">newlines hidden; exact text retained</tspan>
+</text></g>
+<g data-node="answer"><title>Answer actions: Speak/Copy/Repeat/Image/Delete; selected speech; whole-answer menus</title><rect x="530" y="370" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="399" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Answer actions:</tspan><tspan x="548" dy="21">Speak/Copy/Repeat/Image/Delete; selected</tspan><tspan x="548" dy="21">speech; whole-answer menus</tspan></text></g>
+<g data-node="assets"><title>Images: gallery arrows; Save Image in viewer; new images added live</title><rect x="530" y="535" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="564" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Images: gallery arrows; Save Image in</tspan>
+<tspan x="548" dy="21">viewer; new images added live</tspan>
+</text></g>
+<g data-node="composer"><title>Composer: Dictate/Voice Mode and voices; reply Pause/Resume/Stop; icon help; one encoded speech chunk ahead; RAM only</title><rect x="530" y="700" width="370" height="128" rx="12" fill="#123d4a" /><text x="548" y="729" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Composer: Dictate/Voice Mode and voices;</tspan><tspan x="548" dy="21">reply Pause/Resume/Stop; icon help; one</tspan><tspan x="548" dy="21">encoded speech chunk ahead; RAM only</tspan></text></g>
+<g data-node="privacy"><title>Quit/Stop/switch/delete cancel audio and release buffers; no chat/audio persisted; only settings and explicit files persist</title><rect x="530" y="885" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="914" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Quit/Stop/switch/delete cancel audio and</tspan>
+<tspan x="548" dy="21">release buffers; no chat/audio persisted;</tspan>
+<tspan x="548" dy="21">only settings and explicit files persist</tspan>
+</text></g>
+</svg>

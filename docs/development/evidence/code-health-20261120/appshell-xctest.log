@@ -1,0 +1,26 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 14] ForgetfulChat
+[27 / 39] ForgetfulChat
+[32 / 44] ForgetfulChat
+[55 / 70] ForgetfulChatApp
+[58 / 70] ForgetfulChatApp-product
+[64 / 75] ForgetfulChatApp-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[100 / 103] ForgetfulChatTests-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[102 / 106] ForgetfulChatTests-product
+Build complete! (7,57 sec)
+error: XCTest not available: terminated(1): /usr/bin/xcrun --sdk macosx --show-sdk-platform-path output:
+    xcrun: error: unable to lookup item 'PlatformPath' from command line tools installation
+    xcrun: error: unable to lookup item 'PlatformPath' in SDK '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk'

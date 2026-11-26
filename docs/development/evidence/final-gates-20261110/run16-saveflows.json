@@ -1,0 +1,45 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 16,
+  "assignment_id": "gui-priv-p03i-20261111i",
+  "outcome": "blocked_before_launch",
+  "case": "PRIV-03",
+  "readiness": {
+    "case_root_present": true,
+    "process_scan_matches": [],
+    "ports_connect_ex": {"8791": 61, "8899": 61},
+    "real_home_config_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "real_home_config_mode": "0600",
+    "support_directory_mode": "0700",
+    "saves_before": [{"name": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}],
+    "approved_case_config": {"expected_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d", "observed_present": false, "observed_sha256": null, "discrepancy": "CASE_ROOT/config.json is absent from the case root."}
+  },
+  "config_patch": {"attempted": false, "reason": "Readiness failed because the approved read-only case fixture was missing; stop-before-launch guard applied.", "real_home_config_changed": false, "sha256_at_readiness": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402", "mode": "0600", "support_directory_mode": "0700"},
+  "app_artifact": {"executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad", "launch_attempted": false},
+  "mocks": {"started": false, "ports": [8791, 8899], "probe_digests": null, "reason": "Readiness guard stopped the run before mock startup."},
+  "fs_usage": {"started": false, "flags": "-w -f filesys (no -z)", "trace": "$CASE_ROOT/fs-usage-run16.txt", "reason": "Readiness guard stopped the run before trace startup."},
+  "canary": {"verdict": "UNVERIFIED_NOT_ATTEMPTED", "app_originated_requests": {"8791": 0, "8899": 0}, "reason": "The app and mocks were not started because CASE_ROOT/config.json was absent; no prompt was sent and no journal baseline exists."},
+  "flows": [
+    {"flow": "F1", "name": "save generated image", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; no per-flow before/after save listing or commit evidence exists."},
+    {"flow": "F2", "name": "save decoded/file-card file", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; no per-flow before/after save listing or commit evidence exists."},
+    {"flow": "F3", "name": "overwrite existing file", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; no per-flow before/after save listing or commit evidence exists."},
+    {"flow": "F4", "name": "cancel save panel", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; no per-flow before/after save listing or commit evidence exists."},
+    {"flow": "F5", "name": "fail protected target under /System/Library/", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; app-level protected-target result and per-flow before/after listing are unavailable."},
+    {"flow": "F6", "name": "save settings", "verdict": "UNVERIFIED", "reason": "No app/canary was run: required approved case config was absent at readiness; no settings-save artifact was produced."}
+  ],
+  "docs_check": {"status": "passed", "exit_code": 0, "check_id": "20261112-002134-python3-08df619a", "evidence": "docs/development/checks/20261112-002134-python3-08df619a.log"},
+  "teardown": {
+    "status": "verified",
+    "real_home_config_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "config_sha256_matches_required": true,
+    "config_mode": "0600",
+    "support_directory_mode": "0700",
+    "config_json_valid": true,
+    "config_was_modified_in_run16": false,
+    "process_matches": [],
+    "ports_connect_ex": {"8791": 61, "8899": 61},
+    "saves_after": [{"name": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}],
+    "case_config_still_absent": true
+  },
+  "source_scope": ["docs/testing/privacy.md#PRIV-03", "CASE_ROOT/config.json", "docs/development/handoffs/gui-priv-p03e-20261111e.json", "docs/development/handoffs/gui-priv-p03f-20261111f.json", "docs/development/handoffs/gui-priv-p03g-20261111g.json", "docs/development/handoffs/gui-priv-p03h-20261111h.json"]
+}

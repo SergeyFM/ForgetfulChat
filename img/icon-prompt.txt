@@ -1,0 +1,6 @@
+ForgetfulChat icon — selected concept 7, silver eraser.
+Created using the built-in image_gen tool, 2026-11-14.
+User direction: simple 90s/2000s app icon; selected silver eraser;
+transparent PNG in img, app icon, and README image.
+
+Use case: background-extraction. Edit the supplied ForgetfulChat icon. Preserve the exact chosen design: large rounded brushed-silver speech bubble with a pointed lower-left tail, blue-and-white eraser angled diagonally across its lower-right corner, early-2000s desktop icon style. Remove the entire warm off-white background and external ground/drop shadow, replacing it with genuine alpha transparency. Keep the metallic bubble and both the blue and WHITE portions of the eraser opaque. Preserve the composition, proportions, colors, brushing, highlights, internal contact shadows, and clean silhouette. One centered standalone square app icon with generous padding. No text or extra objects.

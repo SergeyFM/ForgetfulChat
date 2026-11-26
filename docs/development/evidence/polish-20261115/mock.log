@@ -1,0 +1,10 @@
+POST	/v1/chat/completions	200
+USABILITY_LONG_THOUGHT_COMPLETE chunks=60 lines=300
+SYNTHETIC_IMAGE_SEED 334628412
+POST	/other	200
+SYNTHETIC_IMAGE_SEED 334628414
+POST	/other	200
+POST	/v1/chat/completions	200
+USABILITY_LONG_THOUGHT_COMPLETE chunks=60 lines=300
+POST	/v1/images/generations	200
+GET	/assets/img-NEXT.png	200

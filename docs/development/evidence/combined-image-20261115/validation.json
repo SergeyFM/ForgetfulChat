@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-15",
+  "version": "0.1.0-uat.20261115.3",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "active_console_matches": true,
+  "gui_permissions": {
+    "accessibility": true,
+    "keyboard_mouse_posting": true,
+    "changed": false
+  },
+  "clipboard_changed": false,
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "gui_pids": {
+    "baseline_1": 64963,
+    "diagnostic_2": 65715,
+    "delivery_3": 66129
+  },
+  "actual_bundles": [
+    "release/0.1.0-uat.20261115.1/ForgetfulChat.app",
+    "release/0.1.0-uat.20261115.2/ForgetfulChat.app",
+    "release/0.1.0-uat.20261115.3/ForgetfulChat.app"
+  ],
+  "models": {
+    "qwen": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "image_checkpoint": "CyberRealistic_FINAL_FP16",
+    "image_steps": 12,
+    "image_size": "512x512"
+  },
+  "real_provider_calls": {
+    "qwen_completions": 4,
+    "stable_diffusion_generations": 2,
+    "auth": "none",
+    "scope": "loopback services only, credential-free synthetic prompts"
+  },
+  "gui_results": {
+    "real_hi_gap_before": "Two leading answer newlines visible in .1",
+    "real_hi_gap_after": "Compact display in .2; same display path in delivery .3",
+    "compound_request": "generate one prompt for an ant drinking caffe, generate image",
+    "compound_request_in_delivery": "completed Qwen prompt automatically followed by SD image",
+    "sd_generation_progress_observed_on_2": {
+      "progress": 0.4166666567325592,
+      "sampling_step": 5
+    },
+    "image_prompt_matches_completed_answer": true,
+    "native_left_click_open_3": true,
+    "native_left_click_close_3": true,
+    "escape_close_3": true,
+    "fit_window_points": {
+      "width": 1845,
+      "height": 1050
+    },
+    "http_toggle_absent_both_editors_3": true
+  },
+  "checks": {
+    "focused_initial": {
+      "exit": 0,
+      "tests": 23,
+      "suites": 4
+    },
+    "focused_final": {
+      "exit": 0,
+      "tests": 9,
+      "suites": 3
+    },
+    "asset_policy": {
+      "exit": 0,
+      "tests": 12,
+      "suites": 1
+    },
+    "release_build_exit": 0,
+    "packaging_exit": 0,
+    "full_final": {
+      "command": "sh scripts/test-core.sh --no-parallel",
+      "exit": 0,
+      "tests": 323,
+      "suites": 40
+    }
+  },
+  "cleanup": {
+    "all_owned_app_pids_exited": true,
+    "personal_settings_unchanged": true,
+    "temporary_home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "real_services_left_running": true,
+    "temporary_home_removed": true
+  },
+  "limitations": [
+    "No continuous OS/filesystem privacy trace",
+    "No minimum macOS14/Intel or quarantine acceptance",
+    "No real-provider image content quality guarantee",
+    "Remote HTTP admission covered by production request-builder/asset tests and bundle ATS policy; no external host contacted"
+  ]
+}

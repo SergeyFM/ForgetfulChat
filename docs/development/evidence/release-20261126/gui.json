@@ -1,0 +1,46 @@
+{
+  "preflight": {
+    "event": "PREFLIGHT_ONLY",
+    "host": {
+      "os": {
+        "product": "macOS",
+        "version": "26.7.1",
+        "build": "25G241",
+        "architecture": "arm64"
+      }
+    },
+    "console_account": {
+      "process_uid_matches_active_console": true
+    },
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "keyboard_event_posting": true,
+      "microphone_authorized": true,
+      "microphone_permission_requested": false
+    },
+    "automation_ready": true
+  },
+  "launch": {
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_path_matches": true,
+    "event": "LAUNCH",
+    "pid": 72018
+  },
+  "cleanup": {
+    "app_exit": 0,
+    "settings_unchanged": true,
+    "files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "pid": 72018
+  },
+  "screenshot_review": "Three owned-window PNGs visually reviewed; synthetic content only. Initial TTS row press did not select; corrected native click produced speech pane.",
+  "screenshots": [
+    "img/chat.png",
+    "img/settings.png",
+    "img/audio.png"
+  ],
+  "microphone_capture": false,
+  "clipboard_mutation": false
+}

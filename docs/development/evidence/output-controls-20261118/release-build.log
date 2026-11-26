@@ -1,0 +1,26 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for production...
+[3 / 11] ForgetfulChat
+[5 / 12] ForgetfulChat
+[8 / 10] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:248:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+246 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+247 |         guard settingsStore.networkingEnabled,
+248 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+249 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+250 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:265:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+263 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+264 |         guard settingsStore.networkingEnabled,
+265 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+266 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+267 |     }
+[9 / 11] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[11 / 11] ForgetfulChatApp-product
+[13 / 14] ForgetfulChatApp-product
+Build complete! (21,64 sec)

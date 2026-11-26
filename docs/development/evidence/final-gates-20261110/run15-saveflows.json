@@ -1,0 +1,37 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 15,
+  "source_handoff": "docs/development/handoffs/gui-priv-p03h-20261111h.json",
+  "outcome": "partial",
+  "readiness": {
+    "timestamps": ["2026-11-11T22:53:13+03:00", "2026-11-11T22:55:43+03:00"],
+    "process_scan_empty": true,
+    "ports_8791_8899_connect_ex": 61,
+    "real_home_config_sha256_before": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "real_home_config_mode": "0600",
+    "support_directory_mode": "0700",
+    "saves": [{"name": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}],
+    "case_config_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+  },
+  "config_patch": {
+    "patched_at": "2026-11-11T22:56:25+03:00",
+    "patched_sha256": "82770f7401de21f37d210d337d5361549d94db984015512ddeae457357d991b7",
+    "restored_at": "2026-11-11T22:57:50+03:00",
+    "restored_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "restore_verified": true,
+    "config_mode": "0600",
+    "support_directory_mode": "0700",
+    "values": "redacted"
+  },
+  "execution": {"mocks_started": false, "fs_usage_started": false, "app_launched": false, "canary_attempted": false, "flows_attempted": false, "evidence_written_in_run15": false, "docs_check_run": false},
+  "canary": {"verdict": "UNVERIFIED_NOT_ATTEMPTED", "reason": "Run 15 ended after configuration restoration, before mocks, trace, app launch, or GUI interaction."},
+  "flows": [
+    {"flow": "F1", "name": "save generated image", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."},
+    {"flow": "F2", "name": "save decoded/file-card file", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."},
+    {"flow": "F3", "name": "overwrite existing file", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."},
+    {"flow": "F4", "name": "cancel save panel", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."},
+    {"flow": "F5", "name": "fail protected target under /System/Library/", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."},
+    {"flow": "F6", "name": "save settings", "verdict": "UNVERIFIED", "reason": "Run 15 ended before app launch and flow execution."}
+  ],
+  "source_note": "No run-15 journal, trace, or save-flow evidence artifact existed; this entry records only the run-15 handoff facts and does not infer app behavior."
+}

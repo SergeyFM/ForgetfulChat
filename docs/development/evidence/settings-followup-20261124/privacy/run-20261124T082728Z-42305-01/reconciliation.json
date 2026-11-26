@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "reason": "Existing audio trace wrapper restricts child evidence lookup to its historical followup-20261122 directory; directly verified the new scoped child record without rerunning the app.",
+  "original_outcome_preserved": "unverified_gui_exit",
+  "trace_record": "run.json",
+  "child_record": "docs/development/evidence/settings-followup-20261124/gui/run-20261124T082805Z-42311/run.json",
+  "child_sha256": "a31cc195b17e78115ce94c10f264c192a362df4cf41df208bf7fcdfcf9e176d8",
+  "normal_quit_verified": true,
+  "same_executable_hash": true,
+  "trace_rows": 4025,
+  "new_checks": {
+    "cli_import_refused_while_gui_running": true,
+    "import_export_visible": true,
+    "sound_defaults_checked": true,
+    "sound_draft_edited": true
+  },
+  "privacy": {
+    "after_file_count": 1,
+    "audio_files_staged": false,
+    "before_file_count": 1,
+    "forced_termination_during_cleanup": false,
+    "mock_port_closed": true,
+    "new_file_bytes": 0,
+    "new_file_count": 0,
+    "removed_file_count": 0,
+    "settings_file_mode": "0600",
+    "synthetic_home_canary_hits": 0,
+    "synthetic_home_canary_scan_complete": true,
+    "synthetic_settings_unchanged": true,
+    "temporary_home_removed": true,
+    "transcription_request_observed": false,
+    "transcription_route_configured": true
+  }
+}

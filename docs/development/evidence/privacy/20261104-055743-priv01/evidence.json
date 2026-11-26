@@ -1,0 +1,76 @@
+{
+  "application": {
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_path": "BUNDLE",
+    "release_binary_sha256": "885c66e8555bca7020ca136d41434ca173fb15e449b80c9c6242c8e239cf0732"
+  },
+  "assertions": {
+    "canaries": "clean-with-attachment-allowlist",
+    "mock_selectors": "passed",
+    "pasteboard": "unchanged",
+    "scratch_app_diff": "empty",
+    "support_diff": "changed"
+  },
+  "command": "scripts/privacy-check.sh --scenario priv01 --driver none --selftest --no-build",
+  "configuration": {
+    "backup_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "restore": "byte-identical",
+    "restored_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402"
+  },
+  "ended_utc": "2026-11-04T05:57:56Z",
+  "exit_status": 1,
+  "limitations": [
+    "Selftest uses a dummy process and is not an application R-12 pass.",
+    "Pasteboard evidence contains byte count and SHA-256 only, never raw content.",
+    "The trace and directory checks do not claim forensic OS or remote-provider erasure."
+  ],
+  "local_time": "2026-11-04 08:57:43 MSK",
+  "mock": {
+    "bind": "127.0.0.1",
+    "port": "8899"
+  },
+  "paths": {
+    "bundle": "BUNDLE",
+    "evidence": "PROJECT/docs/development/evidence/privacy",
+    "scratch": "SCRATCH",
+    "support": "TESTHOME/Library/Application%20Support/ForgetfulChat"
+  },
+  "platform": {
+    "architecture": "arm64",
+    "build": "25G241",
+    "product": "macOS",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "version": "26.7.1"
+  },
+  "processes": [
+    {
+      "pid": 53358,
+      "role": "mock-server"
+    },
+    {
+      "pid": 53370,
+      "role": "trace"
+    },
+    {
+      "pid": 53388,
+      "role": "dummy-app"
+    },
+    {
+      "pid": 53393,
+      "role": "dummy-app"
+    },
+    {
+      "pid": 53397,
+      "role": "child"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "harness-selftest-only",
+  "started_utc": "2026-11-04T05:57:43Z",
+  "status": "failed",
+  "trace": {
+    "artifact": "fs_usage.txt",
+    "attributed_lines": 0,
+    "method": "fs_usage"
+  }
+}

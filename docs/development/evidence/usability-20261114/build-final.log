@@ -1,0 +1,13 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for production...
+[2 / 10]
+[3 / 11] ForgetfulChat
+[5 / 12] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[11 / 12] ForgetfulChatApp-product
+[12 / 13] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[15 / 17] ForgetfulChatApp-product
+[16 / 17] ForgetfulChatApp-product
+Build complete! (18,69 sec)

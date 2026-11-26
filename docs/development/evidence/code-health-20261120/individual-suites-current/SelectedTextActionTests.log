@@ -1,0 +1,19 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SelectedTextActionTests started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.001 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.001 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.110 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.110 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.110 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.110 seconds.
+✔ Suite SelectedTextActionTests passed after 0.110 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.111 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

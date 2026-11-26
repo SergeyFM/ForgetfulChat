@@ -1,0 +1,134 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 23]
+[2 / 13] ForgetfulChatTests-product
+[27 / 38] ForgetfulChatTests-product
+[29 / 40] ForgetfulChatTests-product
+[34 / 40] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[36 / 40] ForgetfulChatTests-product
+Build complete! (4,20 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MessageBlockActionTests started.
+◇ Suite SelectedTextActionTests started.
+◇ Suite RepeatImageAndDeleteTests started.
+◇ Suite TokenBudgetControlsTests started.
+◇ Suite ImageGalleryNavigationTests started.
+◇ Suite CompactImagePresentationTests started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test editableMenusKeepComposerBoundaries() started.
+◇ Test selectedCopyAndKeyboardCopyKeepExactSelection() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test deletingCompletedReplyRemovesFutureContext() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test repeatPlanBoundsAndExactSourceContract() started.
+◇ Test wholeBlockCopyAndDeleteNeedNoSelection() started.
+◇ Test validationAndLongStoryPresetPreserveUserChoices() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test repeatWithoutSourceCannotGenerate() started.
+◇ Test legacySettingsAndNewLimitsRoundTrip() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test galleryUsesExactClickedMessageAndPartOrder() started.
+◇ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() started.
+◇ Test outputLimitsRespectReportedCapsAndContextReservation() started.
+◇ Test essentialContentOverBudgetFailsActionably() started.
+◇ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+◇ Test discoveryDoesNotInventMissingOrInvalidCapacities() started.
+◇ Test outputLimitRetainsStoryAsCompletedWarning() started.
+◇ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() started.
+◇ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() started.
+◇ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() started.
+◇ Test deletingActiveAnswerCancelsBeforeRemoval() started.
+◇ Test anotherImageUsesCapturedExactPrompt() started.
+✔ Test legacySettingsAndNewLimitsRoundTrip() passed after 0.002 seconds.
+✔ Test validationAndLongStoryPresetPreserveUserChoices() passed after 0.002 seconds.
+✔ Test discoveryDoesNotInventMissingOrInvalidCapacities() passed after 0.002 seconds.
+✔ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() passed after 0.002 seconds.
+✔ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() passed after 0.003 seconds.
+✔ Test essentialContentOverBudgetFailsActionably() passed after 0.004 seconds.
+✔ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() passed after 0.004 seconds.
+✔ Test outputLimitsRespectReportedCapsAndContextReservation() passed after 0.004 seconds.
+✔ Suite TokenBudgetControlsTests passed after 0.004 seconds.
+✔ Test editableMenusKeepComposerBoundaries() passed after 0.106 seconds.
+✔ Test selectedCopyAndKeyboardCopyKeepExactSelection() passed after 0.106 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.106 seconds.
+✔ Test repeatWithoutSourceCannotGenerate() passed after 0.107 seconds.
+✔ Test repeatPlanBoundsAndExactSourceContract() passed after 0.107 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.107 seconds.
+2026-11-17 09:58:57.058 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -1
+2026-11-17 09:58:57.058 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.060 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -1
+2026-11-17 09:58:57.060 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.060 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -1
+2026-11-17 09:58:57.060 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.061 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -1
+2026-11-17 09:58:57.061 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+✔ Test wholeBlockCopyAndDeleteNeedNoSelection() passed after 0.114 seconds.
+2026-11-17 09:58:57.088 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -1
+2026-11-17 09:58:57.088 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+✔ Test searchEncodesOnlySelectedText() passed after 0.143 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.143 seconds.
+✔ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() passed after 0.143 seconds.
+✔ Test deletingCompletedReplyRemovesFutureContext() passed after 0.143 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.143 seconds.
+✔ Test anotherImageUsesCapturedExactPrompt() passed after 0.142 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.143 seconds.
+✔ Test outputLimitRetainsStoryAsCompletedWarning() passed after 0.143 seconds.
+✔ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() passed after 0.143 seconds.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 0.143 seconds.
+✔ Test deletingActiveAnswerCancelsBeforeRemoval() passed after 0.143 seconds.
+✔ Test galleryUsesExactClickedMessageAndPartOrder() passed after 0.143 seconds.
+✔ Suite SelectedTextActionTests passed after 0.143 seconds.
+◇ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() started.
+✔ Suite RepeatImageAndDeleteTests passed after 0.143 seconds.
+✔ Suite MessageBlockActionTests passed after 0.143 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+✔ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() passed after 0.001 seconds.
+✔ Suite CompactImagePresentationTests passed after 0.144 seconds.
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.090 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.091 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.072 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.163 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+2026-11-17 09:58:57.185 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.185 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.185 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.035 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+2026-11-17 09:58:57.198 swiftpm-testing-helper[87072:24105191] Bad colorspace name NSNamedColorSpace
+2026-11-17 09:58:57.198 swiftpm-testing-helper[87072:24105191] Unrecognized colorspace number -2
+2026-11-17 09:58:57.198 swiftpm-testing-helper[87072:24105191] Unknown number of components for colorspace model -1
+✔ Test invalidGalleryCannotLeavePriorImagesRetained() passed after 0.019 seconds.
+◇ Test imageResponderRoutesArrowsAndEscapeSeparately() started.
+✔ Test imageResponderRoutesArrowsAndEscapeSeparately() passed after 0.001 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 0.272 seconds.
+✔ Test run with 32 tests in 6 suites passed after 0.272 seconds.

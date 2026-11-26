@@ -1,0 +1,11 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT chat reply
+PASS chat reply visible
+WAIT composer
+WAIT composer readback
+WAIT enabled Generate image from this reply
+WAIT generated image
+FAIL generated image

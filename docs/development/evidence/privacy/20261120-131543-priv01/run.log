@@ -1,0 +1,4 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage; process-name-filtered filesystem capture starts before each app launch.
+SELFTEST: compiled dummy bundle launched via LaunchServices; the real GUI application is not launched.
+RESULT status=complete exit=0 trace=fs_usage evidence=PROJECT/docs/development/evidence/privacy/20261120-131543-priv01

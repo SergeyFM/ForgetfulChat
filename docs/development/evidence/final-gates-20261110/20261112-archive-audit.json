@@ -1,0 +1,558 @@
+{
+  "archive_extract": {
+    "exit_code": 0,
+    "method": "ditto -x -k into private scratch; release remains read-only",
+    "status": "pass"
+  },
+  "artifact": {
+    "archive": "ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+    "expected_sha256_recorded_not_assumed": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+    "sha256_match": true,
+    "sha256_recomputed_from_bytes": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78"
+  },
+  "audit_date": "2026-11-12T20:09:39+03:00",
+  "bundle_internal_checks": [
+    {
+      "member": "ForgetfulChat.app/Contents/Info.plist",
+      "permissions": "0o0644",
+      "present": true,
+      "regular_file": true
+    },
+    {
+      "member": "ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+      "permissions": "0o0755",
+      "present": true,
+      "regular_file": true
+    },
+    {
+      "bundle_identifier": "com.sergeyfm.ForgetfulChat",
+      "executable_name": "ForgetfulChatApp",
+      "member": "Info.plist values",
+      "minimum_os": "14.0"
+    },
+    {
+      "Info.plist_parse": "pass",
+      "executable_mode": "0o0755",
+      "executable_present_regular": true,
+      "member": "extracted app bundle"
+    }
+  ],
+  "case_ids": [
+    "REL-02",
+    "DOC-04"
+  ],
+  "check_ids": {
+    "archive_inspection_and_signature": "20261112-200939-python3-b891cda6",
+    "archive_sha256": "20261112-200417-shasum-35dd187d",
+    "checksum_manifest_path_safety_recheck": "20261112-201141-python3-e4a44852",
+    "mode_source_comparison": "20261112-201532-python3-ca444857"
+  },
+  "content_checksum_manifest": {
+    "errors": [],
+    "manifest_row_count": 9,
+    "payload_non_directory_count": 9,
+    "present": true,
+    "rows": [
+      {
+        "actual_sha256": "70031e3619fcb88a82f2b003dea211573993bb437ff065b9d986ca09547d8852",
+        "declared_sha256": "70031e3619fcb88a82f2b003dea211573993bb437ff065b9d986ca09547d8852",
+        "line": 1,
+        "name": "ForgetfulChat.app/Contents/Info.plist",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+        "declared_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+        "line": 2,
+        "name": "ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+        "declared_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+        "line": 3,
+        "name": "ForgetfulChat.app/Contents/_CodeSignature/CodeResources",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "8c76bb80f1eda73b503e900f8611e5307849b6f54ca5d56f86d03f4544af1aff",
+        "declared_sha256": "8c76bb80f1eda73b503e900f8611e5307849b6f54ca5d56f86d03f4544af1aff",
+        "line": 4,
+        "name": "LICENSE",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "8d80fd560cba7223dc138b0c3bd97f043bdb1cda717e8955f989bfac85d554ff",
+        "declared_sha256": "8d80fd560cba7223dc138b0c3bd97f043bdb1cda717e8955f989bfac85d554ff",
+        "line": 5,
+        "name": "README.md",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "3593f86245adee5a65a8be6e53d34d37cc663e73efb2a0f947ade5a9d42c01f9",
+        "declared_sha256": "3593f86245adee5a65a8be6e53d34d37cc663e73efb2a0f947ade5a9d42c01f9",
+        "line": 6,
+        "name": "RELEASE_NOTES.md",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "fdba813228fa763ad0dc1d6c8378970cbe413a488432407fa8aa8695388e0804",
+        "declared_sha256": "fdba813228fa763ad0dc1d6c8378970cbe413a488432407fa8aa8695388e0804",
+        "line": 7,
+        "name": "THIRD_PARTY_NOTICES.md",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "a9e167df13c4946e753abb6ac074e0953c85b86eea15d4531c941a5efa4262e0",
+        "declared_sha256": "a9e167df13c4946e753abb6ac074e0953c85b86eea15d4531c941a5efa4262e0",
+        "line": 8,
+        "name": "docs/usage/usage.csv",
+        "status": "pass"
+      },
+      {
+        "actual_sha256": "edf07dd2d91846b8fb8c17f5cde81313a3d9391d6c7af2551d8a4acad432a44f",
+        "declared_sha256": "edf07dd2d91846b8fb8c17f5cde81313a3d9391d6c7af2551d8a4acad432a44f",
+        "line": 9,
+        "name": "docs/usage/usage.xlsx",
+        "status": "pass"
+      }
+    ],
+    "status": "pass"
+  },
+  "contract": {
+    "allowlisted_directories": [
+      "docs",
+      "docs/usage"
+    ],
+    "allowlisted_regular_files": [
+      "LICENSE",
+      "README.md",
+      "RELEASE_NOTES.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs/usage/usage.csv",
+      "docs/usage/usage.xlsx"
+    ],
+    "app_bundle_root": "ForgetfulChat.app",
+    "app_subtree": "all app descendants allowed subject to bundle checks; no non-app items beyond exact allowlists",
+    "content_manifest": "CONTENT_SHA256SUMS",
+    "mode_rule": "Unix type and permission bits are stored by _zip_info; compare app subtree to existing release bundle; preserve symlinks/executable bits; no special permission bits",
+    "source": "scripts/package_release.py constants/validate_stage/_zip_info/create_archive/write_archive_checksums; docs/SPEC.md \u00a711",
+    "strict_signature_rule": "codesign --verify --deep --strict (packager command) and required Info.plist/executable regular files"
+  },
+  "cross_reference_findings": [
+    {
+      "archive_actual": "com.sergeyfm.ForgetfulChat",
+      "finding": "SPEC \u00a711 bundle identifier differs from package_release.py candidate value",
+      "package_script_declares": "com.sergeyfm.ForgetfulChat",
+      "spec_expected": "fm.sergey.ForgetfulChat",
+      "status": "mismatch"
+    }
+  ],
+  "external_checksum_files": [
+    {
+      "errors": [],
+      "file": "ForgetfulChat-0.1.0-dev.20261112-arm64.zip.sha256",
+      "present": true,
+      "rows": [
+        {
+          "actual_sha256": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+          "declared_sha256": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+          "line": 1,
+          "name": "ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+          "status": "pass"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "errors": [],
+      "file": "SHA256SUMS",
+      "present": true,
+      "rows": [
+        {
+          "actual_sha256": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+          "declared_sha256": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+          "line": 1,
+          "name": "ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+          "status": "pass"
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "host_prerequisites": {
+    "app_launched": false,
+    "architecture": "arm64",
+    "codesign_cli": "available; strict verification succeeded for both existing and extracted bundles",
+    "codesign_version": "not reported (codesign CLI rejected --version)",
+    "gui_input_used": false,
+    "gui_requirement": "not required; no GUI input or app launch",
+    "hardware": "Mac Studio / Apple M2 Ultra / 64 GB unified memory (MACHINE_CONTEXT.md)",
+    "os": "Darwin",
+    "os_build": "25G241",
+    "os_version": "26.7.1",
+    "python": "3.9.6",
+    "secrets_or_personal_paths_recorded": false
+  },
+  "limitations": [
+    "No GUI session or app launch was needed for REL-02 archive inspection.",
+    "Candidate archive SHA-256 was recomputed independently from archive bytes; no release or packaging-script writes were performed.",
+    "Generated README and allowlisted directory permission values are recorded; the contract preserves their build-time modes but does not fix those modes independently of the build process umask."
+  ],
+  "member_allowlist": {
+    "duplicate_names": [],
+    "expected_outside_app": [
+      "CONTENT_SHA256SUMS",
+      "LICENSE",
+      "README.md",
+      "RELEASE_NOTES.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs",
+      "docs/usage",
+      "docs/usage/usage.csv",
+      "docs/usage/usage.xlsx"
+    ],
+    "extra": [],
+    "missing": [],
+    "present_outside_app": [
+      "CONTENT_SHA256SUMS",
+      "LICENSE",
+      "README.md",
+      "RELEASE_NOTES.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs",
+      "docs/usage",
+      "docs/usage/usage.csv",
+      "docs/usage/usage.xlsx"
+    ],
+    "status": "pass"
+  },
+  "members": [
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "ForgetfulChat.app/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "ForgetfulChat.app/Contents/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 410,
+      "kind": "file",
+      "name": "ForgetfulChat.app/Contents/Info.plist",
+      "permissions": "0o0644",
+      "size": 928,
+      "unix_mode": "0o100644"
+    },
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "ForgetfulChat.app/Contents/MacOS/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 968000,
+      "kind": "file",
+      "name": "ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+      "permissions": "0o0755",
+      "size": 3776064,
+      "unix_mode": "0o100755"
+    },
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "ForgetfulChat.app/Contents/_CodeSignature/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 503,
+      "kind": "file",
+      "name": "ForgetfulChat.app/Contents/_CodeSignature/CodeResources",
+      "permissions": "0o0644",
+      "size": 2200,
+      "unix_mode": "0o100644"
+    },
+    {
+      "compressed_size": 627,
+      "kind": "file",
+      "name": "LICENSE",
+      "permissions": "0o0600",
+      "size": 1065,
+      "unix_mode": "0o100600"
+    },
+    {
+      "compressed_size": 462,
+      "kind": "file",
+      "name": "README.md",
+      "permissions": "0o0644",
+      "size": 722,
+      "unix_mode": "0o100644"
+    },
+    {
+      "compressed_size": 928,
+      "kind": "file",
+      "name": "RELEASE_NOTES.md",
+      "permissions": "0o0644",
+      "size": 1726,
+      "unix_mode": "0o100644"
+    },
+    {
+      "compressed_size": 507,
+      "kind": "file",
+      "name": "THIRD_PARTY_NOTICES.md",
+      "permissions": "0o0644",
+      "size": 847,
+      "unix_mode": "0o100644"
+    },
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "docs/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 2,
+      "kind": "directory",
+      "name": "docs/usage/",
+      "permissions": "0o0755",
+      "size": 0,
+      "unix_mode": "0o040755"
+    },
+    {
+      "compressed_size": 429,
+      "kind": "file",
+      "name": "docs/usage/usage.csv",
+      "permissions": "0o0600",
+      "size": 822,
+      "unix_mode": "0o100600"
+    },
+    {
+      "compressed_size": 2989,
+      "kind": "file",
+      "name": "docs/usage/usage.xlsx",
+      "permissions": "0o0600",
+      "size": 3428,
+      "unix_mode": "0o100600"
+    },
+    {
+      "compressed_size": 516,
+      "kind": "file",
+      "name": "CONTENT_SHA256SUMS",
+      "permissions": "0o0644",
+      "size": 839,
+      "unix_mode": "0o100644"
+    }
+  ],
+  "modes": {
+    "app_source_comparisons": [
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/",
+        "source_kind": "directory",
+        "source_permissions": "0o0755",
+        "zip_kind": "directory",
+        "zip_permissions": "0o0755"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/",
+        "source_kind": "directory",
+        "source_permissions": "0o0755",
+        "zip_kind": "directory",
+        "zip_permissions": "0o0755"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/Info.plist",
+        "source_kind": "file",
+        "source_permissions": "0o0644",
+        "zip_kind": "file",
+        "zip_permissions": "0o0644"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/MacOS/",
+        "source_kind": "directory",
+        "source_permissions": "0o0755",
+        "zip_kind": "directory",
+        "zip_permissions": "0o0755"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+        "source_kind": "file",
+        "source_permissions": "0o0755",
+        "zip_kind": "file",
+        "zip_permissions": "0o0755"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/_CodeSignature/",
+        "source_kind": "directory",
+        "source_permissions": "0o0755",
+        "zip_kind": "directory",
+        "zip_permissions": "0o0755"
+      },
+      {
+        "match": true,
+        "name": "ForgetfulChat.app/Contents/_CodeSignature/CodeResources",
+        "source_kind": "file",
+        "source_permissions": "0o0644",
+        "zip_kind": "file",
+        "zip_permissions": "0o0644"
+      }
+    ],
+    "checked_member_count": 16,
+    "content_manifest_expected_permissions": "0o0644",
+    "content_manifest_mode_match": true,
+    "content_manifest_permissions": "0o0644",
+    "contract_allowlisted_directories": [
+      {
+        "is_directory": true,
+        "member": "docs/",
+        "permissions": "0o0755"
+      },
+      {
+        "is_directory": true,
+        "member": "docs/usage/",
+        "permissions": "0o0755"
+      }
+    ],
+    "copied_input_source_comparisons": [
+      {
+        "archive_is_regular": true,
+        "archive_permissions": "0o0600",
+        "match": true,
+        "member": "LICENSE",
+        "source_is_regular": true,
+        "source_permissions": "0o0600"
+      },
+      {
+        "archive_is_regular": true,
+        "archive_permissions": "0o0644",
+        "match": true,
+        "member": "THIRD_PARTY_NOTICES.md",
+        "source_is_regular": true,
+        "source_permissions": "0o0644"
+      },
+      {
+        "archive_is_regular": true,
+        "archive_permissions": "0o0644",
+        "match": true,
+        "member": "RELEASE_NOTES.md",
+        "source_is_regular": true,
+        "source_permissions": "0o0644"
+      },
+      {
+        "archive_is_regular": true,
+        "archive_permissions": "0o0600",
+        "match": true,
+        "member": "docs/usage/usage.csv",
+        "source_is_regular": true,
+        "source_permissions": "0o0600"
+      },
+      {
+        "archive_is_regular": true,
+        "archive_permissions": "0o0600",
+        "match": true,
+        "member": "docs/usage/usage.xlsx",
+        "source_is_regular": true,
+        "source_permissions": "0o0600"
+      }
+    ],
+    "errors": [],
+    "generated_readme_permissions": "0o0644",
+    "non_app_mode_policy": "Unix type and permission fields enumerated; no unsupported/special types or setuid/setgid/sticky bits",
+    "status": "pass"
+  },
+  "overall_archive_checks": {
+    "allowlist": "pass",
+    "content_checksums": "pass",
+    "external_checksums": "pass",
+    "modes": "pass",
+    "path_safety": "pass",
+    "strict_signature": "pass",
+    "zip_crc": "pass",
+    "zip_sha256": "pass"
+  },
+  "path_safety": {
+    "errors": [],
+    "member_count": 16,
+    "status": "pass"
+  },
+  "privacy_review": {
+    "credentials_or_tokens_recorded": false,
+    "personal_absolute_paths_recorded": false,
+    "redaction": "No absolute host or workspace paths, credentials, or API tokens are included."
+  },
+  "release_directory_inventory": {
+    "all_candidates_recomputed": true,
+    "external_checksum_candidates": [
+      "ForgetfulChat-0.1.0-dev.20261112-arm64.zip.sha256",
+      "SHA256SUMS"
+    ],
+    "immediate_entries": [
+      "ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+      "ForgetfulChat-0.1.0-dev.20261112-arm64.zip.sha256",
+      "ForgetfulChat.app",
+      "RELEASE_NOTES.md",
+      "SHA256SUMS",
+      "VALIDATION.md"
+    ],
+    "status": "pass"
+  },
+  "requirements": [
+    "R-15",
+    "R-16"
+  ],
+  "strict_signature_checks": [
+    {
+      "diagnostic": "",
+      "exit_code": 0,
+      "status": "pass",
+      "target": "existing_release_bundle",
+      "validation": "codesign --verify --deep --strict"
+    },
+    {
+      "diagnostic": "",
+      "exit_code": 0,
+      "status": "pass",
+      "target": "archive_extracted_bundle",
+      "validation": "codesign --verify --deep --strict"
+    }
+  ],
+  "task_id": "t-archive-audit-20261112a",
+  "validation": {
+    "check_docs": {
+      "check_id": "20261112-201625-python3-de317869",
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0,
+      "result": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.",
+      "status": "pass"
+    },
+    "json_tool": {
+      "check_id": "20261112-201625-python3-c3882756",
+      "command": "python3 -m json.tool docs/development/evidence/final-gates-20261110/20261112-archive-audit.json",
+      "exit_code": 0,
+      "status": "pass"
+    }
+  },
+  "zip_crc": {
+    "bad_member": null,
+    "status": "pass"
+  }
+}

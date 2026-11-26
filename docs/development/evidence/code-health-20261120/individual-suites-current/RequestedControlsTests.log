@@ -1,0 +1,19 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestedControlsTests started.
+◇ Test historyPreferenceDisablesRecallAndRoundTrips() started.
+◇ Test copyNamesSkipExistingProfiles() started.
+◇ Test galleryContextSaveDispatches() started.
+◇ Test promptRecallReturnsToEmpty() started.
+◇ Test deletingImageDefaultClearsReference() started.
+◇ Test recallRestoresDraftAndHomeEndMoveCaret() started.
+✔ Test promptRecallReturnsToEmpty() passed after 0.106 seconds.
+✔ Test historyPreferenceDisablesRecallAndRoundTrips() passed after 0.107 seconds.
+✔ Test copyNamesSkipExistingProfiles() passed after 0.106 seconds.
+✔ Test recallRestoresDraftAndHomeEndMoveCaret() passed after 0.108 seconds.
+✔ Test galleryContextSaveDispatches() passed after 0.108 seconds.
+✔ Test deletingImageDefaultClearsReference() passed after 0.108 seconds.
+✔ Suite RequestedControlsTests passed after 0.108 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.108 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

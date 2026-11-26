@@ -1,0 +1,39 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RetainedMemoryTests started.
+◇ Test testImageRetentionAndDeleteEndRelease() started.
+◇ Test testCoordinatorPeakAndRetainedStreamContentShareBudget() started.
+◇ Test testDraftSnapshotsStreamingAndResetShareRetainedBudget() started.
+◇ Test testCoordinatorDecodesGeneratedImageBeforeStoreCommit() started.
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.309 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+✔ Test testImageRetentionAndDeleteEndRelease() passed after 0.034 seconds.
+✔ Test testDraftSnapshotsStreamingAndResetShareRetainedBudget() passed after 0.034 seconds.
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unrecognized colorspace number -2
+2026-11-20 16:47:19.317 swiftpm-testing-helper[70284:27309505] Unknown number of components for colorspace model -1
+✔ Test testCoordinatorDecodesGeneratedImageBeforeStoreCommit() passed after 0.047 seconds.
+✔ Test testCoordinatorPeakAndRetainedStreamContentShareBudget() passed after 0.047 seconds.
+✔ Suite RetainedMemoryTests passed after 0.047 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.047 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

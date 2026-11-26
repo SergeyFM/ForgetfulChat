@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-17",
+  "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+  "reported_context_window": 131072,
+  "reported_output_limit": null,
+  "source": "explicit loopback GET /v1/models, max_model_len field",
+  "unreported_values_invented": false
+}

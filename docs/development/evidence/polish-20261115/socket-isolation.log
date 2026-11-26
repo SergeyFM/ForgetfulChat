@@ -1,0 +1,38 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[32 / 46] ForgetfulChatApp
+[52 / 66] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[55 / 66] ForgetfulChatApp
+[59 / 69] ForgetfulChatApp
+[59 / 69] ForgetfulChatApp-product
+[59 / 69] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[63 / 71] ForgetfulChatApp-product
+[67 / 72] ForgetfulChatTests-product
+[92 / 97] ForgetfulChatTests-product
+[95 / 98] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[97 / 101] ForgetfulChatTests-product
+Build complete! (7,32 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AdversarialTransportSocketTests started.
+◇ Test testChunkedSSEBodyWithoutContentLength() started.
+◇ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() started.
+◇ Test testDelayedFirstResponseByteIsBounded() started.
+◇ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() started.
+✔ Test testChunkedSSEBodyWithoutContentLength() passed after 0.012 seconds.
+✔ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() passed after 0.027 seconds.
+✔ Test testDelayedFirstResponseByteIsBounded() passed after 0.374 seconds.
+✔ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() passed after 0.579 seconds.
+✔ Suite AdversarialTransportSocketTests passed after 0.579 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.580 seconds.

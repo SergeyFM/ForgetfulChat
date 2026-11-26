@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "config_mode_0600_and_support_directory_mode_0700": true,
+    "scratch_contains_only_config_and_directory_metadata": true,
+    "support_config_only": true
+  },
+  "scope": "PRIV-04 explicit config.json save only",
+  "status": "verified"
+}

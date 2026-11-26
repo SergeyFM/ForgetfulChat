@@ -1,0 +1,70 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ChatsStoreTests started.
+◇ Test testGlobalConcurrencyCapQueuesFifthRequest() started.
+◇ Test testProviderDeletionReplacementAndDisconnectChoices() started.
+◇ Test testSendValidationAndLocalErrorPreserveDraft() started.
+◇ Test testSendIncludesSentUserTurnInBuilderInput() started.
+◇ Test testAttachReplacesRejectionsWithLatestDrop() started.
+◇ Test testCallbacksAfterDeletionAreIgnored() started.
+◇ Test testGeneratedTitleBoundsUnbrokenUnicodeAndKeepsManualName() started.
+◇ Test testAutoNamingUnicodeAttachmentsAndManualLock() started.
+◇ Test testStopInvalidatesLateFragmentsAndFinish() started.
+◇ Test testRegenerationStopKeepsOriginalResult() started.
+◇ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() started.
+◇ Test testAttachIsNoOpForMissingChatAndEndedSession() started.
+◇ Test testNumericTitleDoesNotOverflow() started.
+◇ Test testEndSessionCancelsAndInvalidatesCallbacks() started.
+◇ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() started.
+◇ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() started.
+◇ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() started.
+◇ Test testRetryReusesSnapshotWithoutAddingUserMessage() started.
+◇ Test testSentUserMessageRetainsAttachments() started.
+◇ Test testManualChatNumberIsNotReusedAfterDeletion() started.
+◇ Test testRenameAndDraftIsolation() started.
+◇ Test testAlternatingStreamingFragmentsCoalesceByChannel() started.
+◇ Test testSendAcceptsEncodedBodyAtLimit() started.
+◇ Test testDeletingSelectedLastRowSelectsPreviousRow() started.
+◇ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() started.
+◇ Test testRegenerationSuccessReplacesOldPartsAtomically() started.
+◇ Test testSelectionChangeDoesNotMutateInflightSnapshot() started.
+◇ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() started.
+◇ Test testGeneratedTitleUsesBriefWordBoundaryPrefix() started.
+◇ Test testCapabilityMetadataDoesNotBlockSelectionAndRequests() started.
+✔ Test testAttachIsNoOpForMissingChatAndEndedSession() passed after 0.003 seconds.
+✔ Test testGlobalConcurrencyCapQueuesFifthRequest() passed after 0.009 seconds.
+✔ Test testSendIncludesSentUserTurnInBuilderInput() passed after 0.009 seconds.
+✔ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() passed after 0.309 seconds.
+✔ Test testProviderDeletionReplacementAndDisconnectChoices() passed after 0.309 seconds.
+✔ Test testGeneratedTitleBoundsUnbrokenUnicodeAndKeepsManualName() passed after 0.309 seconds.
+✔ Test testStopInvalidatesLateFragmentsAndFinish() passed after 0.309 seconds.
+✔ Test testCallbacksAfterDeletionAreIgnored() passed after 0.309 seconds.
+✔ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() passed after 0.309 seconds.
+✔ Test testSentUserMessageRetainsAttachments() passed after 0.309 seconds.
+✔ Test testNumericTitleDoesNotOverflow() passed after 0.309 seconds.
+✔ Test testEndSessionCancelsAndInvalidatesCallbacks() passed after 0.309 seconds.
+✔ Test testSendValidationAndLocalErrorPreserveDraft() passed after 0.309 seconds.
+✔ Test testRegenerationSuccessReplacesOldPartsAtomically() passed after 0.309 seconds.
+✔ Test testGeneratedTitleUsesBriefWordBoundaryPrefix() passed after 0.309 seconds.
+✔ Test testAutoNamingUnicodeAttachmentsAndManualLock() passed after 0.309 seconds.
+✔ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() passed after 0.309 seconds.
+✔ Test testRenameAndDraftIsolation() passed after 0.309 seconds.
+✔ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() passed after 0.309 seconds.
+✔ Test testAlternatingStreamingFragmentsCoalesceByChannel() passed after 0.309 seconds.
+✔ Test testSendAcceptsEncodedBodyAtLimit() passed after 0.309 seconds.
+✔ Test testRetryReusesSnapshotWithoutAddingUserMessage() passed after 0.309 seconds.
+✔ Test testCapabilityMetadataDoesNotBlockSelectionAndRequests() passed after 0.309 seconds.
+✔ Test testManualChatNumberIsNotReusedAfterDeletion() passed after 0.309 seconds.
+✔ Test testDeletingSelectedLastRowSelectsPreviousRow() passed after 0.309 seconds.
+✔ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() passed after 0.309 seconds.
+✔ Test testRegenerationStopKeepsOriginalResult() passed after 0.309 seconds.
+✔ Test testSelectionChangeDoesNotMutateInflightSnapshot() passed after 0.309 seconds.
+✔ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() passed after 0.309 seconds.
+✔ Test testAttachReplacesRejectionsWithLatestDrop() passed after 0.310 seconds.
+✔ Suite ChatsStoreTests passed after 0.310 seconds.
+✔ Test run with 30 tests in 1 suite passed after 0.310 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 9] ForgetfulChatTests-product
+Build complete! (0,25 sec)

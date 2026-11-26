@@ -1,0 +1,67 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 15]
+[2 / 16] ForgetfulChat
+[27 / 41] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 78] ForgetfulChatApp-product
+[65 / 78] ForgetfulChatApp
+[65 / 78] ForgetfulChatApp-product
+[65 / 78] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,40 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.308 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.309 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.147 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.373 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+2026-11-20 16:52:59.389 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.389 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.389 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.030 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+2026-11-20 16:52:59.403 swiftpm-testing-helper[71432:27317934] Bad colorspace name NSNamedColorSpace
+2026-11-20 16:52:59.403 swiftpm-testing-helper[71432:27317934] Unrecognized colorspace number -2
+2026-11-20 16:52:59.403 swiftpm-testing-helper[71432:27317934] Unknown number of components for colorspace model -1

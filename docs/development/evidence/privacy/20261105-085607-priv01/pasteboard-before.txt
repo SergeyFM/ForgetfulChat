@@ -1,0 +1,1 @@
+capture=available	bytes=40	sha256=358fb8ea1a53794d777cd3acccf529da84f24cffd6200ba27595e1a121e32165

@@ -1,0 +1,165 @@
+{
+  "assignment_id": "t-save-diagnose-20261113b",
+  "check_docs": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "final_state_confirmation_exit_code": 0,
+    "output": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.\nDocumentation consistency only; no app behavior or privacy verification is implied.\n"
+  },
+  "controlled_probe": {
+    "launch_count": 1,
+    "limitation": "The single launch stopped after the successful AX window dump because the probe harness regex was over-escaped. AX fill, Send press, canary wait, request_count sampling and journal summary were not reached. No second probe was run.",
+    "record": "docs/development/evidence/save-smoke/20261113-save-diagnosis/probe-1.json",
+    "send_fix_verified": null,
+    "status": "incomplete_harness_error"
+  },
+  "evidence_date": "2026-11-13",
+  "final_checks": {
+    "candidate_executable_sha256": {
+      "baseline": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "final": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "immediately_prelaunch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "matches_pinned": true,
+      "pinned": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+    },
+    "case_matrix_background_sha256": "bb059f340dd3a22d15f7421a16e9e6461df017dde1e92de6f43af8ebee030a69",
+    "driver_source_sha256": {
+      "baseline": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "final": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "matches_pinned": true,
+      "pinned": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60"
+    },
+    "live_app_pids_after_probe": [],
+    "new_crash_reports": {},
+    "probe_teardown": {
+      "app_process_exited": true,
+      "crash_reports_added": false,
+      "graceful_quit_verified": false,
+      "mock_port_freed": true,
+      "signal_fallback_used": true,
+      "temporary_home_removed": true,
+      "temporary_work_removed": true
+    },
+    "protected_receipts": {
+      "after": {
+        "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+        "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+        "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+        "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+        "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+        "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+        "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+      },
+      "all_unchanged": true,
+      "before": {
+        "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+        "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+        "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+        "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+        "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+        "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+        "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+      }
+    },
+    "py_compile": {
+      "command": "python3 -m py_compile scripts/save-smoke.py",
+      "exit_code": 0,
+      "output": ""
+    },
+    "scripts_save_smoke_sha256": {
+      "after": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+      "before": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+      "unchanged": true
+    },
+    "temporary_probe_homes_remaining": []
+  },
+  "hashes": {
+    "background_only": {
+      "acceptance_criterion": false,
+      "scripts/case-matrix.py": "bb059f340dd3a22d15f7421a16e9e6461df017dde1e92de6f43af8ebee030a69"
+    },
+    "candidate_executable": {
+      "baseline": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "expected": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "final": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+    },
+    "driver_source": {
+      "baseline": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "expected": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "final": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60"
+    },
+    "protected_receipts_after": {
+      "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+    },
+    "protected_receipts_before": {
+      "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+    },
+    "save_smoke_py": {
+      "after": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+      "before": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed"
+    }
+  },
+  "integrated_diagnosis_id": "t-save-diagnose-20261113",
+  "record_type": "diagnostic_evidence",
+  "root_causes": [
+    {
+      "cause": "The earlier smoke path waited for the assistant canary without first pressing Send, so the synthetic prompt remained unsent and the mock observed no request.",
+      "evidence": {
+        "corrected_order": "AX press Send precedes assistant-canary observation in the current driver source.",
+        "driver_source": "scripts/privacy-driver.swift:501-525",
+        "receipts": [
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-01-overwrite.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-permission.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-cancel-during.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-out-of-space.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-open.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-save.json"
+        ]
+      },
+      "id": "zero_request_canary_wait",
+      "status": "diagnosed; code repair already integrated before this evidence pass"
+    },
+    {
+      "cause": "The earlier check compared the app support path against the older, narrower application-support location; the draft now compares against the actual temporary HOME/Library/Application Support path used by the app.",
+      "evidence": {
+        "current_check": "scripts/save-smoke.py:428-433",
+        "receipt": "docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json",
+        "retest": "not performed in this assignment"
+      },
+      "id": "save_01_cancel_support_path_refusal",
+      "status": "corrected in the draft; save-01-cancel receipt was not rerun"
+    },
+    {
+      "cause": "After-snapshots were captured after temporary-home cleanup, when the home was no longer available; capture is now registered as an ExitStack callback before teardown.",
+      "evidence": {
+        "current_callback": "scripts/save-smoke.py:455-464",
+        "receipts": [
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-01-overwrite.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-permission.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-cancel-during.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-02-out-of-space.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-open.json",
+          "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-save.json"
+        ]
+      },
+      "id": "missing_after_snapshots",
+      "status": "corrected in the draft; protected receipts remain unchanged"
+    }
+  ],
+  "scope": "Evidence-only pass; no source, runner, acceptance-definition, or protected-receipt edits."
+}

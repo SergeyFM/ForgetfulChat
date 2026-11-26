@@ -1,0 +1,79 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageStoreWiringTests started.
+◇ Test successfulRegenerationReplacesPreviousImage() started.
+◇ Test stoppingImageGenerationProducesNoImagePart() started.
+◇ Test imageGuardsPreserveDraftAndCreateNoTurns() started.
+◇ Test imagineRoutingAndContextExcludeBothImageTurns() started.
+◇ Test retryUsesCapturedImageKindAndSnapshot() started.
+◇ Test invalidImageCompletionFailsVisibleMessage() started.
+◇ Test generateImageBuildsImageOperationAndPresentsDecodedPart() started.
+◇ Test failedRegenerationPreservesPreviousImage() started.
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.196 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+✔ Test imageGuardsPreserveDraftAndCreateNoTurns() passed after 0.006 seconds.
+✔ Test imagineRoutingAndContextExcludeBothImageTurns() passed after 0.006 seconds.
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.199 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.200 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unrecognized colorspace number -1
+2026-11-20 16:46:45.201 swiftpm-testing-helper[69735:27306548] Unknown number of components for colorspace model -1
+✔ Test stoppingImageGenerationProducesNoImagePart() passed after 0.009 seconds.
+✔ Test successfulRegenerationReplacesPreviousImage() passed after 0.009 seconds.
+✔ Test generateImageBuildsImageOperationAndPresentsDecodedPart() passed after 0.009 seconds.
+✔ Test failedRegenerationPreservesPreviousImage() passed after 0.009 seconds.
+✔ Test retryUsesCapturedImageKindAndSnapshot() passed after 0.009 seconds.
+✔ Test invalidImageCompletionFailsVisibleMessage() passed after 0.009 seconds.
+✔ Suite ImageStoreWiringTests passed after 0.009 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.009 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

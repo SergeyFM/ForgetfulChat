@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1590 729" role="img">
+<title>Data model — persisted settings and RAM-only session types</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58717b" /></marker></defs>
+<rect width="100%" height="100%" fill="#f4f8fa" />
+<path d="M530 89.5 L410 100.0" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="470.0" y="108.75" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>provider profiles</title>
+<tspan x="470.0" dy="0">provider</tspan>
+<tspan x="470.0" dy="15">profiles</tspan>
+</text>
+<path d="M900 89.5 L1020 89.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="960.0" y="103.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>appearance + behavior</title>
+<tspan x="960.0" dy="0">appearance +</tspan>
+<tspan x="960.0" dy="15">behavior</tspan>
+</text>
+<path d="M410 339.5 L530 333.0" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="470.0" y="350.25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>ordered messages</title>
+<tspan x="470.0" dy="0">ordered</tspan>
+<tspan x="470.0" dy="15">messages</tspan>
+</text>
+<path d="M900 333.0 L1020 339.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="960.0" y="350.25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>captured request</title>
+<tspan x="960.0" dy="0">captured</tspan>
+<tspan x="960.0" dy="15">request</tspan>
+</text>
+<path d="M225.0 389 L225.0 550" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="233.0" y="483.5" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>composer state</title>
+<tspan x="233.0" dy="0">composer state</tspan>
+</text>
+<path d="M715.0 376 L715.0 550" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="723.0" y="477.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>ordered parts</title>
+<tspan x="723.0" dy="0">ordered parts</tspan>
+</text>
+<path d="M900 599.5 L1020 599.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="960.0" y="613.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>image payloads</title>
+<tspan x="960.0" dy="0">image payloads</tspan>
+</text>
+<path d="M410 599.5 L1020 599.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="715.0" y="613.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>attachment bytes</title>
+<tspan x="715.0" dy="0">attachment bytes</tspan>
+</text>
+<g data-node="config"><title>AppSettings v1 [persisted]: chat/image/TTS/STT profiles and defaults; prefs; no session content</title><rect x="530" y="40" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">AppSettings v1 [persisted]:</tspan><tspan x="548" dy="21">chat/image/TTS/STT profiles and</tspan><tspan x="548" dy="21">defaults; prefs; no session content</tspan></text></g>
+<g data-node="provider"><title>Provider profiles: endpoint/auth/model; TTS voice, discovered choices/path, speed, format, sentence grouping</title><rect x="40" y="40" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Provider profiles: endpoint/auth/model;</tspan><tspan x="58" dy="21">TTS voice, discovered choices/path,</tspan><tspan x="58" dy="21">speed, format, sentence grouping</tspan></text></g>
+<g data-node="prefs"><title>Saved prefs: imageBatchLimit 1–99, completion sound threshold, appearance, history, memory and confirmations</title><rect x="1020" y="40" width="370" height="107" rx="12" fill="#123d4a" /><text x="1038" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">Saved prefs: imageBatchLimit 1–99,</tspan><tspan x="1038" dy="21">completion sound threshold, appearance,</tspan><tspan x="1038" dy="21">history, memory and confirmations</tspan></text></g>
+<g data-node="chat"><title>Chat [RAM] + AudioController selections: title, LLM/image choices, ComposerState and ordered messages</title><rect x="40" y="290" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="319" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Chat [RAM] + AudioController selections:</tspan><tspan x="58" dy="21">title, LLM/image choices, ComposerState</tspan><tspan x="58" dy="21">and ordered messages</tspan></text></g>
+<g data-node="message"><title>Message [RAM]: role/state/parts, chat request snapshot; assistant answer text remains audio-free</title><rect x="530" y="290" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="319" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Message [RAM]: role/state/parts, chat</tspan><tspan x="548" dy="21">request snapshot; assistant answer text</tspan><tspan x="548" dy="21">remains audio-free</tspan></text></g>
+<g data-node="request"><title>Captured inputs [RAM]: RequestSnapshot covers chat/image; audio captures profile/text values without replay or disk</title><rect x="1020" y="290" width="370" height="107" rx="12" fill="#123d4a" /><text x="1038" y="319" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">Captured inputs [RAM]: RequestSnapshot</tspan><tspan x="1038" dy="21">covers chat/image; audio captures</tspan><tspan x="1038" dy="21">profile/text values without replay or</tspan><tspan x="1038" dy="21">disk</tspan></text></g>
+<g data-node="draft"><title>ComposerState [RAM]: draft/chips preserved; typed and voice requests use bounded FIFO; no audio bytes</title><rect x="40" y="550" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="579" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">ComposerState [RAM]: draft/chips</tspan><tspan x="58" dy="21">preserved; typed and voice requests use</tspan><tspan x="58" dy="21">bounded FIFO; no audio bytes</tspan></text></g>
+<g data-node="parts"><title>MessagePart [RAM]: thought/answer/image/error; explicit thought Speak ignores automatic thought toggle</title><rect x="530" y="550" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="579" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">MessagePart [RAM]:</tspan><tspan x="548" dy="21">thought/answer/image/error; explicit</tspan><tspan x="548" dy="21">thought Speak ignores automatic thought</tspan><tspan x="548" dy="21">toggle</tspan></text></g>
+<g data-node="assets"><title>RAM payloads and shared MemoryBudget: actual image pixels before decode; staged audio leases; no disk staging</title><rect x="1020" y="550" width="370" height="107" rx="12" fill="#123d4a" /><text x="1038" y="579" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">RAM payloads and shared MemoryBudget:</tspan><tspan x="1038" dy="21">actual image pixels before decode;</tspan><tspan x="1038" dy="21">staged audio leases; no disk staging</tspan></text></g>
+</svg>

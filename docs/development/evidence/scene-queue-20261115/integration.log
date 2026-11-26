@@ -1,0 +1,264 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 2 / 153]
+[Planning deferred tasks]
+[5 / 29] ForgetfulChat
+[30 / 54] ForgetfulChat
+[35 / 59] ForgetfulChat
+[35 / 59] ForgetfulChatApp-product
+[58 / 83] ForgetfulChatApp
+[59 / 83] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[66 / 83] ForgetfulChatApp
+[66 / 83] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[70 / 85] ForgetfulChatApp-product
+[74 / 85] ForgetfulChatTests-product
+[99 / 110] ForgetfulChatTests-product
+[104 / 110] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[106 / 110] ForgetfulChatTests-product
+Build complete! (7,32 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SubmissionQueueTests started.
+◇ Suite ChatsStoreTests started.
+◇ Suite SceneBatchIntegrationTests started.
+◇ Suite AppShellTests started.
+◇ Suite ImplicitImageFollowupTests started.
+◇ Test testNumericTitleDoesNotOverflow() started.
+◇ Test testAlternatingStreamingFragmentsCoalesceByChannel() started.
+◇ Test testRetryReusesSnapshotWithoutAddingUserMessage() started.
+◇ Test testRegenerationSuccessReplacesOldPartsAtomically() started.
+◇ Test testManualChatNumberIsNotReusedAfterDeletion() started.
+◇ Test testSelectionChangeDoesNotMutateInflightSnapshot() started.
+◇ Test destructiveSessionActionsDropQueuedWork() started.
+◇ Test testGlobalConcurrencyCapQueuesFifthRequest() started.
+◇ Test testRegenerationStopKeepsOriginalResult() started.
+◇ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() started.
+◇ Test testStopInvalidatesLateFragmentsAndFinish() started.
+◇ Test testAttachReplacesRejectionsWithLatestDrop() started.
+◇ Test testSendIncludesSentUserTurnInBuilderInput() started.
+◇ Test directSubjectAndSixteenImageLimit() started.
+◇ Test testCallbacksAfterDeletionAreIgnored() started.
+◇ Test testAttachIsNoOpForMissingChatAndEndedSession() started.
+◇ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() started.
+◇ Test butterflyForestAndFieldUseTwoPrompts() started.
+◇ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() started.
+◇ Test testCapabilityOverridesAffectSelectionAndRequests() started.
+◇ Test testDeletingSelectedLastRowSelectsPreviousRow() started.
+◇ Test testRenameAndDraftIsolation() started.
+◇ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() started.
+◇ Test imageActionQueuesDuringImageGeneration() started.
+◇ Test testAutoNamingUnicodeAttachmentsAndManualLock() started.
+◇ Test queuedChatWaitsForGlobalExecutionSlot() started.
+◇ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() started.
+◇ Test testSendValidationAndLocalErrorPreserveDraft() started.
+◇ Test testProviderDeletionReplacementAndDisconnectChoices() started.
+◇ Test queuedRequestKeepsCapturedProviderSettings() started.
+◇ Test testSendAcceptsEncodedBodyAtLimit() started.
+◇ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() started.
+◇ Test testSentUserMessageRetainsAttachments() started.
+◇ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() started.
+◇ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() started.
+◇ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() started.
+◇ Test testEndSessionCancelsAndInvalidatesCallbacks() started.
+◇ Test fullQueuePreservesRejectedDraft() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test eligibleModelsOrderSupportedThenUnknownAndFlagUnknownBadge() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() started.
+◇ Test antLookingForHomeThenMakeThreeImages() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test bareCommandsRequireContextAndValidCounts() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test composerReturnCanQueueDuringActiveSelectedChatOperation() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+◇ Test thoughtDisclosureTerminalDelayIsTwoSeconds() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+✔ Test testAttachIsNoOpForMissingChatAndEndedSession() passed after 0.005 seconds.
+✔ Test composerReturnCanQueueDuringActiveSelectedChatOperation() passed after 0.010 seconds.
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.402 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.404 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.407 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.409 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.410 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.563 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+✔ Test testNumericTitleDoesNotOverflow() passed after 0.179 seconds.
+✔ Test testSendIncludesSentUserTurnInBuilderInput() passed after 0.179 seconds.
+✔ Test testAttachCancellationBeforeAdmissionReturnsEmptyOutcome() passed after 0.181 seconds.
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unrecognized colorspace number -1
+2026-11-15 18:33:40.579 swiftpm-testing-helper[74923:23428039] Unknown number of components for colorspace model -1
+✔ Test destructiveSessionActionsDropQueuedWork() passed after 0.345 seconds.
+✔ Test butterflyForestAndFieldUseTwoPrompts() passed after 0.344 seconds.
+✔ Test testCallbacksAfterDeletionAreIgnored() passed after 0.344 seconds.
+✔ Test testReplayUsesSnapshotAndRequiresExplicitCurrentSettings() passed after 0.344 seconds.
+✔ Test testGlobalConcurrencyCapQueuesFifthRequest() passed after 0.345 seconds.
+✔ Test testManualChatNumberIsNotReusedAfterDeletion() passed after 0.345 seconds.
+✔ Test queuedChatWaitsForGlobalExecutionSlot() passed after 0.344 seconds.
+✔ Test imageActionQueuesDuringImageGeneration() passed after 0.344 seconds.
+✔ Test testSelectionChangeDoesNotMutateInflightSnapshot() passed after 0.345 seconds.
+✔ Test testStopInvalidatesLateFragmentsAndFinish() passed after 0.345 seconds.
+✔ Test testSentUserMessageRetainsAttachments() passed after 0.344 seconds.
+✔ Test testAlternatingStreamingFragmentsCoalesceByChannel() passed after 0.345 seconds.
+✔ Test testProviderDeletionReplacementAndDisconnectChoices() passed after 0.344 seconds.
+✔ Test testRegenerationSuccessReplacesOldPartsAtomically() passed after 0.345 seconds.
+✔ Test testAutoNamingUnicodeAttachmentsAndManualLock() passed after 0.345 seconds.
+✔ Test testRenameAndDraftIsolation() passed after 0.344 seconds.
+✔ Test testCapabilityOverridesAffectSelectionAndRequests() passed after 0.345 seconds.
+✔ Test testDeletingSelectedLastRowSelectsPreviousRow() passed after 0.344 seconds.
+✔ Test directSubjectAndSixteenImageLimit() passed after 0.345 seconds.
+✔ Test queuedRequestKeepsCapturedProviderSettings() passed after 0.344 seconds.
+✔ Test testRetryReusesSnapshotWithoutAddingUserMessage() passed after 0.345 seconds.
+✔ Test testSendValidationAndLocalErrorPreserveDraft() passed after 0.344 seconds.
+✔ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() passed after 0.344 seconds.
+✔ Test testAutoNamesAreDeterministicAndDeletionDoesNotReuseNumbers() passed after 0.344 seconds.
+✔ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() passed after 0.344 seconds.
+✔ Test testSendRejectsOversizedEncodedBodyAndPreservesDraft() passed after 0.344 seconds.
+✔ Test testRegenerationStopKeepsOriginalResult() passed after 0.345 seconds.
+✔ Test testEndSessionCancelsAndInvalidatesCallbacks() passed after 0.344 seconds.
+✔ Test bareCommandsRequireContextAndValidCounts() passed after 0.343 seconds.
+✔ Test fullQueuePreservesRejectedDraft() passed after 0.344 seconds.
+✔ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() passed after 0.344 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 0.343 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 0.343 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 0.344 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 0.343 seconds.
+✔ Test antLookingForHomeThenMakeThreeImages() passed after 0.343 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 0.344 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.342 seconds.
+✔ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() passed after 0.344 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 0.343 seconds.
+✔ Test eligibleModelsOrderSupportedThenUnknownAndFlagUnknownBadge() passed after 0.344 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 0.343 seconds.
+✔ Test thoughtDisclosureTerminalDelayIsTwoSeconds() passed after 0.343 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 0.344 seconds.
+✔ Test testAttachCommitsAcceptedFilesOnlyToTargetDraft() passed after 0.345 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 0.343 seconds.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 0.343 seconds.
+✔ Suite SceneBatchIntegrationTests passed after 0.345 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 0.343 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 0.343 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 0.343 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 0.343 seconds.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 0.342 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 0.343 seconds.
+✔ Test testSendAcceptsEncodedBodyAtLimit() passed after 0.345 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 0.343 seconds.
+✔ Suite SubmissionQueueTests passed after 0.346 seconds.
+✔ Suite ImplicitImageFollowupTests passed after 0.346 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 0.343 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 0.343 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 0.343 seconds.
+✔ Test testRegenerationFailureKeepsOldResultAndDiscardsCandidate() passed after 0.345 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 0.343 seconds.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 0.343 seconds.
+✔ Test testAttachReplacesRejectionsWithLatestDrop() passed after 0.347 seconds.
+✔ Suite ChatsStoreTests passed after 0.347 seconds.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 0.358 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 0.357 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 0.358 seconds.
+✔ Suite AppShellTests passed after 0.360 seconds.
+✔ Test run with 70 tests in 5 suites passed after 0.361 seconds.

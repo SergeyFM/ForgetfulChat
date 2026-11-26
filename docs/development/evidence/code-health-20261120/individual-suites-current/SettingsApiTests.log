@@ -1,0 +1,25 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SettingsApiTests started.
+◇ Test testDataEnvelopeDiscovery() started.
+✔ Test testDataEnvelopeDiscovery() passed after 0.005 seconds.
+◇ Test testBareArrayDiscovery() started.
+✔ Test testBareArrayDiscovery() passed after 0.001 seconds.
+◇ Test testInvalidListPathIsSanitizedAndPrevalidated() started.
+✔ Test testInvalidListPathIsSanitizedAndPrevalidated() passed after 0.001 seconds.
+◇ Test testNotJSONErrorIsSanitized() started.
+✔ Test testNotJSONErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testEmptyListErrorIsSanitized() started.
+✔ Test testEmptyListErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testBodyTooLargeErrorIsSanitized() started.
+✔ Test testBodyTooLargeErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterSuccess() started.
+✔ Test testCoordinatorReleasesBudgetAfterSuccess() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterFailure() started.
+✔ Test testCoordinatorReleasesBudgetAfterFailure() passed after 0.001 seconds.
+◇ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() started.
+✔ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() passed after 0.001 seconds.
+✔ Suite SettingsApiTests passed after 0.010 seconds.
+✔ Test run with 9 tests in 1 suite passed after 0.010 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

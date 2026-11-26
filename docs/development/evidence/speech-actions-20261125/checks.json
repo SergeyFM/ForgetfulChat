@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-25",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.4-uat.20261125.1",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/build.sh -c release (initial)",
+      "exit": 1,
+      "artifact": "release-initial-failed.log"
+    },
+    {
+      "command": "sh scripts/build.sh -c release (after module-boundary correction)",
+      "exit": 0,
+      "artifact": "release-first-pass.log"
+    },
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "release-final.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter <audio/live/settings/message suites>",
+      "exit": 0,
+      "artifact": "focused-36.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "artifact": "core-498.log"
+    },
+    {
+      "command": "python3 scripts/speech-actions-smoke.py --validate-harness",
+      "exit": 0,
+      "artifact": "harness.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.4-uat.20261125.1",
+      "exit": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "python3 scripts/speech-actions-smoke.py --trace --bundle <absolute candidate app path>",
+      "exit": 0,
+      "artifact": "privacy/run-20261125T061817Z-63013-01/run.json",
+      "app_attributed_trace_rows": 3919
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/speech-actions-smoke.py",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "native_initial": {
+    "exit": 1,
+    "artifact": "gui/run-20261125T061537Z-62573/run.json",
+    "failure_stage": "driver-play-playback-start",
+    "reason": "New lookahead legitimately emitted a second text chunk before playback ended; the legacy mock only accepted the first sentence and returned400. A single-chunk pause fixture now leaves held-response cancellation as a separate action."
+  },
+  "native_attempts": [
+    {
+      "exit": 1,
+      "artifact": "gui/run-20261125T061537Z-62573/run.json",
+      "failure_stage": "driver-play-playback-start"
+    },
+    {
+      "exit": 1,
+      "artifact": "gui/run-20261125T061731Z-62942/run.json",
+      "failure_stage": "driver-settings-settings-clear-draft"
+    },
+    {
+      "exit": 0,
+      "artifact": "gui/run-20261125T061854Z-63018/run.json",
+      "failure_stage": null
+    }
+  ],
+  "cleanup": {
+    "owned_app_and_helpers_absent": true,
+    "pgrep_exit": 1
+  }
+}

@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageActionSettingsTests started.
+◇ Test actionProtocolAndEditedPolicyRoundTrip() started.
+◇ Test actionPolicyUsesUTF8ByteLimit() started.
+◇ Test unknownActionProtocolIsRejected() started.
+◇ Test legacySettingsDefaultActionPolicyAndProviderProtocol() started.
+✔ Test legacySettingsDefaultActionPolicyAndProviderProtocol() passed after 0.001 seconds.
+✔ Test unknownActionProtocolIsRejected() passed after 0.001 seconds.
+✔ Test actionPolicyUsesUTF8ByteLimit() passed after 0.001 seconds.
+✔ Test actionProtocolAndEditedPolicyRoundTrip() passed after 0.001 seconds.
+✔ Suite ImageActionSettingsTests passed after 0.001 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.002 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

@@ -1,0 +1,35 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SceneBatchIntegrationTests started.
+◇ Test directSubjectAndSixteenImageLimit() started.
+◇ Test butterflyForestAndFieldUseTwoPrompts() started.
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.938 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unrecognized colorspace number -1
+2026-11-20 16:47:19.945 swiftpm-testing-helper[70307:27309625] Unknown number of components for colorspace model -1
+✔ Test directSubjectAndSixteenImageLimit() passed after 0.014 seconds.
+✔ Test butterflyForestAndFieldUseTwoPrompts() passed after 0.014 seconds.
+✔ Suite SceneBatchIntegrationTests passed after 0.014 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.014 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

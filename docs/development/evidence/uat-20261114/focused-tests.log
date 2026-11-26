@@ -1,0 +1,88 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 137 / 153]
+[Planning deferred tasks]
+[1 / 24]
+[2 / 25] ForgetfulChat
+[27 / 50] ForgetfulChat
+[32 / 56] ForgetfulChat
+[46 / 70] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[53 / 70] ForgetfulChatApp
+[53 / 70] ForgetfulChatApp-product
+[53 / 70] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[57 / 72] ForgetfulChatApp-product
+[61 / 72] ForgetfulChatTests-product
+[86 / 97] ForgetfulChatTests-product
+[91 / 97] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[93 / 97] ForgetfulChatTests-product
+Build complete! (8,19 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConversationalImageUATTests started.
+◇ Suite LocalUATProviderTests started.
+◇ Suite UATDefaultsTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Test testAddingPresetsPreservesExistingConfiguration() started.
+◇ Test testNativeRequestAndReplayKeepProtocol() started.
+◇ Test missingDescriptionAndImageProviderPreserveDraft() started.
+◇ Test descriptionAndDiscussionAreNotImageCommands() started.
+◇ Test testNativeImageEnvelopeIsDelivered() started.
+◇ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+◇ Test butterflyDescriptionThenNaturalImageRequest() started.
+◇ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test testPresetsAreValidAndCredentialFree() started.
+◇ Test testNativeParametersRejectPersistenceAndOversizedImages() started.
+◇ Test testLegacyImageSettingsDefaultToOpenAI() started.
+✔ Test testAddingPresetsPreservesExistingConfiguration() passed after 0.001 seconds.
+✔ Test testLegacyImageSettingsDefaultToOpenAI() passed after 0.001 seconds.
+✔ Test testPresetsAreValidAndCredentialFree() passed after 0.001 seconds.
+✔ Test testNativeParametersRejectPersistenceAndOversizedImages() passed after 0.001 seconds.
+✔ Test testNativeRequestAndReplayKeepProtocol() passed after 0.004 seconds.
+2026-11-14 11:22:55.248 swiftpm-testing-helper[48729:22497489] Bad colorspace name NSNamedColorSpace
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -2
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Bad colorspace name NSNamedColorSpace
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -2
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Bad colorspace name NSNamedColorSpace
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -2
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Bad colorspace name NSNamedColorSpace
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -2
+2026-11-14 11:22:55.249 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+✔ Test missingDescriptionAndImageProviderPreserveDraft() passed after 0.038 seconds.
+✔ Test descriptionAndDiscussionAreNotImageCommands() passed after 0.038 seconds.
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unrecognized colorspace number -1
+2026-11-14 11:22:55.251 swiftpm-testing-helper[48729:22497489] Unknown number of components for colorspace model -1
+✔ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() passed after 0.042 seconds.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 0.042 seconds.
+✔ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() passed after 0.042 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 0.042 seconds.
+✔ Test butterflyDescriptionThenNaturalImageRequest() passed after 0.042 seconds.
+✔ Suite UATDefaultsTests passed after 0.042 seconds.
+✔ Suite ConversationalImageUATTests passed after 0.042 seconds.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.042 seconds.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 0.043 seconds.
+✔ Test testNativeImageEnvelopeIsDelivered() passed after 0.051 seconds.
+✔ Suite LocalUATProviderTests passed after 0.051 seconds.
+✔ Test run with 16 tests in 4 suites passed after 0.051 seconds.

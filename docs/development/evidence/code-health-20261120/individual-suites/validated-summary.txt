@@ -1,0 +1,1 @@
+Validated every one of 441 registered tests across 60 suite types. All 60 focused filter invocations had complete summaries and zero test issues; 445 test executions passed because the ImageToolStreamTests file filter also selected ImageToolAccumulatorTests, which was then checked separately by its suite filter.

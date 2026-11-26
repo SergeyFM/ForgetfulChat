@@ -1,0 +1,12 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT save probe reply
+WAIT enabled Save img-NEXT.png
+WAIT save panel
+WAIT go-to-folder sheet
+WAIT go-to-folder field
+PANEL_PATH_ACTIONS AXShowMenu,AXConfirm
+WAIT save panel
+PANEL_GOTO_FAIL stage=save panel

@@ -1,0 +1,11 @@
+{
+  "scope": "mock-gui-smoke-only",
+  "started_utc": "20261120-120404-981090",
+  "binary_sha256": "3bb6474bfa886a5796758b1e999bb874271252ec3564c17c8d94047ae42cc367",
+  "status": "failed",
+  "release_sha256": "3bb6474bfa886a5796758b1e999bb874271252ec3564c17c8d94047ae42cc367",
+  "signed_binary_sha256": "c10effa2086f49c689bbbfee687dd8b0b4d4f91abd4ee8167ca42170a8a64636",
+  "app_pid": 56854,
+  "failure": "A setup, GUI, or cleanup command failed. See the last stage in driver.log.",
+  "elapsed_seconds": 36.26
+}

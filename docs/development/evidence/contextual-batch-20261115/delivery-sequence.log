@@ -1,0 +1,11 @@
+Butterfly story complete
+story-three requested
+story-three complete
+story-three same prompt hash; seeds [694877172, 694877173, 694877174]
+chat-one requested
+chat-one complete
+chat-one same prompt hash; seeds [694877176]
+chat-two requested
+chat-two complete
+chat-two same prompt hash; seeds [694877178, 694877179]
+PASS all real-model scenarios, six images, six distinct seeds, visible saved system instruction hashes verified

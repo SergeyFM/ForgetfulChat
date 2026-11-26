@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RealTransportHangTests started.
+◇ Test testCoordinatorCompletesAfterPriv01ShapedHTTP11Response() started.
+◇ Test testCoordinatorCompletesAfterRealClosedSSEResponse() started.
+◇ Test testCoordinatorCompletesAfterPriv01ShapedHTTP10Response() started.
+◇ Test testRealURLSessionCompletesAfterClosedSSEResponse() started.
+✔ Test testRealURLSessionCompletesAfterClosedSSEResponse() passed after 0.009 seconds.
+✔ Test testCoordinatorCompletesAfterPriv01ShapedHTTP11Response() passed after 0.013 seconds.
+✔ Test testCoordinatorCompletesAfterRealClosedSSEResponse() passed after 0.013 seconds.
+✔ Test testCoordinatorCompletesAfterPriv01ShapedHTTP10Response() passed after 0.013 seconds.
+✔ Suite RealTransportHangTests passed after 0.013 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.013 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

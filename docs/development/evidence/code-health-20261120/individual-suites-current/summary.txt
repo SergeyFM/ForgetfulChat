@@ -1,0 +1,66 @@
+Current-tree sequential Swift Testing suite verification
+Suites listed: 60
+Tests listed: 440
+Suites complete: 59
+Tests passed in complete suite runs: 434
+
+PASS AdversarialTransportSocketTests: expected=4 actual=4 exit=0
+PASS AppShellTests: expected=29 actual=29 exit=0
+PASS ApplicationMaintenanceTests: expected=12 actual=12 exit=0
+PASS AttachmentProcessorTests: expected=13 actual=13 exit=0
+PASS ChatExportTests: expected=3 actual=3 exit=0
+PASS ChatsStoreTests: expected=30 actual=30 exit=0
+PASS CombinedImageRequestTests: expected=4 actual=4 exit=0
+PASS CompactImagePresentationTests: expected=2 actual=2 exit=0
+PASS ComposerLayoutSettingsTests: expected=6 actual=6 exit=0
+PASS ConcurrentDropBudgetTests: expected=1 actual=1 exit=0
+PASS ConfigModelsTests: expected=15 actual=15 exit=0
+PASS ConfigRepositoryTests: expected=14 actual=14 exit=0
+PASS ContextualImageBatchTests: expected=5 actual=5 exit=0
+PASS ConversationalImageUATTests: expected=5 actual=5 exit=0
+PASS EphemeralTransportTests: expected=14 actual=14 exit=0
+PASS FileDropFollowupTests: expected=3 actual=3 exit=0
+PASS HTTPProviderPolicyTests: expected=3 actual=3 exit=0
+PASS ImageActionSettingsTests: expected=4 actual=4 exit=0
+PASS ImageBatchMemoryTests: expected=2 actual=2 exit=0
+PASS ImageDecodingTests: expected=6 actual=6 exit=0
+FAIL ImageGalleryNavigationTests: expected=6 actual=-1 exit=0
+PASS ImageResultContractTests: expected=7 actual=7 exit=0
+PASS ImageScenePlanTests: expected=5 actual=5 exit=0
+PASS ImageSeedUATTests: expected=3 actual=3 exit=0
+PASS ImageStoreWiringTests: expected=8 actual=8 exit=0
+PASS ImageToolAccumulatorTests: expected=4 actual=4 exit=0
+PASS ImageToolStreamTests: expected=4 actual=4 exit=0
+PASS ImplicitImageFollowupTests: expected=3 actual=3 exit=0
+PASS JsonHelpersTests: expected=7 actual=7 exit=0
+PASS LocalProviderCompatibilityTests: expected=1 actual=1 exit=0
+PASS LocalUATProviderTests: expected=8 actual=8 exit=0
+PASS MarkdownTests: expected=15 actual=15 exit=0
+PASS MemoryBudgetTests: expected=5 actual=5 exit=0
+PASS MessageBlockActionTests: expected=4 actual=4 exit=0
+PASS ModelDiscoveryTests: expected=15 actual=15 exit=0
+PASS OutputControlsTests: expected=5 actual=5 exit=0
+PASS PrivacyScenarioTests: expected=4 actual=4 exit=0
+PASS ProviderControlUATTests: expected=2 actual=2 exit=0
+PASS ProviderDefaultsPromptTests: expected=5 actual=5 exit=0
+PASS ProviderSettingsUATTests: expected=5 actual=5 exit=0
+PASS ProviderStartupIntegrationTests: expected=1 actual=1 exit=0
+PASS RealTransportHangTests: expected=4 actual=4 exit=0
+PASS RepeatImageAndDeleteTests: expected=8 actual=8 exit=0
+PASS RequestBuilderTests: expected=13 actual=13 exit=0
+PASS RequestCoordinatorTests: expected=15 actual=15 exit=0
+PASS RequestedControlsTests: expected=6 actual=6 exit=0
+PASS RetainedMemoryTests: expected=4 actual=4 exit=0
+PASS SceneBatchIntegrationTests: expected=2 actual=2 exit=0
+PASS SelectedTextActionTests: expected=6 actual=6 exit=0
+PASS SettingsApiTests: expected=9 actual=9 exit=0
+PASS SettingsStoreTests: expected=6 actual=6 exit=0
+PASS SseParserTests: expected=10 actual=10 exit=0
+PASS StatusAndSessionSettingsTests: expected=7 actual=7 exit=0
+PASS SubmissionQueueTests: expected=8 actual=8 exit=0
+PASS ThoughtExtractorTests: expected=13 actual=13 exit=0
+PASS TokenBudgetControlsTests: expected=8 actual=8 exit=0
+PASS UATChatBehaviorTests: expected=6 actual=6 exit=0
+PASS UATDefaultsTests: expected=5 actual=5 exit=0
+PASS UATSettingsPresentationTests: expected=4 actual=4 exit=0
+PASS UniversalImageActionTests: expected=14 actual=14 exit=0

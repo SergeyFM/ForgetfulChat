@@ -1,0 +1,9 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.134 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 0.134 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.134 seconds.

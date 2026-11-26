@@ -1,0 +1,491 @@
+{
+  "records": [
+    {
+      "blocking_reason": "State-only multi-step GUI stimulus is documented but not fully automated by the existing privacy-driver.",
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-01",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "expected": "IDs unique; drafts isolated; naming rules deterministic; correct survivor selected; last returns Welcome",
+      "fixture": {
+        "name": "no-provider-request",
+        "response_shape": "No HTTP response; this state-only case must not need inference."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 13045,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 0,
+        "mock_requests": [],
+        "response_shape": "No HTTP response; this state-only case must not need inference."
+      },
+      "started_utc": "2026-11-12T20:01:11.739506+00:00",
+      "status": "partial",
+      "stimulus": "Add two chats, edit independent drafts/chips, rename, switch, delete active/inactive/last"
+    },
+    {
+      "blocking_reason": "WAIT_TEXT_TIMEOUT on Synthetic pilot reply; observed 0 mock request(s): none; WAIT text Synthetic pilot reply\nWAIT_TEXT_TIMEOUT text=Synthetic pilot reply",
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-02",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "expected": "Next new send uses new choice; captured request unchanged; disconnected chats disabled; no silent reroute",
+      "fixture": {
+        "name": "state-settings-sse",
+        "response_shape": "HTTP 200 text/event-stream; content delta, finish_reason stop, and [DONE]."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 16342,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 0,
+        "mock_requests": [],
+        "response_shape": "HTTP 200 text/event-stream; content delta, finish_reason stop, and [DONE]."
+      },
+      "started_utc": "2026-11-12T23:04:44.818311+00:00",
+      "status": "partial",
+      "stimulus": "Change model/provider; remove referenced provider; edit defaults during a request",
+      "stimulus_probe": "Send one synthetic chat request; provider-settings mutation and in-flight request mutation are not automated."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-03",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Empty blocked; attachment-only allowed; no duplicate sends; fifth retains draft; only selected operation canceled within 2 s",
+      "fixture": {
+        "name": "state-busy-single-shot",
+        "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 17930,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 1,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 151,
+            "status": 200
+          }
+        ],
+        "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:14:33.375336+00:00",
+      "status": "passed",
+      "stimulus": "Empty/attachment-only send, repeated Enter during request, four busy chats then fifth; selected-chat Stop",
+      "stimulus_probe": "Send one synthetic chat request; the immediate fixture does not hold a request open for busy/Stop inspection."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-04",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Other chat runs independently; deleted chat is not recreated; stale chunks ignored; only one operation per chat",
+      "fixture": {
+        "name": "state-late-single-shot",
+        "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 18008,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "R",
+        "mock_request_count": 1,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 151,
+            "status": 200
+          }
+        ],
+        "response_shape": "HTTP 200 text/event-stream; immediate content delta, terminal stop, and [DONE]."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:16:12.081829+00:00",
+      "status": "passed",
+      "stimulus": "Switch/delete chat during stream, callbacks after cancellation, concurrent image/text in same chat",
+      "stimulus_probe": "Send one synthetic chat request; the immediate fixture does not exercise cancellation or late callbacks."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-05",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Same user turn, snapshot reused; partial excluded from context; success replaces all old parts; failure keeps old result; missing provider needs explicit choice",
+      "fixture": {
+        "name": "retry-regenerate-sequence",
+        "response_shape": "First chat POST returns synthetic HTTP 503 JSON; subsequent chat POSTs return synthetic HTTP 200 SSE; no live provider retry."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 18082,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 2,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 151,
+            "status": 503
+          },
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 151,
+            "status": 200
+          }
+        ],
+        "response_shape": "First chat POST returns synthetic HTTP 503 JSON; subsequent chat POSTs return synthetic HTTP 200 SSE; no live provider retry."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        },
+        {
+          "attempt": 2,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:19:24.734659+00:00",
+      "status": "passed",
+      "stimulus": "Retry failed stream; Stop partial; regenerate success/failure/Stop; delete old provider",
+      "stimulus_probe": "Send two synthetic chat turns to exercise the queued 503-then-200 fixture; this does not automate Retry or regeneration."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "STATE-06",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Only eligible chat turns, original answer once, attachments once; no thought/error/image-generation replay; one or zero system messages with correct precedence",
+      "fixture": {
+        "name": "context-serialization-sse",
+        "response_shape": "HTTP 200 SSE with reasoning_content delta, content delta, finish_reason stop, and [DONE]."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 18147,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 1,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 151,
+            "status": 200
+          }
+        ],
+        "response_shape": "HTTP 200 SSE with reasoning_content delta, content delta, finish_reason stop, and [DONE]."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:20:47.783691+00:00",
+      "status": "passed",
+      "stimulus": "Serialize multi-turn native/tag thoughts, errors, file cards, images and attachments; system override empty/set",
+      "stimulus_probe": "Send one synthetic chat request with a reasoning delta for request-context inspection."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "API-01",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Correct URL joining; invalid values rejected; remote HTTP needs explicit opt-in; no TLS bypass",
+      "fixture": {
+        "name": "url-join-chat-sse",
+        "response_shape": "HTTP 200 SSE; request path recorded without query/body."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 18194,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 1,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 149,
+            "status": 200
+          }
+        ],
+        "response_shape": "HTTP 200 SSE; request path recorded without query/body."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:22:10.017001+00:00",
+      "status": "passed",
+      "stimulus": "Base `/v1/`, custom relative paths, duplicated suffix, userinfo/query/traversal, remote HTTP",
+      "stimulus_probe": "Send one synthetic chat request to the loopback endpoint and record its observed path."
+    },
+    {
+      "candidate_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "case_id": "API-02",
+      "clean_exit_no_crash": {
+        "crash_report_count": 0,
+        "crash_reports": []
+      },
+      "coverage_limit": "Only the named synthetic pilot probe was exercised; the full multi-step case stimulus remains outside this runner.",
+      "expected": "Exact merge policy; empty required secret invalid; no duplicate case-folded headers or header injection; protected transport fields blocked",
+      "fixture": {
+        "name": "auth-header-chat-sse",
+        "response_shape": "HTTP 200 SSE; mock observes authorization presence and header names only, never values."
+      },
+      "launch": {
+        "bundle_id": "com.sergeyfm.ForgetfulChat",
+        "bundle_path_matches": true,
+        "pid": 18259,
+        "sha256_immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+      },
+      "lifecycle": {
+        "launchservices_exit": 0,
+        "terminated": true
+      },
+      "live_inference": false,
+      "observed_outcome": {
+        "app_process_state_before_quit": "S",
+        "mock_request_count": 1,
+        "mock_requests": [
+          {
+            "authorization_present": false,
+            "header_names": [
+              "accept",
+              "accept-encoding",
+              "accept-language",
+              "connection",
+              "content-length",
+              "content-type",
+              "host",
+              "user-agent"
+            ],
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "request_bytes": 149,
+            "status": 200
+          }
+        ],
+        "response_shape": "HTTP 200 SSE; mock observes authorization presence and header names only, never values."
+      },
+      "send_attempts": [
+        {
+          "attempt": 1,
+          "fill_return_code": 0,
+          "fill_stderr": "",
+          "fill_stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK\n",
+          "press_return_code": 0,
+          "press_stderr": "",
+          "press_stdout": "WAIT enabled Send\nPRESS_OK title=Send\n",
+          "return_code": 0
+        }
+      ],
+      "started_utc": "2026-11-13T00:23:33.929536+00:00",
+      "status": "passed",
+      "stimulus": "none/bearer/header auth; custom Authorization casing; duplicate/CRLF/protected headers",
+      "stimulus_probe": "Send one synthetic chat request and record header names/presence only; never persist a secret value."
+    }
+  ],
+  "schemaVersion": 1
+}

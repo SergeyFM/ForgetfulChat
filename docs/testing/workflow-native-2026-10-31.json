@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-31T16:45:32.176507+03:00",
+  "installed_plugin": true,
+  "workflow_ownership_and_handoff_hooks": true,
+  "new_project_seed": true,
+  "existing_customizations_preserved": true,
+  "coordinator_full_policy_in_api_content": true,
+  "worker_full_policy_in_api_content": true,
+  "native_context_scanner": true,
+  "policy_not_spilled_or_truncated": true,
+  "recovered_turn_refresh": true,
+  "missing_policy_diagnostic_and_guard": true,
+  "single_version_event_per_project": true,
+  "cached_system_prompt_untouched": true,
+  "standards_sha256": "803a9fbd16c60cfd7a6b93a7277b2bdf43055adff6144e50856f721892015a7a",
+  "policy_characters": 7951,
+  "hook_spill_max_characters": 10000,
+  "model_api_requests": 0
+}

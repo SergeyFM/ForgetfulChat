@@ -1,0 +1,22 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SettingsStoreTests started.
+◇ Test testSaveFailureRetainsCommittedAndDraft() started.
+◇ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() started.
+◇ Test testDraftBeginCancelAndAppearancePreview() started.
+◇ Test testRecoveryPreventsOrdinarySave() started.
+◇ Test testCommitBlockedByWholeDraftValidation() started.
+◇ Test testLoadStatesControlNetworking() started.
+✔ Test testRecoveryPreventsOrdinarySave() passed after 0.001 seconds.
+✔ Test testCommitBlockedByWholeDraftValidation() passed after 0.001 seconds.
+✔ Test testSaveFailureRetainsCommittedAndDraft() passed after 0.001 seconds.
+✔ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() passed after 0.001 seconds.
+✔ Test testLoadStatesControlNetworking() passed after 0.001 seconds.
+✔ Test testDraftBeginCancelAndAppearancePreview() passed after 0.001 seconds.
+✔ Suite SettingsStoreTests passed after 0.001 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.001 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,28 sec)

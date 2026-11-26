@@ -1,0 +1,36 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 15]
+[2 / 16] ForgetfulChat
+[27 / 41] ForgetfulChat
+[30 / 45] ForgetfulChatApp-product
+[32 / 46] ForgetfulChat
+[32 / 46] ForgetfulChatApp-product
+[55 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChat
+[62 / 76] ForgetfulChatTests-product
+[62 / 76] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 78] ForgetfulChatApp
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[103 / 106] ForgetfulChatTests-product
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT_ROOT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[105 / 109] ForgetfulChatTests-product
+Build complete! (8,39 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 0.001 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.141 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.022 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.

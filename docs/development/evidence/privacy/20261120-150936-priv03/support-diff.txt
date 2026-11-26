@@ -1,0 +1,3 @@
+PATH	TESTHOME/Library/Application%20Support/ForgetfulChat/ENTRY-50d79a38ccd8ceb6f74462b1
+BEFORE	file	2309	600	TESTHOME/Library/Application%20Support/ForgetfulChat/ENTRY-50d79a38ccd8ceb6f74462b1	1795187382299465337
+AFTER	file	10226	600	TESTHOME/Library/Application%20Support/ForgetfulChat/ENTRY-50d79a38ccd8ceb6f74462b1	1795187403503609012

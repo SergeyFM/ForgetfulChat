@@ -1,0 +1,11 @@
+Release package validation — 2026-11-19
+
+ZIP CRC: PASS (18 entries)
+CONTENT_SHA256SUMS: PASS (10 payload hashes)
+Archived README and release notes: current candidate version present
+Archive SHA-256: 08fee29943d155ee210dfb564446a501b7b72e9055a91d5df2054b3ebb9765f9
+External SHA256SUMS verification: exit 0
+  ForgetfulChat-0.1.0-uat.20261119.2-arm64.zip: OK
+Packaged app signature: exit 0
+Bundle: fm.sergey.ForgetfulChat; release label 0.1.0-uat.20261119.2; CFBundleVersion 0.1.0
+Fresh-extract app signature: exit 0

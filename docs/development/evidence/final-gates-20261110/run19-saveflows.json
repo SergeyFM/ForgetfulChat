@@ -1,0 +1,50 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 19,
+  "assignment_id": "gui-priv-p03l-20261111l",
+  "outcome": "partial",
+  "timestamp": "2026-11-12T05:01:33+03:00",
+  "case": "PRIV-03",
+  "canary": {
+    "verdict": "BLOCKED_INPUT_READBACK",
+    "app_pid": 6559,
+    "input_attempts": 3,
+    "ax_textarea_readback_chars": 0,
+    "canary_match": false,
+    "sent": false,
+    "app_post_counts": {"8791": 0, "8899": 0},
+    "config_selection": "UNVERIFIED; no canary POST or GUI canary render."
+  },
+  "flows": [
+    {"flow":"F1","name":"save generated image","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F1 was not attempted."},
+    {"flow":"F2","name":"save decoded file","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F2 was not attempted."},
+    {"flow":"F3","name":"overwrite existing file","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F3 was not attempted."},
+    {"flow":"F4","name":"cancel save panel","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F4 was not attempted."},
+    {"flow":"F5","name":"fail protected target under /System/Library/","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F5 was not attempted."},
+    {"flow":"F6","name":"save settings","verdict":"UNVERIFIED","reason":"The AXValue hard gate read back an empty editor (0 characters); no canary was sent and F6 was not attempted."}
+  ],
+  "verified_facts": {
+    "app_executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "mock_journal_counts": {"8791":{"health_gets":2,"probe_posts":2,"sse_bodies":2},"8899":{"health_gets":2,"probe_posts":2,"sse_bodies":2}},
+    "observed_sse_sha256": {"8791":"1d326f8d2872dbb057be52ef2cf7b7ed052b4c02901bc3fc5672d7b1d575389f","8899":"22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2"},
+    "probe_limitation":"Exact request-body bytes were not retained, so these journals do not establish the required identical-body baseline; per-port differing digests are not app config-selection evidence.",
+    "fs_usage":"Captured under sudo -n in CASE_ROOT/fs-usage-run19.txt; no save-flow evidence was collected.",
+    "credential_values":"Not read or recorded."
+  },
+  "docs_check": {"status":"not_run","reason":"Run-19 handoff states check_docs.py was not run."},
+  "evidence_files": [
+    "docs/development/handoffs/gui-priv-p03l-20261111l.json",
+    "CASE_ROOT/mock-run19-8791.journal.txt",
+    "CASE_ROOT/mock-run19-8899.journal.txt",
+    "CASE_ROOT/fs-usage-run19.txt",
+    "CASE_ROOT/fs-usage-run19.stderr.txt",
+    "CASE_ROOT/app-run19.stdout.txt",
+    "CASE_ROOT/app-run19.stderr.txt"
+  ],
+  "invariants": {
+    "fixture_configs": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d / 0600",
+    "real_home_config": "unchanged d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402 / 0600; support directory 0700",
+    "saves_control": "CASE_ROOT/saves/control.txt only: 50 bytes, SHA-256 4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2, mode 0644"
+  },
+  "teardown": {"status":"verified_clean","app_and_mocks":"stopped","fs_usage":"stopped","ports_connect_ex":{"8791":61,"8899":61}}
+}

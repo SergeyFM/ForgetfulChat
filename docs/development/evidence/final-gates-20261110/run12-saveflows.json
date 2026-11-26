@@ -1,0 +1,40 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 12,
+  "source_handoff": "docs/development/handoffs/gui-priv-p03e-20261111e.json",
+  "outcome": "partial",
+  "case": "PRIV-03",
+  "config_observation": {
+    "case_fixture_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "case_fixture_mode": "0600",
+    "case_fixture_unchanged": true,
+    "real_home_provider_endpoint_port": 8791,
+    "secret_values": "redacted"
+  },
+  "mock_probes": {
+    "health": {"status": 200, "bytes": 3, "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22", "expected_match": true},
+    "8791_stream": {"status": 200, "bytes": 777, "sha256": "1d326f8d2872dbb057be52ef2cf7b7ed052b4c02901bc3fc5672d7b1d575389f", "expected_match": false},
+    "8899_stream": {"status": 200, "bytes": 777, "sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2", "expected_match": true}
+  },
+  "canary": {
+    "prompt": "FC_PRIV03_CANARY_E1_7F80",
+    "assistant_marker_rendered": "PRIVACY_CANARY_ASSISTANT_003",
+    "cards_rendered": ["file-NEXT.txt", "img-NEXT.png"],
+    "app_originated_requests": {"8791": 1, "8899": 0},
+    "verdict": "REDIRECTED_TO_8791",
+    "save_controls_enabled": false,
+    "visible_blocker": "HTTP file links are disabled. Enable Allow non-loopback HTTP in this provider's settings to save or open this link."
+  },
+  "fs_usage": {"started_before_app": true, "stopped_after_app": true, "flags": "-w -f filesys (no -z)", "trace": "$CASE_ROOT/fs-usage-run12.txt", "total_lines": 1366189, "app_pid_matches": 0},
+  "save_directory_observation": {"recorded_snapshot": [{"name": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}], "note": "The handoff separately reports an earlier snapshot digest only in abbreviated form; no per-flow before/after evidence exists."},
+  "flows": [
+    {"flow": "F1", "case_id": "PRIV-03/SAVE-01", "name": "save generated image", "verdict": "UNVERIFIED", "reason": "Save controls were disabled by the exact HTTP-link policy message; no save panel or file commit occurred."},
+    {"flow": "F2", "case_id": "PRIV-03/SAVE-03", "name": "save decoded/file-card file", "verdict": "UNVERIFIED", "reason": "Save controls were disabled by the exact HTTP-link policy message; no file commit occurred."},
+    {"flow": "F3", "case_id": "PRIV-03/SAVE-01", "name": "overwrite existing file", "verdict": "UNVERIFIED", "reason": "Save controls were disabled; overwrite was not attempted."},
+    {"flow": "F4", "case_id": "PRIV-03/SAVE-01", "name": "cancel save panel", "verdict": "UNVERIFIED", "reason": "Save controls were disabled; no save panel was opened."},
+    {"flow": "F5", "case_id": "PRIV-03/SAVE-02", "name": "fail protected target under /System/Library/", "verdict": "UNVERIFIED", "reason": "Save controls were disabled; the app-level protected-target flow was not attempted."},
+    {"flow": "F6", "case_id": "not in run-12 scope", "name": "save settings", "verdict": "UNVERIFIED", "reason": "Run 12 handoff scoped five save flows; settings save was not attempted or evidenced."}
+  ],
+  "teardown": {"clean": true, "ports_8791_8899_connect_ex": 61, "owned_processes_absent": true},
+  "docs_check": {"status": "not run in run 12", "source_note": "The run-12 handoff explicitly carried evidence writing and docs check to a later run."}
+}

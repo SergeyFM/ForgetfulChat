@@ -1,0 +1,30 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for production...
+[Planning deferred tasks]
+[2 / 10]
+[3 / 11] ForgetfulChat
+[6 / 15]
+[8 / 15] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[14 / 17] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |       [16 / 18] ForgetfulChatApp-product
+        let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[18 / 18] ForgetfulChatApp-product
+[19 / 20] ForgetfulChatApp-product
+Build complete! (22,49 sec)

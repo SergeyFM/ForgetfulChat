@@ -1,0 +1,126 @@
+{
+  "run": "11",
+  "assignment_id": "gui-priv-p03d-20261111d",
+  "date": "2026-11-11",
+  "runtime": {
+    "os": "macOS 26.7.1 (25G241) arm64",
+    "app_bundle_id": "com.sergeyfm.ForgetfulChat",
+    "app_version": "0.1.0",
+    "app_pid": 70869,
+    "executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "temporary_home": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/home",
+    "case_root_matches_TMPDIR": true,
+    "config_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "config_mode": "0600",
+    "config_expected_mock_port": 8899
+  },
+  "tcc": {
+    "read_only": true,
+    "user_db": {
+      "command": "sqlite3 \"~/Library/Application Support/com.apple.TCC/TCC.db\" \"SELECT service, client, auth_value, auth_reason, last_modified FROM access WHERE service='kTCCServiceLocalNetwork';\"",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: unable to open database \"[REDACTED_USER_PATH]/Library/Application Support/com.apple.TCC/TCC.db\": authorization denied\n",
+      "path_redacted": true,
+      "client_query": "not run because the Local Network query could not open the database"
+    },
+    "system_db": {
+      "command": "sudo -n sqlite3 \"/Library/Application Support/com.apple.TCC/TCC.db\" \"SELECT service, client, auth_value, auth_reason, last_modified FROM access WHERE service='kTCCServiceLocalNetwork';\"",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: unable to open database \"/Library/Application Support/com.apple.TCC/TCC.db\": authorization denied\n",
+      "client_query": "not run because the Local Network query could not open the database"
+    },
+    "result": "Local Network TCC records could not be read from either database; both opens returned authorization denied."
+  },
+  "worker_probes": [
+    {
+      "request": "GET http://127.0.0.1:8899/__health",
+      "http_status": 200,
+      "bytes": 3,
+      "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "expected_match": true,
+      "provenance_note": "The run-11 probe command exited successfully in the recorded execution, but its exact stdout was not retained in the compacted tool result. The run-11 mock log independently shows GET /__health 200; bytes and digest match the supplied probe baseline."
+    },
+    {
+      "request": "POST http://127.0.0.1:8899/v1/chat/completions (stream)",
+      "http_status": 200,
+      "bytes": 777,
+      "sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2",
+      "expected_match": true,
+      "provenance_note": "The run-11 mock log confirms POST /v1/chat/completions 200 and SSE_BODY_SENT 777 with this digest; the digest also matches the supplied probe baseline."
+    }
+  ],
+  "log_stream": {
+    "command": "log stream --style compact --predicate '(process == \"ForgetfulChatApp\") OR (processImagePath CONTAINS \"ForgetfulChat\") OR (eventMessage CONTAINS \"8899\")'",
+    "capture_window_local": "2026-11-11 18:57:32.193 through 19:00:15.877; canary-related network attempt at 18:58:52.408-18:58:52.413",
+    "total_lines": 541,
+    "matched_line_count_by_requested_filter": 150,
+    "recorded_matched_lines_count": 19,
+    "matched_lines_sanitized": [
+      "2026-11-11 18:57:32.197 A  ForgetfulChatApp[70869:126ab1a] (TCC) TCCAccessRequest() IPC",
+      "2026-11-11 18:57:39.771 A  ForgetfulChatApp[70869:126ab1a] (TCC) TCCAccessRequest() IPC",
+      "2026-11-11 18:58:52.408 Df ForgetfulChatApp[70869:126ab1a] [com.apple.CFNetwork:Default] Task <D1F7641A-41B0-4030-B4A2-0D349EBF94B7>.<1> resuming, timeouts(60.0, 300.0) qos(0x21) voucher((null)) activity(00000000-0000-0000-0000-000000000000)",
+      "2026-11-11 18:58:52.411 Df ForgetfulChatApp[70869:126b117] [com.apple.CFNetwork:Default] Connection 1: starting, TC(0x0)",
+      "2026-11-11 18:58:52.411 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] [C1 4B081C08-FCF7-4F92-8238-9D8DC4B7898B IPv4#6f3369ca:8791 tcp, url hash: a16e382a, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{3DDAD0E1-C5A1-488F-9C90-C789B271316D}{(null)}{Y}{3}{0x0} (sensitive), proc: 8C8B5C02-0E16-331F-A598-6CA2EEB100A4, delegated upid: 0] start",
+      "2026-11-11 18:58:52.411 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] [C1 IPv4#6f3369ca:8791 initial parent-flow ((null))] event: path:start @0.000s",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] [C1 IPv4#6f3369ca:8791 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 45AFCEA5-7227-40C9-9A96-5BC7115D0A1C",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] [C1 IPv4#6f3369ca:8791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.000s",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_socket_handle_socket_event [C1:2] Socket received CONNRESET event",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_socket_handle_socket_event [C1:2] Socket received DISCONNECTED event",
+      "2026-11-11 18:58:52.412 E  ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_socket_handle_socket_event [C1:2] Socket SO_ERROR [61: Connection refused]",
+      "2026-11-11 18:58:52.412 E  ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C1 IPv4#6f3369ca:8791 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] already failing, returning",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] [C1 IPv4#6f3369ca:8791 failed socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] event: flow:failed_connect @0.000s, error Connection refused",
+      "2026-11-11 18:58:52.412 Df ForgetfulChatApp[70869:126b117] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state failed error Connection refused",
+      "2026-11-11 18:58:52.413 E  ForgetfulChatApp[70869:126b117] [com.apple.CFNetwork:Default] HTTP load failed, 0/0 bytes (error code: -1004 [1:61])",
+      "2026-11-11 18:58:52.413 E  ForgetfulChatApp[70869:126b117] [com.apple.CFNetwork:Default] Task <D1F7641A-41B0-4030-B4A2-0D349EBF94B7>.<1> finished with error [-1004] Error Domain=NSURLErrorDomain Code=-1004 UserInfo={_kCFStreamErrorCodeKey=61, NSUnderlyingError=0x7f0d58f60 {Error Domain=kCFErrorDomainCFNetwork Code=-1004 UserInfo={_NSURLErrorNWPathKey=<private>, _kCFStreamErrorCodeKey=61, _kCFStreamErrorDomainKey=1}}, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>, NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _kCFStreamErrorDomainKey=1}"
+    ],
+    "note": "No credential values or user-home paths included. TCCAccessRequest() is present, but the log does not identify it as Local Network authorization activity."
+  },
+  "canary": {
+    "submitted_text": "FC_PRIV03_CANARY_D1_6F7A",
+    "exact_visible_result": "You; FC_PRIV03_CANARY_D1_6F7A; Assistant; Provider Mock, model mock-chat; Request failed; The provider could not be reached. Check the endpoint and network connection. (retry, regenerate, use-current-settings controls and retry warning present)",
+    "cards_rendered": false,
+    "mock_log_app_request_count": 0,
+    "mock_log_lines": [
+      "GET\t/__health\t200",
+      "POST\t/v1/chat/completions\t200",
+      "SSE_BODY_SENT\t777\t22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2\t1794412623.694564"
+    ],
+    "app_stderr_bytes": 0
+  },
+  "in_window_lsof": {
+    "status": "UNVERIFIED",
+    "samples": [],
+    "reason": "The 24-call observation budget was reached before any in-window lsof sample was taken. Per the instruction to stop expanding diagnostics at that point, no socket sample was attempted; app PID 70869 was then terminated during required teardown."
+  },
+  "diagnosis": {
+    "enum": "UNVERIFIED",
+    "supporting_observations": [
+      "App CFNetwork/network logs show a connection attempt over lo0 to destination port 8791, with SO_ERROR 61 Connection refused and NSURLErrorDomain Code=-1004.",
+      "The verified temporary app-support config has expected mock port 8899, while the logged destination is port 8791; the target mismatch is unresolved.",
+      "The mock log contains only the two worker-probe HTTP requests and zero app-originated requests.",
+      "The Local Network TCC query could not open either database (authorization denied); TCCAccessRequest() lines alone do not prove a Local Network denial.",
+      "No in-window lsof samples were taken due to the call-budget stop."
+    ],
+    "reason_not_socket_error_logged": "Although a concrete -1004 socket error is logged, the destination port recorded by the app is 8791 rather than the requested mock port 8899, so the specified SOCKET_ERROR_LOGGED criterion for the 8899 target is not established."
+  },
+  "docs_check": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "check_id": "20261111-190340-python3-61499de8",
+    "evidence": "docs/development/checks/20261111-190340-python3-61499de8.log",
+    "tail": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.",
+    "timing_note": "This check ran before run11-logshow-diagnostic.json was written; no post-write check was run within the call budget."
+  },
+  "teardown": {
+    "app_pid_absent": true,
+    "mock_pid_absent": true,
+    "log_stream_pid_absent": true,
+    "port_8899_connect_ex": 61,
+    "owned_processes_remaining": [],
+    "verification": "SIGTERM sent to app 70869, mock 70835, and log stream 70852; all were absent after 1.5 seconds. Final pgrep scan returned exit 1 with no matching processes."
+  },
+  "limitation": "The run-4 executable SHA-256 dd10eedf... differs from the release-candidate ZIP executable SHA-256 67c3a0e... (build identity, not mechanics). No in-window lsof samples were captured. The logged destination port 8791 does not match the verified mock configuration port 8899. All five PRIV-03 save flows remain UNVERIFIED and gated on a green canary."
+}

@@ -1,0 +1,36 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AttachmentProcessorTests started.
+◇ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() started.
+◇ Test rejectsFileMutatedDuringRead() started.
+◇ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() started.
+◇ Test stripsBOMAndTruncatesOnUTF8Boundary() started.
+◇ Test transformsSupportedImagesAndReportsOutputMIME() started.
+◇ Test rejectsImageAboveSourceByteLimitBeforeRead() started.
+◇ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() started.
+◇ Test cancelsBeforeAdmissionAndDuringRead() started.
+◇ Test notesOversizedBinaryWithoutReadingContents() started.
+◇ Test convertsGIFAndAvailableWebPAndHEICInputs() started.
+◇ Test rejectsImageAboveDecodedPixelLimit() started.
+◇ Test usesNoDiskStaging() started.
+◇ Test enforcesCountAndAggregateBoundaries() started.
+✔ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() passed after 0.286 seconds.
+✔ Test stripsBOMAndTruncatesOnUTF8Boundary() passed after 0.304 seconds.
+✔ Test transformsSupportedImagesAndReportsOutputMIME() passed after 0.304 seconds.
+✔ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() passed after 0.305 seconds.
+✔ Test convertsGIFAndAvailableWebPAndHEICInputs() passed after 0.306 seconds.
+✔ Test rejectsImageAboveDecodedPixelLimit() passed after 0.306 seconds.
+✔ Test usesNoDiskStaging() passed after 0.306 seconds.
+✔ Test rejectsFileMutatedDuringRead() passed after 0.306 seconds.
+✔ Test rejectsImageAboveSourceByteLimitBeforeRead() passed after 0.306 seconds.
+✔ Test enforcesCountAndAggregateBoundaries() passed after 0.307 seconds.
+✔ Test notesOversizedBinaryWithoutReadingContents() passed after 0.308 seconds.
+✔ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() passed after 0.308 seconds.
+✔ Test cancelsBeforeAdmissionAndDuringRead() passed after 0.347 seconds.
+✔ Suite AttachmentProcessorTests passed after 0.347 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.347 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 10] ForgetfulChatApp
+Build complete! (0,25 sec)

@@ -1,0 +1,63 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConfigModelsTests started.
+◇ Test testParametersValidateAllOverridesAndBoundaryValues() started.
+◇ Test testExtraJSONReservedFieldsTypesAndSizeDepth() started.
+◇ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() started.
+◇ Test testGlobalImageProviderValidation() started.
+◇ Test testPathTraversalAndDuplicateSuffix() started.
+◇ Test testSensitiveHeaderDefaults() started.
+◇ Test testThoughtProfileValidationAndWireFormats() started.
+◇ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() started.
+◇ Test testAppearanceValidationAndSettingsAggregate() started.
+◇ Test testModelListPathValidation() started.
+◇ Test testImageResolutionSettingsMigration() started.
+◇ Test testAllTransportHeadersProtectedAndInjectionRejected() started.
+◇ Test testCaseInsensitiveHeaderReplacementAndDuplicates() started.
+◇ Test testConfiguredHTTPNeedsNoAcknowledgement() started.
+◇ Test testBaseURLNormalizationAndOperationAppend() started.
+✔ Test testSensitiveHeaderDefaults() passed after 0.001 seconds.
+✔ Test testConfiguredHTTPNeedsNoAcknowledgement() passed after 0.001 seconds.
+✔ Test testAppearanceValidationAndSettingsAggregate() passed after 0.001 seconds.
+✔ Test testThoughtProfileValidationAndWireFormats() passed after 0.001 seconds.
+✔ Test testCaseInsensitiveHeaderReplacementAndDuplicates() passed after 0.001 seconds.
+✔ Test testGlobalImageProviderValidation() passed after 0.002 seconds.
+✔ Test testParametersValidateAllOverridesAndBoundaryValues() passed after 0.002 seconds.
+✔ Test testBaseURLNormalizationAndOperationAppend() passed after 0.002 seconds.
+✔ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() passed after 0.002 seconds.
+✔ Test testImageResolutionSettingsMigration() passed after 0.002 seconds.
+✔ Test testModelListPathValidation() passed after 0.002 seconds.
+✔ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() passed after 0.002 seconds.
+✔ Test testAllTransportHeadersProtectedAndInjectionRejected() passed after 0.002 seconds.
+✔ Test testPathTraversalAndDuplicateSuffix() passed after 0.002 seconds.
+✔ Test testExtraJSONReservedFieldsTypesAndSizeDepth() passed after 0.003 seconds.
+✔ Suite ConfigModelsTests passed after 0.003 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.003 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[32 / 46] ForgetfulChatApp
+[55 / 72] ForgetfulChatApp
+[59 / 72] ForgetfulChat
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[61 / 72] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,53 sec)

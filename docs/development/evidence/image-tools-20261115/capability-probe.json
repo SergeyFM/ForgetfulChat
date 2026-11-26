@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-15",
+  "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+  "native_tool_call": true,
+  "finish_reason": "tool_calls",
+  "function": "generate_images",
+  "arguments_shape": "images array with self-contained prompt",
+  "usage": {
+    "input_tokens": 360,
+    "output_tokens": 135,
+    "total_tokens": 495,
+    "reasoning_output_tokens": 37
+  },
+  "elapsed_provider_seconds": 8.35
+}

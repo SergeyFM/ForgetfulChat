@@ -1,0 +1,35 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConfigRepositoryTests started.
+◇ Test testOversizedConfigRecovery() started.
+◇ Test testSymlinkedFileAndDirectoryRecovery() started.
+◇ Test testInvalidSettingsEnterRecoveryWithoutModification() started.
+◇ Test testAbsentLoadCreatesNothing() started.
+◇ Test testLoadedRoundTrip() started.
+◇ Test testWriteFailureLeavesPreviousFileIntact() started.
+◇ Test testMalformedJSONIsNotModified() started.
+◇ Test testUnknownSchemaVersionRecovery() started.
+◇ Test testNonRegularConfigIsRejected() started.
+◇ Test testResetReplacesMalformedConfigWithDefaults() started.
+◇ Test guiSmokeFixtureLoadsWithBothMockProviders() started.
+◇ Test testConcurrentSavesAreSerializedAndValid() started.
+◇ Test testSaveCreatesPrivateDirectoryAndFile() started.
+◇ Test testCleanStaleTempFilesUsesNarrowPattern() started.
+✔ Test guiSmokeFixtureLoadsWithBothMockProviders() passed after 0.001 seconds.
+✔ Test testAbsentLoadCreatesNothing() passed after 0.002 seconds.
+✔ Test testNonRegularConfigIsRejected() passed after 0.005 seconds.
+✔ Test testInvalidSettingsEnterRecoveryWithoutModification() passed after 0.006 seconds.
+✔ Test testMalformedJSONIsNotModified() passed after 0.006 seconds.
+✔ Test testUnknownSchemaVersionRecovery() passed after 0.007 seconds.
+✔ Test testOversizedConfigRecovery() passed after 0.008 seconds.
+✔ Test testLoadedRoundTrip() passed after 0.008 seconds.
+✔ Test testSymlinkedFileAndDirectoryRecovery() passed after 0.009 seconds.
+✔ Test testSaveCreatesPrivateDirectoryAndFile() passed after 0.009 seconds.
+✔ Test testWriteFailureLeavesPreviousFileIntact() passed after 0.009 seconds.
+✔ Test testResetReplacesMalformedConfigWithDefaults() passed after 0.010 seconds.
+✔ Test testCleanStaleTempFilesUsesNarrowPattern() passed after 0.010 seconds.
+✔ Test testConcurrentSavesAreSerializedAndValid() passed after 0.015 seconds.
+✔ Suite ConfigRepositoryTests passed after 0.016 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.016 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

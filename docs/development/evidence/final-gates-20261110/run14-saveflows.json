@@ -1,0 +1,39 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 14,
+  "source_handoff": "docs/development/handoffs/gui-priv-p03g-20261111g.json",
+  "outcome": "partial",
+  "case": "PRIV-03",
+  "config_patch": {
+    "original_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "patched_sha256": "82770f7401de21f37d210d337d5361549d94db984015512ddeae457357d991b7",
+    "restored_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "restore_verified": true,
+    "config_mode": "0600",
+    "support_directory_mode": "0700",
+    "values": "redacted"
+  },
+  "mock_probe_baselines": {
+    "8791": {"health_gets": 2, "health_status": 200, "stream_probe_posts": 1, "stream_bytes": 777, "stream_sha256": "1d326f8d2872dbb057be52ef2cf7b7ed052b4c02901bc3fc5672d7b1d575389f", "asset_gets": 0},
+    "8899": {"health_gets": 2, "health_status": 200, "stream_probe_posts": 1, "stream_bytes": 777, "stream_sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2", "asset_gets": 2}
+  },
+  "canary": {
+    "verdict": "UNVERIFIED_UNSENT",
+    "app_originated_requests": {"8791": 0, "8899": 0},
+    "probe_posts_are_not_app_evidence": true,
+    "visible_marker_or_cards": "not verified",
+    "reason": "GUI type actions were unverified, send-button AXPress failed with -25206, and journal timestamps show only worker probes before typing; no app-originated request was established."
+  },
+  "save_directory": {"before_after_listings": null, "reason": "No save flow was attempted; no per-flow snapshots exist."},
+  "flows": [
+    {"flow": "F1", "name": "save generated image", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; no save flow or per-flow listing was recorded."},
+    {"flow": "F2", "name": "save decoded/file-card file", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; no save flow or per-flow listing was recorded."},
+    {"flow": "F3", "name": "overwrite existing file", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; no save flow or per-flow listing was recorded."},
+    {"flow": "F4", "name": "cancel save panel", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; no save flow or per-flow listing was recorded."},
+    {"flow": "F5", "name": "fail protected target under /System/Library/", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; the app-level protected-target flow was not attempted."},
+    {"flow": "F6", "name": "save settings", "verdict": "UNVERIFIED", "reason": "Run-14 canary was not verified as sent; no save flow or per-flow listing was recorded."}
+  ],
+  "fs_usage": {"started_before_app": true, "stopped_after_app": true, "flags": "-w -f filesys (no -z)", "total_lines": 1097362, "app_pid_matches": null, "app_pid_matches_reason": "Not extracted in the source handoff."},
+  "teardown": {"clean": true, "ports_8791_8899_connect_ex": 61, "owned_processes_absent": true},
+  "docs_check": {"status": "not run in run 14", "source_note": "The run-14 handoff records no evidence write or docs check."}
+}

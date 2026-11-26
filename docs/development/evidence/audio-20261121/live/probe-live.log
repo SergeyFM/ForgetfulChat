@@ -1,0 +1,42 @@
+Building for debugging...
+[Planning deferred tasks]
+[23 / 38]
+[24 / 39] ForgetfulChat
+[34 / 167]
+[38 / 167]
+[46 / 167]
+[49 / 167]
+[55 / 167]
+[58 / 167]
+[65 / 167]
+[68 / 167]
+[70 / 167]
+[71 / 167]
+[81 / 167]
+[84 / 167]
+[86 / 167]
+[89 / 167]
+[96 / 167]
+[97 / 167]
+[103 / 167]
+[104 / 167]
+[107 / 167]
+[109 / 167]
+[117 / 167]
+[120 / 167]
+[121 / 167]
+[124 / 167]
+[125 / 167]
+[127 / 167]
+[152 / 167] ForgetfulChat
+[153 / 167] ForgetfulChat
+[161 / 168] ForgetfulChat
+[161 / 168] Probe-product
+[164 / 170] ForgetfulChat
+[165 / 170] Probe-product
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/private<PRIVATE_PROBE>/probe/Package.swift: Probe-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/private<PRIVATE_PROBE>/probe/Package.swift: Probe-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[168 / 170] Probe-product
+Build complete! (30,87 sec)
+{"expected_phrase_match":true,"physical_microphone_used":false,"recognized_utf8_bytes":27,"status":"passed","tts_bytes":18225,"wav_bytes":76820}

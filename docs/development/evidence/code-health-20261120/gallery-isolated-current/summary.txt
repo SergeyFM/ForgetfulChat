@@ -1,0 +1,8 @@
+Gallery AppKit tests isolated per Swift Testing process
+Tests: 6
+PASS dismissalAndWindowCloseReleaseGalleryContent: exit=0
+PASS gallerySelectionPreservesRequestedIndexAndBounds: exit=0
+PASS imageResponderRoutesArrowsAndEscapeSeparately: exit=0
+PASS invalidGalleryCannotLeavePriorImagesRetained: exit=0
+PASS nativeButtonsAndFocusedArrowKeysBrowseSameGallery: exit=0
+FAIL openGalleryReceivesNewImages: exit=1

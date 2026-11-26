@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-17",
+  "build": "0.1.0-uat.20261117.4",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "tests": {
+    "focused": {
+      "exit": 0,
+      "tests": 32,
+      "suites": 6
+    },
+    "core_final": {
+      "exit": 0,
+      "tests": 402,
+      "suites": 55,
+      "filter": "--no-parallel --skip ImageGalleryNavigationTests"
+    },
+    "native_gallery_final": {
+      "exit": 0,
+      "tests": 5,
+      "suites": 1,
+      "filter": "--no-parallel --filter ImageGalleryNavigationTests"
+    },
+    "unique_total": 407,
+    "aggregate_attempt": {
+      "exit": 0,
+      "final_summary_present": false,
+      "accepted_as_pass": false
+    },
+    "build_exit": 0,
+    "package_exit": 0,
+    "docs_check_exit": 0,
+    "diff_check_exit": 0,
+    "stable_archive_hash_matches": true,
+    "source_fingerprints_match": true
+  },
+  "clipboard_block_actions": {
+    "synthetic_sentinel_set_before_copy": true,
+    "selection_length": 0,
+    "copy_enabled": true,
+    "copied_whole_block": true,
+    "utf8_bytes": 48,
+    "copied_sha256": "7f83f6767de7075b4d7900a9b6952117d1aac0e22161b58d0129a1893b8333af",
+    "initial_ax_press_returned_success_without_copy": true,
+    "initial_clipboard_remained_sentinel": true,
+    "native_pointer_menu_click_copied_correctly": true,
+    "clipboard_contains_only_synthetic_test_data": true,
+    "delete_enabled": true,
+    "owning_message_text_area_removed": true,
+    "initial_delete_verifier_included_unchanged_chat_title": true,
+    "synthetic_sentinel_restored_after_copy": true
+  },
+  "provider_limits": {
+    "generation_token_limit": 16384,
+    "context_override": 65536,
+    "reported_context_window": 131072,
+    "reported_output_maximum": null,
+    "explicit_real_discovery": true,
+    "native_fields_saved": true,
+    "manual_model_identity_and_capabilities_preserved": true,
+    "initial_immediate_file_read_raced_async_save": true,
+    "committed_value_confirmed_in_next_request": true
+  },
+  "long_story_repeat": {
+    "story_words": 1059,
+    "story_characters": 5614,
+    "long_story_not_truncated": true,
+    "story_request_generation_limit": 16384,
+    "repeat_images": 2,
+    "exact_same_prompt_hash": "872b82b6b48394826e1894104abe269882ea0c893f65a2e48e19d59317deee48",
+    "seeds": [
+      126048529,
+      126048531
+    ],
+    "draft_preserved": true,
+    "queued_repeat_completed": true
+  },
+  "gallery": {
+    "opened_on_clicked_image": 2,
+    "image_count": 2,
+    "keyboard_left": true,
+    "keyboard_right": true,
+    "previous_button": true,
+    "next_button": true,
+    "no_wrap_at_ends": true,
+    "click_closes": true,
+    "escape_closes": true,
+    "app_remained_alive": true,
+    "unit_gallery_data_released": true,
+    "initial_immediate_click_check_had_stale_or_unsettled_state": true,
+    "activation_and_dismissal_settle_verified": true
+  },
+  "cleanup": {
+    "date": "2026-11-17",
+    "build": "0.1.0-uat.20261117.4",
+    "pid": 88097,
+    "owned_app_exited": true,
+    "relay_stopped_port_closed": true,
+    "temporary_home_removed": true,
+    "home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "personal_settings_unchanged": true,
+    "clipboard_changed_with_synthetic_sentinel": true,
+    "synthetic_sentinel_preserved_on_app_quit": true,
+    "clipboard_prior_private_contents_not_read": true,
+    "permissions_changed": false,
+    "active_console_matches": true,
+    "services_left_running": true,
+    "sd_model": "CyberRealistic_FINAL_FP16",
+    "os": "macOS 26.7.1 (25G241) arm64",
+    "launcher_exited": true
+  },
+  "usage": {
+    "total_tokens": 35522321,
+    "cutoff_utc": "2026-11-17T07:36:17.399Z",
+    "artifact": "docs/usage/chat-controls-20261117.json"
+  },
+  "limits": [
+    "Tests cover407 unique cases across isolated core/native-gallery runs; incomplete monolithic run is not a pass",
+    "Context uses conservative encoded UTF8 estimate, not exact provider tokenizer",
+    "Existing saved output limits are preserved; new Qwen profiles use16384",
+    "Continuous OS privacy trace, macOS14/Intel, quarantine/Gatekeeper and real IME acceptance remain open",
+    "Live SD512x512/8steps verifies execution, not image-quality acceptance"
+  ]
+}

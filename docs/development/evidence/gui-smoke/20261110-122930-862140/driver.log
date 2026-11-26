@@ -1,0 +1,6 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT chat reply
+FAIL chat reply

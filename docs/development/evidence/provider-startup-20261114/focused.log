@@ -1,0 +1,47 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[3 / 17] ForgetfulChat
+[5 / 18] ForgetfulChat
+Build complete! (0,89 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProviderStartupIntegrationTests started.
+◇ Suite AdversarialTransportSocketTests started.
+◇ Suite UATDefaultsTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Test loadedMockSettingsExposeQwenToNewChat() started.
+◇ Test testDelayedFirstResponseByteIsBounded() started.
+◇ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() started.
+◇ Test testChunkedSSEBodyWithoutContentLength() started.
+◇ Test startupProviderDraftCancelPreservesCommittedProfiles() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() started.
+◇ Test startupPreservesCustomizedProfilesAndRecovery() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test legacySettingsGainLocalProvidersWithoutWriting() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.001 seconds.
+✔ Test loadedMockSettingsExposeQwenToNewChat() passed after 0.002 seconds.
+✔ Suite ProviderStartupIntegrationTests passed after 0.002 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test legacySettingsGainLocalProvidersWithoutWriting() passed after 0.004 seconds.
+✔ Test startupPreservesCustomizedProfilesAndRecovery() passed after 0.004 seconds.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 0.004 seconds.
+✔ Test startupProviderDraftCancelPreservesCommittedProfiles() passed after 0.004 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 0.004 seconds.
+✔ Suite UATDefaultsTests passed after 0.005 seconds.
+✔ Test presetChoicesPreserveConfiguredProviders() passed after 0.002 seconds.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.001 seconds.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 0.005 seconds.
+✔ Test testChunkedSSEBodyWithoutContentLength() passed after 0.010 seconds.
+✔ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() passed after 0.013 seconds.
+✔ Test testDelayedFirstResponseByteIsBounded() passed after 0.366 seconds.
+✔ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() passed after 0.560 seconds.
+✔ Suite AdversarialTransportSocketTests passed after 0.560 seconds.
+✔ Test run with 15 tests in 4 suites passed after 0.560 seconds.

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-18",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "diagnostic_build": "0.1.0-uat.20261118.7",
+  "diagnostic_pid": 8816,
+  "final_build": "0.1.0-uat.20261118.8",
+  "final_pid": 9211,
+  "temporary_app_home": true,
+  "synthetic_loopback_provider": true,
+  "coefficient_display": "4,285714",
+  "average_marker_visible": true,
+  "short_tooltips_visible": true,
+  "all_12_months_and_two_data_rows_visible": true,
+  "final_table_used_chat_viewport_width": true,
+  "svg_save_source_exact": true,
+  "svg_bytes": 204,
+  "svg_mode": "0o600",
+  "svg_chat_timestamp_name": true,
+  "svg_sha256": "f05dbd410932f8b5919d194a25c61c9c83b1d3df7ec8220db5c05525f93140c3",
+  "python_save_panel_extension": ".py",
+  "python_save_cancelled": true,
+  "clear_replaced_with_empty_Chat_2": true,
+  "new_input_focused": true,
+  "only_chat_completion_requests": true,
+  "vector_tools_absent": true,
+  "requests_metadata": [
+    {
+      "path": "/v1/chat/completions",
+      "tools_present": false,
+      "vector_request": true
+    },
+    {
+      "path": "/v1/chat/completions",
+      "tools_present": true,
+      "vector_request": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "tools_present": true,
+      "vector_request": false
+    }
+  ],
+  "normal_quit_both_builds": true,
+  "permission_changes_observed": false
+}

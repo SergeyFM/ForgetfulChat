@@ -1,0 +1,61 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MarkdownTests started.
+◇ Test testHugeSingleFragmentRemainsPlainAndExact() started.
+◇ Test testMD01PipeTableHeaderRowsAndAlignment() started.
+◇ Test testMD04LinksAndImagesDoNotTriggerFetches() started.
+◇ Test testListDepthIsBounded() started.
+◇ Test testInlineEmphasisAndStrongAttributes() started.
+◇ Test testMalformedAndUnsupportedMarkupDoesNotCrash() started.
+◇ Test testMD02FencedCodeWithAndWithoutLanguage() started.
+◇ Test testReparseDeterminismForAccumulatedText() started.
+◇ Test testMD02FencedCodeLongLinesAndLiteralTags() started.
+◇ Test testMD01NestedOrderedAndUnorderedLists() started.
+◇ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() started.
+◇ Test testMD03TableHeaderAndBodySplitAcrossChunks() started.
+◇ Test testMD01HeadingsParagraphsAndQuotes() started.
+◇ Test testPlainTextPassesThroughUnchanged() started.
+◇ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() started.
+✔ Test testMD02FencedCodeWithAndWithoutLanguage() passed after 0.001 seconds.
+✔ Test testListDepthIsBounded() passed after 0.001 seconds.
+✔ Test testMD01HeadingsParagraphsAndQuotes() passed after 0.001 seconds.
+✔ Test testPlainTextPassesThroughUnchanged() passed after 0.001 seconds.
+✔ Test testMalformedAndUnsupportedMarkupDoesNotCrash() passed after 0.001 seconds.
+✔ Test testInlineEmphasisAndStrongAttributes() passed after 0.001 seconds.
+✔ Test testMD04LinksAndImagesDoNotTriggerFetches() passed after 0.001 seconds.
+✔ Test testMD03IncompleteInlineCodeAndCompletedInlineCode() passed after 0.001 seconds.
+✔ Test testMD01NestedOrderedAndUnorderedLists() passed after 0.001 seconds.
+✔ Test testMD01PipeTableHeaderRowsAndAlignment() passed after 0.001 seconds.
+✔ Test testMD03IncompleteFencePrefixesAcrossChunkSizes() passed after 0.002 seconds.
+✔ Test testMD03TableHeaderAndBodySplitAcrossChunks() passed after 0.002 seconds.
+✔ Test testMD02FencedCodeLongLinesAndLiteralTags() passed after 0.003 seconds.
+✔ Test testReparseDeterminismForAccumulatedText() passed after 0.003 seconds.
+✔ Test testHugeSingleFragmentRemainsPlainAndExact() passed after 0.178 seconds.
+✔ Suite MarkdownTests passed after 0.178 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.179 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[60 / 72] ForgetfulChat
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,41 sec)

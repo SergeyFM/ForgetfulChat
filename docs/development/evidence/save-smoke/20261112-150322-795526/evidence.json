@@ -1,0 +1,20 @@
+{
+  "scope": "single-asset-gui-save-only",
+  "status": "passed",
+  "started_utc": "20261112-150322-795526",
+  "candidate_binary_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+  "asset": "file-NEXT.txt",
+  "expected_chat_posts": 1,
+  "preflight": "passed",
+  "fixture_sha256": "de2a813b3a32a79985ffee384beb689cae9955c465d641034fdb9003cc13950c",
+  "app_pid": 3805,
+  "saved_file": {
+    "name": "save-probe-20261112-150322-795526.txt",
+    "bytes": 94,
+    "sha256": "3925af21be1915aff56e023f72314db9878b285ce76215cff4ae673233668528",
+    "mode": "0o600"
+  },
+  "owned_processes_stopped": true,
+  "main_settings_unchanged": true,
+  "elapsed_seconds": 4.85
+}

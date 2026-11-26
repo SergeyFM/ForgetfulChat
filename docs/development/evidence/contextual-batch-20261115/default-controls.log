@@ -1,0 +1,21 @@
+WAIT enabled New Chat
+PRESS_OK title=New Chat
+WAIT app window
+AX_DUMP path=<temporary>/other-defaults-after-restart.ax nodes=46
+WAIT enabled Settings
+PRESS_OK title=Settings
+VALUE Default for new chats 1
+SELECT Local Qwen 0
+VALUE Default for new chats 0
+PRESS Default for new chats 0
+SELECT Other chat 0
+VALUE Default for new chats 0
+SELECT Other image 0
+VALUE Default for image generation 1
+SELECT Stable Diffusion 0
+VALUE Default for image generation 0
+PRESS Default for image generation 0
+SELECT Other image 0
+VALUE Default for image generation 0
+WAIT enabled Save
+PRESS_OK title=Save

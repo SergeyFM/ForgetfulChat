@@ -1,0 +1,33 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 23]
+[2 / 13] ForgetfulChatTests-product
+[27 / 38] ForgetfulChatTests-product
+[32 / 38] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[34 / 38] ForgetfulChatTests-product
+Build complete! (4,57 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioControllerTests started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.009 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.015 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.015 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.015 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.015 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.023 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.023 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.031 seconds.
+✔ Suite AudioControllerTests passed after 0.031 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.031 seconds.
+exit=0

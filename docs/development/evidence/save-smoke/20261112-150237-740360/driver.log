@@ -1,0 +1,20 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT save probe reply
+WAIT enabled Save img-NEXT.png
+WAIT save panel
+WAIT go-to-folder sheet
+WAIT go-to-folder field
+WAIT save panel
+PANEL_LOCATION value=saves
+PANEL_GOTO_OK title=Save
+WAIT save panel
+WAIT save name field
+PANEL_NAME_OK name=save-probe-20261112-150237-740360.png
+WAIT save panel
+WAIT panel button Save
+PANEL_PRESS_OK title=Save
+WAIT saved confirmation
+PASS single asset save; clipboard unchanged

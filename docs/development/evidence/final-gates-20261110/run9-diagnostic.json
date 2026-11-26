@@ -1,0 +1,200 @@
+{
+  "run": 9,
+  "case": "PRIV-03 app-to-mock network diagnostic",
+  "assignment_id": "gui-priv-p03b-20261111b",
+  "recorded_at": "2026-11-11T17:40:16+03:00",
+  "runtime": {
+    "os": "macOS 26.7.1 (25G241)",
+    "architecture": "arm64",
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_version": "0.1.0",
+    "executable_path": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/app-run4/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "app_pid": 69546,
+    "temporary_home": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/home",
+    "application_support_config_under_temporary_home": true,
+    "config_sha256_before_and_after": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "config_mode": "0600",
+    "config_values_checked_without_recording_credentials": {
+      "providers_0_allowInsecureHTTP": true,
+      "imageProvider_allowInsecureHTTP": false,
+      "providers_0_baseURL": "http://127.0.0.1:8899/v1",
+      "auth_values_recorded": false
+    },
+    "saves_directory_final_entries": ["control.txt"],
+    "launch_mode": "direct executable",
+    "launch_state_artifact": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/launch-state-run9.json",
+    "sw_vers": [
+      "ProductName:\t\tmacOS",
+      "ProductVersion:\t\t26.7.1",
+      "BuildVersion:\t\t25G241"
+    ]
+  },
+  "firewall": {
+    "read_only_commands_post_teardown": [
+      {
+        "command": "sudo -n /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate",
+        "exit_code": 0,
+        "stdout_verbatim": "Firewall is disabled. (State = 0)\n",
+        "stderr_verbatim": ""
+      },
+      {
+        "command": "sudo -n /usr/libexec/ApplicationFirewall/socketfilterfw --getallowsignedexecutable",
+        "exit_code": 255,
+        "stdout_verbatim": "usage: /usr/libexec/ApplicationFirewall/socketfilterfw [-h] [--getglobalstate] [--setglobalstate on | off] [--getblockall] [--setblockall on | off] [--listapps] [--getappblocked <path>] [--blockapp <path>] [--unblockapp <path>] [--add <path>] [--remove <path>] [--getallowsigned] [--setallowsigned on | off] [--setallowsignedapp on | off] [--getstealthmode] [--setstealthmode on | off]\n",
+        "stderr_verbatim": "",
+        "note": "Requested option is unsupported on this host; exact usage output recorded; no substitute option was used."
+      },
+      {
+        "command": "sudo -n /usr/libexec/ApplicationFirewall/socketfilterfw --listapps",
+        "exit_code": 0,
+        "line_count": 17,
+        "stdout_verbatim": "Total number of apps = 8 \n1 : /usr/local/libexec/remotepairingdeviced \n             (Allow incoming connections)\n2 : /usr/libexec/remoted \n             (Allow incoming connections)\n3 : /usr/bin/python3 \n             (Allow incoming connections)\n4 : /usr/bin/ruby \n             (Allow incoming connections)\n5 : /usr/sbin/cupsd \n             (Allow incoming connections)\n6 : /usr/libexec/sharingd \n             (Allow incoming connections)\n7 : /usr/libexec/sshd-keygen-wrapper \n             (Allow incoming connections)\n8 : /usr/sbin/smbd \n             (Allow incoming connections)\n",
+        "stderr_verbatim": "",
+        "matching_forgetfulchat_or_case_app_path_lines": [],
+        "matching_state_field": "No matching app entry; the eight listed entries show Allow incoming connections."
+      }
+    ],
+    "prelaunch_readback_visibility": "The previous context reported running the required read-only firewall commands before launch, but their stdout was unavailable in the handoff. The exact outputs recorded above are the read-only post-teardown re-read; no state-changing firewall command was issued.",
+    "unblock_action": "not-taken",
+    "unblock_reason": "Post-teardown read-only output showed the global firewall disabled and --listapps contained no ForgetfulChat or case-root app path; no blocked app was demonstrated, so the conditional unblock/retest was not taken.",
+    "prelaunch_state_line": null,
+    "prelaunch_state_line_limitation": "The prelaunch command was reported as run, but its stdout was not retained in the active handoff; the prelaunch state line cannot be asserted.",
+    "after_state_line": "Firewall is disabled. (State = 0)",
+    "after_readback": "Read-only --getglobalstate and --listapps repeated after teardown; final global state was disabled and no matching app entry was present. The prelaunch state line is unavailable, so equality is not asserted."
+  },
+  "worker_probes": [
+    {
+      "kind": "health GET",
+      "command": "curl -s http://127.0.0.1:8899/__health",
+      "wall_clock": null,
+      "wall_clock_limitation": "The probe command output did not preserve a per-probe wall clock; no timestamp is inferred.",
+      "http_status": 200,
+      "curl_exit": 0,
+      "bytes": 3,
+      "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "status_source": "Mock server log: GET /__health 200"
+    },
+    {
+      "kind": "streaming chat POST",
+      "command": "curl -s -N -X POST http://127.0.0.1:8899/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"mock\",\"messages\":[{\"role\":\"user\",\"content\":\"probe\"}],\"stream\":true}'",
+      "wall_clock": null,
+      "wall_clock_limitation": "The client probe command output did not preserve a wall clock; the mock server's SSE_BODY_SENT event contains its own timestamp.",
+      "http_status": 200,
+      "curl_exit": 0,
+      "bytes": 777,
+      "sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2",
+      "status_source": "Mock server log: POST /v1/chat/completions 200; SSE_BODY_SENT record confirms 777 response bytes and matching digest."
+    }
+  ],
+  "canary": {
+    "submitted_text": "FC_PRIV03_CANARY_B9_3D4C",
+    "submission": "Typed by keyboard into the chat AXTextArea and submitted with Return; UI showed the user message and assistant failure.",
+    "submission_wall_clock": null,
+    "submission_wall_clock_limitation": "The GUI driver did not expose a wall-clock timestamp for the Return event; no timestamp is inferred.",
+    "visible_result_text": "Request failed\nThe provider could not be reached. Check the endpoint and network connection.",
+    "accessibility_text_as_returned": "Request failed, The provider could not be reached. Check the",
+    "cards_rendered": false,
+    "mock_log_app_request_count": 0,
+    "mock_log_line_count_final": 3,
+    "mock_log_final_lines": [
+      "GET\t/__health\t200",
+      "POST\t/v1/chat/completions\t200",
+      "SSE_BODY_SENT\t777\t22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2\t1794407728.925969"
+    ],
+    "mock_log_attribution": "All three final lines are the worker probes. No app-originated request line was added."
+  },
+  "live_sampling": {
+    "lsof_samples": [
+      {
+        "wall_clock": "2026-11-11T17:37:43.164675+03:00",
+        "command": "sudo -n lsof -p 69546 | grep -E 'TCP|8899'",
+        "lsof_exit": 0,
+        "filtered_output_verbatim": "",
+        "timing_note": "Taken after the UI had already rendered the failure; the canary connection had not remained open for this snapshot."
+      },
+      {
+        "wall_clock": "2026-11-11T17:37:47.239504+03:00",
+        "command": "sudo -n lsof -p 69546 | grep -E 'TCP|8899'",
+        "lsof_exit": 0,
+        "filtered_output_verbatim": ""
+      },
+      {
+        "wall_clock": "2026-11-11T17:37:51.358316+03:00",
+        "command": "sudo -n lsof -p 69546 | grep -E 'TCP|8899'",
+        "lsof_exit": 0,
+        "filtered_output_verbatim": ""
+      }
+    ],
+    "nettop": {
+      "wall_clock": "2026-11-11T17:37:51.469186+03:00",
+      "command": "sudo -n nettop -P -L 2 -x 2>/dev/null | grep -i forgetful",
+      "exit_code": 0,
+      "matching_output_verbatim": ""
+    },
+    "pcap": {
+      "path": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/tcpdump-lo0-run9.pcap",
+      "interface": "lo0",
+      "filter": "port 8899",
+      "capture_start_file_birth_time": "2026-11-11T17:35:57.303691+03:00",
+      "capture_close_file_mtime": "2026-11-11T17:38:51.893246+03:00",
+      "packet_count_from_tcpdump_nn_r": 0,
+      "tcpdump_nn_r_exit": 0,
+      "tcpdump_nn_r_first_60_or_all_lines": [],
+      "syn_127_0_0_1_to_8899": {"present": false, "timestamps": []},
+      "syn_to_ipv6_loopback_8899": {"present": false, "timestamps": []},
+      "syn_ack_observed": false,
+      "ack_handshake_completed": false,
+      "rst_observed": false,
+      "worker_probe_attribution": "Worker health and streaming probes occurred at 17:35:28.904706+03:00 and 17:35:28.918096+03:00, before this capture began; they are not in this pcap. The capture covered the later app-canary attempt and returned zero packets matching port 8899.",
+      "tcpdump_stderr_verbatim": "tcpdump: listening on lo0, link-type NULL (BSD loopback), snapshot length 524288 bytes\n0 packets captured\n5383 packets received by filter\n0 packets dropped by kernel\n"
+    },
+    "app_request_window_process_sampling_limitation": "The canary failed before the first lsof snapshot; therefore lsof/nettop samples are post-result snapshots, not proof of the socket state at the exact connect attempt. Packet capture was already active throughout the canary attempt."
+  },
+  "diagnosis": {
+    "enum": "APP_NO_CONN_NO_FIREWALL",
+    "supporting_observations": [
+      "During the app-canary capture window, tcpdump on lo0 filtered for port 8899 reported zero captured packets; no IPv4/IPv6 SYN, SYN-ACK, ACK handshake, or RST was observed.",
+      "The mock log remained at three worker-probe lines with zero app request lines.",
+      "The three lsof filtered snapshots and one nettop grep snapshot contained no matching app connection lines; they were recorded after the visible failure.",
+      "Application Firewall readback showed global firewall disabled and no ForgetfulChat/case-app entry in the eight-entry list; no unblock action was taken."
+    ],
+    "interpretation": "No app-to-mock packet reached the captured loopback port, and the observed Application Firewall state does not explain the failure. Investigate Local Network permission and other host-level network/sandbox controls next; this run does not establish which host control is responsible."
+  },
+  "limitation": {
+    "app_run4_executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "release_candidate_zip_executable_sha256_prefix": "67c3a0e…",
+    "meaning": "The run4 binary differs from the release-candidate ZIP executable; this is a build-identity limitation, not evidence that the network mechanics differ."
+  },
+  "docs_check": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "status": "passed",
+    "check_id": "20261111-174016-python3-e51f8a62",
+    "evidence": "docs/development/checks/20261111-174016-python3-e51f8a62.log",
+    "record": "docs/development/checks/20261111-174016-python3-e51f8a62.json",
+    "output": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views. Documentation consistency only; no app behavior or privacy verification is implied."
+  },
+  "teardown": {
+    "app_pid": 69546,
+    "mock_pid": 69531,
+    "tcpdump_sudo_pid": 69542,
+    "tcpdump_child_pid": 69543,
+    "all_owned_pids_absent": true,
+    "pid_probe_results": {
+      "69531": "absent (kill -0 returned false)",
+      "69542": "absent (kill -0 returned false)",
+      "69543": "absent (kill -0 returned false)",
+      "69546": "absent (kill -0 returned false)"
+    },
+    "pgrep_final": {
+      "ForgetfulChatApp": "no matches (exit 1)",
+      "privacy-mock-server.py": "no matches (exit 1)",
+      "tcpdump": "no matches (exit 1)",
+      "fs_usage": "no matches (exit 1)"
+    },
+    "port_8899_connect_ex": 61,
+    "gui_quit_save_prompt": "None observed; app exited after SIGTERM, no response required.",
+    "owned_processes_remaining": []
+  }
+}

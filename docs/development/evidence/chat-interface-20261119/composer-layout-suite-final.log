@@ -1,0 +1,34 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 16]
+[3 / 17] ForgetfulChat
+[5 / 18] ForgetfulChat
+[9 / 17] ForgetfulChatApp-product
+[12 / 20] ForgetfulChatApp-product
+[17 / 27] ForgetfulChatApp-product
+[19 / 29] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[24 / 25] ForgetfulChatTests-product
+Build complete! (2,98 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ComposerLayoutSettingsTests started.
+◇ Test legacySettingsDecodeAndValidateNewPreferences() started.
+◇ Test visibleInputHeightRemainsBoundedByWindow() started.
+◇ Test dividerSaveDoesNotCommitUnrelatedDraft() started.
+◇ Test dividerSaveSerializesAfterExplicitSettingsCommit() started.
+◇ Test draftEditsRemainAvailableDuringLayoutSave() started.
+◇ Test stagedDividerDoesNotWrite() started.
+✔ Test stagedDividerDoesNotWrite() passed after 0.005 seconds.
+✔ Test legacySettingsDecodeAndValidateNewPreferences() passed after 0.006 seconds.
+✔ Test visibleInputHeightRemainsBoundedByWindow() passed after 0.006 seconds.
+✔ Test dividerSaveDoesNotCommitUnrelatedDraft() passed after 0.006 seconds.
+✔ Test draftEditsRemainAvailableDuringLayoutSave() passed after 0.006 seconds.
+✔ Test dividerSaveSerializesAfterExplicitSettingsCommit() passed after 0.006 seconds.
+✔ Suite ComposerLayoutSettingsTests passed after 0.006 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.006 seconds.

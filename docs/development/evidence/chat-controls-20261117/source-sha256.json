@@ -1,0 +1,14 @@
+{
+  "Sources/ForgetfulChat/Core/ImageActionPlan.swift": "2bc4fc12bb38c4cbeb8d027f76f0bd1ed0eae7fb79bca327563428c6c34b92be",
+  "Sources/ForgetfulChat/Core/RequestBuilder.swift": "b77edec17a4e4b23aba5be2a9b41575d0699ab1867145790be1f877ed4946a49",
+  "Sources/ForgetfulChat/Core/ModelDiscovery.swift": "e5c6c39c374aac737f693ac20e2c1c2de07cb667f94597d9af8800f347a14d73",
+  "Sources/ForgetfulChat/Models/ConfigModels.swift": "c5f1d166e88a9ad436219e5b6a7383165708c240cba2cce1693b6f3531d7aa75",
+  "Sources/ForgetfulChat/Models/ChatModels.swift": "b4f02cb91c46de41fb7b798d90420a17845ea05ada8cf2b1c737d3707721c519",
+  "Sources/ForgetfulChat/State/ChatsStore.swift": "9ffa5397ea128ca027f0fc60e3c07e9eb849b5c93ca780e8010ef8bd0b6ed680",
+  "Sources/ForgetfulChatApp/SelectedTextView.swift": "cd0b6e1b93df8f0130061c68461e24ba041e01c173373927ad82d9e9c39dd929",
+  "Sources/ForgetfulChatApp/TranscriptViews.swift": "1ba08192b066f6ea4d66c207c4318d1d9fa40647c1da00864192d18de4c73503",
+  "Sources/ForgetfulChatApp/ChatDetailView.swift": "2fe67729c62b153ff680c0308a435b5305b6e65263eb653a402fec06d929f7fe",
+  "Sources/ForgetfulChatApp/ImagePreviewController.swift": "f1d0f67f1e0ed4bbb0a8ff476132075f1ddd936b846e5c768f7647e145a8655a",
+  "Sources/ForgetfulChatApp/SettingsViews.swift": "5df3f1a77a0acfa7389d85fc60fcfa12c3ef2b57d4198122e33a5547a4d2151a",
+  "Sources/ForgetfulChatApp/App.swift": "055266c9980aea0620a6ce9a9700f286f214e073d635968f9419a804e2b4b6a7"
+}

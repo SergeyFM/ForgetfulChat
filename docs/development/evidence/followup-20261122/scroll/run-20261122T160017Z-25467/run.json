@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "bottom_settled_without_drift": true,
+    "discrete_wheel_down_reached_bottom": true,
+    "jump_to_latest_reached_bottom": true,
+    "marker_position_stable_while_streaming": true,
+    "momentum_only_down_did_not_rearm": true,
+    "queued_while_first_stream_active": true,
+    "three_prompts_submitted": true,
+    "transcript_scroll_view_observed": true,
+    "wheel_up_paused_follow": true
+  },
+  "app": {
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_path_matched": true,
+    "bundle_version": "0.2.1",
+    "executable_sha256": "e1e818f8b4558314f6ebdb52d1f39ed8cea32a9ffcacc24b960ffe5348f72332",
+    "launcher_termination_seconds": 18.57973491679877,
+    "normal_quit": true,
+    "pid": 25494,
+    "short_version": "0.2.1"
+  },
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.1",
+    "executable_sha256": "e1e818f8b4558314f6ebdb52d1f39ed8cea32a9ffcacc24b960ffe5348f72332",
+    "short_version": "0.2.1"
+  },
+  "host": {
+    "console_account": {
+      "process_uid_matches_active_console": true
+    },
+    "os": {
+      "architecture": "arm64",
+      "build": "25G241",
+      "product": "macOS",
+      "version": "26.7.1"
+    }
+  },
+  "mock": {
+    "chat_requests": 3,
+    "context_counts_increased": true,
+    "model_match": true,
+    "prompt_order_match": true,
+    "sequential_dispatch": true,
+    "sse_chunks": 117,
+    "streaming_requests": 3
+  },
+  "preflight": {
+    "bundle": {
+      "bundle_argument_was_absolute": true,
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_name": "ForgetfulChat.app",
+      "bundle_version": "0.2.1",
+      "executable_sha256": "e1e818f8b4558314f6ebdb52d1f39ed8cea32a9ffcacc24b960ffe5348f72332",
+      "short_version": "0.2.1"
+    },
+    "console_account": {
+      "process_uid_matches_active_console": true
+    },
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "wheel_event_posting": true
+    }
+  },
+  "scroll_observations": {
+    "marker_delta_y_after_stream_growth": 87,
+    "marker_delta_y_before_stream_growth": 87,
+    "scrollbar_ratio_after_downward_wheel": 1,
+    "scrollbar_ratio_after_jump": 1,
+    "scrollbar_ratio_after_settle": 1,
+    "transcript_view_size": [
+      621,
+      483
+    ]
+  },
+  "started_utc": "2026-11-22T16:00:17.370765+00:00",
+  "status": "passed",
+  "temporary_home": {
+    "file_count_after": 1,
+    "file_count_before": 1,
+    "removed_after_run": false,
+    "settings_unchanged": true
+  }
+}

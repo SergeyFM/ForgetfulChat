@@ -1,0 +1,96 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 25] ForgetfulChat
+[27 / 50] ForgetfulChat
+[32 / 56] ForgetfulChat
+[32 / 56] ForgetfulChatApp
+[55 / 90] ForgetfulChatApp-product
+[58 / 90] ForgetfulChatApp-product
+[63 / 90] ForgetfulChatApp-product
+[66 / 90] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[73 / 90] ForgetfulChatApp-product
+[73 / 90] ForgetfulChatApp
+[73 / 90] ForgetfulChatApp-product
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:298:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+296 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+297 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+298 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+299 |             onTranscriptLayoutChange: { changedMessageID, revision in
+300 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:548:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+546 |         if let message {
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+550 |             actions.onDelete = {
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:549:38: warning: using '_' to ignore the result of a Void-returning function is redundant
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                      `- warning: using '_' to ignore the result of a Void-returning function is redundant
+550 |             actions.onDelete = {
+551 |                 ImagePreviewController.shared.dismiss()
+[73 / 90] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:298:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+296 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+297 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+298 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+299 |             onTranscriptLayoutChange: { changedMessageID, revision in
+300 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:548:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+546 |         if let message {
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+550 |             actions.onDelete = {
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:549:38: warning: using '_' to ignore the result of a Void-returning function is redundant
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                      `- warning: using '_' to ignore the result of a Void-returning function is redundant
+550 |             actions.onDelete = {
+551 |                 ImagePreviewController.shared.dismiss()
+[73 / 90] ForgetfulChatApp-product
+[73 / 90] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[75 / 90] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[77 / 92] ForgetfulChatApp-product
+[81 / 92] ForgetfulChatTests-product
+[106 / 117] ForgetfulChatTests-product
+error: SwiftCompile normal arm64 <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/test_entry_point.swift failed with a nonzero exit code. Command line:     cd <USER>/Documents
+    builtin-SwiftPerFileCompile test_entry_point.swift
+error: SwiftCompile normal arm64 <PROJECT>/Tests/ForgetfulChatTests/AdversarialTransportSocketTests.swift failed with a nonzero exit code. Command line:     cd <USER>/Documents
+    builtin-SwiftPerFileCompile AdversarialTransportSocketTests.swift
+error: SwiftCompile normal arm64 <PROJECT>/Tests/ForgetfulChatTests/AppShellTests.swift failed with a nonzero exit code. Command line:     cd <USER>/Documents
+    builtin-SwiftPerFileCompile AppShellTests.swift
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <PROJECT>/Tests/ForgetfulChatTests/AppShellTests.swift:220:83: note: expanded code originates here
+218 |         _ = follow.observeGeometry(middle, isScrollPositionUpdate: false)
+219 |         #expect(!follow.isFollowing)
+220 |         #expect(follow.observeGeometry(exactBottom, isScrollPositionUpdate: true))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(follow.self,calling: {
+    |2 |   $0.observeGeometry($1,isScrollPositionUpdate: $2)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },exactBottom,true,expression: .__fromFunctionCall(.__fromSyntaxNode("follow"),"observeGeometry",(nil,.__fromSyntaxNode("exactBottom")),("isScrollPositionUpdate",.__fromSyntaxNode("true"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+221 |         #expect(follow.isFollowing)
+222 | 
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -c -primary-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/test_entry_point.swift -primary-file <PROJECT>/Tests/ForgetfulChatTests/AdversarialTransportSocketTests.swift -primary-file <PROJECT>/Tests/ForgetfulChatTests/AppShellTests.swift <PROJECT>/Tests/ForgetfulChatTests/ApplicationMaintenanceTests.swift <PROJECT>/Tests/ForgetfulChatTests/AttachmentProcessorTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioControllerTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioProviderTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ChatExportTests.swift <PROJECT>/Tests/ForgetfulChatTests/ChatsStoreTests.swift <PROJECT>/Tests/ForgetfulChatTests/CombinedImageRequestTests.swift <PROJECT>/Tests/ForgetfulChatTests/CompactImagePresentationTests.swift <PROJECT>/Tests/ForgetfulChatTests/ComposerLayoutSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConcurrentDropBudgetTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConfigModelsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConfigRepositoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/ContextualImageBatchTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConversationalImageUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/EphemeralTransportTests.swift <PROJECT>/Tests/ForgetfulChatTests/FileDropFollowupTests.swift <PROJECT>/Tests/ForgetfulChatTests/HTTPProviderPolicyTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageActionSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageBatchMemoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageDecodingTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageResultContractTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageScenePlanTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageSeedUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageStoreWiringTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageToolStreamTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImplicitImageFollowupTests.swift <PROJECT>/Tests/ForgetfulChatTests/JsonHelpersTests.swift <PROJECT>/Tests/ForgetfulChatTests/LocalProviderCompatibilityTests.swift <PROJECT>/Tests/ForgetfulChatTests/LocalUATProviderTests.swift <PROJECT>/Tests/ForgetfulChatTests/MarkdownTests.swift <PROJECT>/Tests/ForgetfulChatTests/MemoryBudgetTests.swift <PROJECT>/Tests/ForgetfulChatTests/MessageBlockActionTests.swift <PROJECT>/Tests/ForgetfulChatTests/ModelDiscoveryTests.swift <PROJECT>/Tests/ForgetfulChatTests/OutputControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/PrivacyScenarioTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderControlUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderDefaultsPromptTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderSettingsUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderStartupIntegrationTests.swift <PROJECT>/Tests/ForgetfulChatTests/RealTransportHangTests.swift <PROJECT>/Tests/ForgetfulChatTests/RepeatImageAndDeleteTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestBuilderTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestCoordinatorTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestedControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/RetainedMemoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/SceneBatchIntegrationTests.swift <PROJECT>/Tests/ForgetfulChatTests/SelectedTextActionTests.swift <PROJECT>/Tests/ForgetfulChatTests/SettingsApiTests.swift <PROJECT>/Tests/ForgetfulChatTests/SettingsStoreTests.swift <PROJECT>/Tests/ForgetfulChatTests/SseParserTests.swift <PROJECT>/Tests/ForgetfulChatTests/StatusAndSessionSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/SubmissionQueueTests.swift <PROJECT>/Tests/ForgetfulChatTests/Support/ScriptedTransport.swift <PROJECT>/Tests/ForgetfulChatTests/ThoughtExtractorTests.swift <PROJECT>/Tests/ForgetfulChatTests/TokenBudgetControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/TranscriptStreamingTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATChatBehaviorTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATDefaultsTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATSettingsPresentationTests.swift <PROJECT>/Tests/ForgetfulChatTests/UniversalImageActionTests.swift -supplementary-output-file-map <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/supplementaryOutputs-1 -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -I <PROJECT>/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F <PROJECT>/.build/out/Products/Debug/PackageFrameworks -F <PROJECT>/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path <PROJECT>/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file <PROJECT>/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc <USER>/Documents -enable-anonymous-context-mangled-names -file-compilation-dir <USER>/Documents -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc <PROJECT>/.build/out/SDKStatCaches.noindex/macosx26.5-25F70-1aa54e4a50e311dbd51de5aafe7eca3d742078817fd907cefe959747f00b8bba.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I<PROJECT>/.build/out/Products/Debug/include -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources-normal/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ForgetfulChatTests -package-name forgetfulchat -const-gather-protocols-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/test_entry_point.o -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/AdversarialTransportSocketTests.o -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/AppShellTests.o -debug-module-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests.swiftmodule -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/test_entry_point.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/AdversarialTransportSocketTests.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/AppShellTests.o -index-store-path <PROJECT>/.build/out -index-system-modules
+error: Build failed
+error: fatalError
+
+ACTUAL_EXIT=1

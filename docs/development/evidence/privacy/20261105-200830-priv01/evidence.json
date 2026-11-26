@@ -1,0 +1,83 @@
+{
+  "application": {
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_path": "BUNDLE",
+    "launched_binary_sha256": "4cce49d25937146c4d81c9fe6c235420924c483a82220dab5246a71d3d8c796f",
+    "release_binary_sha256": "not-applicable"
+  },
+  "assertions": {
+    "canaries": "clean-with-attachment-allowlist",
+    "mock_selectors": "passed",
+    "pasteboard": "unchanged",
+    "scratch_app_diff": "empty",
+    "support_diff": "empty"
+  },
+  "command": "scripts/privacy-check.sh --scenario priv01 --driver none --selftest --operator-timeout 900",
+  "configuration": {
+    "backup_sha256": "cb8daed7b30399a1c3c8b83b3b7bee4b774a30fc389afc1d375e4c23a3cc4ae8",
+    "restore": "byte-identical",
+    "restored_sha256": "cb8daed7b30399a1c3c8b83b3b7bee4b774a30fc389afc1d375e4c23a3cc4ae8"
+  },
+  "ended_utc": "2026-11-05T20:08:44Z",
+  "exit_status": 0,
+  "limitations": [
+    "Selftest launches a compiled dummy bundle via LaunchServices and is not an application R-12 pass.",
+    "Pasteboard evidence contains byte count and SHA-256 only, never raw content.",
+    "The trace and directory checks do not claim forensic OS or remote-provider erasure."
+  ],
+  "local_time": "2026-11-05 23:08:30 MSK",
+  "mock": {
+    "bind": "127.0.0.1",
+    "port": "8899"
+  },
+  "operator": {
+    "phase": "finished",
+    "timed_out": false,
+    "timeout_seconds": 900
+  },
+  "paths": {
+    "bundle": "BUNDLE",
+    "evidence": "PROJECT/docs/development/evidence/privacy",
+    "scratch": "SCRATCH",
+    "support": "TESTHOME/Library/Application%20Support/ForgetfulChat"
+  },
+  "platform": {
+    "architecture": "arm64",
+    "build": "25G241",
+    "product": "macOS",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "version": "26.7.1"
+  },
+  "processes": [
+    {
+      "pid": 66857,
+      "role": "mock-server"
+    },
+    {
+      "pid": 66885,
+      "role": "dummy-app"
+    },
+    {
+      "pid": 66896,
+      "role": "trace"
+    },
+    {
+      "pid": 66941,
+      "role": "dummy-app"
+    },
+    {
+      "pid": 66952,
+      "role": "trace"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "harness-selftest-only",
+  "started_utc": "2026-11-05T20:08:30Z",
+  "status": "complete",
+  "trace": {
+    "artifact": "fs_usage.txt",
+    "attributed_lines": 0,
+    "capture_failed": false,
+    "method": "fs_usage"
+  }
+}

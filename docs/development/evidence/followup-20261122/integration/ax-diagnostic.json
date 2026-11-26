@@ -1,0 +1,130 @@
+{
+  "controls": [
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "sidebar-settings",
+      "role": "AXButton",
+      "title": "Settings"
+    },
+    {
+      "id": "chat-clear-button",
+      "role": "AXButton",
+      "title": "Clear Chat"
+    },
+    {
+      "id": "chat-export-button",
+      "role": "AXButton",
+      "title": "Export Chat"
+    },
+    {
+      "id": "audio-voice-thoughts-toggle",
+      "role": "AXCheckBox",
+      "title": "Speak thoughts"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Send"
+    },
+    {
+      "id": "audio-dictate-button",
+      "role": "AXButton",
+      "title": "Dictate"
+    },
+    {
+      "id": "audio-voice-mode-button",
+      "role": "AXButton",
+      "title": "Voice Mode"
+    },
+    {
+      "id": "sidebar-new-chat",
+      "role": "AXButton",
+      "title": "New Chat"
+    },
+    {
+      "id": "chat-row-7B461897-4763-4047-A9C8-351136EFAE20",
+      "role": "AXButton",
+      "title": "Open chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "chat-row-7B461897-4763-4047-A9C8-351136EFAE20",
+      "role": "AXButton",
+      "title": "Rename chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "chat-row-7B461897-4763-4047-A9C8-351136EFAE20",
+      "role": "AXButton",
+      "title": "Delete chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Save"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Copy code"
+    },
+    {
+      "id": "assistant-request-actions",
+      "role": "AXButton",
+      "title": "Copy reply"
+    },
+    {
+      "id": "assistant-request-actions",
+      "role": "AXButton",
+      "title": "Speak answer"
+    },
+    {
+      "id": "assistant-request-actions",
+      "role": "AXButton",
+      "title": "Regenerate reply"
+    },
+    {
+      "id": "assistant-request-actions",
+      "role": "AXButton",
+      "title": "Generate image from this reply"
+    },
+    {
+      "id": "assistant-request-actions",
+      "role": "AXButton",
+      "title": "Delete message"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    }
+  ],
+  "event": "DIAGNOSE"
+}

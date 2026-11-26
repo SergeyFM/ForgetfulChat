@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-31T16:13:45.299985+03:00",
+  "context_tokens": 131072,
+  "base_models": 2,
+  "profiles": [
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "fast"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "fast-no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "fast"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "fast-no-mtp"
+    }
+  ],
+  "live_advertised_models": {
+    "Qwen3.8-27B-U-MLX-4bit": 131072,
+    "Qwen3.8-27B-U-MLX-8bit": 131072,
+    "Qwen3.8-27B-U-MLX-8bit:fast": 131072,
+    "Qwen3.8-27B-U-MLX-8bit:mtp": 131072,
+    "Qwen3.8-27B-U-MLX-8bit:no-mtp": 131072,
+    "Qwen3.8-27B-U-MLX-8bit:fast-no-mtp": 131072,
+    "Qwen3.8-27B-U-MLX-4bit:fast": 131072,
+    "Qwen3.8-27B-U-MLX-4bit:mtp": 131072,
+    "Qwen3.8-27B-U-MLX-4bit:no-mtp": 131072,
+    "Qwen3.8-27B-U-MLX-4bit:fast-no-mtp": 131072
+  },
+  "hermes_configs_updated": [
+    ".hermes/config.yaml",
+    ".hermes/profiles/lunadeveloper/config.yaml",
+    ".hermes/profiles/qwenorchestrator/config.yaml",
+    ".hermes/profiles/qwenbuilder/config.yaml",
+    ".hermes/profiles/solarchitect/config.yaml",
+    ".hermes/profiles/qwentester/config.yaml",
+    "Documents/Inference_engines/hermes/qwenbuilder/config.yaml"
+  ],
+  "hermes_cache_files_updated": [
+    "provider_models_cache.json",
+    "profiles/qwenbuilder/provider_models_cache.json",
+    "profiles/qwenbuilder/context_length_cache.yaml"
+  ],
+  "native_hermes_route_checks": 75,
+  "engines_reloaded": [],
+  "existing_inference_requests_before_update": 1,
+  "existing_requests_aborted": false,
+  "backups_created": true,
+  "unrelated_profile_settings_preserved": true,
+  "model_inference_requests": 0,
+  "near_limit_stress_test": false,
+  "semantic_diff_audit": {
+    "hermes_config_files": 7,
+    "only_context_length_fields_changed": true,
+    "omlx_only_context_and_update_timestamps_changed": true
+  },
+  "launcher_shell_syntax": "Both launchers pass bash -n.",
+  "documentation_check": "scripts/check_docs.py passed: 18 requirements, weight 69, 78 acceptance cases, four diagram pairs, local links and measured usage views."
+}

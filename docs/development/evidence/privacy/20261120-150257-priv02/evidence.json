@@ -1,0 +1,74 @@
+{
+  "application": {
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_path": "BUNDLE",
+    "launched_binary_sha256": "b292fe1b85ed35263d33c1f721ab41b2fbaabf18de4609012d03925f2cde14c3",
+    "release_binary_sha256": "b292fe1b85ed35263d33c1f721ab41b2fbaabf18de4609012d03925f2cde14c3"
+  },
+  "assertions": {
+    "canaries": "clean-with-attachment-allowlist",
+    "mock_selectors": "passed",
+    "pasteboard": "unchanged",
+    "scratch_app_diff": "empty",
+    "support_diff": "empty"
+  },
+  "command": "scripts/privacy-check.sh --scenario priv02 --driver none --app-bundle release/0.1.0-uat.20261120.5/ForgetfulChat.app --operator-timeout 900",
+  "configuration": {
+    "mode": "temporary-home",
+    "settings_fixture": "synthetic-loopback"
+  },
+  "ended_utc": "2026-11-20T15:05:37Z",
+  "exit_status": 0,
+  "limitations": [
+    "Selftest launches a compiled dummy bundle via LaunchServices and is not an application R-12 pass.",
+    "Pasteboard evidence contains byte count and SHA-256 only, never raw content.",
+    "The trace and directory checks do not claim forensic OS or remote-provider erasure."
+  ],
+  "local_time": "2026-11-20 18:02:57 MSK",
+  "mock": {
+    "bind": "127.0.0.1",
+    "port": "8899"
+  },
+  "operator": {
+    "phase": "finished",
+    "timed_out": false,
+    "timeout_seconds": 900
+  },
+  "paths": {
+    "bundle": "BUNDLE",
+    "evidence": "PROJECT/docs/development/evidence/privacy",
+    "scratch": "SCRATCH",
+    "support": "TESTHOME/Library/Application%20Support/ForgetfulChat"
+  },
+  "platform": {
+    "architecture": "arm64",
+    "build": "25G241",
+    "product": "macOS",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "version": "26.7.1"
+  },
+  "processes": [
+    {
+      "pid": 82870,
+      "role": "mock-server"
+    },
+    {
+      "pid": 82925,
+      "role": "trace"
+    },
+    {
+      "pid": 82938,
+      "role": "app"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "operator-driven-mock-scenario",
+  "started_utc": "2026-11-20T15:02:57Z",
+  "status": "complete",
+  "trace": {
+    "artifact": "fs_usage.txt",
+    "attributed_lines": 2911,
+    "capture_failed": false,
+    "method": "fs_usage"
+  }
+}

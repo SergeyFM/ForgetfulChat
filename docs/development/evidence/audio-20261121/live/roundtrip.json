@@ -1,0 +1,15 @@
+{
+  "expected_phrase_match": true,
+  "physical_microphone_used": false,
+  "recognized_utf8_bytes": 27,
+  "status": "passed",
+  "tts_bytes": 18225,
+  "wav_bytes": 76820,
+  "date": "2026-11-21",
+  "os": "macOS 26.7.1 (25G241)",
+  "architecture": "arm64",
+  "production_client_used": true,
+  "probe_exit": 0,
+  "initial_setup_failure": "toolchain root omitted; corrected before actual request",
+  "synthetic_audio_fixtures_removed": true
+}

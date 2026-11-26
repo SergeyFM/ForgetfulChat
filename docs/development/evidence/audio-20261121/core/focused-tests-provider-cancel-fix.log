@@ -1,0 +1,41 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 12] ForgetfulChat
+[3 / 13] ForgetfulChat
+[7 / 18] ForgetfulChat
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[11 / 17] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[14 / 15] ForgetfulChatTests-product
+Build complete! (2,14 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioProviderTests started.
+◇ Test testAudioClientBudgetReservationsReleaseOnAllTerminals() started.
+◇ Test testSynthesisPayloadAuthenticationAndBinaryResponse() started.
+◇ Test testCancellationCancelsActiveHandle() started.
+◇ Test testProviderErrorsAreSanitized() started.
+◇ Test testAudioSettingsSemanticValidation() started.
+◇ Test testAudioClientBudgetAdmissionUsesOwnedBufferPeak() started.
+◇ Test testLegacySettingsDefaultAudioProfilesAndRoundTrip() started.
+◇ Test testAudioAndTranscriptCaps() started.
+◇ Test testTranscriptionMultipartAndResponseText() started.
+◇ Test testAudioSettingsDraftCRUDAndDefaults() started.
+✔ Test testTranscriptionMultipartAndResponseText() passed after 0.005 seconds.
+✔ Test testAudioSettingsSemanticValidation() passed after 0.006 seconds.
+✔ Test testProviderErrorsAreSanitized() passed after 0.006 seconds.
+✔ Test testAudioSettingsDraftCRUDAndDefaults() passed after 0.006 seconds.
+✔ Test testSynthesisPayloadAuthenticationAndBinaryResponse() passed after 0.006 seconds.
+✔ Test testLegacySettingsDefaultAudioProfilesAndRoundTrip() passed after 0.006 seconds.
+✔ Test testCancellationCancelsActiveHandle() passed after 0.006 seconds.
+✔ Test testAudioClientBudgetAdmissionUsesOwnedBufferPeak() passed after 0.007 seconds.
+✔ Test testAudioClientBudgetReservationsReleaseOnAllTerminals() passed after 0.008 seconds.
+✔ Test testAudioAndTranscriptCaps() passed after 0.008 seconds.
+✔ Suite AudioProviderTests passed after 0.009 seconds.
+✔ Test run with 10 tests in 1 suite passed after 0.009 seconds.
+exit=0

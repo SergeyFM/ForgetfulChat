@@ -1,0 +1,15 @@
+{
+  "scope": "single-asset-gui-save-only",
+  "status": "failed",
+  "started_utc": "20261112-143830-980466",
+  "candidate_binary_sha256": "67c3a0edb106b8ec17d9c3f4172e22ecad7eaba67cb1c8df6ac66357995ac022",
+  "asset": "img-NEXT.png",
+  "expected_chat_posts": 1,
+  "preflight": "passed",
+  "fixture_sha256": "a6f478b74f93e69ba632c67aa51f1d12f8c745776ee496377ad732d8e37b7776",
+  "app_pid": 2594,
+  "owned_processes_stopped": true,
+  "failure": "Driver or setup command failed. See driver.log and the recorded stage.",
+  "main_settings_unchanged": true,
+  "elapsed_seconds": 40.69
+}

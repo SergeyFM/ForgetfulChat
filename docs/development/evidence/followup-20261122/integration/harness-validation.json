@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-22",
+  "command": "python3 scripts/audio-smoke.py --validate-harness",
+  "exit": 0,
+  "native_driver_compiled": true,
+  "mock_routes_passed": true,
+  "gui_launched": false,
+  "microphone_used": false,
+  "os": "26.7.1",
+  "architecture": "arm64",
+  "source_sha256": {
+    "scripts/audio-smoke-driver.swift": "2bbc105d789d6681a2cd56e7a7938d79ca731f5a092b95e73b9d53d5d65759c8",
+    "scripts/audio-smoke.py": "7395f631d2ebb26db97a6b336ec7c9426467b36b6203429e6082a6a19d3beb08"
+  }
+}

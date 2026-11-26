@@ -1,0 +1,4 @@
+Per-suite validation completed: all 441 registered tests passed across 60
+suite types with no test issues. The ImageToolStreamTests filename filter also
+selected ImageToolAccumulatorTests, so it ran four extra test executions;
+those tests also passed in their own suite filter.

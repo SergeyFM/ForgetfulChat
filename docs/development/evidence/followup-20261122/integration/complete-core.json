@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-22",
+  "build": "0.2.1",
+  "command": "sh scripts/test-core.sh",
+  "exit": 0,
+  "tests": 474,
+  "isolated_runs": 69,
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "swift": "6.4",
+  "log": "complete-core.log"
+}

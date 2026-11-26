@@ -1,0 +1,15 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 10] ForgetfulChat
+Build complete! (0,25 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioSettingsTests started.
+◇ Test audioMenuAddsTypedProfilesToDraft() started.
+✔ Test audioMenuAddsTypedProfilesToDraft() passed after 0.001 seconds.
+◇ Test audioMenuProfilesCommitWithIndependentDefaults() started.
+✔ Test audioMenuProfilesCommitWithIndependentDefaults() passed after 0.001 seconds.
+✔ Suite AudioSettingsTests passed after 0.001 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.001 seconds.
+exit=0

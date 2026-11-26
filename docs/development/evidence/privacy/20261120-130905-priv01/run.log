@@ -1,0 +1,11 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage; process-name-filtered filesystem capture starts before each app launch.
+ASSERTION synthetic-loopback-settings=seeded-in-temporary-home mode=0600
+OPERATOR: synthetic loopback settings are preseeded in the temporary home at http://127.0.0.1:8899/v1; do not enter a real credential or save any other settings.
+OPERATOR: synthetic attachment for applicable cases: SCRATCH/PRIVACY_CANARY_ATTACHMENT_007.txt
+OPERATOR: send PRIVACY_CANARY_PRIV01_CHAT1 and PRIVACY_CANARY_PRIV01_CHAT2 as separate chats; test native/tag thoughts, code, file card and generated-image URL.
+OPERATOR: use PRIVACY_CANARY_PRIV01_CHAT1 with PRIVSCN-IMG for image generation; leave PRIVACY_CANARY_DRAFT_006 pending; quit normally.
+OPERATOR: when finished, quit normally; the harness will reopen the app for the empty-session check.
+Infrastructure error: close existing instances of the test app before tracing startup.
+Infrastructure error: reopened application PID could not be resolved.
+RESULT status=incomplete exit=2 trace=fs_usage evidence=PROJECT/docs/development/evidence/privacy/20261120-130905-priv01

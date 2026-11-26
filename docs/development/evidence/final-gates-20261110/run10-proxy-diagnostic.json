@@ -1,0 +1,92 @@
+{
+  "run": "10",
+  "assignment_id": "gui-priv-p03c-20261111c",
+  "delegation_id": "deleg_f59bdd80",
+  "date": "2026-11-11",
+  "reconstruction_note": "Coordinator reconstruction from the worker handoff report (docs/development/handoffs/gui-priv-p03c-20261111c.json) and case evidence launch-state-run10.json. The worker's two direct write attempts were both rejected by the assignment scope validator ('outside your running assignment') via the execute_code kernel write path; all values below are the worker's recorded observations, verbatim where quoted.",
+  "runtime": {
+    "os": "macOS 26.7.1 (25G241) arm64",
+    "app_bundle_id": "com.sergeyfm.ForgetfulChat",
+    "app_version": "0.1.0",
+    "app_pid": 70140,
+    "executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "temporary_home": "/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-priv03-20261111/home",
+    "config_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "config_mode": "0600"
+  },
+  "proxy_state": {
+    "shell_env": {
+      "command": "env | grep -iE '^(http_proxy|https_proxy|all_proxy|no_proxy|ftp_proxy)='",
+      "exit_code": 1,
+      "result": "no matching lines (no proxy environment variables in the worker shell)"
+    },
+    "scutil": {
+      "command": "scutil --proxy",
+      "exit_code": 0,
+      "result": "ExceptionsList: *.local, 169.254/16; FTPPassive 1; no proxy enable/server keys (HTTPEnabled/HTTPSEnabled/SOCKSEnabled absent)"
+    },
+    "networksetup": {
+      "command": "networksetup -listallnetworkservices; per-service -getwebproxy / -getsecurewebproxy / -getsocksfirewallproxy",
+      "services": ["Ethernet", "Thunderbolt Bridge (excluded as virtual)", "Wi-Fi", "mac-studio"],
+      "exit_code": 0,
+      "result": "For Ethernet, Wi-Fi, mac-studio: each web/secureweb/socks reading returned Enabled: No, blank Server, Port: 0, Authenticated Proxy Enabled: 0"
+    },
+    "gui_session": {
+      "command": "launchctl print gui/501 | grep -iE 'proxy'; launchctl getenv for each of the eight proxy variables",
+      "exit_code": 0,
+      "result": "grep matched Apple service labels only (com.apple.security.cloudkeychainproxy3, com.apple.networkserviceproxy, com.apple.neagent.lsproxy), no environment assignments; launchctl getenv for all eight proxy variables (http_proxy, https_proxy, HTTP_PROXY, HTTPS_PROXY, all_proxy, ALL_PROXY, no_proxy, NO_PROXY) returned empty/unset"
+    }
+  },
+  "worker_probes": [
+    {
+      "request": "GET http://127.0.0.1:8899/__health",
+      "http_status": 200,
+      "bytes": 3,
+      "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "expected_match": true
+    },
+    {
+      "request": "POST http://127.0.0.1:8899/v1/chat/completions (stream)",
+      "http_status": 200,
+      "bytes": 777,
+      "sha256": "22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2",
+      "expected_match": true
+    }
+  ],
+  "launch_env": {
+    "launch_mode": "direct executable, proxy env vars removed",
+    "proxy_vars_removed": ["http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY", "all_proxy", "ALL_PROXY", "no_proxy", "NO_PROXY"],
+    "app_environment_key_list": "136 keys recorded in case evidence launch-state-run10.json (keys only, values redacted); none of the eight proxy variable names present",
+    "proxy_vars_confirmed_absent_in_app_env": true
+  },
+  "canary": {
+    "submitted_text": "FC_PRIV03_CANARY_C0_5E6F",
+    "exact_visible_result": "You; FC_PRIV03_CANARY_C0_5E6F; Assistant; Provider Mock, model mock-chat; Request failed; The provider could not be reached. Check the endpoint and network connection. (retry/regenerate/use-current-settings controls and the retry warning present)",
+    "cards_rendered": false,
+    "mock_log_app_request_count": 0
+  },
+  "diagnosis": {
+    "enum": "ENV_PROXY_NONE",
+    "supporting": [
+      "shell env: no proxy variables (exit 1, no matches)",
+      "scutil: no proxy enable/server keys",
+      "networksetup: all real services Enabled: No",
+      "GUI session: launchctl getenv empty for all eight proxy variables",
+      "canary failed identically with proxy-cleaned launch environment; 0 app requests at mock"
+    ]
+  },
+  "docs_check": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "check_id": "20261111-181223-python3-ced8f304",
+    "evidence": "docs/development/checks/20261111-181223-python3-ced8f304.log",
+    "tail": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views."
+  },
+  "teardown": {
+    "app_pid_absent": true,
+    "mock_pid_absent": true,
+    "port_8899_connect_ex": 61,
+    "owned_processes_remaining": []
+  },
+  "limitation": "app-run4 executable (dd10eedf...) differs from the release-candidate ZIP executable (67c3a0e...) — build identity, not mechanics. No trace capture in this run (diagnostic was proxy-focused; packet-level ground truth already established by run 9)."
+}

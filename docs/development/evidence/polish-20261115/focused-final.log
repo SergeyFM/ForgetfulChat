@@ -1,0 +1,71 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 22]
+[3 / 23] ForgetfulChat
+[28 / 48] ForgetfulChat
+[33 / 47] ForgetfulChat
+[53 / 67] ForgetfulChatApp-product
+[53 / 67] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[60 / 71] ForgetfulChatApp
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+[60 / 71] ForgetfulChatApp-product
+[60 / 71] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[64 / 73] ForgetfulChatApp-product
+[68 / 73] ForgetfulChatTests-product
+[93 / 98] ForgetfulChatTests-product
+[96 / 99] ForgetfulChatTests-product
+[98 / 102] ForgetfulChatTests-product<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (7,35 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProviderControlUATTests started.
+◇ Suite ImageSeedUATTests started.
+◇ Test additionalStableDiffusionTestsDirectlyWithFreshSeeds() started.
+◇ Test selectedChatTestIgnoresUnrelatedInvalidDraft() started.
+◇ Test stableDiffusionRequestsReceiveDistinctSeeds() started.
+◇ Test openAISeedIsOnlySentWhenConfigured() started.
+◇ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() started.
+✔ Test openAISeedIsOnlySentWhenConfigured() passed after 0.019 seconds.
+✔ Test stableDiffusionRequestsReceiveDistinctSeeds() passed after 0.019 seconds.
+✔ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() passed after 0.019 seconds.
+✔ Suite ImageSeedUATTests passed after 0.020 seconds.
+✔ Test selectedChatTestIgnoresUnrelatedInvalidDraft() passed after 0.021 seconds.
+✔ Test additionalStableDiffusionTestsDirectlyWithFreshSeeds() passed after 0.022 seconds.
+✔ Suite ProviderControlUATTests passed after 0.023 seconds.
+✔ Test run with 5 tests in 2 suites passed after 0.023 seconds.

@@ -1,0 +1,196 @@
+{
+  "assignment_id": "priv03-save-20261112c",
+  "status": "partial",
+  "recorded_date": "2026-11-12",
+  "host": {
+    "os": "macOS 26.7.1 (25G241)",
+    "candidate_required": "0.1.0-dev.20261110",
+    "candidate_launched_or_verified": true,
+    "candidate_build": "release/0.1.0-dev.20261110/ForgetfulChat.app",
+    "candidate_process_pid": 18972
+  },
+  "scope": [
+    "docs/development/evidence/final-gates-20261110/run23-single-save.json",
+    "scripts/privacy-driver.swift"
+  ],
+  "foundation_support_path_check": {
+    "status": "passed",
+    "check_id": "20261112-103118-env-c27896ee",
+    "check_record": "docs/development/checks/20261112-103118-env-c27896ee.json",
+    "command": "/usr/bin/env HOME=<fresh temporary home> CFFIXED_USER_HOME=<same fresh temporary home> /usr/bin/swift scripts/privacy-driver.swift support-path",
+    "exit_code": 0,
+    "observed_path": "<fresh temporary home>/Library/Application Support",
+    "expected_path": "<fresh temporary home>/Library/Application Support",
+    "matched": true,
+    "temporary_home_mode": "0700",
+    "cleanup": "Fresh temporary home removed after the check.",
+    "note": "Swift emitted an existing macOS 14 deprecation warning for activateIgnoringOtherApps; check exited 0."
+  },
+  "routing_context": {
+    "prior_evidence": "docs/development/evidence/final-gates-20261110/run21-saveflows.json",
+    "prior_diagnosis": "Reviewed journals established app POST on port 8899 and baseline traffic only on port 8791.",
+    "reverified_this_run": true,
+    "mock_started_this_run": true,
+    "mock_health": {
+      "route": "loopback:8899/__health",
+      "observed_request": "GET /__health",
+      "status": 200,
+      "journal_entries": 1,
+      "journal_lines": [
+        "GET\t/__health\t200"
+      ],
+      "listener_count_after_teardown": 0,
+      "mock_pid": 18840
+    }
+  },
+  "save_attempt": {
+    "candidate_app_launched": true,
+    "candidate_process_pid": 18972,
+    "candidate_process_alive_after_resume": true,
+    "candidate_in_gui_app_enumeration": false,
+    "save_panel_opened": false,
+    "save_action_count": 0,
+    "intended_directory": "<TMPDIR>/fc-priv03-20261111/saves",
+    "chosen_directory": null,
+    "basename": null,
+    "selected_location_verified_before_save": false,
+    "before_listing": [
+      {
+        "name": "control.txt",
+        "bytes": 50,
+        "mode": "0644",
+        "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"
+      }
+    ],
+    "after_listing": [
+      {
+        "name": "control.txt",
+        "bytes": 50,
+        "mode": "0644",
+        "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"
+      }
+    ],
+    "byte_count": null,
+    "sha256": null,
+    "mode": null,
+    "actual_outcome": "No GUI Save action occurred; no asset was committed. The existing saves directory listing remained unchanged.",
+    "blocker": "After the candidate executable was resumed under the fresh HOME and CFFIXED_USER_HOME, its process was alive but the candidate was absent from computer_use.list_apps; capture(app=com.sergeyfm.ForgetfulChat) did not expose an actionable candidate window. No GUI input was issued. The failure is before opening the Save panel; the destination-entry interaction was not reached."
+  },
+  "settings_and_teardown": {
+    "main_settings_written_by_this_run": false,
+    "main_settings_before_after_hash_verified": true,
+    "main_settings_before": {
+      "bytes": 3703,
+      "mode": "0600",
+      "sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402"
+    },
+    "main_settings_after": {
+      "bytes": 3703,
+      "mode": "0600",
+      "sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402"
+    },
+    "isolated_test_settings_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "owned_processes_started": {
+      "app_pid": 18972,
+      "mock_pid": 18840,
+      "trace_pid": 18989
+    },
+    "owned_processes_stopped": true,
+    "port_8899_listener_count_after": 0,
+    "mock_health_journal": [
+      "GET\t/__health\t200"
+    ],
+    "filesystem_trace": {
+      "pid_scoped_invocation_started": true,
+      "trace_pid": 18989,
+      "captured_bytes_before_deletion": 287749,
+      "raw_trace_deleted": true,
+      "validation": "Trace output PID parsing was inconclusive; no trace-derived filesystem claim is made."
+    },
+    "app_log_deleted": true,
+    "temporary_home_and_run_directory_removed": true,
+    "teardown": "Candidate app, mock, and trace processes were stopped; port 8899 had no listener; raw trace, empty app log, isolated temporary home, and owned run directory were removed. The original synthetic fixture case was preserved."
+  },
+  "next_step": "The 20261112d retry confirmed an on-screen PID-scoped window, but no Save-panel action was made; see retry_20261112d.next_step for the exact remaining action and constraint.",
+  "retry_20261112d": {
+    "assignment_id": "priv03-save-20261112d",
+    "status": "partial",
+    "recorded_date": "2026-11-12",
+    "host": {
+      "os": "macOS 26.7.1 (25G241)",
+      "candidate_build": "0.1.0-dev.20261110",
+      "bundle_id": "com.sergeyfm.ForgetfulChat",
+      "display_name": "ForgetfulChat",
+      "app_pid": 91255,
+      "window_id": 11076,
+      "window_bounds": {"x": 447, "y": 195, "width": 760, "height": 532}
+    },
+    "gui_preflight": {
+      "command": "/usr/bin/swift scripts/privacy-driver.swift preflight",
+      "check_record": "docs/development/checks/20261112-124907-swift-404e0076.log",
+      "exit_code": 0,
+      "stdout": "PASS GUI input permissions",
+      "stderr_note": "Existing macOS 14 deprecation warning for activateIgnoringOtherApps; no error.",
+      "accessibility_and_post_event_access": "Both checks passed; the driver prints PASS only when AXIsProcessTrusted() and CGPreflightPostEventAccess() are true.",
+      "console_user": "sergey",
+      "effective_user": "sergey",
+      "uid": 501
+    },
+    "launch": {
+      "recipe": "/usr/bin/env HOME=<TMPDIR>/<run>/home CFFIXED_USER_HOME=<TMPDIR>/<run>/home release/0.1.0-dev.20261110/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+      "home_mode": "0700",
+      "home_was_recreated_before_final_launch": true,
+      "app_pid": 91255,
+      "windowserver_listing_check": "docs/development/checks/20261112-125928-python3-d9a47e60.log"
+    },
+    "computer_use_results": {
+      "list_apps": {"call": "computer_use(action=list_apps, mode=ax)", "result_chars": 19516, "full_result_preserved": false},
+      "capture_by_bundle_id": {"call": "computer_use(action=capture, app=com.sergeyfm.ForgetfulChat, mode=ax)", "result_chars": 697, "full_result_preserved": false},
+      "capture_by_display_name": {"call": "computer_use(action=capture, app=ForgetfulChat, mode=ax)", "result_chars": 13424, "full_result_preserved": false},
+      "capture_by_pid_and_window_id": {"call": "computer_use(action=capture, mode=ax, pid=91255, window_id=11076)", "result_chars": 13393, "full_result_preserved": false},
+      "interpretation_limit": "Tool returns exposed result lengths, not the AX tree text; exact element labels and list_apps membership were not retained, so no element index was clicked."
+    },
+    "mock": {
+      "pid": 84464,
+      "health": {"url": "http://127.0.0.1:8899/__health", "status": 200, "body": "ok"},
+      "journal_at_teardown": ["GET\t/__health\t200"],
+      "inference_requests": 0
+    },
+    "save_attempt": {
+      "intended_directory": "<TMPDIR>/fc-priv03-save-20261112d-<run>/saves",
+      "chosen_directory": null,
+      "basename": null,
+      "selected_location_verified_before_save": false,
+      "save_action_count": 0,
+      "before_listing": [
+        {"name": "control.txt", "bytes": 50, "mode": "0644", "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}
+      ],
+      "after_listing": [
+        {"name": "control.txt", "bytes": 50, "mode": "0644", "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}
+      ],
+      "saved_file": null,
+      "actual_outcome": "No asset was saved. No GUI Save-panel interaction occurred after the captures; no Save action was issued. The control file remained unchanged.",
+      "fixture_files": [
+        {"name": "expected-file.txt", "bytes": 94, "mode": "0644", "sha256": "3925af21be1915aff56e023f72314db9878b285ce76215cff4ae673233668528"},
+        {"name": "expected-img.png", "bytes": 124, "mode": "0644", "sha256": "d510442084d2777b60bfb9be1a0ba7ae79bd3404092b2d330fd0dc27998fc361"}
+      ]
+    },
+    "main_settings": {
+      "prelaunch_hash_for_this_attempt": null,
+      "after": {"bytes": 3703, "mode": "0600", "sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402"},
+      "unchanged_comparison_verified": false,
+      "note": "Current post-attempt hash was measured; the exact pre-final-launch value is not preserved in the check output, so equality is not claimed."
+    },
+    "teardown": {
+      "app_pid_stopped": true,
+      "mock_pid_stopped": true,
+      "port_8899_listener_count": 0,
+      "raw_trace_created": false,
+      "app_log_removed": true,
+      "temporary_home_removed": true,
+      "run_directory_removed": true,
+      "verification_check": "docs/development/checks/20261112-130038-python3-c1458f0e.log"
+    },
+    "next_step": "Start a fresh run directory with the same synthetic save/control fixtures, recreate one private 0700 HOME/CFFIXED_USER_HOME, rerun GUI preflight, start and health-check the single loopback mock, and relaunch the staged candidate. First inspect the full PID/window AX capture to obtain a usable element index; then resolve how to present a synthetic RAM-only saveable asset while honoring the required empty inference journal. Once the asset is available without a real provider call, enter only <TMPDIR>/<run>/saves in Go to Folder, enter a separate synthetic basename in Save As, verify both values, press Save exactly once, and verify bytes/SHA-256/mode, unchanged main-settings hash, journal and teardown."
+  }
+}

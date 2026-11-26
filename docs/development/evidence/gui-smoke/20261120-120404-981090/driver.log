@@ -1,0 +1,7 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT chat reply
+AX_DUMP path=docs/development/evidence/gui-smoke/20261120-120404-981090/reply-failure-ax.txt nodes=52
+FAIL chat reply

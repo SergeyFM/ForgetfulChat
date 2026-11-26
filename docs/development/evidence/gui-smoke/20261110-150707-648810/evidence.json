@@ -1,0 +1,10 @@
+{
+  "scope": "diagnostic-gui-smoke-only",
+  "started_utc": "20261110-150707-648810",
+  "binary_sha256": "97d080c1d01af487cf6fe109f09957a0c98c47e8a20340ed8d266bc2563f39bf",
+  "status": "failed",
+  "signed_binary_sha256": "7d41e766c31cf1e9b042cef15c924b260e71a1086cfbbaadedabccee494b4c88",
+  "app_pid": 62383,
+  "failure": "A setup, GUI, or cleanup command failed. See the last stage in driver.log.",
+  "elapsed_seconds": 36.14
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-22",
+  "render_exit": 0,
+  "reviewed_diagrams": [
+    "main-window",
+    "architecture",
+    "data-model"
+  ],
+  "full_labels_fit": true,
+  "docs_checker_exit": 0,
+  "product_behavior_verified": false
+}

@@ -1,0 +1,77 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 129 / 153]
+[Planning deferred tasks]
+[2 / 5] ForgetfulChat
+[3 / 6] ForgetfulChat
+[6 / 8] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[13 / 16] ForgetfulChatApp-product
+[14 / 16] ForgetfulChatApp-product
+[19 / 21] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[21 / 21] ForgetfulChatApp-product
+[28 / 46] ForgetfulChatApp
+[33 / 51] ForgetfulChatApp
+[38 / 53] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[42 / 53] ForgetfulChatTests-product
+[67 / 78] ForgetfulChatTests-product
+[72 / 78] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[74 / 78] ForgetfulChatTests-product
+Build complete! (9,25 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProviderStartupIntegrationTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Suite UATDefaultsTests started.
+◇ Test loadedMockSettingsExposeQwenToNewChat() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test legacySettingsGainLocalProvidersWithoutWriting() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test startupProviderDraftCancelPreservesCommittedProfiles() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+◇ Test startupPreservesCustomizedProfilesAndRecovery() started.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.003 seconds.
+✔ Test loadedMockSettingsExposeQwenToNewChat() passed after 0.003 seconds.
+✔ Suite ProviderStartupIntegrationTests passed after 0.003 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test startupPreservesCustomizedProfilesAndRecovery() passed after 0.003 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 0.003 seconds.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 0.003 seconds.
+✔ Test startupProviderDraftCancelPreservesCommittedProfiles() passed after 0.003 seconds.
+✔ Test legacySettingsGainLocalProvidersWithoutWriting() passed after 0.003 seconds.
+✔ Suite UATDefaultsTests passed after 0.003 seconds.
+✘ Test presetChoicesPreserveConfiguredProviders() recorded an issue at ProviderSettingsUATTests.swift:44:9: Expectation failed: addSettingsProvider(.localChat, to: store) == .chat(chat.id)
+↳ addSettingsProvider(.localChat, to: store) == .chat(chat.id) → false
+↳   addSettingsProvider(.localChat, to: store) → .chat(B5353DC2-49E7-419A-A001-000000000001)
+↳     chat → B5353DC2-49E7-419A-A001-000000000001
+↳   .chat(chat.id) → .chat(7D931460-088E-46EF-BC43-E978B1A5CA07)
+↳     chat → 7D931460-088E-46EF-BC43-E978B1A5CA07
+✘ Test presetChoicesPreserveConfiguredProviders() recorded an issue at ProviderSettingsUATTests.swift:45:9: Expectation failed: addSettingsProvider(.localChat, to: store) == .chat(chat.id)
+↳ addSettingsProvider(.localChat, to: store) == .chat(chat.id) → false
+↳   addSettingsProvider(.localChat, to: store) → .chat(B5353DC2-49E7-419A-A001-000000000001)
+↳     chat → B5353DC2-49E7-419A-A001-000000000001
+↳   .chat(chat.id) → .chat(7D931460-088E-46EF-BC43-E978B1A5CA07)
+↳     chat → 7D931460-088E-46EF-BC43-E978B1A5CA07
+✘ Test presetChoicesPreserveConfiguredProviders() recorded an issue at ProviderSettingsUATTests.swift:46:9: Expectation failed: store.draftSettings.providers == [chat]
+↳ store.draftSettings.providers == [chat] → false
+↳   store.draftSettings.providers → [ForgetfulChat.ProviderConfig(id: B5353DC2-49E7-419A-A001-000000000001, name: "Local Qwen", baseURL: "http://127.0.0.1:1235/v1", paths: ForgetfulChat.PathConfig(chat: "chat/completions", images: "images/generations", models: "models"), modelListPath: "data", auth: ForgetfulChat.AuthConfig(mode: ForgetfulChat.AuthMode.none, headerName: "Authorization", secret: ""), customHeaders: [], allowInsecureHTTP: false, firstByteTimeoutSeconds: 120, idleTimeoutSeconds: 60, chatTotalTimeoutSeconds: 600, models: [ForgetfulChat.ModelEntry(id: "Qwen3.8-27B-U-MLX-8bit:no-mtp", name: "Qwen 3.8 27B", chat: ForgetfulChat.Capability.supported, vision: ForgetfulChat.Capability.unsupported, imageGeneration: ForgetfulChat.Capability.unsupported, isManual: true)], selectedModelID: Optional("Qwen3.8-27B-U-MLX-8bit:no-mtp"), systemPrompt: "", parameters: ForgetfulChat.ProviderParams(temperature: nil, topP: nil, outputLimitName: Optional(ForgetfulChat.OutputLimitName.maxTokens), outputLimitValue: Optional(2048), seed: nil, stop: [], extraJSON: ""), modelOverrides: [:], thoughtProfile: ForgetfulChat.ThoughtProfile(mode: ForgetfulChat.ThoughtMode.auto, nativeFieldPaths: ["reasoning_content", "reasoning", "thinking"], markerPairs: [ForgetfulChat.MarkerPair(open: "<thinking>", close: "</thinking>"), ForgetfulChat.MarkerPair(open: "<think>", close: "</think>")]))]
+↳   [chat] → [ForgetfulChat.ProviderConfig(id: 7D931460-088E-46EF-BC43-E978B1A5CA07, name: "My Qwen", baseURL: "http://127.0.0.1:1235/v1/", paths: ForgetfulChat.PathConfig(chat: "chat/completions", images: "images/generations", models: "models"), modelListPath: "data", auth: ForgetfulChat.AuthConfig(mode: ForgetfulChat.AuthMode.bearer, headerName: "Authorization", secret: "synthetic-test-token"), customHeaders: [], allowInsecureHTTP: false, firstByteTimeoutSeconds: 120, idleTimeoutSeconds: 60, chatTotalTimeoutSeconds: 600, models: [ForgetfulChat.ModelEntry(id: "Qwen3.8-27B-U-MLX-8bit:no-mtp", name: "Qwen 3.8 27B", chat: ForgetfulChat.Capability.supported, vision: ForgetfulChat.Capability.unsupported, imageGeneration: ForgetfulChat.Capability.unsupported, isManual: true)], selectedModelID: Optional("Qwen3.8-27B-U-MLX-8bit:no-mtp"), systemPrompt: "", parameters: ForgetfulChat.ProviderParams(temperature: nil, topP: nil, outputLimitName: Optional(ForgetfulChat.OutputLimitName.maxTokens), outputLimitValue: Optional(2048), seed: nil, stop: [], extraJSON: ""), modelOverrides: [:], thoughtProfile: ForgetfulChat.ThoughtProfile(mode: ForgetfulChat.ThoughtMode.auto, nativeFieldPaths: ["reasoning_content", "reasoning", "thinking"], markerPairs: [ForgetfulChat.MarkerPair(open: "<thinking>", close: "</thinking>"), ForgetfulChat.MarkerPair(open: "<think>", close: "</think>")]))]
+✘ Test presetChoicesPreserveConfiguredProviders() failed after 0.003 seconds with 3 issues.
+↳ /// Repeated preset choices reuse matching endpoints and never replace configured credentials or image settings.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.001 seconds.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✘ Suite ProviderSettingsUATTests failed after 0.007 seconds with 3 issues.
+↳ /// Verifies the provider-menu operations used by the Settings list/detail interface.
+✘ Test run with 11 tests in 3 suites failed after 0.007 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

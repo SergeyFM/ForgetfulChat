@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-14",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "gui_candidates": [
+    {
+      "build": "0.1.0-uat.20261114.4",
+      "pid": 57876,
+      "outcome": "long stream visible; image insertion revealed blank lazy viewport; fixed by measured eager rows",
+      "launcher_exit": 0
+    },
+    {
+      "build": "0.1.0-uat.20261114.5",
+      "pid": 58043,
+      "outcome": "layout, reply image, text/HTML export, image context Save, image inheritance, labels and thought setting passed; OS Services submenu identified",
+      "launcher_exit": 0
+    },
+    {
+      "build": "0.1.0-uat.20261114.6",
+      "pid": 58318,
+      "outcome": "exact text/composer menus, Return and Shift-Return, long grey thoughts, selected image, natural image followup, complete HTML, sidebar menu, persisted hide setting passed",
+      "launcher_exit": 0
+    }
+  ],
+  "gui_permissions": "Existing active console CUA AX/click/keyboard worked; no grants changed; no clipboard writes or external share/search actions",
+  "final_gui_html": {
+    "sha256": "80d9820f40531d203b40c1ba95218176798ff0f29e7e5ee7c067bb1d5e2e47ff",
+    "turns": 6,
+    "embedded_images": 2,
+    "thought_lines": 300,
+    "mode": "0600",
+    "timestamped_name": true
+  },
+  "selected_text_export": {
+    "exact_text": "blue bicycle",
+    "mode": "0600"
+  },
+  "temporary_home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "settings_saved_only_after_explicit_save": true,
+  "personal_settings_unchanged": true,
+  "full_regression": {
+    "exit": 0,
+    "tests": 309,
+    "suites": 35
+  },
+  "limitations": [
+    "Synthetic checks only; no live provider inference during this revision",
+    "No continuous fs_usage trace",
+    "macOS 14/Intel and actual quarantine not checked",
+    "Native Share/Google handoff destinations not submitted",
+    "Real IME operator traversal not performed; native marked-text guard and existing tests retained"
+  ],
+  "delivery_build": "0.1.0-uat.20261114.9",
+  "delivery_archive_sha256": "46fea56226d1d1578bb24b24ce54b1129d6f1eb65e26fc800abb4539eddee1f3",
+  "delivery_executable_sha256": "b36ba1ba2a7ec914fb0029d95c268d26627cf75ac409326572bfdf9818a627f9",
+  "delivery_zip_crc_and_payload_hashes": true,
+  "delivery_original_and_fresh_extract_signature": true,
+  "owned_gui_pids_exited": true,
+  "mock_pid": 57808,
+  "mock_stopped_port_closed": true,
+  "temporary_home_and_extractions_removed": true,
+  "final_unicode_filename_tests_exit": 0,
+  "delivery_package_exit": 0,
+  "final_release_build_exit": 0,
+  "delivery_sidebar_gui": {
+    "pid": 59060,
+    "launchservices_bundle_path_matched": true,
+    "name_click_menu": [
+      "Rename",
+      "Delete Chat"
+    ],
+    "default_chat_provider": "Local Qwen",
+    "default_image_provider": "Stable Diffusion",
+    "launcher_exit": 0,
+    "settings_files_created": 0,
+    "temporary_home_removed": true
+  },
+  "final_sidebar_regression": {
+    "exit": 0,
+    "tests": 29,
+    "suites": 1
+  }
+}

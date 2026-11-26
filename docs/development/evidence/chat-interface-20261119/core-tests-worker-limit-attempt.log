@@ -1,0 +1,2 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+error: '--num-workers' is only supported when testing with XCTest

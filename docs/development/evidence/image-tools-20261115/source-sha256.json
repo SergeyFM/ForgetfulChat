@@ -1,0 +1,9 @@
+{
+  "Core/ImageActionPlan.swift": "4e9dbf8560d92c97fc3284bff86a6b4f8dfb6fff0dd2aabae76d85627ac97232",
+  "Core/ImageToolCallAccumulator.swift": "ae31f1a223f3ab2e1a58d81ee5bd31de215af54cfbf650159d1e655789271679",
+  "Models/ConfigModels.swift": "761ce10cf74bf19aedccf8c776499c2474870914f82d6900972fb72e1a99c753",
+  "Models/ChatModels.swift": "e33b7ec1df23ee9b61b2f0c69fc92cc06235fd62c15704049a63f5cf2d3a3c93",
+  "State/ChatsStore.swift": "41b0e96520764c00a8de17602e9ffc5cab5847cde913a15bb025a3b9fcddd9f8",
+  "State/RequestCoordinator.swift": "d7ba6de1111a9d5044f44fac45f3593dc120d15c67fe82000a83ef1e06afbffc",
+  "State/OperationEngine.swift": "de86591575b6a0a6dc9e0b704b03adecb6ca4a76152a1a0cd6bb4b3768ee9a9c"
+}

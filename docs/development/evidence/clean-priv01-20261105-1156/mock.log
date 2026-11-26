@@ -1,0 +1,15 @@
+POST	/v1/chat/completions	429
+POST	/v1/chat/completions	500
+POST	/v1/chat/completions	200
+POST	/v1/chat/completions	401
+POST	/v1/chat/completions	200
+POST	/v1/chat/completions	200
+POST	/v1/chat/completions	200
+POST	/v1/chat/completions	200
+POST	/v1/images/generations	200
+GET	/assets/img-NEXT.png	200
+GET	/assets/file-NEXT.txt	200
+GET	/v1/models	200
+GET	/other	404
+GET	/v1/models	200
+POST	/v1/chat/completions	200

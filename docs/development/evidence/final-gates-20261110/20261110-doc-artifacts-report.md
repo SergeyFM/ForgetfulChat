@@ -1,0 +1,42 @@
+# Documentation and artifact gates — 2026-11-10
+
+Date: 2026-11-10 (Europe/Moscow, UTC+03:00).\
+Source identity: supplied checked baseline `main` at `b3026b809fcacf5af441bae997b1977b452f9809`; the worktree was dirty. This is not a clean-tree claim.\
+Scope: DOC-02, DOC-03 and DOC-04 evidence. This report distinguishes the frozen 0.1.0-dev.20261110 ZIP verification from the README's 0.1.0-dev.20261107 packaging example.
+
+## Acceptance summary
+
+| Gate | Requirement mapping | Expected | Actual | Status / evidence |
+|---|---|---|---|---|
+| DOC-02 — README claims, package guidance and credits | R-18; limited license/author claim only may inform R-01 | No placeholder claims, no stale packaging command after the approved qualification, and MIT SergeyFM plus actual assistance credited. | The recorded public scan found 15 placeholder markers, all classified as 12 historical or 3 instruction/example contexts; it found no credential-literal or home-path hits. README identifies SergeyFM and MIT, and credits actual assistance, including gpt-6-luna workers through Codex for the 2026-11-02 maintenance. The approved one-shot qualification is now applied immediately after the 0.1.0-dev.20261107 package command; the after-edit replay confirmed the existing version folder exits 1 rather than repackaging. | **PASS for the documented README claims and package guidance.** Supplementary scan: `20261110-230541-python3-d804c8d5` (exit 0). After-edit replay: `20261111-001045-python3-4332ddd4` (exit 1). The DOC-02 requirements are R-18; R-01 is not asserted as a full app-shell acceptance result. |
+| DOC-03 — usage file parsing, consistency and attribution | R-18 | CSV/XLSX/README rows agree; attribution is reconciled from recorded evidence; no fabricated or estimated usage is presented. | Parser found 5 CSV data rows, 5 XLSX Models rows (Summary: 7), exact keys and equal row values, and 5 README rows matching CSV. Totals: 9,828 calls; 582,874,150 input tokens; 13,826,720 output tokens. Total tokens are numeric in only 3/5 rows (partial sum 133,346,712); this is not a complete total. | **PASS for file-side consistency and no-fabrication.** Parser: `20261110-231445-python3-91cd3fc7` (exit 0). Attribution reconciliation is recorded verbatim below. Coordinator-owned builder_project status is separately identified under Limitations. |
+| DOC-04 — release ZIP/allowlist evidence and supplementary public scan | R-18; ZIP/allowlist side → R-15 | Recorded ZIP verification succeeds; allowlist and payload scan pass; public-text scan has no credential-literal or personal-home-path hits. | Recorded verifier exit 0; ZIP SHA-256 `d84cb9cd24b3cd500a91ec96e5a357f45b76ae74358e8d6464fbfe4f943f7cd3`; 9 checksum rows with self excluded; executable mode 0755; allowlist reviewed; packaged and extracted codesign exit 0; 18-payload privacy scan passed; extraction/version/writable probe passed; cleanup deleted; launch test not run by scope. Supplementary scan: 17/17 text targets scanned, none missing; 0 credential-literal hits, 0 home-path hits; 17 URLs (7 loopback/reserved-example); 15 placeholder markers (12 historical / 3 instruction-example). | **PASS for the recorded ZIP/allowlist and scan scope.** Verifier: `20261110-201741-python3-41ab46c2` (exit 0), for the 0.1.0-dev.20261110 candidate only. Supplementary scan: `20261110-230541-python3-d804c8d5` (exit 0). This is not verification of the separate README 0.1.0-dev.20261107 command's package artifact. |
+
+### Coordinator reconciliation (verbatim)
+
+the gpt-6-luna Codex rows (4,923 openai-codex + 678 Codex-desktop calls) are real recorded usage — README documents that the 2026-11-02 maintenance used gpt-6-luna workers through Codex. The specification-preparation-only credit applies to Codex/GPT-6.1 Sol (AGENTS.md credit line). No synthetic or estimated rows exist in the export and no Codex usage beyond the recorded rows is presented, so DOC-03's no-fabrication criterion is met. 'Incomplete' Total tokens in the two partial-measurement rows is intentional export behavior; README states cache/reasoning are subsets and in-flight/unreported usage is excluded.
+
+## Commands and recorded outcomes
+
+| Command / recorded action | Expected | Actual | Evidence |
+|---|---|---|---|
+| Recorded Python 3 inline usage CSV/XLSX/README consistency parser (exact invocation retained in check JSON) | Exit 0; 5 rows agree, partial token totals remain incomplete | Exit 0; 5 CSV rows, 5 XLSX Models rows, 5 matching README rows; Total tokens numeric for 3/5 rows | `docs/development/checks/20261110-231445-python3-91cd3fc7.json` and `.log` |
+| `python3 docs/development/evidence/staging/verify_candidate.py` | Exit 0; verify the candidate ZIP and its allowlist/integrity probes | Exit 0; results summarized above for candidate `0.1.0-dev.20261110` | `docs/development/checks/20261110-201741-python3-41ab46c2.json` and `.log` |
+| Recorded Python 3 inline supplementary public-text scan (exact invocation retained in check JSON) | Exit 0; scan all 17 targets and report redacted counts/findings | Exit 0; findings summarized above; no secret or personal-path values are reproduced here | `docs/development/checks/20261110-230541-python3-d804c8d5.json` and `.log` |
+| `python3 scripts/check_docs.py` (pre-report gate) | Exit 0 | Exit 0; report did not yet exist, so this is not the required post-report gate | `docs/development/checks/20261110-233911-python3-0577ee5a.json` and `.log` |
+| `python3 scripts/package_release.py --version 0.1.0-dev.20261107` (earlier pre-edit replay) | Existing version should be preserved; exit 1 | Exit 1: `ValueError: Version folder exists; choose a new version or review it explicitly.` | `docs/development/checks/20261110-233119-python3-4b6635a6.json` and `.log` |
+| `python3 scripts/package_release.py --version 0.1.0-dev.20261107` (this worker's replay) | Exit 1 for the preserved existing version folder | Exit 1 with the same `ValueError: Version folder exists; choose a new version or review it explicitly.` The command was executed after the approved README qualification was applied; this is the after-edit documentation confirmation. | `docs/development/checks/20261111-001045-python3-4332ddd4.json` and `.log` |
+| Apply approved README qualification using the registered `README.md` path | Exact approved paragraph inserted after the package command block | The approved paragraph was inserted verbatim immediately after the package-command code block and before the paragraph beginning “This creates an ad-hoc-signed”: “That is a recorded one-shot run. Existing version folders are preserved, so re-running the same command exits 1 rather than repackaging.” | Applied approved patch to `README.md`; after-edit replay `20261111-001045-python3-4332ddd4` (exit 1) confirms the one-shot behavior. |
+| `python3 scripts/check_docs.py` (post-report gate) | Exit 0 | Exit 0; 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views passed. The checker explicitly does not verify app behavior or privacy. | `docs/development/checks/20261110-235227-python3-4f79b1f5.json` and `.log` |
+| `python3 scripts/check_docs.py` (after README and report updates) | Exit 0 | Exit 0; 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views passed. The checker explicitly does not verify app behavior or privacy. | `docs/development/checks/20261111-001241-python3-d069f9ca.json` and `.log` |
+
+## Builder status ownership
+
+The coordinator-owned DOC-03 builder_project status side was already performed: approved `true`, release-ready `false`, 33% estimated; coordinator verified `docs/usage/usage.csv` and `docs/usage/usage.xlsx` (5 rows) against its recorded model list and verified the README usage table matches CSV values exactly. This worker did not change or re-derive that status.
+
+## Limitations and next actions
+
+- README and usage-table GUI rendering were not checked here.
+- The README scope blocker is resolved: the approved paragraph is applied, and the after-edit package replay is recorded under check `20261111-001045-python3-4332ddd4` (exit 1).
+- The ZIP verifier's `launch_test` was `not_run_by_scope`; this report does not elevate that to a launch result.
+- After the README and report updates, `python3 scripts/check_docs.py` passed with exit 0 (check `20261111-001241-python3-d069f9ca`); its outcome is recorded above.

@@ -1,0 +1,9 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConcurrentDropBudgetTests started.
+◇ Test concurrentDropsUseSharedBudgetAndReleaseOnRemovalCancellationAndReset() started.
+✔ Test concurrentDropsUseSharedBudgetAndReleaseOnRemovalCancellationAndReset() passed after 1.225 seconds.
+✔ Suite ConcurrentDropBudgetTests passed after 1.225 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.225 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

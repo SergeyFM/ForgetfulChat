@@ -1,0 +1,24 @@
+Building for debugging...
+[Planning deferred tasks]
+[18 / 26]
+[19 / 27] ForgetfulChat
+[28 / 97]
+[29 / 97]
+[32 / 97]
+[37 / 97]
+[39 / 97]
+[43 / 97]
+[46 / 97]
+[51 / 97]
+[53 / 97]
+[54 / 97]
+[61 / 97]
+[62 / 97]
+[66 / 97]
+[67 / 97]
+[69 / 97]
+[71 / 97]
+[89 / 97] ForgetfulChat
+[95 / 97] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+Build complete! (23,68 sec)

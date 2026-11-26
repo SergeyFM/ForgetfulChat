@@ -1,0 +1,72 @@
+{
+  "title": "Main window — sidebar and selected chat (schematic)",
+  "nodes": [
+    {
+      "id": "brand",
+      "label": "Sidebar heading: ForgetfulChat above Chats",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "new",
+      "label": "Sidebar New Chat (Cmd+N)",
+      "x": 40,
+      "y": 140
+    },
+    {
+      "id": "chat1",
+      "label": "Select chats | Rename/Delete icons | confirmation follows saved preference",
+      "x": 40,
+      "y": 250
+    },
+    {
+      "id": "chat2",
+      "label": "Other chats keep drafts and operations; switching cancels audio",
+      "x": 40,
+      "y": 410
+    },
+    {
+      "id": "settings",
+      "label": "Settings (Cmd+,): LLM/image/TTS/STT providers; prompts, appearance and behavior",
+      "x": 40,
+      "y": 700
+    },
+    {
+      "id": "header",
+      "label": "Chat title | Clear/Export | LLM/image | STT/TTS and thought-voicing toggle",
+      "x": 530,
+      "y": 40
+    },
+    {
+      "id": "thought",
+      "label": "Thought — grey and compact; answer edge newlines hidden; exact text retained",
+      "x": 530,
+      "y": 205
+    },
+    {
+      "id": "answer",
+      "label": "Answer actions: Speak/Copy/Repeat/Image/Delete; selected speech; whole-answer menus",
+      "x": 530,
+      "y": 370
+    },
+    {
+      "id": "assets",
+      "label": "Images: gallery arrows; Save Image in viewer; new images added live",
+      "x": 530,
+      "y": 535
+    },
+    {
+      "id": "composer",
+      "label": "Composer: Dictate/Voice Mode and voices; reply Pause/Resume/Stop; icon help; one encoded speech chunk ahead; RAM only",
+      "x": 530,
+      "y": 700
+    },
+    {
+      "id": "privacy",
+      "label": "Quit/Stop/switch/delete cancel audio and release buffers; no chat/audio persisted; only settings and explicit files persist",
+      "x": 530,
+      "y": 885
+    }
+  ],
+  "edges": []
+}

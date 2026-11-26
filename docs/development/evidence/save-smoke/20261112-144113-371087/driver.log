@@ -1,0 +1,9 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT save probe reply
+WAIT enabled Save img-NEXT.png
+WAIT save panel
+WAIT go-to-folder sheet
+PANEL_GOTO_FAIL

@@ -1,0 +1,57 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 20,
+  "assignment_id": "gui-priv-p03m-20261111m",
+  "outcome": "partial",
+  "timestamp": "2026-11-12T06:10:49+03:00",
+  "case": "PRIV-03",
+  "canary": {
+    "verdict": "MISROUTED_TO_REAL_HOME_CONFIG_PORT",
+    "app_pid": 7945,
+    "temporary_home_process_check": {"HOME_TEMP_PRESENT":true,"EXEC_PRESENT":true},
+    "input_attempts": [
+      {"method":"foreground type_text","readback_chars":0,"contains_canary":false},
+      {"method":"direct AXValue set on composer AXTextArea","status":0,"readback_chars":23,"contains_canary":true},
+      {"method":"AppleScript keystrokes","readback_chars":0,"contains_canary":false}
+    ],
+    "sent_and_rendered": true,
+    "app_posts_by_port": {"8791":1,"8899":0},
+    "sse_by_port": {
+      "8791":{"bytes":777,"sha256":"1d326f8d2872dbb057be52ef2cf7b7ed052b4c02901bc3fc5672d7b1d575389f","records":"baseline plus canary; both identical"},
+      "8899":{"bytes":777,"sha256":"22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2","records":"baseline only"}
+    },
+    "gui":"Assistant, attachment, and file fixtures rendered; file/image links were disabled and no app asset GET was observed. F1–F6 gated off.",
+    "routing_deviation":"The canary app POST went to 8791 rather than 8899. Coordinator verified FileConfigRepository.swift:25-27 resolves Application Support through FileManager userDomainMask, so this direct-exec launch used the real-home config despite HOME being temporary. Use byte-exact real-home config patch/restore for run21.",
+    "digest_identity_explanation":"The mock embeds its serving port in asset URLs; SSE output is a deterministic function of response variant and serving port. Thus a canary on 8791 has the same digest as the 8791 baseline. Routing is gated by per-port app POST counts, not digest difference."
+  },
+  "flows": [
+    {"flow":"F1","name":"save generated image","verdict":"UNVERIFIED","reason":"The 8899 routing gate failed; the rendered UI had no enabled image Save link and F1 was not attempted."},
+    {"flow":"F2","name":"save decoded file","verdict":"UNVERIFIED","reason":"The 8899 routing gate failed; the rendered UI had no enabled file Save link and F2 was not attempted."},
+    {"flow":"F3","name":"overwrite existing file","verdict":"UNVERIFIED","reason":"All save flows were gated off after the canary reached 8791 instead of 8899; no overwrite attempt or commit evidence exists."},
+    {"flow":"F4","name":"cancel save panel","verdict":"UNVERIFIED","reason":"All save flows were gated off after the canary reached 8791 instead of 8899; no F4 panel/listing evidence exists."},
+    {"flow":"F5","name":"fail protected target under /System/Library/","verdict":"UNVERIFIED","reason":"All save flows were gated off after the canary reached 8791 instead of 8899; no protected-target attempt or result exists."},
+    {"flow":"F6","name":"save settings","verdict":"UNVERIFIED","reason":"All save flows were gated off after the canary reached 8791 instead of 8899; no settings-save operation was attempted."}
+  ],
+  "verified_facts": {
+    "app_executable_sha256":"dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "fixture_config":{"sha256":"d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d","mode":"0600","unchanged":true},
+    "real_home_config":{"sha256":"d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402","mode":"0600","support_directory_mode":"0700","patched":false},
+    "saves":[{"name":"control.txt","bytes":50,"sha256":"4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2","mode":"0644"}],
+    "fs_usage":"Captured under sudo -n in CASE_ROOT/fs-usage-run20.txt. No config.json open was established in the visible reviewed excerpt; record as trace-coverage limitation, not a failure.",
+    "credential_values":"Not read or recorded."
+  },
+  "docs_check":{"status":"passed","exit_code":0,"check":"python3 scripts/check_docs.py","evidence":"docs/development/checks/20261112-052452-python3-147da2fb"},
+  "evidence_files":[
+    "docs/development/handoffs/gui-priv-p03m-20261111m.json",
+    "CASE_ROOT/mock-run20-8791.journal.txt",
+    "CASE_ROOT/mock-run20-8899.journal.txt",
+    "CASE_ROOT/fs-usage-run20.txt",
+    "CASE_ROOT/fs-usage-run20.stderr.txt"
+  ],
+  "invariants":{
+    "fixture_config":"d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d / 0600 unchanged",
+    "real_home_config":"unchanged d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402 / 0600; support directory 0700",
+    "saves_control":"CASE_ROOT/saves/control.txt unchanged: 50 bytes, SHA-256 4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2, mode 0644"
+  },
+  "teardown":{"status":"verified_clean","app_mocks_fs_usage_caffeinate":"no owned processes remain","ports_connect_ex":{"8791":61,"8899":61}}
+}

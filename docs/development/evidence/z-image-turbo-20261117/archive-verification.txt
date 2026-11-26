@@ -1,0 +1,7 @@
+archive_sha256=7b80d73048c7d0334aeb28e7ff7df9907643d4e9e9e49cd408e86e876c207757
+zip_crc=pass
+payload_hashes=10/10
+payload_hash_failures=0
+fresh_extract_signature_exit=0
+ds_store_in_zip=False
+zip_members=18

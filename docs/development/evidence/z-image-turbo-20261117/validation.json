@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-17",
+  "test_run_time_local": "2026-11-17 15:18 MSK",
+  "environment": {
+    "os": "macOS 26.7.1",
+    "os_build": "25G241",
+    "architecture": "arm64",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "provider": {
+    "name": "Z-Image Turbo",
+    "base_url": "http://127.0.0.1:8420/v1",
+    "model_id": "z-image-turbo",
+    "api": "OpenAI-compatible images/generations",
+    "default_size": "512x512",
+    "steps": 9,
+    "authentication": "none",
+    "models_http_status": 200,
+    "models_included_configured_model": true,
+    "packaged_ui_default_saved": true,
+    "app_image_test": "success; returned image validated in memory and discarded",
+    "app_pid_retained": false,
+    "permission_prompt_or_change_observed": false,
+    "clipboard_used": false
+  },
+  "build": {
+    "command": "sh scripts/build.sh -c release",
+    "exit": 0,
+    "log": "release-build.log",
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "release_label": "0.1.0-uat.20261117.5",
+    "bundle_version": "0.1.0",
+    "app_executable_sha256": "832c484c7a4bf1a79ee46fd6c40fee93a5db89082dbd4c45ba204b774e5643c8",
+    "warnings": [
+      "MacOSX26.5 SDK selected because the SwiftUI macro plugin for selected MacOSX27.0 is absent from Command Line Tools",
+      "Command Line Tools framework/library search paths missing",
+      "pre-existing trailing-closure warnings in App.swift"
+    ]
+  },
+  "tests": [
+    {
+      "command": "sh scripts/test-core.sh --no-parallel --filter 'CombinedImageRequestTests|ContextualImageBatchTests|ImageSeedUATTests|ImplicitImageFollowupTests|RepeatImageAndDeleteTests|SceneBatchIntegrationTests|SubmissionQueueTests|UATChatBehaviorTests|UniversalImageActionTests|LocalUATProviderTests|UATSettingsPresentationTests|ProviderDefaultsPromptTests|UATDefaultsTests'",
+      "exit": 0,
+      "passed": 72,
+      "suites": 13,
+      "log": "focused-tests.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --no-parallel --skip ImageGalleryNavigationTests",
+      "exit": 0,
+      "passed": 405,
+      "suites": 55,
+      "log": "core-tests.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --no-parallel --filter ImageGalleryNavigationTests",
+      "exit": 0,
+      "passed": 5,
+      "suites": 1,
+      "log": "gallery-tests.log"
+    }
+  ],
+  "archive": {
+    "path": "release/0.1.0-uat.20261117.5/ForgetfulChat-0.1.0-uat.20261117.5-arm64.zip",
+    "sha256": "7b80d73048c7d0334aeb28e7ff7df9907643d4e9e9e49cd408e86e876c207757",
+    "zip_crc": "pass",
+    "payload_hashes": "10/10 pass",
+    "members": 18,
+    "packaged_signature_exit": 0,
+    "fresh_extract_signature_exit": 0,
+    "notarized": false,
+    "verification": "archive-verification.txt"
+  },
+  "settings": {
+    "active_account_default_saved": true,
+    "settings_file_mode": "0600",
+    "preexisting_mock_chat_profile_left_unchanged": true,
+    "secrets_or_personal_paths_recorded": false
+  },
+  "limitations": [
+    "The GUI app PID was not retained.",
+    "The GUI provider run did not preserve an image artifact because the test result was discarded in memory.",
+    "The full OS privacy trace, LaunchServices, quarantine/Open Anyway, macOS 14, Intel, and full UI/IMG/SAVE acceptance remain open.",
+    "A standalone Python decode diagnostic was inconclusive because Pillow is not installed; the packaged app validated the generated image.",
+    "The QwenBuilder profile/skill and builder_project tool were unavailable; the project scripts were used without inventing usage counters."
+  ],
+  "documentation_checks": {
+    "python3 scripts/check_docs.py": "pass; 18 requirements, weight 69, 78 acceptance cases",
+    "git diff --check": "exit 0",
+    "log": "docs-checks.log"
+  },
+  "package": {
+    "command": "python3 scripts/package_release.py --version 0.1.0-uat.20261117.5 --skip-build",
+    "exit": 0
+  },
+  "test_diagnostics": [
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "complete_summary": false,
+      "tests_started": 395,
+      "tests_completed": 375,
+      "suites_started": 56,
+      "suites_completed": 42,
+      "counted_as_pass": false,
+      "note": "Parallel runner ended without a final summary; complete serial-isolated runs are recorded separately."
+    },
+    {
+      "command": "sh scripts/test-core.sh --no-parallel --skip ImageGalleryNavigationTests",
+      "initial_attempt_exit": 1,
+      "reported_issues": 21,
+      "note": "Before fixture updates, old tests relied on Stable Diffusion remaining the image default; rerun passed 405/55."
+    }
+  ]
+}

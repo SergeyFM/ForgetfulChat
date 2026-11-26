@@ -1,0 +1,102 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 15]
+[2 / 16] ForgetfulChat
+[27 / 41] ForgetfulChat
+[32 / 46] ForgetfulChat
+[54 / 70] ForgetfulChatApp-product
+[56 / 70] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[63 / 74] ForgetfulChatApp
+[63 / 74] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+[63 / 74] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[67 / 76] ForgetfulChatApp-product
+[71 / 76] ForgetfulChatTests-product
+[96 / 101] ForgetfulChatTests-product
+[99 / 102] ForgetfulChatTests-product
+[101 / 105] ForgetfulChatTests-product<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (7,88 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 0.001 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+2026-11-17 15:18:45.703 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.704 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.705 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.215 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.877 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+2026-11-17 15:18:45.893 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.893 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.893 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.032 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+2026-11-17 15:18:45.909 swiftpm-testing-helper[95436:24335761] Bad colorspace name NSNamedColorSpace
+2026-11-17 15:18:45.909 swiftpm-testing-helper[95436:24335761] Unrecognized colorspace number -2
+2026-11-17 15:18:45.909 swiftpm-testing-helper[95436:24335761] Unknown number of components for colorspace model -1
+✔ Test invalidGalleryCannotLeavePriorImagesRetained() passed after 0.027 seconds.
+◇ Test imageResponderRoutesArrowsAndEscapeSeparately() started.
+✔ Test imageResponderRoutesArrowsAndEscapeSeparately() passed after 0.001 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 0.276 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.276 seconds.

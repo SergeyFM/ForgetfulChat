@@ -1,0 +1,17 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageScenePlanTests started.
+◇ Test sixteenImagesAndWrittenCountsRespectTheNewBoundary() started.
+◇ Test distinctPlanAcceptsOnlyTheRequestedNumberOfNonemptyDifferentPrompts() started.
+◇ Test storySubjectAndParallelLocationsRemainInThePreparationRequest() started.
+◇ Test countedDirectSubjectDoesNotRequirePriorConversation() started.
+◇ Test sharedPlanIsOneBoundedPromptRepeated() started.
+✔ Test sharedPlanIsOneBoundedPromptRepeated() passed after 0.001 seconds.
+✔ Test countedDirectSubjectDoesNotRequirePriorConversation() passed after 0.001 seconds.
+✔ Test storySubjectAndParallelLocationsRemainInThePreparationRequest() passed after 0.001 seconds.
+✔ Test sixteenImagesAndWrittenCountsRespectTheNewBoundary() passed after 0.002 seconds.
+✔ Test distinctPlanAcceptsOnlyTheRequestedNumberOfNonemptyDifferentPrompts() passed after 0.011 seconds.
+✔ Suite ImageScenePlanTests passed after 0.011 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.011 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

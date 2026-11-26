@@ -1,0 +1,19 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ComposerLayoutSettingsTests started.
+◇ Test draftEditsRemainAvailableDuringLayoutSave() started.
+◇ Test legacySettingsDecodeAndValidateNewPreferences() started.
+◇ Test stagedDividerDoesNotWrite() started.
+◇ Test visibleInputHeightRemainsBoundedByWindow() started.
+◇ Test dividerSaveDoesNotCommitUnrelatedDraft() started.
+◇ Test dividerSaveSerializesAfterExplicitSettingsCommit() started.
+✔ Test stagedDividerDoesNotWrite() passed after 0.001 seconds.
+✔ Test legacySettingsDecodeAndValidateNewPreferences() passed after 0.003 seconds.
+✔ Test dividerSaveDoesNotCommitUnrelatedDraft() passed after 0.003 seconds.
+✔ Test visibleInputHeightRemainsBoundedByWindow() passed after 0.003 seconds.
+✔ Test draftEditsRemainAvailableDuringLayoutSave() passed after 0.003 seconds.
+✔ Test dividerSaveSerializesAfterExplicitSettingsCommit() passed after 0.003 seconds.
+✔ Suite ComposerLayoutSettingsTests passed after 0.003 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.004 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

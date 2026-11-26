@@ -1,0 +1,15 @@
+{
+  "opened_on_clicked_image": 2,
+  "image_count": 2,
+  "keyboard_left": true,
+  "keyboard_right": true,
+  "previous_button": true,
+  "next_button": true,
+  "no_wrap_at_ends": true,
+  "click_closes": true,
+  "escape_closes": true,
+  "app_remained_alive": true,
+  "unit_gallery_data_released": true,
+  "initial_immediate_click_check_had_stale_or_unsettled_state": true,
+  "activation_and_dismissal_settle_verified": true
+}

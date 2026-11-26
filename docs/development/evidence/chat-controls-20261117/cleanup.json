@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-17",
+  "build": "0.1.0-uat.20261117.4",
+  "pid": 88097,
+  "owned_app_exited": true,
+  "relay_stopped_port_closed": true,
+  "temporary_home_removed": true,
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "personal_settings_unchanged": true,
+  "clipboard_changed_with_synthetic_sentinel": true,
+  "synthetic_sentinel_preserved_on_app_quit": true,
+  "clipboard_prior_private_contents_not_read": true,
+  "permissions_changed": false,
+  "active_console_matches": true,
+  "services_left_running": true,
+  "sd_model": "CyberRealistic_FINAL_FP16",
+  "os": "macOS 26.7.1 (25G241) arm64"
+}

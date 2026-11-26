@@ -1,0 +1,8 @@
+2026-11-19 — packaged UAT GUI check
+Bundle fm.sergey.ForgetfulChat, build 0.1.0-uat.20261119.3, PID 32721; macOS 26.7.1 (25G241), arm64.
+Active console account matched the invoking UID. Accessibility and keyboard-event preflight passed.
+Launched through LaunchServices with a fresh temporary home and pre-created Application Support directory; the Foundation support-path lookup matched it.
+Created Chat 1. No message was entered or sent, no provider request was initiated, and the clipboard was not used.
+Dragged the separator upward 60 points: divider y changed by -60 points and composer height changed from 110 to 170 points. The 170-point preference saved to the isolated settings file.
+Verified icon-only Clear/Export actions with accessible names, sidebar title/New Chat placement, empty prompt without a visible scroll indicator, bottom composer, status/Send row, hidden toolbar row and absence of an extra right-side pane.
+Quit completed; app process exited. The temporary home contained only a mode-0600 settings config, with no Chat 1 title or message text. No continuous filesystem trace was collected; full privacy and platform acceptance remain open.

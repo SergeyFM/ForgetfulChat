@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "version": "0.2.3-uat.20261124.1",
+  "archive_sha256": "e37f4f7a72296a03f360d526b342b603fb6d303e284278d966b03e6b30e15590",
+  "payload_hashes_verified": 12,
+  "fresh_extract_signature": true,
+  "executable_modes": "0755",
+  "zip_crc": true,
+  "fresh_cli_help": true,
+  "app_sha256": "30e50c480ccc9b11b927e089fd243b3b8b261ec7c0a2a3db5cb19cb74be90ce4"
+}

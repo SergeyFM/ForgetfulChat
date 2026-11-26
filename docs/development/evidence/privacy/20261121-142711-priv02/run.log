@@ -1,0 +1,7 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage; process-name-filtered filesystem capture starts before each app launch.
+ASSERTION synthetic-loopback-settings=seeded-in-temporary-home mode=0600
+OPERATOR: synthetic loopback settings are preseeded in the temporary home at http://127.0.0.1:8899/v1; do not enter a real credential or save any other settings.
+OPERATOR: synthetic attachment for applicable cases: SCRATCH/PRIVACY_CANARY_ATTACHMENT_007.txt
+OPERATOR: test discovery and canceled Save; send PRIVSCN-429, PRIVSCN-401, PRIVSCN-ERR, PRIVSCN-ECHO, PRIVSCN-CHUNKED and PRIVSCN-SLOW in separate chats; then save PRIVSCN-BIG-ASSET and PRIVSCN-CHUNKED-ASSET links only to this test directory and confirm both are rejected by the byte limit.
+RESULT status=complete exit=0 trace=fs_usage evidence=PROJECT/docs/development/evidence/privacy/20261121-142711-priv02

@@ -1,0 +1,77 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 10] ForgetfulChat
+Build complete! (0,25 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test gallerySelectionPreservesRequestedIndexAndBounds() started.
+✔ Test gallerySelectionPreservesRequestedIndexAndBounds() passed after 0.001 seconds.
+◇ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() started.
+2026-11-17 10:05:55.486 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.486 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.486 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.487 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+✔ Test nativeButtonsAndFocusedArrowKeysBrowseSameGallery() passed after 0.229 seconds.
+◇ Test dismissalAndWindowCloseReleaseGalleryContent() started.
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.674 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+2026-11-17 10:05:55.687 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.687 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.687 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+✔ Test dismissalAndWindowCloseReleaseGalleryContent() passed after 0.037 seconds.
+◇ Test invalidGalleryCannotLeavePriorImagesRetained() started.
+2026-11-17 10:05:55.711 swiftpm-testing-helper[87519:24111069] Bad colorspace name NSNamedColorSpace
+2026-11-17 10:05:55.711 swiftpm-testing-helper[87519:24111069] Unrecognized colorspace number -2
+2026-11-17 10:05:55.711 swiftpm-testing-helper[87519:24111069] Unknown number of components for colorspace model -1
+✔ Test invalidGalleryCannotLeavePriorImagesRetained() passed after 0.029 seconds.
+◇ Test imageResponderRoutesArrowsAndEscapeSeparately() started.
+✔ Test imageResponderRoutesArrowsAndEscapeSeparately() passed after 0.001 seconds.
+✔ Suite ImageGalleryNavigationTests passed after 0.296 seconds.
+◇ Suite RequestBuilderTests started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.001 seconds.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.001 seconds.
+◇ Test testStringAndImageArrayContent() started.
+✔ Test testStringAndImageArrayContent() passed after 0.001 seconds.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.001 seconds.
+◇ Test testBinaryBlockAndOversizedNote() started.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.001 seconds.
+◇ Test testVisionGateUnsupportedAndUnknown() started.
+✔ Test testVisionGateUnsupportedAndUnknown() passed after 0.001 seconds.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.001 seconds.
+◇ Test testBothOutputLimitsFail() started.
+✔ Test testBothOutputLimitsFail() passed after 0.001 seconds.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.001 seconds.
+◇ Test testEncodedRequestBodyLimit() started.
+✔ Test testEncodedRequestBodyLimit() passed after 0.177 seconds.
+◇ Test testImageRequestBodyAndAccept() started.
+✔ Test testImageRequestBodyAndAccept() passed after 0.001 seconds.
+✔ Suite RequestBuilderTests passed after 0.180 seconds.
+✔ Test run with 16 tests in 2 suites passed after 0.477 seconds.

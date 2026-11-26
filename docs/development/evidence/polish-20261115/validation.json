@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-15",
+  "version": "0.1.0-uat.20261115.1",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "tests": {
+    "full_serial": {
+      "exit": 0,
+      "tests": 314,
+      "suites": 37
+    },
+    "final_focused": {
+      "exit": 0,
+      "tests": 5,
+      "suites": 2
+    },
+    "socket_isolation": {
+      "exit": 0,
+      "tests": 4,
+      "suites": 1
+    },
+    "prior_failures": [
+      "missing appearanceFont helper restored",
+      "nested Testing require macro split into separate bindings",
+      "obsolete fixed image-seed assertion updated to approved fresh-seed contract",
+      "parallel socket deadline failed; isolated socket tests and full serial run passed"
+    ]
+  },
+  "build_exit": 0,
+  "package_exit": 0,
+  "gui": {
+    "bundle": "release/0.1.0-uat.20261115.1/ForgetfulChat.app",
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "pid": 63726,
+    "active_console_uid_matches": true,
+    "accessibility_permission": true,
+    "keyboard_posting_permission": true,
+    "permissions_changed": false,
+    "clipboard_changed": false,
+    "provider_requests": "synthetic loopback only",
+    "qwen_preview_offline": true,
+    "qwen_test_succeeded": true,
+    "additional_sd_direct_test_succeeded": true,
+    "sd_test_seeds": [
+      334628412,
+      334628414
+    ],
+    "sidebar_button_selected_without_menu": true,
+    "image_prompt_destination_visible": true,
+    "long_thought_lines": 300,
+    "white_editor_and_compact_thought_answer_gap": "visually inspected chat.png",
+    "personal_settings_unchanged": true,
+    "temporary_settings_unchanged": true,
+    "temporary_home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "app_exited": true,
+    "mock_port_closed": true,
+    "limitations": [
+      "No continuous filesystem/OS privacy trace in this check",
+      "Real provider services not contacted",
+      "Fresh extract signature checked; GUI used original packaged bundle",
+      "Minimum macOS 14, Intel, quarantine and real IME acceptance remain open"
+    ],
+    "temporary_home_removed": true
+  }
+}

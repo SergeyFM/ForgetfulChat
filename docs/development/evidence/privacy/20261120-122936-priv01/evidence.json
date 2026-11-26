@@ -1,0 +1,73 @@
+{
+  "application": {
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_path": "BUNDLE",
+    "launched_binary_sha256": "f07366bcd73d614c31226761c173075de0df1d1778bd5752236a1cb1b98be4f5",
+    "release_binary_sha256": "3bb6474bfa886a5796758b1e999bb874271252ec3564c17c8d94047ae42cc367"
+  },
+  "assertions": {
+    "canaries": "clean-with-attachment-allowlist",
+    "mock_selectors": "passed",
+    "pasteboard": "unchanged",
+    "scratch_app_diff": "empty",
+    "support_diff": "empty"
+  },
+  "command": "scripts/privacy-check.sh --scenario priv01 --driver none --no-build --operator-timeout 900",
+  "configuration": {
+    "mode": "temporary-home"
+  },
+  "ended_utc": "2026-11-20T12:30:53Z",
+  "exit_status": 124,
+  "limitations": [
+    "Selftest launches a compiled dummy bundle via LaunchServices and is not an application R-12 pass.",
+    "Pasteboard evidence contains byte count and SHA-256 only, never raw content.",
+    "The trace and directory checks do not claim forensic OS or remote-provider erasure."
+  ],
+  "local_time": "2026-11-20 15:29:36 MSK",
+  "mock": {
+    "bind": "127.0.0.1",
+    "port": "8899"
+  },
+  "operator": {
+    "phase": "exercise",
+    "timed_out": true,
+    "timeout_seconds": 900
+  },
+  "paths": {
+    "bundle": "BUNDLE",
+    "evidence": "PROJECT/docs/development/evidence/privacy",
+    "scratch": "SCRATCH",
+    "support": "TESTHOME/Library/Application%20Support/ForgetfulChat"
+  },
+  "platform": {
+    "architecture": "arm64",
+    "build": "25G241",
+    "product": "macOS",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "version": "26.7.1"
+  },
+  "processes": [
+    {
+      "pid": 58447,
+      "role": "mock-server"
+    },
+    {
+      "pid": 58499,
+      "role": "app"
+    },
+    {
+      "pid": 58510,
+      "role": "trace"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "operator-driven-mock-scenario",
+  "started_utc": "2026-11-20T12:29:36Z",
+  "status": "incomplete",
+  "trace": {
+    "artifact": "fs_usage.txt",
+    "attributed_lines": 0,
+    "capture_failed": false,
+    "method": "fs_usage"
+  }
+}

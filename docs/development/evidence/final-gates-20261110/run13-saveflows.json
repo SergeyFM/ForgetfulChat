@@ -1,0 +1,40 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 13,
+  "source_handoff": "docs/development/handoffs/gui-priv-p03f-20261111f.json",
+  "outcome": "partial",
+  "case": "PRIV-03",
+  "config_patch": {
+    "original_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "patched_sha256": "82770f7401de21f37d210d337d5361549d94db984015512ddeae457357d991b7",
+    "restored_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "restore_verified": true,
+    "config_mode": "0600",
+    "support_directory_mode": "0700",
+    "changed_keys": ["providers[0].baseURL", "providers[0].allowInsecureHTTP"],
+    "values": "redacted"
+  },
+  "canary": {
+    "assistant_marker_rendered": "PRIVACY_CANARY_ASSISTANT_003",
+    "cards_rendered": ["file-NEXT.txt", "img-NEXT.png"],
+    "app_originated_requests": {"8791": 0, "8899": 2},
+    "request_summary": "8899 received the canary chat POST and image asset GET; no app-originated request was recorded on 8791.",
+    "save_controls_enabled": true,
+    "verdict": "GREEN"
+  },
+  "save_directory": {
+    "observed_listing": [{"name": "control.txt", "bytes": 50, "sha256": "4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"}],
+    "note": "The source handoff reports F1 panel-opened-uncommitted and this single listing; no committed destination hash exists."
+  },
+  "flows": [
+    {"flow": "F1", "name": "save generated image", "verdict": "UNVERIFIED", "visible_result": "Image GET occurred and native Save panel opened; no destination commit or hash change was verified."},
+    {"flow": "F2", "name": "save decoded/file-card file", "verdict": "UNVERIFIED", "reason": "Not attempted before the run stopped."},
+    {"flow": "F3", "name": "overwrite existing file", "verdict": "UNVERIFIED", "reason": "Not attempted before the run stopped."},
+    {"flow": "F4", "name": "cancel save panel", "verdict": "UNVERIFIED", "reason": "Not attempted before the run stopped."},
+    {"flow": "F5", "name": "fail protected target under /System/Library/", "verdict": "UNVERIFIED", "reason": "The run did not execute the app-level failure flow; a separate write probe returned EPERM and does not establish app behavior."},
+    {"flow": "F6", "name": "save settings", "verdict": "UNVERIFIED", "reason": "Not attempted before the run stopped."}
+  ],
+  "fs_usage": {"started_before_app": true, "stopped_after_app": true, "flags": "-w -f filesys (no -z)", "total_lines": 1639663, "app_pid_matches": 0},
+  "teardown": {"clean": true, "ports_8791_8899_connect_ex": 61, "owned_processes_absent": true},
+  "docs_check": {"status": "not run in run 13", "source_note": "The handoff records evidence files and the post-write check as not performed."}
+}

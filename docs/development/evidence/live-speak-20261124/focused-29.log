@@ -1,0 +1,79 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 7] ForgetfulChatTests-product
+[4 / 9] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[9 / 13] ForgetfulChatTests-product
+Build complete! (3,08 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SelectedTextActionTests started.
+◇ Suite FollowupControlsTests started.
+◇ Suite AudioControllerTests started.
+◇ Suite LiveSpeakTests started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testThoughtVoicingOptionAndExplicitSelection() started.
+◇ Test configuredLimitOverridesStalePolicyAndIsCaptured() started.
+◇ Test voicesAreExplicitBoundedAndPreserveSelectedVoice() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test groupedSpeechPreservesTextAndEarlyFirstSentence() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test boundedCursorPreservesUnicodeAndSourceOrder() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test speakFollowsReplyAndSurvivesSettings() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test completionToneHasExpectedDuration() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test tenDifferentImagesHaveOneCompletionDuration() started.
+◇ Test settingsBoundsAndLegacyDefaults() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test stopWhileWaitingDiscardsLateSpeechOnly() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.003 seconds.
+✔ Test groupedSpeechPreservesTextAndEarlyFirstSentence() passed after 0.003 seconds.
+✔ Test voicesAreExplicitBoundedAndPreserveSelectedVoice() passed after 0.014 seconds.
+✔ Test configuredLimitOverridesStalePolicyAndIsCaptured() passed after 0.087 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.113 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.113 seconds.
+✔ Test settingsBoundsAndLegacyDefaults() passed after 0.113 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.113 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.113 seconds.
+✔ Test boundedCursorPreservesUnicodeAndSourceOrder() passed after 0.113 seconds.
+✔ Test completionToneHasExpectedDuration() passed after 0.114 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.114 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.114 seconds.
+✔ Test tenDifferentImagesHaveOneCompletionDuration() passed after 0.113 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.113 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.114 seconds.
+✔ Suite SelectedTextActionTests passed after 0.114 seconds.
+✔ Suite FollowupControlsTests passed after 0.114 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.121 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.121 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.121 seconds.
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.121 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.121 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.121 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.127 seconds.
+✔ Test testThoughtVoicingOptionAndExplicitSelection() passed after 0.135 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.135 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.135 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.135 seconds.
+✔ Suite AudioControllerTests passed after 0.135 seconds.
+✔ Test stopWhileWaitingDiscardsLateSpeechOnly() passed after 0.166 seconds.
+✔ Test speakFollowsReplyAndSurvivesSettings() passed after 0.296 seconds.
+✔ Suite LiveSpeakTests passed after 0.296 seconds.
+✔ Test run with 29 tests in 4 suites passed after 0.296 seconds.

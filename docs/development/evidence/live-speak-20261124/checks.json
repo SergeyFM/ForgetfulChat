@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.3-uat.20261124.2",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "release-initial.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter <live-speech/audio/app-shell/streaming suites>",
+      "exit": 0,
+      "artifact": "focused-29.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "artifact": "core-494.log"
+    },
+    {
+      "command": "python3 scripts/live-speak-smoke.py --validate-harness",
+      "exit": 0,
+      "artifact": "harness.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.3-uat.20261124.2",
+      "exit": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "python3 scripts/live-speak-smoke.py --trace --bundle <absolute candidate app path>",
+      "exit": 0,
+      "artifact": "privacy/run-20261124T150652Z-53682-01/run.json",
+      "app_attributed_trace_rows": 4131
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/live-speak-smoke.py",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "focused_tests": 29,
+  "focused_suites": 4,
+  "core_tests": 494,
+  "core_isolated_runs": 73,
+  "initial_fixture_failures": {
+    "focused-initial.log": 1,
+    "fixture-diagnostic.log": 1,
+    "cause": "SSE test choices omitted required index:0; fixture corrected; production parser unchanged."
+  },
+  "gui_attempts": [
+    {
+      "artifact": "gui/run-20261124T145831Z-53151/run.json",
+      "status": "failed",
+      "failure_stage": "driver-play-reply-still-generating",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150015Z-53252/run.json",
+      "status": "failed",
+      "failure_stage": "driver-play-reply-still-generating",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150238Z-53327/run.json",
+      "status": "failed",
+      "failure_stage": "driver-held-selection-output",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150340Z-53437/run.json",
+      "status": "failed",
+      "failure_stage": "driver-held-selection-output",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150442Z-53522/run.json",
+      "status": "failed",
+      "failure_stage": "driver-play-return-to-synthetic-chat",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150549Z-53594/run.json",
+      "status": "failed",
+      "failure_stage": "driver-settings-numeric-audio-fields",
+      "exit": 1
+    },
+    {
+      "artifact": "gui/run-20261124T150728Z-53688/run.json",
+      "status": "passed",
+      "failure_stage": null,
+      "exit": 0
+    }
+  ],
+  "cleanup": {
+    "owned_gui_app_and_helpers_absent": true,
+    "last_pgrep_exit": 1,
+    "meaning": "No matching synthetic app/driver/live-speak process remained."
+  }
+}

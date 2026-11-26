@@ -1,0 +1,47 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SubmissionQueueTests started.
+◇ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() started.
+◇ Test imageActionQueuesDuringImageGeneration() started.
+◇ Test queuedRequestKeepsCapturedProviderSettings() started.
+◇ Test fullQueuePreservesRejectedDraft() started.
+◇ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() started.
+◇ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() started.
+◇ Test destructiveSessionActionsDropQueuedWork() started.
+◇ Test queuedChatWaitsForGlobalExecutionSlot() started.
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.770 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+✔ Test queuedRequestKeepsCapturedProviderSettings() passed after 0.010 seconds.
+✔ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() passed after 0.010 seconds.
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.776 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unrecognized colorspace number -1
+2026-11-20 16:47:23.777 swiftpm-testing-helper[70456:27310351] Unknown number of components for colorspace model -1
+✔ Test imageActionQueuesDuringImageGeneration() passed after 0.015 seconds.
+✔ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() passed after 0.024 seconds.
+✔ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() passed after 0.032 seconds.
+✔ Test queuedChatWaitsForGlobalExecutionSlot() passed after 0.032 seconds.
+✔ Test fullQueuePreservesRejectedDraft() passed after 0.032 seconds.
+✔ Test destructiveSessionActionsDropQueuedWork() passed after 0.032 seconds.
+✔ Suite SubmissionQueueTests passed after 0.032 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.032 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

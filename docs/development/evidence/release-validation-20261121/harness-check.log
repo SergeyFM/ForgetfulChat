@@ -1,0 +1,4 @@
+$ sh -n scripts/privacy-check.sh
+EXIT=0
+$ python3 -m py_compile scripts/privacy-mock-server.py
+EXIT=0

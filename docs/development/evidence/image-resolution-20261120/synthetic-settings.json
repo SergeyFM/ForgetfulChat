@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "B5353DC2-49E7-419A-A001-000000000001",
+      "name": "Local Qwen test",
+      "baseURL": "http://127.0.0.1:52580/v1",
+      "paths": {
+        "chat": "chat/completions",
+        "images": "images/generations",
+        "models": "models"
+      },
+      "modelListPath": "data",
+      "auth": {
+        "mode": "none",
+        "headerName": "Authorization",
+        "secret": ""
+      },
+      "customHeaders": [],
+      "allowInsecureHTTP": false,
+      "firstByteTimeoutSeconds": 120,
+      "idleTimeoutSeconds": 120,
+      "chatTotalTimeoutSeconds": 600,
+      "models": [
+        {
+          "id": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+          "name": "Qwen 3.8 27B",
+          "chat": "supported",
+          "vision": "unsupported",
+          "imageGeneration": "unsupported",
+          "isManual": true
+        }
+      ],
+      "selectedModelID": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+      "systemPrompt": "",
+      "parameters": {
+        "stop": [],
+        "extraJSON": ""
+      },
+      "modelOverrides": {},
+      "thoughtProfile": {
+        "mode": "auto",
+        "nativeFieldPaths": [
+          "reasoning_content"
+        ],
+        "markerPairs": [
+          {
+            "open": "<thinking>",
+            "close": "</thinking>"
+          }
+        ]
+      },
+      "imageActionMode": "nativeTools"
+    }
+  ],
+  "imageProvider": {
+    "id": "B5353DC2-49E7-419A-A001-000000000003",
+    "name": "Z-Image Turbo",
+    "baseURL": "http://127.0.0.1:52580/v1",
+    "imagePath": "images/generations",
+    "auth": {
+      "mode": "none",
+      "headerName": "Authorization",
+      "secret": ""
+    },
+    "customHeaders": [],
+    "allowInsecureHTTP": false,
+    "firstByteTimeoutSeconds": 120,
+    "idleTimeoutSeconds": 120,
+    "totalTimeoutSeconds": 600,
+    "modelID": "z-image-turbo",
+    "sizes": [
+      "512x512"
+    ],
+    "defaultSize": "512x512",
+    "responseFormat": "b64json",
+    "extraJSON": "{\"steps\":9}",
+    "apiFormat": "openAI",
+    "resolutionStep": 16,
+    "maximumResolution": "2048x2048"
+  },
+  "appearance": {
+    "colorScheme": "system",
+    "uiSize": 13,
+    "messageFont": "system",
+    "messageFontSize": 15,
+    "codeFont": "system monospaced",
+    "codeFontSize": 13
+  },
+  "behavior": {
+    "quitConfirm": true,
+    "clearOwnedClipboardOnQuit": true
+  },
+  "additionalImageProviders": [
+    {
+      "id": "B5353DC2-49E7-419A-A001-000000000002",
+      "name": "Stable Diffusion",
+      "baseURL": "http://127.0.0.1:52580",
+      "imagePath": "sdapi/v1/txt2img",
+      "auth": {
+        "mode": "none",
+        "headerName": "Authorization",
+        "secret": ""
+      },
+      "customHeaders": [],
+      "allowInsecureHTTP": false,
+      "firstByteTimeoutSeconds": 120,
+      "idleTimeoutSeconds": 120,
+      "totalTimeoutSeconds": 600,
+      "modelID": "",
+      "sizes": [
+        "512x512"
+      ],
+      "defaultSize": "512x512",
+      "responseFormat": "b64json",
+      "extraJSON": "",
+      "apiFormat": "stableDiffusion",
+      "resolutionStep": 8,
+      "maximumResolution": "2048x2048"
+    }
+  ],
+  "defaultChatProviderID": "B5353DC2-49E7-419A-A001-000000000001",
+  "defaultImageProviderID": "B5353DC2-49E7-419A-A001-000000000003"
+}

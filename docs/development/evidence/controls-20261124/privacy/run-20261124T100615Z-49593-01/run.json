@@ -1,0 +1,67 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_tree_sha256": "29b3846182f201f3142b9b438ad0bdaa5e350d275d9d05d1fa271c5cbce37f82",
+    "bundle_version": "0.2.3",
+    "executable_sha256": "30e50c480ccc9b11b927e089fd243b3b8b261ec7c0a2a3db5cb19cb74be90ce4",
+    "short_version": "0.2.3"
+  },
+  "child": {
+    "bundle_argument_was_absolute": true,
+    "command": "python3 scripts/controls-smoke.py --bundle <absolute bundle path>",
+    "executable_hash_matches": true,
+    "normal_quit_observed": true,
+    "result": {
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_version": "0.2.3",
+      "evidence": "docs/development/evidence/controls-20261124/gui/run-20261124T100651Z-49598/run.json",
+      "executable_sha256": "30e50c480ccc9b11b927e089fd243b3b8b261ec7c0a2a3db5cb19cb74be90ce4",
+      "failure_stage": null,
+      "status": "passed"
+    },
+    "returncode": 0,
+    "run_record": {
+      "app": {
+        "alive_before_quit": true,
+        "bundle_id": "fm.sergey.ForgetfulChat",
+        "bundle_version": "0.2.3",
+        "executable_sha256": "30e50c480ccc9b11b927e089fd243b3b8b261ec7c0a2a3db5cb19cb74be90ce4",
+        "launcher_termination_seconds": 22.51,
+        "launchservices_bundle_path_match": true,
+        "minimum_liveness_seconds": 5,
+        "normal_quit": true,
+        "observed_liveness_seconds": 21.9,
+        "pid": 49647,
+        "short_version": "0.2.3"
+      },
+      "smoke_status": "passed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "duration_seconds": 61.21,
+  "host": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "os_version": "26.7.1"
+  },
+  "outcome": "audio_smoke_and_trace_observed",
+  "schema": "audio-trace-v1",
+  "scope_note": "Process-attributed filesystem trace only; not a full privacy matrix or proof of OS/provider erasure.",
+  "setup_failure_stage": null,
+  "started_utc": "2026-11-24T10:06:15.297666+00:00",
+  "trace": {
+    "app_attributed_rows": 4297,
+    "artifact": "fs_usage.txt",
+    "method": "fs_usage",
+    "process_filter": "ForgetfulChatApp",
+    "raw_trace_retained": false,
+    "started_before_audio_smoke": true,
+    "status": "observed",
+    "summary_artifact": "trace-summary.json",
+    "trace_process_stopped": true,
+    "tracer_returncode": 0
+  }
+}

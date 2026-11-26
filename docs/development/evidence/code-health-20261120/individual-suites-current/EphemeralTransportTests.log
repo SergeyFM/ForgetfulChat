@@ -1,0 +1,35 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite EphemeralTransportTests started.
+◇ Test testEventOrderAndResponseHeaders() started.
+◇ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() started.
+◇ Test testIdleTimeout() started.
+◇ Test testBodyTooLarge() started.
+◇ Test testTotalTimeout() started.
+◇ Test testAssetGetHasNoCredentialsOrReferer() started.
+◇ Test testPostRedirectRejected() started.
+◇ Test testCancelIsIdempotent() started.
+◇ Test testGetRedirectBudgetAndCrossOriginRejection() started.
+◇ Test testFirstByteTimeout() started.
+◇ Test testAssetCancellationBeforeStart() started.
+◇ Test testInactivityBackstopRespectsLongerFirstByteDeadline() started.
+◇ Test testNonSuccessBodyIsCappedAt64KiB() started.
+◇ Test testAssetByteCap() started.
+✔ Test testFirstByteTimeout() passed after 0.001 seconds.
+✔ Test testIdleTimeout() passed after 0.001 seconds.
+✔ Test testInactivityBackstopRespectsLongerFirstByteDeadline() passed after 0.003 seconds.
+✔ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() passed after 0.003 seconds.
+✔ Test testAssetCancellationBeforeStart() passed after 0.004 seconds.
+✔ Test testPostRedirectRejected() passed after 0.007 seconds.
+✔ Test testAssetByteCap() passed after 0.007 seconds.
+✔ Test testNonSuccessBodyIsCappedAt64KiB() passed after 0.007 seconds.
+✔ Test testBodyTooLarge() passed after 0.007 seconds.
+✔ Test testAssetGetHasNoCredentialsOrReferer() passed after 0.008 seconds.
+✔ Test testEventOrderAndResponseHeaders() passed after 0.008 seconds.
+✔ Test testGetRedirectBudgetAndCrossOriginRejection() passed after 0.008 seconds.
+✔ Test testTotalTimeout() passed after 0.538 seconds.
+✔ Test testCancelIsIdempotent() passed after 0.538 seconds.
+✔ Suite EphemeralTransportTests passed after 0.538 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.538 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

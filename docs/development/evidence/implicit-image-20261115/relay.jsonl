@@ -1,0 +1,10 @@
+{"event": "request", "kind": "chat", "message_count": 1, "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp", "system_sha256": []}
+{"bytes": 51586, "event": "response", "kind": "chat", "sha256": "1d620a4a934f8b0de456bbf94a45f5e4a4d3c52a170bf9b07ec935ddba3bec5e", "status": 200}
+{"event": "request", "kind": "chat", "message_count": 2, "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp", "system_sha256": ["3a38648d9e085d7ad4da5f160819334d804fa49e454aade0da81ce568dbb7c81"]}
+{"bytes": 9544, "event": "response", "kind": "chat", "sha256": "bafec2256aa1552d1917db3e4fa8b856935be88dd89180bd6d607579e62d3617", "status": 200}
+{"event": "request", "height": 512, "kind": "image", "prompt_sha256": "734f7ccae62d638cf39aaf42b2ef1c180d97fa296ebb310b04e189a85827380e", "seed": 1327790999, "steps": 8, "width": 512}
+{"bytes": 625490, "event": "response", "kind": "image", "sha256": "e4bb1d835a465e3ae8657132f01c8200606bd935e76a7d087becce108376675e", "status": 200}
+{"event": "request", "height": 512, "kind": "image", "prompt_sha256": "734f7ccae62d638cf39aaf42b2ef1c180d97fa296ebb310b04e189a85827380e", "seed": 1327791000, "steps": 8, "width": 512}
+{"bytes": 670254, "event": "response", "kind": "image", "sha256": "fdc236d607ee5372def27ff8411e3d04834fcaa757d6385f01c7c58d1b46293e", "status": 200}
+{"event": "request", "height": 512, "kind": "image", "prompt_sha256": "734f7ccae62d638cf39aaf42b2ef1c180d97fa296ebb310b04e189a85827380e", "seed": 1327791001, "steps": 8, "width": 512}
+{"bytes": 884154, "event": "response", "kind": "image", "sha256": "7066264894663af498c25f065f8e3032f90c162ff61befaa1feb23e5ac6ea540", "status": 200}

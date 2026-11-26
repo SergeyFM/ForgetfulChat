@@ -1,0 +1,44 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.1",
+    "executable_sha256": "477373bf2416b05b7a18c08a18254091acc467bb3c2a894cf66a76c7c287068c",
+    "short_version": "0.2.1"
+  },
+  "failure_stage": "driver-selection-outside-click-deselect",
+  "host": {
+    "os": {
+      "architecture": "arm64",
+      "build": "25G241",
+      "product": "macOS",
+      "version": "26.7.1"
+    }
+  },
+  "preflight": {
+    "account": {
+      "process_uid_matches_active_console": true
+    },
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.1",
+    "event": "PREFLIGHT",
+    "executable_sha256": "477373bf2416b05b7a18c08a18254091acc467bb3c2a894cf66a76c7c287068c",
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "keyboard_event_posting": true,
+      "microphone_authorized": true,
+      "microphone_permission_requested": false
+    },
+    "short_version": "0.2.1"
+  },
+  "started_utc": "2026-11-22T16:09:09.821865+00:00",
+  "status": "failed",
+  "trace": {
+    "reason": "process-filtered tracing is run by scripts/audio-trace.py",
+    "status": "not-run"
+  }
+}

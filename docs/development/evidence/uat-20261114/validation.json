@@ -1,0 +1,100 @@
+{
+  "checked_date": "2026-11-14",
+  "build": "0.1.0-uat.20261114.1",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "os": "macOS 26.7.1 (25G241)",
+  "architecture": "arm64",
+  "toolchain": "Apple Swift 6.4; MacOSX26.5 SDK selected by project wrapper",
+  "executable_sha256": "17c073ba9d3b28da3aa202838ab806367da48bd8151fa7e45c57c82953fd9c4e",
+  "zip_sha256": "af7481512b7f13a28089d5cdfd957db036bebc998e7cf9ba9fba7fe09808c592",
+  "commands": [
+    {
+      "command": "sh scripts/test-core.sh --filter 'ProviderSettingsUATTests|ConversationalImageUATTests|LocalUATProviderTests|UATDefaultsTests'",
+      "exit_code": 0,
+      "artifact": "focused-tests.log",
+      "result": "16 tests, 4 suites passed"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit_code": 0,
+      "artifact": "core-tests.log",
+      "result": "285 tests, 30 suites passed"
+    },
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit_code": 0,
+      "artifact": "release-build.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.1.0-uat.20261114.1 --skip-build",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0,
+      "result": "18 requirements, weight 69, 78 acceptance cases, four diagram pairs"
+    }
+  ],
+  "gui": {
+    "console_account_matches": true,
+    "driver": "Codex native CUA accessibility and screenshot tools",
+    "pid": 48917,
+    "launch": "fresh archive extraction via ditto; LaunchServices open -n with temporary HOME and CFFIXED_USER_HOME; exit 0",
+    "permissions": "CUA accessibility and native typing worked; no permission grants changed; CG event-posting permission not separately asserted",
+    "actions": [
+      "Open Settings with Cmd+,",
+      "Observe both local preset providers and shared list/detail UI",
+      "Add Provider > Custom OpenAI-compatible provider; new editor selected immediately; no blank model validation error",
+      "Select image provider; native Stable Diffusion details shown",
+      "Remove image provider in draft; Add Provider > Image generation provider; new image editor selected (Return confirmed menu selection)",
+      "Cancel; reopen Settings; only original local presets remain",
+      "Save presets in synthetic home",
+      "Cmd+N; type and Send: make a good picture description for a butterfly in the tree.",
+      "Observe completed Local Qwen description",
+      "Type and Send: now generate a picture from this description",
+      "Observe Generated image accessibility element and Save Image control; Jump to Latest; screenshot visually confirms butterfly image",
+      "Save settings after creating standard Application Support parent in synthetic home",
+      "Cmd+Q; confirm Quit; verify original PID no longer exists"
+    ],
+    "outcome": "passed",
+    "image_result": "butterfly rendered inline in same chat; no explicit file save performed",
+    "settings_mode": "0600",
+    "settings_contains_butterfly_prompt": false,
+    "personal_config_unchanged": true,
+    "termination": "original PID absent after confirmed native Quit; numeric process exit not captured",
+    "temporary_home_files_after_exit": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "screenshots": "Visual screenshot recorded by CUA in chat; no exported PNG artifact",
+    "new_attributable_crash_reports": [],
+    "temporary_test_root_removed": true
+  },
+  "limitations": [
+    "No continuous fs_usage trace: snapshots supplement only and do not verify PRIV-03.",
+    "Only macOS 26.7.1 arm64 tested; macOS 14/Intel and quarantined download/Gatekeeper workflow remain unverified.",
+    "Native CUA attachment was delayed; no second inference launch or duplicate image request was made.",
+    "Initial synthetic-home Save had no Application Support parent and wrote no config; parent was created and explicit Save then passed.",
+    "UAT image intent supports the documented explicit English command grammar, not arbitrary natural-language tool calling.",
+    "Provider-side records and OS swap/diagnostics remain outside app control.",
+    "Hermes usage exports are historical; this Codex session usage is unavailable.",
+    "Prior 20261112 candidate evidence remains historical and is not relabeled as current candidate acceptance."
+  ],
+  "earlier_check_failures": [
+    {
+      "stage": "sandbox SwiftPM manifest",
+      "exit_code": 1,
+      "reason": "sandbox_apply Operation not permitted; rerun outside sandbox succeeded"
+    },
+    {
+      "stage": "initial integration compile",
+      "exit_code": 1,
+      "reason": "three cross-module imageProvider references; changed to existing SettingsStore facade"
+    },
+    {
+      "stage": "test compile",
+      "exit_code": 1,
+      "reason": "new test referenced private fixture; replaced with isolated local repository"
+    }
+  ]
+}

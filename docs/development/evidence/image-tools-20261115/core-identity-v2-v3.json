@@ -1,0 +1,11 @@
+{
+  "unchanged_core_modules": [
+    "Core/ImageActionPlan.swift",
+    "Core/ImageToolCallAccumulator.swift",
+    "Models/ChatModels.swift",
+    "State/ChatsStore.swift",
+    "State/RequestCoordinator.swift",
+    "State/OperationEngine.swift"
+  ],
+  "only_final_changes": "Settings help text and ConfigModels documentation comments; runtime policy unchanged"
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "single-asset-gui-save-only",
+  "status": "failed",
+  "started_utc": "20261112-144256-241010",
+  "candidate_binary_sha256": "a165d9ef1c71cce42d7145914b85b92ca9958eb562e2fcbd379be8c267b6894a",
+  "asset": "img-NEXT.png",
+  "expected_chat_posts": 1,
+  "preflight": "passed",
+  "fixture_sha256": "1534e83e1b2674db335556e7fe56570e58fef6e47511c59aa268bd46d682dd05",
+  "app_pid": 3034,
+  "owned_processes_stopped": true,
+  "failure": "Command '['/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-save-smoke-_z_a72hm/privacy-driver', 'dump', '3034', '/private/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/fc-save-smoke-_z_a72hm/ax-last.txt']' timed out after 19.999831 seconds",
+  "main_settings_unchanged": true,
+  "elapsed_seconds": 60.52
+}

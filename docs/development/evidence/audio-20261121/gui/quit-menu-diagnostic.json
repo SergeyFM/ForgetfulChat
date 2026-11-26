@@ -1,0 +1,10 @@
+{
+  "diagnostic": "owned_app_quit_menu",
+  "pid": 13822,
+  "normal_termination_observed": false,
+  "quit_action": {
+    "event": "QUIT_ACTION",
+    "quit_menu_pressed": true
+  },
+  "chat_request_count": 1
+}

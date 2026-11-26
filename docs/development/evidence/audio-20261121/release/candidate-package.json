@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0-uat.20261121.1",
+  "zip_crc_passed": true,
+  "payload_hashes_passed": 10,
+  "metadata_excluded": true,
+  "original_and_extracted_signature_passed": true,
+  "executable_mode": "0755",
+  "archive_sha256": "903a433ce39228e6e0d07d0b980acf86135727eb0ed543e2c61ff29b3dc2c403",
+  "executable_sha256": "3f86f8a1fc524cf9638d9b3331e830897fe3bf2da2e2df3318c2f456ac186706"
+}

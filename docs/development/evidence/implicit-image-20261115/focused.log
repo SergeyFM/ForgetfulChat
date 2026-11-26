@@ -1,0 +1,194 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 24]
+[2 / 25] ForgetfulChat
+[27 / 50] ForgetfulChat
+[32 / 56] ForgetfulChat
+[54 / 78] ForgetfulChat
+[54 / 78] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[61 / 78] ForgetfulChat-product
+[61 / 78] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:235:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+233 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+234 |         guard settingsStore.networkingEnabled,
+235 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+237 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:252:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+250 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+251 |         guard settingsStore.networkingEnabled,
+252 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+254 |     }
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 80] ForgetfulChatApp-product
+[69 / 80] ForgetfulChatTests-product
+[94 / 105] ForgetfulChatTests-product
+[99 / 105] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[101 / 105] ForgetfulChatTests-product
+Build complete! (7,14 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ContextualImageBatchTests started.
+◇ Suite CombinedImageRequestTests started.
+◇ Suite ConversationalImageUATTests started.
+◇ Suite ImplicitImageFollowupTests started.
+◇ Test completedPromptStartsCapturedImageOnce() started.
+◇ Test butterflyDescriptionThenNaturalImageRequest() started.
+◇ Test invalidCountsAndEmptyContextPreserveDraft() started.
+◇ Test incompleteOrCancelledPromptsNeverStartImages() started.
+◇ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() started.
+◇ Test missingDescriptionAndImageProviderPreserveDraft() started.
+◇ Test descriptionAndDiscussionAreNotImageCommands() started.
+◇ Test butterflyStoryProducesThreeImagesFromOnePreparedPrompt() started.
+◇ Test compoundGrammarRequiresBothExplicitCommands() started.
+◇ Test stoppingOrFailingSecondImageDropsRemainder() started.
+◇ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() started.
+◇ Test newChatsUseDefaultsWhenPreviousChoicesAreUnavailable() started.
+◇ Test imagePreflightFailurePreservesDraft() started.
+◇ Test chatRequestsAnalyzeConversationBeforeGenerating() started.
+◇ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() started.
+◇ Test bareCommandsRequireContextAndValidCounts() started.
+◇ Test antLookingForHomeThenMakeThreeImages() started.
+✔ Test missingDescriptionAndImageProviderPreserveDraft() passed after 0.009 seconds.
+✔ Test completedPromptStartsCapturedImageOnce() passed after 0.010 seconds.
+✔ Test invalidCountsAndEmptyContextPreserveDraft() passed after 0.010 seconds.
+✔ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() passed after 0.010 seconds.
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.980 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.983 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+✔ Test descriptionAndDiscussionAreNotImageCommands() passed after 0.015 seconds.
+✔ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() passed after 0.017 seconds.
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.988 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.989 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.990 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unrecognized colorspace number -1
+2026-11-15 12:46:15.991 swiftpm-testing-helper[70042:23145809] Unknown number of components for colorspace model -1
+✔ Test newChatsUseDefaultsWhenPreviousChoicesAreUnavailable() passed after 0.024 seconds.
+✔ Test butterflyDescriptionThenNaturalImageRequest() passed after 0.025 seconds.
+✔ Test butterflyStoryProducesThreeImagesFromOnePreparedPrompt() passed after 0.024 seconds.
+✔ Test chatRequestsAnalyzeConversationBeforeGenerating() passed after 0.024 seconds.
+✔ Test incompleteOrCancelledPromptsNeverStartImages() passed after 0.025 seconds.
+✔ Test stoppingOrFailingSecondImageDropsRemainder() passed after 0.024 seconds.
+✔ Test bareCommandsRequireContextAndValidCounts() passed after 0.024 seconds.
+✔ Test compoundGrammarRequiresBothExplicitCommands() passed after 0.025 seconds.
+✔ Test imagePreflightFailurePreservesDraft() passed after 0.025 seconds.
+✔ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() passed after 0.024 seconds.
+✔ Suite ConversationalImageUATTests passed after 0.025 seconds.
+✔ Suite ContextualImageBatchTests passed after 0.025 seconds.
+✔ Test antLookingForHomeThenMakeThreeImages() passed after 0.024 seconds.
+✔ Suite CombinedImageRequestTests passed after 0.025 seconds.
+✔ Suite ImplicitImageFollowupTests passed after 0.025 seconds.
+✔ Test run with 17 tests in 4 suites passed after 0.025 seconds.

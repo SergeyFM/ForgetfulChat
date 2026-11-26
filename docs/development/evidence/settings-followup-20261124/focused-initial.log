@@ -1,0 +1,258 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[19 / 59]
+[20 / 60] ForgetfulChat
+[27 / 67] ForgetfulChat
+[28 / 66] ForgetfulChat
+[37 / 68] ForgetfulChat
+[38 / 69] ForgetfulChatApp-product
+[59 / 105] ForgetfulChatApp
+[60 / 105] ForgetfulChatApp
+[66 / 113] ForgetfulChatConfig-product
+[71 / 113] ForgetfulChatApp
+[73 / 113] ForgetfulChatApp-product
+[84 / 113] ForgetfulChatApp
+[90 / 115] ForgetfulChat
+[90 / 115] ForgetfulChatApp
+[90 / 115] ForgetfulChatApp-product
+PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[94 / 115] ForgetfulChatApp
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[94 / 115] ForgetfulChatConfig-product
+[96 / 115] ForgetfulChatApp-product
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+[96 / 115] ForgetfulChatApp
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+[96 / 115] ForgetfulChatApp-product
+[98 / 115] ForgetfulChatApp
+PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[100 / 115] ForgetfulChatApp-product
+[104 / 115] ForgetfulChatTests-product
+[129 / 140] ForgetfulChatTests-product
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:99:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+ 97 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+ 98 |         #expect(item.isEnabled)
+ 99 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+100 |         #expect(spoken == ["Synthetic thoughts"])
+101 |         #expect(wholeAnswerCount == 0)
+
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:103:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+101 |         #expect(wholeAnswerCount == 0)
+102 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+103 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+104 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+105 |         #expect(wholeAnswerCount == 0)
+[134 / 140] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[136 / 140] ForgetfulChatTests-product
+Build complete! (9,68 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite UATDefaultsTests started.
+◇ Suite SettingsFollowupTests started.
+◇ Suite ProviderStartupIntegrationTests started.
+◇ Suite ImageBatchMemoryTests started.
+◇ Test loadedSettingsDoNotResurrectMissingProviders() started.
+◇ Test loadedSettingsRemainExactWithoutWriting() started.
+◇ Test transferFilesUsePrivateRegularFiles() started.
+◇ Test completeSettingsRoundTripAndLegacySoundDefaults() started.
+◇ Test thoughtContextSpeakTargetsThoughts() started.
+◇ Test startupProviderDraftCancelPreservesCommittedProfiles() started.
+◇ Test completionIgnoresStopFailureAndStaleCallbacks() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test startupPreservesCustomizedProfilesAndRecovery() started.
+◇ Test importReplacesWholeDraftAndSurvivesRestart() started.
+◇ Test providerDimensionsCanExceedRequestedSize() started.
+◇ Test imageRequestAdmitsAfterRetainedPayload() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+◇ Test decodingEnforcesReservedPixelCapacity() started.
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.988 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.989 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.989 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.989 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:03.990 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+✘ Test providerDimensionsCanExceedRequestedSize() recorded an issue at ImageBatchMemoryTests.swift:43:6: Caught error: .invalidSettings
+✘ Test providerDimensionsCanExceedRequestedSize() failed after 0.006 seconds with 1 issue.
+↳ /// A provider may return more pixels than requested without violating the available decode reservation.
+✔ Test loadedSettingsDoNotResurrectMissingProviders() passed after 0.008 seconds.
+✔ Suite ProviderStartupIntegrationTests passed after 0.008 seconds.
+✔ Test startupProviderDraftCancelPreservesCommittedProfiles() passed after 0.008 seconds.
+✔ Test loadedSettingsRemainExactWithoutWriting() passed after 0.008 seconds.
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.099 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unrecognized colorspace number -1
+2026-11-24 11:20:04.100 swiftpm-testing-helper[40148:30881632] Unknown number of components for colorspace model -1
+✘ Test completeSettingsRoundTripAndLegacySoundDefaults() recorded an issue at SettingsFollowupTests.swift:12:6: Caught error: .validation("Audio provider endpoint or operation path is invalid.\nAudio provider model ID must contain 1–1024 UTF-8 bytes and no control characters.\nAudio provider endpoint or operation path is invalid.\nAudio provider model ID must contain 1–1024 UTF-8 bytes and no control characters.")
+✘ Test completeSettingsRoundTripAndLegacySoundDefaults() failed after 0.140 seconds with 1 issue.
+↳ /// Every collection, credential and preference round-trips; missing legacy sound keys receive valid defaults.
+✔ Test transferFilesUsePrivateRegularFiles() passed after 0.141 seconds.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 0.141 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 0.140 seconds.
+✔ Test startupPreservesCustomizedProfilesAndRecovery() passed after 0.141 seconds.
+✔ Test completionIgnoresStopFailureAndStaleCallbacks() passed after 0.141 seconds.
+✔ Test thoughtContextSpeakTargetsThoughts() passed after 0.141 seconds.
+✔ Test decodingEnforcesReservedPixelCapacity() passed after 0.141 seconds.
+✔ Suite UATDefaultsTests passed after 0.141 seconds.
+✔ Test importReplacesWholeDraftAndSurvivesRestart() passed after 0.142 seconds.
+✘ Suite SettingsFollowupTests failed after 0.142 seconds with 1 issue.
+✔ Test imageRequestAdmitsAfterRetainedPayload() passed after 0.153 seconds.
+✘ Suite ImageBatchMemoryTests failed after 0.154 seconds with 1 issue.
+✘ Test run with 14 tests in 4 suites failed after 0.154 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

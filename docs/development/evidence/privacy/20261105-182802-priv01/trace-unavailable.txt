@@ -1,0 +1,2 @@
+trace_method=unavailable
+reason=noninteractive tracing privilege was unavailable or tracing did not start

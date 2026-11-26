@@ -1,0 +1,6 @@
+$ security find-identity -v -p codesigning
+EXIT=0
+Valid identities: 1
+Developer ID Application available: no
+Self-signed SecretChat Development available: yes
+Certificate subjects/fingerprints omitted from shared evidence.

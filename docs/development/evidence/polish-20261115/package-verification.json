@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0-uat.20261115.1",
+  "zip_crc": "passed",
+  "payload_hashes": 10,
+  "original_signature_exit": 0,
+  "fresh_extract_signature_exit": 0,
+  "archive_sha256": "505327abed60f98adcda50be0969ffdc34c052ef23602d99e902eb2e47bc14c6",
+  "binary_sha256": "3370d333e0095a8a0f10a7f25126cb88c318596c349acd52728032e39bebb830"
+}

@@ -1,0 +1,134 @@
+{
+  "app_processes_after_all": [],
+  "crash_reports_after": 0,
+  "crash_reports_before": 0,
+  "directory_state_all_seven": {
+    "save-01-cancel": {
+      "reason": "Driver operation cancel_save_panel exited 1.",
+      "receipt": "save-01-cancel.json",
+      "sha256": "a47bd15a4ee29d568f48ad580efcd209581ae7672bec23b2f9700b1f4c44a8bb",
+      "status": "partial"
+    },
+    "save-01-overwrite": {
+      "reason": "Driver operation confirm_save_panel exited 1.",
+      "receipt": "save-01-overwrite.json",
+      "sha256": "5d01c9aa1206822edacd3aea5b0b6fa99c7fe8f380756849536dbf0b4e11f929",
+      "status": "partial"
+    },
+    "save-02-cancel-during": {
+      "reason": "Driver operation cancel_save_panel exited 1.",
+      "receipt": "save-02-cancel-during.json",
+      "sha256": "d738b31381de4f66675a10d8f738ffa2eeff88636cc1d3db3104cefac4732c78",
+      "status": "partial"
+    },
+    "save-02-out-of-space": {
+      "reason": "Driver operation cancel_unavailable_capacity_panel exited 1.",
+      "receipt": "save-02-out-of-space.json",
+      "sha256": "c871391a9e57ab4ce52445f42b8837322d6c380785a7ae1eacffd93d9ba77a22",
+      "status": "partial"
+    },
+    "save-02-permission": {
+      "reason": "Driver operation confirm_save_panel exited 1.",
+      "receipt": "save-02-permission.json",
+      "sha256": "5f7b645c5d93f3c1a574ac78ff6921fcbd8129f02387eef1adbcc75f916adc62",
+      "status": "partial"
+    },
+    "save-03-url-open": {
+      "reason": "The explicit Open action caused one loopback asset GET; the app did not save a copy into its temporary home.",
+      "receipt": "save-03-url-open.json",
+      "sha256": "078fb3593410a2ef5d9fe08bfed3c12f8b2e7a325e22ebce805272dfb9b79a50",
+      "status": "passed"
+    },
+    "save-03-url-save": {
+      "reason": "The explicit URL save wrote the fetched fixture bytes to the selected temporary destination.",
+      "receipt": "save-03-url-save.json",
+      "sha256": "d47ed6bd2e4c2f80cfb84aa2f6836033e868c64a3e9db10eea3e6608f5565ef7",
+      "status": "passed"
+    }
+  },
+  "generated_utc": "2026-11-13T14:23:25Z",
+  "new_crash_reports_after_all": [],
+  "new_evidence_directory": "docs/development/evidence/save-smoke/20261113b-save-variants",
+  "protected_receipt_directory": "docs/development/evidence/save-smoke/20261113-save-variants",
+  "protected_receipts": {
+    "after": {
+      "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+    },
+    "before": {
+      "save-01-cancel.json": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "save-01-overwrite.json": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "save-02-cancel-during.json": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "save-02-out-of-space.json": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "save-02-permission.json": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "save-03-url-open.json": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "save-03-url-save.json": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a"
+    },
+    "byte_identical": true
+  },
+  "results": [
+    {
+      "receipt": "save-01-overwrite.json",
+      "scenario": "save-01-overwrite",
+      "skipped": false,
+      "status": "partial"
+    },
+    {
+      "receipt": "save-01-cancel.json",
+      "scenario": "save-01-cancel",
+      "skipped": false,
+      "status": "partial"
+    },
+    {
+      "receipt": "save-02-permission.json",
+      "scenario": "save-02-permission",
+      "skipped": false,
+      "status": "partial"
+    },
+    {
+      "receipt": "save-02-out-of-space.json",
+      "scenario": "save-02-out-of-space",
+      "skipped": false,
+      "status": "partial"
+    },
+    {
+      "receipt": "save-02-cancel-during.json",
+      "scenario": "save-02-cancel-during",
+      "skipped": false,
+      "status": "partial"
+    },
+    {
+      "receipt": "save-03-url-save.json",
+      "scenario": "save-03-url-save",
+      "skipped": false,
+      "status": "passed"
+    },
+    {
+      "receipt": "save-03-url-open.json",
+      "scenario": "save-03-url-open",
+      "skipped": false,
+      "status": "passed"
+    }
+  ],
+  "save_smoke_script": {
+    "after": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+    "before": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+    "byte_identical": true,
+    "expected": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed"
+  },
+  "scenarios_requested": [
+    "save-01-overwrite",
+    "save-01-cancel",
+    "save-02-permission",
+    "save-02-out-of-space",
+    "save-02-cancel-during",
+    "save-03-url-save",
+    "save-03-url-open"
+  ],
+  "schema": "forgetfulchat-save-variants-run-summary-v1"
+}

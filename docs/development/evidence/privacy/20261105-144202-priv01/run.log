@@ -1,0 +1,5 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage; PID-filtered capture starts for each launched app instance.
+SELFTEST: dummy bundle only; the real GUI application is not launched.
+TIMEOUT phase=exercise limit=1s; collecting evidence and cleaning up.
+RESULT status=incomplete exit=124 trace=unavailable evidence=PROJECT/docs/development/evidence/privacy/20261105-144202-priv01

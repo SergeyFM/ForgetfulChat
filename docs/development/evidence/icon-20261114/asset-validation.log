@@ -1,0 +1,4 @@
+PASS PNG RGBA 1254 1254 alpha range 0 255 four corners transparent
+PASS bundle metadata, source/bundle/ZIP equality; representations ic12,ic07,ic13,ic08,ic04,ic14,ic09,ic05,ic10,ic11,info
+PASS ZIP CRC, original and fresh-extract strict signature verification
+ZIP SHA256 65b23a3521e44d353edbb7eecff12bd04d41b32c92a90e52db7ce817aa4f0d10

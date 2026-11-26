@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0-uat.20261115.3",
+  "zip_crc": "passed",
+  "payload_hash_count": 10,
+  "original_signature_exit": 0,
+  "fresh_extract_signature_exit": 0,
+  "http_bundle_policy": "NSAllowsArbitraryLoads = true",
+  "archive_sha256": "e2d252f7ae5cb8204d4b24fe95b4c3ffa4452038bc2e17e30ad589c592080419",
+  "binary_sha256": "15edf74f5ce0b987bddbefba97a812ab5f6e7acc7f807c83700afeaace4ff9d4"
+}

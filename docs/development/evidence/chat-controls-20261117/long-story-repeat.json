@@ -1,0 +1,14 @@
+{
+  "story_words": 1059,
+  "story_characters": 5614,
+  "long_story_not_truncated": true,
+  "story_request_generation_limit": 16384,
+  "repeat_images": 2,
+  "exact_same_prompt_hash": "872b82b6b48394826e1894104abe269882ea0c893f65a2e48e19d59317deee48",
+  "seeds": [
+    126048529,
+    126048531
+  ],
+  "draft_preserved": true,
+  "queued_repeat_completed": true
+}

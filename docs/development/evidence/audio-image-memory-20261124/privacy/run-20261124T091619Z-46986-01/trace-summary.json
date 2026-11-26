@@ -1,0 +1,13 @@
+{
+  "app_attributed_rows": 0,
+  "attributed_process_instances": [],
+  "operation_counts": {},
+  "process_filter": "ForgetfulChatApp",
+  "raw_trace_retained": false,
+  "status": "unverified_no_app_attributed_rows",
+  "trace_process_stopped": true,
+  "tracer_returncode": 0,
+  "write_like_event_count": 0,
+  "write_like_paths": [],
+  "write_like_paths_truncated": false
+}

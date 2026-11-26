@@ -1,0 +1,192 @@
+{
+  "candidate": {
+    "binary_sha256_expected": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "binary_sha256_measured": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "bundle_identifier": "com.sergeyfm.ForgetfulChat",
+    "bundle_relative_path": "release/0.1.0-dev.20261112/ForgetfulChat.app",
+    "version": "0.1.0"
+  },
+  "driver": {
+    "source_relative_path": "scripts/privacy-driver.swift",
+    "source_sha256_expected": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+    "source_sha256_measured": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60"
+  },
+  "driver_actions": [
+    {
+      "exit": 0,
+      "operation": "submit_synthetic_chat",
+      "output": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK"
+    },
+    {
+      "exit": 0,
+      "operation": "send_synthetic_chat",
+      "output": "WAIT enabled Send\nPRESS_OK title=Send"
+    },
+    {
+      "exit": 0,
+      "operation": "wait_for_synthetic_assistant",
+      "output": "WAIT text [REDACTED-SYNTHETIC]\nWAIT_TEXT_OK text=[REDACTED-SYNTHETIC]"
+    },
+    {
+      "exit": 0,
+      "operation": "open_file_save_panel",
+      "output": "WAIT enabled Save file-NEXT.txt\nPRESS_OK title=Save file-NEXT.txt"
+    },
+    {
+      "exit": 0,
+      "operation": "navigate_save_panel_to_fixture",
+      "output": "WAIT save panel\nWAIT go-to-folder sheet\nWAIT go-to-folder field\nWAIT save panel\nWAIT selected save directory\nPANEL_GOTO_OK directory=Saves"
+    },
+    {
+      "exit": 0,
+      "operation": "set_save_panel_filename",
+      "output": "WAIT save panel\nWAIT save name field\nPANEL_NAME_OK name=cancel.txt"
+    }
+  ],
+  "environment": {
+    "app_version": "0.1.0",
+    "host_timezone": "MSK",
+    "os_name": "Darwin",
+    "os_version": "26.7.1",
+    "test_scope": "synthetic loopback fixtures and isolated temporary homes"
+  },
+  "execution": {
+    "app_launches": 1,
+    "app_pid": 33831,
+    "app_processes_after_teardown": [],
+    "crash_reports_after": 0,
+    "crash_reports_before": 0,
+    "home_snapshot_relative_scope": "isolated temporary app home only",
+    "mock_bind_host": "127.0.0.1",
+    "mock_port": 49699,
+    "mock_server_launches": 1,
+    "new_crash_reports": [],
+    "temporary_app_home_removed": true,
+    "temporary_app_homes": 1,
+    "temporary_home_kind": "isolated HOME and CFFIXED_USER_HOME",
+    "temporary_support_path_verified": true
+  },
+  "finished_utc": "2026-11-13T14:22:41Z",
+  "mock": {
+    "events": {},
+    "metadata_only": true,
+    "payloads_recorded": false,
+    "request_count": 0,
+    "routes": []
+  },
+  "observations": {
+    "execution_error": "ScenarioError",
+    "file_route_before_explicit_action": 0
+  },
+  "prior_passed_saves": [
+    {
+      "path": "docs/development/evidence/save-smoke/20261112-150322-795526/evidence.json",
+      "rerun": false,
+      "sha256": "5bf96fe7cdb87d8afaac351cee5c56f0ad8ae28350392899039847d5d4b2106b",
+      "status": "passed"
+    },
+    {
+      "path": "docs/development/evidence/save-smoke/20261112-150456-177480/evidence.json",
+      "rerun": false,
+      "sha256": "b8a5c059599e3e88d5aeb191fa3436f70b7d4c16452133ad3c37155aa088f653",
+      "status": "passed"
+    }
+  ],
+  "priv03_filesystem": {
+    "after": {
+      "entries": [
+        {
+          "kind": "directory",
+          "mode": "0o755",
+          "path": "Library"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o755",
+          "path": "Library/Application Support"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "Library/Application Support/ForgetfulChat"
+        },
+        {
+          "kind": "file",
+          "mode": "0o600",
+          "path": "Library/Application Support/ForgetfulChat/config.json",
+          "sha256": "e6b7582b8a1a2decbd5ffbb495dce0e1e41d0f641097015c8a42f6338fd983d6",
+          "size_bytes": 2155
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "Saves"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "tmp"
+        }
+      ],
+      "entry_count": 6,
+      "root_exists": true
+    },
+    "before": {
+      "entries": [
+        {
+          "kind": "directory",
+          "mode": "0o755",
+          "path": "Library"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o755",
+          "path": "Library/Application Support"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "Library/Application Support/ForgetfulChat"
+        },
+        {
+          "kind": "file",
+          "mode": "0o600",
+          "path": "Library/Application Support/ForgetfulChat/config.json",
+          "sha256": "e6b7582b8a1a2decbd5ffbb495dce0e1e41d0f641097015c8a42f6338fd983d6",
+          "size_bytes": 2155
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "Saves"
+        },
+        {
+          "kind": "directory",
+          "mode": "0o700",
+          "path": "tmp"
+        }
+      ],
+      "entry_count": 6,
+      "root_exists": true
+    },
+    "continuous_trace": "not obtained",
+    "delta": {
+      "added_paths": [],
+      "changed_paths": [],
+      "removed_paths": []
+    },
+    "method": "before/after metadata and SHA-256 snapshots only"
+  },
+  "scenario_id": "save-01-cancel",
+  "schema": "forgetfulchat-save-smoke-receipt-v1",
+  "started_utc": "2026-11-13T14:22:28Z",
+  "trace": {
+    "note": "Continuous fs_usage trace not obtained: the prior root-required probe exited 1; no privilege escalation was attempted. Before/after snapshots are not a continuous trace.",
+    "probe_exit": 1,
+    "status": "not_obtained"
+  },
+  "verdict": {
+    "reason": "Driver operation cancel_save_panel exited 1.",
+    "status": "partial"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "assignment_id": "provider-transport-real-send",
+  "chat_test_runner": {
+    "command": "sh scripts/test-core.sh --filter LocalProviderCompatibilityTests",
+    "elapsed_seconds": 65.075196375,
+    "exit_code": 0,
+    "timed_out": false
+  },
+  "evidence_directory": "docs/development/evidence/local-compat/20261108-124123",
+  "fixture": {
+    "file": "vision-fixture.png",
+    "format": "PNG",
+    "height": 2,
+    "sha256": "e6d66889131220f931fddfb05730d647a0992456c63ae0a8154b4ae32ff219ef",
+    "width": 2
+  },
+  "image_generation": {
+    "artifact": {
+      "byte_count": 518515,
+      "file": "generated.png",
+      "height": 512,
+      "ihdr_dimensions_verified": true,
+      "magic_bytes_verified": true,
+      "sha256": "455006de03273dabdfea53143f7eab1ed72517c0937a029ff89f9ea91ed4b284",
+      "width": 512
+    },
+    "checkpoint_list_http_status": 200,
+    "classification": "compatible",
+    "current_checkpoint": "CyberRealistic_FINAL_FP16",
+    "duration_seconds": 75.81668283299999,
+    "elapsed_seconds": 75.80952675,
+    "ended_at": "2026-11-08T09:52:45.079+00:00",
+    "http_status": 200,
+    "options_http_status": 200,
+    "reason": "png-magic-and-ihdr-verified",
+    "requested_checkpoint": "Realistic_Vision_V6.0_NV_B1_fp16",
+    "selected_checkpoint": "CyberRealistic_FINAL_FP16",
+    "started_at": "2026-11-08T09:51:29.263+00:00",
+    "target": "http://127.0.0.1:1237/sdapi/v1/txt2img",
+    "terminal_state": "png_verified"
+  },
+  "model_readiness": {
+    "elapsed_seconds": 0.009065333000000002,
+    "error": null,
+    "http_status": 200,
+    "model_ids": [
+      "Qwen3.8-27B-U-MLX-4bit",
+      "Qwen3-TTS-12Hz-0.6B-CustomVoice-4bit",
+      "Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+      "Qwen3.8-27B-U-MLX-8bit",
+      "whisper-large-v3-turbo-asr-fp16",
+      "Qwen3.8-27B-U-MLX-8bit:fast",
+      "Qwen3.8-27B-U-MLX-8bit:mtp",
+      "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+      "Qwen3.8-27B-U-MLX-8bit:fast-no-mtp",
+      "Qwen3.8-27B-U-MLX-4bit:fast",
+      "Qwen3.8-27B-U-MLX-4bit:mtp",
+      "Qwen3.8-27B-U-MLX-4bit:no-mtp",
+      "Qwen3.8-27B-U-MLX-4bit:fast-no-mtp"
+    ],
+    "model_listed": true
+  },
+  "provider": {
+    "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "port": 1235,
+    "service": "OpenAI-compatible loopback"
+  },
+  "provider_chat": {
+    "classification": "compatible",
+    "duration_seconds": 60.745354833314195,
+    "ended_at": "2026-11-08T09:42:28Z",
+    "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "prompt": "Reply with exactly: PONG",
+    "reason": "stop",
+    "response": "\n\nPONG",
+    "response_matches_expected": true,
+    "started_at": "2026-11-08T09:41:27Z",
+    "stream": true,
+    "target": "http://127.0.0.1:1235/v1/chat/completions",
+    "terminal_state": "completed"
+  },
+  "provider_vision": {
+    "classification": "tool-output-capture-limitation; image-input-unverified",
+    "duration_seconds": 53.286337667000005,
+    "elapsed_seconds": 53.285637916000006,
+    "ended_at": "2026-11-08T09:43:42.545+00:00",
+    "fixture_sha256": "e6d66889131220f931fddfb05730d647a0992456c63ae0a8154b4ae32ff219ef",
+    "http_status": 200,
+    "image_input_verified": false,
+    "input_fixture": "vision-fixture.png",
+    "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "reason": "http-200-no-verifiable-assistant-text; initial-runner-captured-no-response-shape",
+    "response": "",
+    "started_at": "2026-11-08T09:42:49.259+00:00",
+    "target": "http://127.0.0.1:1235/v1/chat/completions",
+    "terminal_state": "response_received"
+  },
+  "recorded_at_utc": "2026-11-08T09:41:23.362+00:00"
+}

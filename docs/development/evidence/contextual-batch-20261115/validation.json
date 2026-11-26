@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-15",
+  "delivery": "0.1.0-uat.20261115.5",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "checks": {
+    "final_tests": {
+      "exit": 0,
+      "tests": 335,
+      "suites": 43
+    },
+    "memory_context_focused": {
+      "exit": 0,
+      "tests": 7,
+      "suites": 2
+    },
+    "initial_focused_after_compile_correction": {
+      "exit": 0,
+      "tests": 13,
+      "suites": 3
+    },
+    "release_build_exit": 0,
+    "packaging_exit": 0
+  },
+  "gui": {
+    "active_console_matches": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "pids": {
+      "initial_pid": 67890,
+      "defaults_restart_pid": 67958,
+      "model_gui_pid": 67995,
+      "delivery_pid": 68957
+    },
+    "permissions_changed": false,
+    "existing_accessibility_permission": true,
+    "existing_keyboard_mouse_permission": true,
+    "clipboard_changed": false,
+    "default_controls_exclusive_per_type": true,
+    "other_defaults_survived_restart": true,
+    "local_defaults_survived_restart": true,
+    "saved_prompt_edit_survived_restart": true,
+    "canceled_prompt_edit_did_not_persist": true,
+    "save_performed_no_network": true,
+    "launchservices": [
+      {
+        "build": "0.1.0-uat.20261115.4",
+        "pid": 67890,
+        "bundle_path_matches": true
+      },
+      {
+        "build": "0.1.0-uat.20261115.4",
+        "pid": 67958,
+        "bundle_path_matches": true
+      },
+      {
+        "build": "0.1.0-uat.20261115.4",
+        "pid": 67995,
+        "bundle_path_matches": true
+      },
+      {
+        "build": "0.1.0-uat.20261115.5",
+        "pid": 68957,
+        "bundle_path_matches": true
+      }
+    ]
+  },
+  "models": {
+    "qwen": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "sd_checkpoint": "CyberRealistic_FINAL_FP16",
+    "size": "512x512",
+    "steps": 8,
+    "real_services_through_metadata_only_loopback_relay": true
+  },
+  "delivery_sequence": {
+    "story_request": "write a story about a butterfly",
+    "image_requests": [
+      "generate 3 pictures based on the story",
+      "generate an image based on the chat",
+      "generate 2 images based on the chat"
+    ],
+    "completed_images_per_request": [
+      3,
+      1,
+      2
+    ],
+    "total_retained_images": 6,
+    "prompt_hashes": [
+      "3d9070ec050a221047f1bda0551eb331666a7fad61add096d18e9a519e848e90",
+      "3d9070ec050a221047f1bda0551eb331666a7fad61add096d18e9a519e848e90",
+      "3d9070ec050a221047f1bda0551eb331666a7fad61add096d18e9a519e848e90",
+      "eb8db4970af79fe70defd468eeac9a3ad6b74127f89ceec9366a4804bb78b738",
+      "e69b63959a5213ba110d0a68eaa95612cdb6410a3936371918ada6ddbf93de49",
+      "e69b63959a5213ba110d0a68eaa95612cdb6410a3936371918ada6ddbf93de49"
+    ],
+    "seeds": [
+      694877172,
+      694877173,
+      694877174,
+      694877176,
+      694877178,
+      694877179
+    ],
+    "one_prompt_per_batch": true,
+    "all_six_seeds_distinct": true,
+    "visible_saved_system_instruction_hashes_match_requests": true,
+    "qwen_requests": 4
+  },
+  "diagnostic_findings": [
+    "Initial test used non-Hashable JSONValue seed set; corrected test to numeric seed set",
+    "Old preset equality assumed no supplemented SD profile; changed to preserved custom profile plus SD/default assertions",
+    "Generic AX press did not select segmented System Prompts; native click succeeded",
+    "Story-only answer omitted original butterfly subject; final request includes originating story request",
+    "After four retained images old worst-case reservation rejected next image; final bounded pixel capacity regression and six-image sequence pass",
+    "Diagnostic model GUI launcher reached its observation timeout while coordinator repaired code; original app later explicitly quit and PID exit verified"
+  ],
+  "cleanup": {
+    "all_owned_apps_exited": true,
+    "personal_settings_unchanged": true,
+    "temporary_home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "real_services_left_running": true,
+    "relay_stopped": true,
+    "temporary_home_removed": true,
+    "relay_port_closed": true
+  },
+  "limitations": [
+    "No continuous OS/filesystem privacy trace",
+    "Minimum macOS14/Intel, quarantine and real IME acceptance remain open",
+    "Real-model semantic image quality remains provider-dependent",
+    "Remote compatible APIs without seed support receive no invented seed field"
+  ]
+}

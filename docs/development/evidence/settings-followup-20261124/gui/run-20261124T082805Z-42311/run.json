@@ -1,0 +1,139 @@
+{
+  "actions": {
+    "audio_draft_added": true,
+    "audio_draft_cancelled_without_save": true,
+    "audio_draft_copied_with_fresh_id": true,
+    "cli_import_refused_while_gui_running": true,
+    "clipboard_touched": false,
+    "dictate_control_observed": true,
+    "dictate_started": false,
+    "held_response_released_after_stop": true,
+    "held_tts_request_stopped_while_generating": true,
+    "import_export_visible": true,
+    "message_delete_count": 2,
+    "no_late_playback": true,
+    "no_late_playback_after_held_response_release": true,
+    "physical_microphone_used": false,
+    "playback_stopped": true,
+    "request_answer_delete_controls_checked": true,
+    "selection_menu_and_outside_click_checked": true,
+    "settings_editor_opened": true,
+    "settings_fixture_seeded": true,
+    "sound_defaults_checked": true,
+    "sound_draft_edited": true,
+    "speaker_answer_count": 1,
+    "speaker_pressed": true,
+    "stop_pressed": true,
+    "stt_picker_observed": true,
+    "synthetic_chat_submitted": true,
+    "thoughts_toggle_default_and_roundtrip_checked": true,
+    "tts_picker_observed": true,
+    "voice_mode_control_observed": true,
+    "voice_mode_started": false
+  },
+  "app": {
+    "alive_before_quit": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.2",
+    "executable_sha256": "1d84ba9ae73a4396232b5808fe79ce4cc2c19dafd5480f3898bdd783857e39a0",
+    "launcher_termination_seconds": 22.12,
+    "launchservices_bundle_path_match": true,
+    "minimum_liveness_seconds": 5,
+    "normal_quit": true,
+    "observed_liveness_seconds": 21.52,
+    "pid": 42362,
+    "short_version": "0.2.2"
+  },
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.2",
+    "executable_sha256": "1d84ba9ae73a4396232b5808fe79ce4cc2c19dafd5480f3898bdd783857e39a0",
+    "short_version": "0.2.2"
+  },
+  "host": {
+    "console_account": {
+      "process_uid_matches_active_console": true
+    },
+    "os": {
+      "architecture": "arm64",
+      "build": "25G241",
+      "product": "macOS",
+      "version": "26.7.1"
+    }
+  },
+  "mock": {
+    "chat_prompt_match": true,
+    "chat_requests": 1,
+    "exact_spoken_first_sentence_match": true,
+    "held_response_released_after_stop": true,
+    "held_response_write_succeeded": true,
+    "journal_records": 5,
+    "requested_mp3_actual_wav": true,
+    "stt_requests": 0,
+    "tts_requests": 2
+  },
+  "permissions": {
+    "account": {
+      "process_uid_matches_active_console": true
+    },
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.2",
+    "event": "PREFLIGHT",
+    "executable_sha256": "1d84ba9ae73a4396232b5808fe79ce4cc2c19dafd5480f3898bdd783857e39a0",
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "keyboard_event_posting": true,
+      "microphone_authorized": true,
+      "microphone_permission_requested": false
+    },
+    "short_version": "0.2.2"
+  },
+  "preflight": {
+    "account": {
+      "process_uid_matches_active_console": true
+    },
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.2",
+    "event": "PREFLIGHT",
+    "executable_sha256": "1d84ba9ae73a4396232b5808fe79ce4cc2c19dafd5480f3898bdd783857e39a0",
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "keyboard_event_posting": true,
+      "microphone_authorized": true,
+      "microphone_permission_requested": false
+    },
+    "short_version": "0.2.2"
+  },
+  "privacy": {
+    "after_file_count": 1,
+    "audio_files_staged": false,
+    "before_file_count": 1,
+    "forced_termination_during_cleanup": false,
+    "mock_port_closed": true,
+    "new_file_bytes": 0,
+    "new_file_count": 0,
+    "removed_file_count": 0,
+    "settings_file_mode": "0600",
+    "synthetic_home_canary_hits": 0,
+    "synthetic_home_canary_scan_complete": true,
+    "synthetic_settings_unchanged": true,
+    "temporary_home_removed": true,
+    "transcription_request_observed": false,
+    "transcription_route_configured": true
+  },
+  "started_utc": "2026-11-24T08:28:05.594994+00:00",
+  "status": "passed",
+  "trace": {
+    "reason": "process-filtered tracing is run by scripts/audio-trace.py",
+    "status": "not-run"
+  }
+}

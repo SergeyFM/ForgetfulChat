@@ -1,0 +1,81 @@
+{
+  "id": "packager-contract-fix",
+  "state": "integrated",
+  "phase": "implementation",
+  "files": [
+    "scripts/package_release.py",
+    "docs/development/evidence/packager/**"
+  ],
+  "independent": true,
+  "contract_check": "CLI contract: python3 scripts/package_release.py --version VERSION, optional --skip-build, optional --out-root DIR. Output layout per SPEC section 11, with VERSION and ARCH substituted: out-root/VERSION/ForgetfulChat.app, ForgetfulChat-VERSION-ARCH.zip, the ZIP digest file (ZIP filename plus .sha256 suffix), SHA256SUMS, RELEASE_NOTES.md, candidate VALIDATION.md template, content-manifest member inside the ZIP. Ad-hoc signing plus codesign --verify --deep --strict and the existing destination-refusal/home-path behavior are preserved.",
+  "assignment": {
+    "acceptance": "1. Read docs/SPEC.md section 11 'Build and release contract' plus the gate 2 'Packaging-contract gate' text in docs/development/evidence/release-prep/20261108/staging-plan.md before changing code. 2. scripts/package_release.py packages from an explicit literal ZIP allowlist: full ForgetfulChat.app bundle tree, README.md (release README), LICENSE, THIRD_PARTY_NOTICES.md, RELEASE_NOTES.md (copied from repo root), sanitized docs/usage/usage.csv and docs/usage/usage.xlsx. Any other file in the staging set fails the pack - defensive, never silently included; never ZIP the project root. 3. The package includes a content SHA-256 manifest member (member name chosen by you, documented in the script and report) covering all app/docs payloads, computed over the exact zipped bytes; and both the existing SHA256SUMS entry AND an external ZIP digest file named as the ZIP filename plus a .sha256 suffix, per the SPEC release layout. 4. Bundle symlinks are archived as symlinks (no abort) and executable bits preserved via ZipInfo external attrs; a fresh extract of your fixture proves symlink targets and modes survive. 5. Verify at Python level without a full Swift build (the concurrent provider-transport-real-send milestone owns the .build directory and scripts/local-compat.py): put your self-contained fixture/check scripts under docs/development/evidence/packager/ (not under scripts/); synthetic staging tree with a fixture .app containing a symlink member and a 0755 executable plus the allowlisted doc/usage fixtures; assert exact member set, manifest recomputation, symlink/mode preservation, and that one injected unexpected staging file fails the pack. Preserve real exits and command/check IDs. If .build/release/ForgetfulChatApp already exists at start (check-only, no build), run exactly one --skip-build trial pack into a scratch destination via a new optional --out-root flag (default: repo release/), verify it, then delete the scratch output; if absent, skip the trial and note it. 6. python3 scripts/check_docs.py exits 0 after your changes (read-only for you); do not edit shared docs outside your declared scope - list any needed doc edits in the handoff instead of making them. 7. Date-stamped report under docs/development/evidence/packager/ with the diff summary, exact final member list, fixture check outputs, and the explicit remaining end-to-end gap (candidate staging is a later milestone). 8. Do not write under release/**, Sources/**, Tests/**, scripts/local-compat.py, docs/requirements.json, docs/development/RESUME.md or docs/development/evidence/local-compat/** (provider-transport-real-send scope).",
+    "decisions": "The packager script is product code and is corrected to match the approved SPEC section 11 contract (spec is the approved baseline; no spec edits in this task). New optional --out-root flag (default: repo release/) added only to allow scratch verification runs without touching release/**. RELEASE_NOTES.md at repo root is copied into the package as the release-notes member. Fixture/check scripts live in the packager evidence folder, not under scripts/, to keep the scope disjoint from the running provider milestone.",
+    "files": [
+      "scripts/package_release.py",
+      "docs/development/evidence/packager/**"
+    ],
+    "interfaces": "CLI contract: python3 scripts/package_release.py --version VERSION, optional --skip-build, optional --out-root DIR. Output layout per SPEC section 11, with VERSION and ARCH substituted: out-root/VERSION/ForgetfulChat.app, ForgetfulChat-VERSION-ARCH.zip, the ZIP digest file (ZIP filename plus .sha256 suffix), SHA256SUMS, RELEASE_NOTES.md, candidate VALIDATION.md template, content-manifest member inside the ZIP. Ad-hoc signing plus codesign --verify --deep --strict and the existing destination-refusal/home-path behavior are preserved.",
+    "objective": "Correct scripts/package_release.py to fully implement the approved SPEC section 11 build and release packaging contract, and verify the packaging logic at Python level against synthetic staging trees - no full Swift build this round, because the running provider-transport-real-send milestone owns the .build directory.",
+    "references": [
+      "docs/SPEC.md",
+      "scripts/package_release.py",
+      "docs/development/evidence/release-prep/20261108/report.md",
+      "docs/development/evidence/release-prep/20261108/staging-plan.md",
+      "release/0.1.0-dev.20261107/SHA256SUMS",
+      "docs/development/handoffs/release-acceptance-prep.json",
+      "docs/requirements.json"
+    ],
+    "standards_version": "1.2.1",
+    "spec_revision": "sha256:d7b705bc06b130904d0fb0347976e7c9344c92d3786503d8c2fe7aacf2a4e1c9"
+  },
+  "previous_task": null,
+  "spec_sha256": "d7b705bc06b130904d0fb0347976e7c9344c92d3786503d8c2fe7aacf2a4e1c9",
+  "verification": [
+    "Host read docs/development/handoffs/packager-contract-fix.json: verification list with recorded check IDs, CLI contract, and component-only evidence proposal present.",
+    "Host read scripts/package_release.py: literal allowlist (ZIP_STAGE_FILE_ALLOWLIST) with validate_stage rejection of unexpected items; CONTENT_SHA256SUMS computed over exact member bytes; write_archive_checksums produces <ZIP>.sha256 and SHA256SUMS; _zip_info preserves S_IFLNK and Unix modes; staging never archives the repo root.",
+    "Host read docs/development/evidence/packager/20261108-report.md: exact fixture member set (18 members), trial member set, recorded check IDs and exits, exactly-one-trial compliance, remaining-gap statement.",
+    "Host confirmed docs/development/checks/20261108-130723-python3-68a1c227.json: exit 0, status passed, command python3 docs/development/evidence/packager/check_packager.py.",
+    "Host read docs/development/RESUME.md: content identical to the provider-worker version reviewed at provider integration; no net packager edit.",
+    "Manifest semantics accepted as documented: hashes cover the exact uncompressed ZIP member payload bytes (deterministic over archived content, excludes the manifest itself)."
+  ],
+  "session": "20261108_125414_76a86e",
+  "updated": "2026-11-08 13:26:45+03:00",
+  "dispatch_call": "call_9876bee4",
+  "dispatch_owner": "local-4c4898bd0a65bf3eda6bdbecc86e09f6ffde6cc6c249d48b9bec86af079e5cf2",
+  "delegation_id": "deleg_29eb426c",
+  "outcome": "reviewed",
+  "report": "packager-contract-fix integrated on host review (deleg_29eb426c). Verified: scripts/package_release.py now implements SPEC section 11 \u2014 literal ZIP allowlist (app bundle + README.md, LICENSE, THIRD_PARTY_NOTICES.md, RELEASE_NOTES.md, sanitized docs/usage usage.csv/usage.xlsx) with unexpected-item rejection and no project-root archiving; CONTENT_SHA256SUMS manifest member hashing every payload over its exact archived member bytes (excludes itself); external ZIP .sha256 plus SHA256SUMS; symlink and executable-mode preservation via ZipInfo external attrs. Fixture check 20261108-130723-python3-68a1c227 recorded exit 0 (exact 18-member set, 10-row manifest recompute, ditto extraction, 0755 mode, symlink target, injected unexpected file rejected); exactly one --skip-build real-binary trial packed, verified, deleted; check_docs and git diff --check recorded exit 0 (20261108-131001-python3-022d55f8, 20261108-131001-git-96055ae0). No Swift build or swift test ran in this milestone. Candidate-stage and full release acceptance remain open.",
+  "next_steps": [],
+  "worker_handoff": {
+    "outcome": "completed",
+    "report": "Implemented the approved packaging contract within scope. Changed files: scripts/package_release.py; docs/development/evidence/packager/check_packager.py; docs/development/evidence/packager/20261108-report.md. Checked against repository HEAD b3026b809fcacf5af441bae997b1977b452f9809 plus the scoped worktree edits. Final scoped status was M scripts/package_release.py and ?? docs/development/evidence/packager/; no release/** changes. The report documents the explicit ZIP allowlist, CONTENT_SHA256SUMS, external checksum, symlink/mode behavior, exact synthetic and trial member lists, exits and the candidate-stage gap. Proposed evidence for Qwen: R-15 partial/component evidence with report path; R-16 focused Python contract checks only. Do not mark either whole requirement verified from this work. No out-of-scope documentation changes are requested.",
+    "verification": [
+      "Pre-edit readiness: Python 3.9.6 available; writable evidence fixture directory confirmed.",
+      "20261108-130723-python3-68a1c227: final synthetic fixture check exit 0; 18 exact members, 10 manifest rows; fresh ditto extraction, 0755 mode, symlink target, checksum, injected unexpected-file rejection passed.",
+      "20261108-130345-python3-28694ed3: exactly one --skip-build trial package exit 0 using the pre-existing .build/release/ForgetfulChatApp; output verified by 20261108-130442-python3-1bb579dd exit 0 and deleted by 20261108-130533-python3-bdc343ad exit 0.",
+      "Final fixture and docs check ran after adding required Info.plist/executable checks; trial was not repeated under the exactly-one-trial constraint. The trial bundle already contained both paths. No Swift build or swift test was run.",
+      "20261108-131001-python3-022d55f8: python3 scripts/check_docs.py exit 0 after the final report edit.",
+      "20261108-131001-git-96055ae0: git diff --check exit 0 after the final report edit.",
+      "20261108-130830-python3-b75b18e8: final CLI --help exit 0; 20261108-130830-python3-0fac72e8: trial/scratch cleanup assertions passed."
+    ],
+    "next_steps": [
+      "Coordinator: reconcile this handoff and record R-15/R-16 evidence as partial/component only, not release acceptance.",
+      "Later candidate-staging milestone: exercise this packager on the approved candidate and complete applicable release acceptance; this work does not establish candidate-stage or end-to-end release readiness."
+    ]
+  },
+  "worker_ended": true,
+  "scope_audit": {
+    "status": "review",
+    "unexpected_count": 1,
+    "unexpected_paths": [
+      "docs/development/RESUME.md"
+    ]
+  },
+  "exit_report": {
+    "status": "completed",
+    "review": "unreviewed",
+    "summary": "Completed the packaging-contract milestone; handoff saved at `docs/development/handoffs/packager-contract-fix.json` (`needs_review`).\n\n- Updated `scripts/package_release.py`; added the synthetic contract checker and date-stamped report under `docs/development/evidence/packager/`.\n- Fixture checks passed for the exact member set, manifest hashes, symlink target, executable mode, and rejection of an unexpected file. `check_docs.py` and `git diff --check` also passed.\n- Ran exactly one `--skip-build` trial using the existing app build; verified it and removed the scratch output. No Swift build or tests were run.\n- Candidate-stage and full release acceptance remain open. Proposed R-15/R-16 evidence is component-only, not requirement completion."
+  },
+  "scope_review": "Flagged path docs/development/RESUME.md: attributed to the concurrent provider-transport-real-send worker, whose scope included RESUME.md and whose session was still active (wrote at ~12:41-12:56, inside the packager's 12:54+ window). The on-disk RESUME.md is identical to the provider's version reviewed at provider integration; the packager report explicitly states no shared docs outside its evidence scope were changed. No net packager change to RESUME.md; benign concurrent write, no conflict to resolve."
+}

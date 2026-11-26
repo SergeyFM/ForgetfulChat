@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-17",
+  "build": "0.1.0-uat.20261117.3",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "checks": {
+    "focused_scene_mode": {
+      "exit": 0,
+      "tests": 56,
+      "suites": 11
+    },
+    "full_final": {
+      "exit": 0,
+      "tests": 382,
+      "suites": 52
+    },
+    "release_build_exit": 0,
+    "package_exit": 0,
+    "docs_check_exit": 0,
+    "diff_whitespace_exit": 0,
+    "stable_archive_hash_matches": true,
+    "source_fingerprints_match": true
+  },
+  "native_final": {
+    "pid": 84931,
+    "version": "0.1.0-uat.20261117.3",
+    "chat_requests": 3,
+    "image_requests": 1,
+    "exact_singular_story_request": true,
+    "text_only_prompt_did_not_generate": true,
+    "story_selected_despite_intervening_red_ant_prompt": true,
+    "image_controls": 1,
+    "provider_mode_visible": true,
+    "action_instructions_visible": true,
+    "settings_cancelled": true,
+    "owned_app_exited": true,
+    "driver_radio_ax_press_unsupported": true,
+    "native_radio_mouse_click_succeeded": true
+  },
+  "native_seven_image_core_check": {
+    "image_requests": 7,
+    "image_responses": 7,
+    "image_controls": 7,
+    "queued_markers": 0,
+    "draft_preserved": true,
+    "hashes": [
+      "22148ecb81108c656187df594c213853c4c338cc107e56768defa5e2a3bb1aa0",
+      "36c70a8adaaf0eb18764d265c9b50a133d0e17a44a698c1f39cf230f71d8b48a",
+      "36c70a8adaaf0eb18764d265c9b50a133d0e17a44a698c1f39cf230f71d8b48a",
+      "ea10388b070a9bae52bf3e3b34f186f13b15dfe8acf8cb6c48c99e666968f3f7",
+      "294ae409131b2f0aa6f6cfd90784916898fb64453389aca485ec055f34c7ef05",
+      "e0226c0c61c33b6e20f5dc675c676ad590fcea6920d1dc09abab9ebb6abdf7e6",
+      "e0226c0c61c33b6e20f5dc675c676ad590fcea6920d1dc09abab9ebb6abdf7e6"
+    ],
+    "seeds": [
+      273616527,
+      273616529,
+      273616530,
+      273616532,
+      273616533,
+      273616535,
+      273616536
+    ],
+    "checks_passed": true
+  },
+  "structured_final": {
+    "pid": 85087,
+    "version": "0.1.0-uat.20261117.3",
+    "chat_requests": 2,
+    "native_tools_advertised": false,
+    "story_reply_decoded_without_json_envelope": true,
+    "different_story_image_requests": 2,
+    "prompt_hashes": [
+      "47a2b82ca22ebd9e099f18875fcee6bb6f46ac1e1fa39b0dc2fcba1718a2bfaf",
+      "b9621bcb4677b7a7d626c3b58375a26de6fe5ead37c70189e7c10595751862c1"
+    ],
+    "seeds": [
+      1067312123,
+      1067312124
+    ],
+    "two_image_controls": true,
+    "story_butterfly_preserved": true
+  },
+  "cleanup": {
+    "owned_app_pids": [
+      84118,
+      84693,
+      84931,
+      85087
+    ],
+    "owned_apps_exited": true,
+    "owned_relay_stopped_port_closed": true,
+    "temporary_homes_removed": true,
+    "temporary_home_files": {
+      "nativeTools": [
+        "Library/Application Support/ForgetfulChat/config.json"
+      ],
+      "structured-v3": [
+        "Library/Application Support/ForgetfulChat/config.json"
+      ],
+      "nativeTools-v3": [
+        "Library/Application Support/ForgetfulChat/config.json"
+      ],
+      "nativeTools-v2": [
+        "Library/Application Support/ForgetfulChat/config.json"
+      ]
+    },
+    "personal_settings_unchanged": true,
+    "clipboard_changed": false,
+    "permissions_changed": false,
+    "active_console_matches": true,
+    "real_services_left_running": true,
+    "os": "macOS 26.7.1 (25G241) arm64",
+    "sd_model": "CyberRealistic_FINAL_FP16",
+    "final_launcher_exited": true
+  },
+  "measured_usage": {
+    "artifact": "docs/usage/image-tools-20261117.json",
+    "cutoff_utc": "2026-11-17T05:50:28.662Z",
+    "total_tokens": 19152862
+  },
+  "limits": [
+    "16-image batch is executable store coverage; live model batches here max2 per request",
+    "Model interpretation is provider/model dependent; fallback is explicitly selected, not automatic HTTP replay",
+    "No continuous OS/filesystem privacy trace; minimum macOS14/Intel, quarantine/Gatekeeper and real IME remain open",
+    "512x512/8-step SD smoke verifies execution and display, not image-quality acceptance"
+  ]
+}

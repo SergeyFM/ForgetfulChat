@@ -1,0 +1,8 @@
+{"advertised_tools": [], "event": "request", "kind": "chat", "message_count": 2, "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp", "system_sha256": ["782dbd793f2323bec778f2b3d78b0b60821a2f255c57fcc6894a515c6b880b16"], "tool_choice": null, "user_sha256": ["2ab0e45eaca78d5e2941c2e8293d041ed70c96ef79151a60a6261e0aa23ac284"]}
+{"bytes": 18537, "event": "response", "kind": "chat", "sha256": "13eb4a25666022088ae4f69b9707b2509fc04797d748f26c52cdf679e9568824", "status": 200}
+{"advertised_tools": [], "event": "request", "kind": "chat", "message_count": 4, "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp", "system_sha256": ["782dbd793f2323bec778f2b3d78b0b60821a2f255c57fcc6894a515c6b880b16"], "tool_choice": null, "user_sha256": ["2ab0e45eaca78d5e2941c2e8293d041ed70c96ef79151a60a6261e0aa23ac284", "d21af404d1a1f5324077e31ad48b57e12cc1154dbcf276fb059a5c3b81a0b581"]}
+{"bytes": 16953, "event": "response", "kind": "chat", "sha256": "7df65209acd2d4830203719b718bc819323bf5606dd21900e7cf57093796ad01", "status": 200}
+{"event": "request", "height": 512, "kind": "image", "prompt_sha256": "47a2b82ca22ebd9e099f18875fcee6bb6f46ac1e1fa39b0dc2fcba1718a2bfaf", "seed": 1067312123, "steps": 8, "width": 512}
+{"bytes": 755500, "event": "response", "kind": "image", "sha256": "750078f2254a990851df6fa41e8ca3ddbf303be8e5b51a547e9eb9e080a870d3", "status": 200}
+{"event": "request", "height": 512, "kind": "image", "prompt_sha256": "b9621bcb4677b7a7d626c3b58375a26de6fe5ead37c70189e7c10595751862c1", "seed": 1067312124, "steps": 8, "width": 512}
+{"bytes": 595704, "event": "response", "kind": "image", "sha256": "41018c837415ebc8ce3319cfd567557f93da617a767ea95a91a02dd44c8ddaff", "status": 200}

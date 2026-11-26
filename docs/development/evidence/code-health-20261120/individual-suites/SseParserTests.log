@@ -1,0 +1,53 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SseParserTests started.
+◇ Test testOversizedUnterminatedAndUnknownLinesFailOnce() started.
+◇ Test testChunkIndexZeroFinishReasonAndUsage() started.
+◇ Test testStandardFramingAtEveryByteSplit() started.
+◇ Test testDoneStopsFurtherEvents() started.
+◇ Test testMalformedAndProviderErrorChunks() started.
+◇ Test testColonAndExactlyOneOptionalSpace() started.
+◇ Test testBOMAndBareCRAtEveryByteSplit() started.
+◇ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() started.
+◇ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() started.
+◇ Test testMalformedUTF8IsTerminal() started.
+✔ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() passed after 0.001 seconds.
+✔ Test testMalformedUTF8IsTerminal() passed after 0.001 seconds.
+✔ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() passed after 0.001 seconds.
+✔ Test testColonAndExactlyOneOptionalSpace() passed after 0.001 seconds.
+✔ Test testDoneStopsFurtherEvents() passed after 0.001 seconds.
+✔ Test testMalformedAndProviderErrorChunks() passed after 0.001 seconds.
+✔ Test testBOMAndBareCRAtEveryByteSplit() passed after 0.001 seconds.
+✔ Test testChunkIndexZeroFinishReasonAndUsage() passed after 0.001 seconds.
+✔ Test testStandardFramingAtEveryByteSplit() passed after 0.002 seconds.
+✔ Test testOversizedUnterminatedAndUnknownLinesFailOnce() passed after 0.004 seconds.
+✔ Suite SseParserTests passed after 0.004 seconds.
+✔ Test run with 10 tests in 1 suite passed after 0.004 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[28 / 41] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[64 / 76] ForgetfulChat
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[67 / 76] ForgetfulChatApp-product
+[69 / 78] ForgetfulChatApp-product$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,59 sec)

@@ -1,0 +1,29 @@
+{
+  "assignment_id": "vision-response-capture2-20261108",
+  "blocker": "local provider token needs host re-issue",
+  "evidence_directory": "docs/development/evidence/local-compat/20261108-153902",
+  "image_input_verdict": "unverified",
+  "model_requested": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+  "provider": {
+    "port": 1235,
+    "service": "OpenAI-compatible loopback"
+  },
+  "recorded_at_local": "2026-11-08T15:39:02+03:00",
+  "request": {
+    "assistant_text": null,
+    "elapsed_seconds": null,
+    "fixture": null,
+    "http_status": null,
+    "response_body": null,
+    "response_shape": null,
+    "sent": false,
+    "served_model": null
+  },
+  "token_preflight": {
+    "existing_file_present": false,
+    "readable": false,
+    "nonempty": false,
+    "value_recorded": false
+  },
+  "verdict_reason": "Stopped before image creation or provider request because the existing approved temporary token file was absent. No vision request was sent; HTTP status, response body, assistant text, served model, and elapsed time are unavailable."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "zip_crc_passed": true,
+  "payload_hashes_passed": 10,
+  "new_private_endpoint_or_long_secret_matches": 0,
+  "preexisting_generic_loopback_url_matches": 1,
+  "private_configuration_files_excluded": true,
+  "metadata_excluded": true,
+  "original_and_extracted_signature_passed": true,
+  "executable_mode": "0755",
+  "external_checksums_passed": true,
+  "same_executable_as_tested_candidate": false,
+  "archive_sha256": "316e1047cb06c6f24c3882101a8ba7523efc95412ab5f54b924de6e1ca2fb896",
+  "executable_sha256": "c51f3045b1ec6a7c0e46b6806f8de305e4476746093f0dbbb1ae78227962c525"
+}

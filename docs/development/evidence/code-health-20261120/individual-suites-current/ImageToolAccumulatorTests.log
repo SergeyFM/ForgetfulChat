@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageToolAccumulatorTests started.
+◇ Test accumulatedArgumentsHaveByteLimit() started.
+◇ Test splitFunctionFragmentsProduceExactArguments() started.
+◇ Test additionalCallsAreRejected() started.
+◇ Test onlyCompleteExpectedObjectCanExecute() started.
+✔ Test additionalCallsAreRejected() passed after 0.001 seconds.
+✔ Test splitFunctionFragmentsProduceExactArguments() passed after 0.001 seconds.
+✔ Test onlyCompleteExpectedObjectCanExecute() passed after 0.001 seconds.
+✔ Test accumulatedArgumentsHaveByteLimit() passed after 0.012 seconds.
+✔ Suite ImageToolAccumulatorTests passed after 0.012 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.012 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

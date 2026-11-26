@@ -1,0 +1,25 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConversationalImageUATTests started.
+◇ Test butterflyDescriptionThenNaturalImageRequest() started.
+◇ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() started.
+◇ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() started.
+◇ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() started.
+◇ Test descriptionAndDiscussionAreNotImageCommands() started.
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unrecognized colorspace number -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unknown number of components for colorspace model -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unrecognized colorspace number -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unknown number of components for colorspace model -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unrecognized colorspace number -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unknown number of components for colorspace model -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unrecognized colorspace number -1
+2026-11-20 16:46:36.573 swiftpm-testing-helper[69460:27305128] Unknown number of components for colorspace model -1
+✔ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() passed after 0.013 seconds.
+✔ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() passed after 0.013 seconds.
+✔ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() passed after 0.013 seconds.
+✔ Test butterflyDescriptionThenNaturalImageRequest() passed after 0.013 seconds.
+✔ Test descriptionAndDiscussionAreNotImageCommands() passed after 0.013 seconds.
+✔ Suite ConversationalImageUATTests passed after 0.013 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.013 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

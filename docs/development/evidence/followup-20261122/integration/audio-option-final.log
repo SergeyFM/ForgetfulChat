@@ -1,0 +1,49 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 12] ForgetfulChat
+[3 / 17] ForgetfulChat
+[5 / 18] ForgetfulChat
+[9 / 17] ForgetfulChatApp-product
+[12 / 20] ForgetfulChatApp-product
+[17 / 27] ForgetfulChatApp-product
+[18 / 26] ForgetfulChatApp
+[20 / 25] ForgetfulChatTests-product
+[22 / 27] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[29 / 33] ForgetfulChatTests-product
+Build complete! (5,12 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioControllerTests started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test testThoughtVoicingOptionAndExplicitSelection() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.003 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.009 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.009 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.016 seconds.
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.016 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.016 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.016 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.016 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.016 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.016 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.022 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.022 seconds.
+✔ Test testThoughtVoicingOptionAndExplicitSelection() passed after 0.028 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.028 seconds.
+✔ Suite AudioControllerTests passed after 0.029 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.029 seconds.

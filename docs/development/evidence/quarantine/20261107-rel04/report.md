@@ -1,0 +1,14 @@
+# REL-04 quarantined first-launch evidence — 2026-11-07
+
+**Outcome: PARTIAL; acceptance remains open.** All work used a scratch copy of the staged archive; the staged ZIP was not modified. No global Gatekeeper setting was changed and no notarization claim is made.
+
+- Candidate ZIP and scratch copy both matched SHA-256 `7780328c46ad8f6a618fee8c5736305856c4fb36163af3dcaf48edacb2da52e6`. Fresh extraction: `rel04-20261107-1617/extract/ForgetfulChat.app` (scratch-relative). Executable SHA-256: `4a8da9b14196d922375431f6166772b1eb4eb4bf84f2376940a29e0012017df0`.
+- `Info.plist` reports `LSMinimumSystemVersion=14.0`. Tested host: macOS 26.7.1, build 25G241, arm64. macOS 14 and Intel were not tested; this is a limitation, not a pass.
+- Before recovery, `com.apple.quarantine` was `0081;6aef24da;ForgetfulChat-REL04;`. `spctl --assess --verbose=4 --type execute` exited 3 and reported `rejected`.
+- The quarantined first `open -n` exited 0 and launched PID 86363 from an AppTranslocation path. No first-launch dialog or exact prompt wording was observed in the captured GUI state; the capture contained no `Open Anyway` control. The host preflight recorded Accessibility/PostEvent `authValue=0`, so the GUI recovery path was blocked. Do not infer that a prompt appeared or claim an unverified-developer dialog was observed.
+- Tried the specified per-app fallback, `xattr -d com.apple.quarantine`, on the extracted scratch app only. It failed with exit 1, `Operation not permitted`; the quarantine attribute remained. No staged artifact was touched.
+- A subsequent `open -n` exited 0 and two processes (PIDs 10880 and 86363) were observed for 6.01 seconds, still under AppTranslocation. Because quarantine removal failed, this does **not** count as a post-recovery launch. AppleScript `quit` timed out after 20 seconds on both attempts; a clean quit was not verified. SIGTERM cleanup was then sent to the two path-verified test PIDs; both were no longer running afterward. SIGTERM is not recorded as a clean app quit.
+
+**Raw records:** `docs/development/checks/20261107-165119-python3-651ef702.log` (initial quarantine, `spctl`, host, bundle/PID/hash); `20261107-171124-python3-8c0ca568.log` (recovery, relaunch/hold/quit attempts and actual errors); `20261107-171317-python3-a96b3118.log` (process cleanup). Paths in these records are sanitized.
+
+**Next prerequisite:** obtain a permitted way to remove the quarantine xattr from this scratch bundle or use the System Settings recovery path with working GUI access; then repeat the fresh-launch hold and quit through the app's normal quit event. Keep Gatekeeper enabled and rerun only on a disposable extracted copy.

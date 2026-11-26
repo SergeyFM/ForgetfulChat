@@ -1,0 +1,18 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AdversarialTransportSocketTests started.
+◇ Test testChunkedSSEBodyWithoutContentLength() started.
+◇ Test testDelayedFirstResponseByteIsBounded() started.
+◇ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() started.
+◇ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() started.
+✔ Test testChunkedSSEBodyWithoutContentLength() passed after 0.010 seconds.
+✔ Test testCoordinatorCompletesOnDoneBeforeKeepAliveClose() passed after 0.013 seconds.
+✔ Test testDelayedFirstResponseByteIsBounded() passed after 0.370 seconds.
+✔ Test testSlowSSEFrameCadenceRemainsWithinDeadlines() passed after 0.579 seconds.
+✔ Suite AdversarialTransportSocketTests passed after 0.579 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.579 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,28 sec)

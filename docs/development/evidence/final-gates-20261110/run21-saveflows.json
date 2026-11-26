@@ -1,0 +1,15 @@
+{
+  "scope": "historical-partial-acceptance-reconciliation",
+  "recorded_local": "2026-11-12T10:12:14.943667+03:00",
+  "source_handoff": "docs/development/handoffs/gui-priv-p03o-20261111o.json",
+  "status": "partial",
+  "routing_gate": "Prior reviewed journals established app POST on 8899 and baseline only on 8791.",
+  "save_attempt": "Prior trace established a malformed Save panel destination and EACCES. No successful asset commit was established.",
+  "flows_F1_through_F6": "Incomplete. Do not infer any flow pass from this reconciliation.",
+  "maintenance_checks": {
+    "primary_config_matches_retained_backup": true,
+    "config_mode": "0o600",
+    "control_bytes": 50
+  },
+  "next_step": "Prove one asset save into the verified synthetic saves directory, then extend to the remaining flows."
+}

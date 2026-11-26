@@ -1,0 +1,124 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 24]
+[2 / 25] ForgetfulChat
+[27 / 50] ForgetfulChat
+[33 / 57] ForgetfulChat
+[33 / 58] ForgetfulChatApp
+[56 / 91] ForgetfulChatApp-product
+[59 / 91] ForgetfulChatApp-product
+[62 / 91] ForgetfulChatApp-product
+[66 / 91] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[71 / 91] ForgetfulChat-product
+[75 / 92] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:298:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+296 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+297 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+298 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+299 |             onTranscriptLayoutChange: { changedMessageID, revision in
+300 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:548:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+546 |         if let message {
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+550 |             actions.onDelete = {
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:549:38: warning: using '_' to ignore the result of a Void-returning function is redundant
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                      `- warning: using '_' to ignore the result of a Void-returning function is redundant
+550 |             actions.onDelete = {
+551 |                 ImagePreviewController.shared.dismiss()
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:298:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+296 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+297 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+298 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+299 |             onTranscriptLayoutChange: { changedMessageID, revision in
+300 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:548:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+546 |         if let message {
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+550 |             actions.onDelete = {
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:549:38: warning: using '_' to ignore the result of a Void-returning function is redundant
+547 |             actions.contextText = message.answerText
+548 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID) }
+549 |             actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                      `- warning: using '_' to ignore the result of a Void-returning function is redundant
+550 |             actions.onDelete = {
+551 |                 ImagePreviewController.shared.dismiss()
+[75 / 92] ForgetfulChatApp-product
+[75 / 92] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[77 / 92] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[79 / 94] ForgetfulChatApp-product
+[83 / 94] ForgetfulChatTests-product
+[108 / 119] ForgetfulChatTests-product
+[113 / 119] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[115 / 119] ForgetfulChatTests-product
+Build complete! (9,69 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MessageBlockActionTests started.
+◇ Suite TranscriptStreamingTests started.
+◇ Suite SelectedTextActionTests started.
+◇ Suite AppShellTests started.
+◇ Test selectedCopyAndKeyboardCopyKeepExactSelection() started.
+◇ Test galleryUsesExactClickedMessageAndPartOrder() started.
+◇ Test partialInlineMarkdownDoesNotAlternateBlockKinds() started.
+◇ Test unselectedContextActionsUseOwningAnswer() started.
+◇ Test answerActionsUseStableMessageIdentifiers() started.
+◇ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() started.
+◇ Test editableMenusKeepComposerBoundaries() started.
+◇ Test selectedContextActionsUseExactSelection() started.
+◇ Test fencedCodeCommitsAtItsMatchingClose() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test completedBlocksRemainStableAsTailGrows() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+✔ Test answerActionsUseStableMessageIdentifiers() passed after 0.001 seconds.
+✔ Test completedBlocksRemainStableAsTailGrows() passed after 0.001 seconds.
+✔ Test partialInlineMarkdownDoesNotAlternateBlockKinds() passed after 0.001 seconds.
+✔ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() passed after 0.001 seconds.
+✔ Test fencedCodeCommitsAtItsMatchingClose() passed after 0.001 seconds.
+✔ Suite TranscriptStreamingTests passed after 0.001 seconds.
+✔ Test selectedCopyAndKeyboardCopyKeepExactSelection() passed after 0.145 seconds.
+✔ Test unselectedContextActionsUseOwningAnswer() passed after 0.145 seconds.
+✔ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() passed after 0.146 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.146 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.150 seconds.
+✔ Test selectedContextActionsUseExactSelection() passed after 0.150 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.150 seconds.
+✔ Test galleryUsesExactClickedMessageAndPartOrder() passed after 0.150 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.150 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.150 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.150 seconds.
+✔ Test editableMenusKeepComposerBoundaries() passed after 0.150 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.150 seconds.
+✔ Suite AppShellTests passed after 0.150 seconds.
+✔ Suite SelectedTextActionTests passed after 0.150 seconds.
+✔ Suite MessageBlockActionTests passed after 0.150 seconds.
+✔ Test run with 18 tests in 4 suites passed after 0.150 seconds.
+
+ACTUAL_EXIT=0

@@ -1,0 +1,61 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite EphemeralTransportTests started.
+◇ Test testAssetByteCap() started.
+◇ Test testGetRedirectBudgetAndCrossOriginRejection() started.
+◇ Test testBodyTooLarge() started.
+◇ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() started.
+◇ Test testPostRedirectRejected() started.
+◇ Test testIdleTimeout() started.
+◇ Test testFirstByteTimeout() started.
+◇ Test testInactivityBackstopRespectsLongerFirstByteDeadline() started.
+◇ Test testNonSuccessBodyIsCappedAt64KiB() started.
+◇ Test testTotalTimeout() started.
+◇ Test testEventOrderAndResponseHeaders() started.
+◇ Test testAssetCancellationBeforeStart() started.
+◇ Test testAssetGetHasNoCredentialsOrReferer() started.
+◇ Test testCancelIsIdempotent() started.
+✔ Test testFirstByteTimeout() passed after 0.001 seconds.
+✔ Test testIdleTimeout() passed after 0.001 seconds.
+✔ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() passed after 0.003 seconds.
+✔ Test testInactivityBackstopRespectsLongerFirstByteDeadline() passed after 0.003 seconds.
+✔ Test testAssetCancellationBeforeStart() passed after 0.004 seconds.
+✔ Test testNonSuccessBodyIsCappedAt64KiB() passed after 0.008 seconds.
+✔ Test testPostRedirectRejected() passed after 0.008 seconds.
+✔ Test testBodyTooLarge() passed after 0.008 seconds.
+✔ Test testAssetByteCap() passed after 0.008 seconds.
+✔ Test testAssetGetHasNoCredentialsOrReferer() passed after 0.008 seconds.
+✔ Test testEventOrderAndResponseHeaders() passed after 0.008 seconds.
+✔ Test testGetRedirectBudgetAndCrossOriginRejection() passed after 0.009 seconds.
+✔ Test testTotalTimeout() passed after 0.508 seconds.
+✔ Test testCancelIsIdempotent() passed after 0.509 seconds.
+✔ Suite EphemeralTransportTests passed after 0.509 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.509 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChatApp-product
+[60 / 72] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[62 / 72] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,37 sec)

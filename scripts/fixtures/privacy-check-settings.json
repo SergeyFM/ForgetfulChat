@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "A71AA87A-8084-49FA-8B37-40CA815DB511",
+      "name": "Privacy protocol mock",
+      "baseURL": "http://127.0.0.1:8899/v1",
+      "paths": {
+        "chat": "chat/completions",
+        "images": "images/generations",
+        "models": "models"
+      },
+      "modelListPath": "data",
+      "auth": {
+        "mode": "none",
+        "headerName": "Authorization",
+        "secret": ""
+      },
+      "customHeaders": [],
+      "allowInsecureHTTP": false,
+      "firstByteTimeoutSeconds": 10,
+      "idleTimeoutSeconds": 10,
+      "chatTotalTimeoutSeconds": 30,
+      "models": [
+        {
+          "id": "mock-chat",
+          "name": "Mock Chat",
+          "chat": "supported",
+          "vision": "supported",
+          "imageGeneration": "unsupported",
+          "isManual": true
+        }
+      ],
+      "selectedModelID": "mock-chat",
+      "systemPrompt": "",
+      "parameters": {
+        "stop": [],
+        "extraJSON": ""
+      },
+      "modelOverrides": {},
+      "thoughtProfile": {
+        "mode": "auto",
+        "nativeFieldPaths": [
+          "reasoning_content"
+        ],
+        "markerPairs": [
+          {
+            "open": "<thinking>",
+            "close": "</thinking>"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultChatProviderID": "A71AA87A-8084-49FA-8B37-40CA815DB511",
+  "imageProvider": {
+    "id": "A0EFC130-263C-4B88-A4A6-C9E1163E31C2",
+    "name": "Privacy protocol image mock",
+    "baseURL": "http://127.0.0.1:8899/v1",
+    "imagePath": "images/generations",
+    "auth": {
+      "mode": "none",
+      "headerName": "Authorization",
+      "secret": ""
+    },
+    "customHeaders": [],
+    "allowInsecureHTTP": false,
+    "firstByteTimeoutSeconds": 10,
+    "idleTimeoutSeconds": 10,
+    "totalTimeoutSeconds": 30,
+    "modelID": "privacy-mock-image",
+    "sizes": [
+      "512x512"
+    ],
+    "defaultSize": "512x512",
+    "responseFormat": "url",
+    "extraJSON": ""
+  },
+  "defaultImageProviderID": "A0EFC130-263C-4B88-A4A6-C9E1163E31C2",
+  "appearance": {
+    "colorScheme": "system",
+    "uiSize": 13,
+    "messageFont": "system",
+    "messageFontSize": 15,
+    "codeFont": "system monospaced",
+    "codeFontSize": 13
+  },
+  "behavior": {
+    "quitConfirm": true,
+    "clearOwnedClipboardOnQuit": true
+  }
+}

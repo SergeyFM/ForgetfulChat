@@ -1,0 +1,278 @@
+// ModelDiscovery.swift — bounded, explicit provider model-list discovery.
+// It owns one provider-configured GET and parses metadata into pure merge results;
+// callers decide whether to commit a successful result to provider settings.
+import CoreFoundation
+import Foundation
+
+/// Safe, actionable discovery failures that never include response bodies or request details.
+public enum ModelDiscoveryError: Error, LocalizedError, Equatable, Sendable {
+    case http(Int)
+    case bodyTooLarge
+    case invalidListPath
+    case notJSON
+    case emptyList
+    case transport(String)
+
+    /// Describes the failure using only a status or a stable generic category.
+    public var errorDescription: String? {
+        switch self {
+        case .http(let status): "Model discovery failed with HTTP status \(status)."
+        case .bodyTooLarge: "The provider model list exceeded the response size limit."
+        case .invalidListPath: "The provider model-list path must be `data` or `$`."
+        case .notJSON: "The provider model list was not valid JSON."
+        case .emptyList: "The provider response did not contain a model list."
+        case .transport(let category): "Model discovery failed (\(category))."
+        }
+    }
+}
+
+/// Successful discovery output; selection is retained while availability is reported separately.
+public struct ModelDiscoveryResult: Sendable {
+    public let models: [ModelEntry]
+    public let selectedModelID: String?
+    /// False when no selected ID exists or the selected ID is absent from the merged list.
+    public let selectedModelPresent: Bool
+}
+
+/// Fetches model metadata over the provider's authenticated streaming transport.
+public struct ModelDiscovery: Sendable {
+    private let transport: any StreamTransport
+
+    /// Creates a discovery client backed by the app's bounded stream transport.
+    public init(transport: any StreamTransport) {
+        self.transport = transport
+    }
+
+    /// Fetches and merges the configured provider's model list without mutating its settings.
+    public func discover(provider: ProviderConfig) async throws -> ModelDiscoveryResult {
+        guard provider.modelListPath == "data" || provider.modelListPath == "$" else {
+            throw ModelDiscoveryError.invalidListPath
+        }
+        guard !Task.isCancelled else { throw ModelDiscoveryError.transport("cancelled") }
+
+        let request: StreamRequest
+        do {
+            let base = try resolveBase(provider.baseURL)
+            let url = try resolveOperation(base: base, relative: provider.paths.models)
+            let headers = try mergedRequestHeaders(auth: provider.auth, custom: provider.customHeaders)
+            request = StreamRequest(
+                url: url,
+                method: "GET",
+                headers: headers,
+                body: nil,
+                firstByteTimeout: Double(provider.firstByteTimeoutSeconds),
+                idleTimeout: Double(provider.idleTimeoutSeconds),
+                totalTimeout: Double(provider.chatTotalTimeoutSeconds),
+                maxBodyBytes: Limits.discoveryBodyMaxBytes,
+                redirectPolicy: .sameOriginMax(3)
+            )
+        } catch {
+            // Configuration errors may quote private endpoints or header values.
+            throw ModelDiscoveryError.transport("invalid-request")
+        }
+
+        let handle = transport.start(request)
+        let body = try await withTaskCancellationHandler {
+            try await readResponse(from: handle)
+        } onCancel: {
+            handle.cancel()
+        }
+        let discovered = try Self.parse(body, listPath: provider.modelListPath)
+        let merged = Self.merge(
+            existing: provider.models,
+            discovered: discovered,
+            selectedModelID: provider.selectedModelID
+        )
+        let selectionPresent = provider.selectedModelID.map { selected in
+            merged.contains(where: { $0.id == selected })
+        } ?? false
+        return ModelDiscoveryResult(
+            models: merged,
+            selectedModelID: provider.selectedModelID,
+            selectedModelPresent: selectionPresent
+        )
+    }
+
+    /// Combines old and newly discovered models by exact ID, keeping manual entries authoritative.
+    /// The selected ID remains caller-owned; discovery reports its presence without changing it.
+    static func merge(
+        existing: [ModelEntry],
+        discovered: [ModelEntry],
+        selectedModelID _: String?
+    ) -> [ModelEntry] {
+        var latestByID: [String: ModelEntry] = [:]
+        var discoveredOrder: [ModelEntry] = []
+        for model in discovered where latestByID[model.id] == nil {
+            let normalized = ModelEntry(
+                id: model.id,
+                name: model.name,
+                chat: model.chat,
+                vision: model.vision,
+                imageGeneration: model.imageGeneration,
+                isManual: false,
+                reportedContextWindow: model.reportedContextWindow,
+                reportedMaxOutputTokens: model.reportedMaxOutputTokens
+            )
+            latestByID[model.id] = normalized
+            discoveredOrder.append(normalized)
+        }
+
+        // Reserve every manual ID first so an earlier discovered entry cannot shadow it.
+        let manualIDs = Set(existing.lazy.filter(\.isManual).map(\.id))
+        var result: [ModelEntry] = []
+        var emittedDiscoveredIDs = Set<String>()
+        for old in existing {
+            if old.isManual {
+                // User-entered identities/capabilities stay authoritative; live numeric capacity metadata is independent.
+                var manual = old
+                if let discovered = latestByID[old.id] {
+                    manual.reportedContextWindow = discovered.reportedContextWindow
+                    manual.reportedMaxOutputTokens = discovered.reportedMaxOutputTokens
+                }
+                result.append(manual)
+            } else if !manualIDs.contains(old.id),
+                      let replacement = latestByID[old.id],
+                      emittedDiscoveredIDs.insert(old.id).inserted {
+                // Existing discoveries keep their position but take current metadata.
+                result.append(replacement)
+            }
+        }
+        for model in discoveredOrder
+        where !manualIDs.contains(model.id) && emittedDiscoveredIDs.insert(model.id).inserted {
+            result.append(model)
+        }
+        return result
+    }
+
+    /// Reads one bounded response, stopping and cancelling on any early protocol failure.
+    private func readResponse(from handle: any StreamHandle) async throws -> Data {
+        var status: Int?
+        var body = Data()
+        do {
+            for try await event in handle.events {
+                try Task.checkCancellation()
+                switch event {
+                case .headers(let receivedStatus, _):
+                    guard status == nil else {
+                        handle.cancel()
+                        throw ModelDiscoveryError.transport("invalid-response")
+                    }
+                    status = receivedStatus
+                    guard (200...299).contains(receivedStatus) else {
+                        handle.cancel()
+                        throw ModelDiscoveryError.http(receivedStatus)
+                    }
+                case .bytes(let fragment):
+                    guard status != nil else {
+                        handle.cancel()
+                        throw ModelDiscoveryError.transport("invalid-response")
+                    }
+                    let remaining = Limits.discoveryBodyMaxBytes - body.count
+                    guard fragment.count <= remaining else {
+                        handle.cancel()
+                        throw ModelDiscoveryError.bodyTooLarge
+                    }
+                    body.append(fragment)
+                case .eof:
+                    guard status != nil else {
+                        handle.cancel()
+                        throw ModelDiscoveryError.transport("invalid-response")
+                    }
+                    return body
+                }
+            }
+            throw ModelDiscoveryError.transport("invalid-response")
+        } catch let error as ModelDiscoveryError {
+            throw error
+        } catch let error as TransportError {
+            throw Self.mapTransportError(error)
+        } catch is CancellationError {
+            throw ModelDiscoveryError.transport("cancelled")
+        } catch {
+            throw ModelDiscoveryError.transport("request-failed")
+        }
+    }
+
+    /// Converts transport failures to stable safe categories without exposing payloads.
+    private static func mapTransportError(_ error: TransportError) -> ModelDiscoveryError {
+        switch error {
+        case .http(let status, _): .http(status)
+        case .bodyTooLarge: .bodyTooLarge
+        case .firstByteTimeout, .idleTimeout, .totalTimeout: .transport("timeout")
+        case .connection: .transport("connection-failed")
+        case .redirectRejected: .transport("redirect-rejected")
+        case .cancelled: .transport("cancelled")
+        }
+    }
+
+    /// Parses the selected list envelope, skipping invalid entries and deduplicating first-wins.
+    private static func parse(_ body: Data, listPath: String) throws -> [ModelEntry] {
+        guard listPath == "data" || listPath == "$" else { throw ModelDiscoveryError.invalidListPath }
+        let document: Any
+        do {
+            document = try JSONSerialization.jsonObject(with: body, options: [.fragmentsAllowed])
+        } catch {
+            throw ModelDiscoveryError.notJSON
+        }
+
+        let rawEntries: [Any]
+        if listPath == "$" {
+            guard let array = document as? [Any] else { throw ModelDiscoveryError.emptyList }
+            rawEntries = array
+        } else {
+            guard let object = document as? [String: Any],
+                  let array = object["data"] as? [Any] else {
+                throw ModelDiscoveryError.emptyList
+            }
+            rawEntries = array
+        }
+        guard !rawEntries.isEmpty else { throw ModelDiscoveryError.emptyList }
+
+        var seenIDs = Set<String>()
+        var models: [ModelEntry] = []
+        for raw in rawEntries {
+            guard let entry = raw as? [String: Any],
+                  let id = entry["id"] as? String,
+                  !id.isEmpty,
+                  seenIDs.insert(id).inserted else { continue }
+            let suppliedName = entry["name"] as? String
+            let capabilities = entry["capabilities"] as? [String: Any]
+            models.append(ModelEntry(
+                id: id,
+                name: suppliedName.flatMap { $0.isEmpty ? nil : $0 } ?? id,
+                chat: Self.capability(capabilities?["chat"]),
+                vision: Self.capability(capabilities?["vision"]),
+                imageGeneration: Self.capability(
+                    capabilities?["imageGeneration"] ?? capabilities?["image_generation"]
+                ),
+                reportedContextWindow: Self.reportedLimit(entry, names: ["max_model_len", "context_length", "context_window", "max_context_length"]),
+                reportedMaxOutputTokens: Self.reportedLimit(entry, names: ["max_output_tokens", "max_completion_tokens"])
+            ))
+        }
+        guard !models.isEmpty else { throw ModelDiscoveryError.emptyList }
+        return models
+    }
+
+    /// Accepts only finite explicit positive integer capacities, never booleans, strings, defaults or inferred model-name values.
+    private static func reportedLimit(_ entry: [String: Any], names: [String]) -> Int? {
+        for name in names {
+            guard let number = entry[name] as? NSNumber,
+                  CFGetTypeID(number) != CFBooleanGetTypeID(),
+                  let value = Int(exactly: number.doubleValue), TokenBudgetLimits.isValid(value) else { continue }
+            return value
+        }
+        return nil
+    }
+
+    /// Maps only explicit capability metadata; absent or unrecognized values remain unknown.
+    private static func capability(_ value: Any?) -> Capability {
+        guard let value else { return .unknown }
+        if let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
+            return number.boolValue ? .supported : .unsupported
+        }
+        if let label = value as? String, let capability = Capability(rawValue: label) {
+            return capability
+        }
+        return .unknown
+    }
+}

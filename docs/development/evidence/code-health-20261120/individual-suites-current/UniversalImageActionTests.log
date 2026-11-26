@@ -1,0 +1,35 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite UniversalImageActionTests started.
+◇ Test invalidDecisionRepairsOnceThenFailsClearly() started.
+◇ Test retryKeepsToolDestinationAndOriginalRequest() started.
+◇ Test exactPlanBoundariesAndRepeatedScene() started.
+◇ Test structuredImageDecisionStartsCapturedDestination() started.
+◇ Test reportedStoryRequestUsesToolsAndContext() started.
+◇ Test regenerationRetainsActionContract() started.
+◇ Test sceneModeRejectsConflictingPromptLists() started.
+◇ Test disabledModeStaysOrdinaryChat() started.
+◇ Test repeatPreviousPlanAcceptsResolutionOverride() started.
+◇ Test structuredReplyAndClarificationStayTextOnly() started.
+◇ Test stopInvalidatesReceivedToolArguments() started.
+◇ Test imageActionResolutionMustComeFromCurrentUserRequest() started.
+◇ Test chatImageActionUsesDefaultOrRequestedResolution() started.
+◇ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() started.
+✔ Test invalidDecisionRepairsOnceThenFailsClearly() passed after 0.010 seconds.
+✔ Test exactPlanBoundariesAndRepeatedScene() passed after 0.010 seconds.
+✔ Test reportedStoryRequestUsesToolsAndContext() passed after 0.010 seconds.
+✔ Test sceneModeRejectsConflictingPromptLists() passed after 0.012 seconds.
+✔ Test retryKeepsToolDestinationAndOriginalRequest() passed after 0.012 seconds.
+✔ Test stopInvalidatesReceivedToolArguments() passed after 0.012 seconds.
+✔ Test regenerationRetainsActionContract() passed after 0.012 seconds.
+✔ Test chatImageActionUsesDefaultOrRequestedResolution() passed after 0.012 seconds.
+✔ Test disabledModeStaysOrdinaryChat() passed after 0.012 seconds.
+✔ Test structuredReplyAndClarificationStayTextOnly() passed after 0.015 seconds.
+✔ Test imageActionResolutionMustComeFromCurrentUserRequest() passed after 0.015 seconds.
+✔ Test structuredImageDecisionStartsCapturedDestination() passed after 0.015 seconds.
+✔ Test repeatPreviousPlanAcceptsResolutionOverride() passed after 0.015 seconds.
+✔ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() passed after 0.015 seconds.
+✔ Suite UniversalImageActionTests passed after 0.015 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.015 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

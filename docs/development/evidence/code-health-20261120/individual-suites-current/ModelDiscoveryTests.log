@@ -1,0 +1,37 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ModelDiscoveryTests started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test testEmptyDataList() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test testNonJSONBody() started.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.001 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.001 seconds.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.001 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.001 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.001 seconds.
+✔ Test testNonJSONBody() passed after 0.001 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.001 seconds.
+✔ Test testEmptyDataList() passed after 0.001 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.001 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.001 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.001 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.001 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.001 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.001 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.001 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.001 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.001 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

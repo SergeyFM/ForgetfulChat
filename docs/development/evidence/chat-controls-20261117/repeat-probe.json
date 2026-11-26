@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-17",
+  "model": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+  "finish_reason": "tool_calls",
+  "tool": "generate_images",
+  "mode": "repeat_previous",
+  "count": 1,
+  "images_count": 0,
+  "usage": {
+    "prompt_tokens": 1170,
+    "completion_tokens": 117,
+    "total_tokens": 1287,
+    "input_tokens": 1170,
+    "output_tokens": 117,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 50
+    },
+    "time_to_first_token": 5.86,
+    "total_time": 11.4,
+    "prompt_eval_duration": 5.86,
+    "generation_duration": 5.55,
+    "prompt_tokens_per_second": 199.79,
+    "generation_tokens_per_second": 21.09
+  }
+}

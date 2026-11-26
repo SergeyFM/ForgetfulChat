@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-18",
+  "checked_build": "0.1.0-uat.20261118.3",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "pid": 4645,
+  "temporary_app_home": true,
+  "synthetic_loopback_provider": true,
+  "clipboard_actions": false,
+  "permission_changes_observed": false,
+  "observations": {
+    "chat_rename_icon": true,
+    "provider_rename_icon": true,
+    "provider_delete_confirmation_enabled": true,
+    "provider_delete_no_warning_when_disabled": true,
+    "chat_delete_no_warning_when_disabled": true,
+    "no_context_menu_in_row_source": true,
+    "before_save_disk_values_unchanged": true,
+    "saved_memory_MiB": 512,
+    "saved_confirmation": false,
+    "unsaved_provider_deletion_cancelled": true,
+    "receiving_state_and_characters_per_second_visible": true,
+    "queued_status_visible": true,
+    "completed_timer_frozen_seconds": 4.233299,
+    "process_memory_sample_MiB": [
+      38,
+      41,
+      64,
+      65
+    ],
+    "app_exited_normally": true
+  },
+  "limitations": [
+    "Screenshots were inspected in the computer-use tool; no separate screenshot artifact was saved.",
+    "No full OS privacy trace was captured.",
+    "A queued timing issue was corrected after this GUI pass and covered by regression tests in the final build."
+  ],
+  "final_build_smoke": {
+    "build": "0.1.0-uat.20261118.4",
+    "pid": 5010,
+    "saved_fixture_reloaded": true,
+    "provider_icons_aligned": true,
+    "ready_and_receiving_status_visible": true,
+    "context_and_output_limit_visible": true,
+    "actual_process_RAM_MiB": [
+      33,
+      37
+    ],
+    "app_exited_normally": true
+  }
+}

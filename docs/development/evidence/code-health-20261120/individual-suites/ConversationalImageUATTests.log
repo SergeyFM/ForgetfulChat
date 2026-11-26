@@ -1,0 +1,28 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ConversationalImageUATTests started.
+◇ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() started.
+◇ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() started.
+◇ Test butterflyDescriptionThenNaturalImageRequest() started.
+◇ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() started.
+◇ Test descriptionAndDiscussionAreNotImageCommands() started.
+✔ Test missingReferencesStayChatScopedAndMissingProviderExposesNoTool() passed after 0.006 seconds.
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unrecognized colorspace number -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unknown number of components for colorspace model -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unrecognized colorspace number -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unknown number of components for colorspace model -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unrecognized colorspace number -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unknown number of components for colorspace model -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unrecognized colorspace number -1
+2026-11-20 14:53:53.775 swiftpm-testing-helper[51997:27168361] Unknown number of components for colorspace model -1
+✔ Test retryKeepsDescriptionAndImageTurnsStayOutOfChatContext() passed after 0.015 seconds.
+✔ Test partialAndThoughtOnlyAnswersCannotSupplyDescription() passed after 0.015 seconds.
+✔ Test descriptionAndDiscussionAreNotImageCommands() passed after 0.015 seconds.
+✔ Test butterflyDescriptionThenNaturalImageRequest() passed after 0.015 seconds.
+✔ Suite ConversationalImageUATTests passed after 0.015 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.015 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,29 sec)

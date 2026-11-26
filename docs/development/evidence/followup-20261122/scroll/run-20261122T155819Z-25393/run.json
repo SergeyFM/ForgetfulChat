@@ -1,0 +1,39 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_version": "0.2.1",
+    "executable_sha256": "e1e818f8b4558314f6ebdb52d1f39ed8cea32a9ffcacc24b960ffe5348f72332",
+    "short_version": "0.2.1"
+  },
+  "failure_stage": "harness-runtime",
+  "host": {
+    "os": {
+      "architecture": "arm64",
+      "build": "25G241",
+      "product": "macOS",
+      "version": "26.7.1"
+    }
+  },
+  "preflight": {
+    "bundle": {
+      "bundle_argument_was_absolute": true,
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_name": "ForgetfulChat.app",
+      "bundle_version": "0.2.1",
+      "executable_sha256": "e1e818f8b4558314f6ebdb52d1f39ed8cea32a9ffcacc24b960ffe5348f72332",
+      "short_version": "0.2.1"
+    },
+    "console_account": {
+      "process_uid_matches_active_console": true
+    },
+    "permissions": {
+      "accessibility": true,
+      "event": "PREFLIGHT",
+      "wheel_event_posting": true
+    }
+  },
+  "started_utc": "2026-11-22T15:58:19.829157+00:00",
+  "status": "failed"
+}

@@ -1,0 +1,10 @@
+{
+  "diagnostic": "os_pid_vs_workspace_exit_observer",
+  "pid": 13849,
+  "app_pid_alive_after_quit": false,
+  "launcher_alive_after_quit": true,
+  "quit_action": {
+    "event": "QUIT_ACTION",
+    "quit_menu_pressed": true
+  }
+}

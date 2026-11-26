@@ -1,0 +1,5 @@
+{"kind": "chat", "model_match": true, "prompt_match": true, "request_bytes": 171, "stream": true}
+{"actual_response_wav": true, "exact_block_match": true, "held_response": false, "input_bytes": 39, "kind": "tts", "model_match": true, "request_bytes": 128, "requested_mp3": true, "response_bytes": 256044, "voice_match": true}
+{"actual_response_wav": true, "exact_block_match": true, "held_response": true, "input_bytes": 39, "kind": "tts", "model_match": true, "request_bytes": 128, "requested_mp3": true, "response_bytes": 256044, "voice_match": true}
+{"held_response": true, "kind": "held-tts-wait"}
+{"kind": "held-tts-release", "released_after_stop": true, "response_write_succeeded": true}

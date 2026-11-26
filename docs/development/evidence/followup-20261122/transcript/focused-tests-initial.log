@@ -1,0 +1,100 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 17 / 153]
+[Planning deferred tasks]
+[11 / 41]
+[12 / 42] ForgetfulChat
+[14 / 44] ForgetfulChat
+[21 / 45] ForgetfulChatApp-product
+[45 / 79] ForgetfulChatApp
+error: SwiftCompile normal arm64 <PROJECT>/Sources/ForgetfulChatApp/TranscriptRenderModel.swift failed with a nonzero exit code. Command line:     cd <USER>/Documents
+    builtin-SwiftPerFileCompile TranscriptRenderModel.swift
+<PROJECT>/Sources/ForgetfulChatApp/TranscriptRenderModel.swift:6:8: error: type 'TranscriptMarkdownPresentation' does not conform to protocol 'Equatable'
+  4 | 
+  5 | /// Retains completed Markdown blocks while one unfinished answer block grows as plain selectable text.
+  6 | struct TranscriptMarkdownPresentation: Equatable {
+    |        |- error: type 'TranscriptMarkdownPresentation' does not conform to protocol 'Equatable'
+    |        `- note: add stubs for conformance
+  7 |     private(set) var source = ""
+  8 |     private(set) var stableBlocks: [MarkdownBlock] = []
+    :
+ 11 |     private var committedSourceLength = 0
+ 12 |     private var wasTerminal = false
+ 13 |     private var boundaryScanner = BoundaryScanner()
+    |                 `- note: stored property type 'TranscriptMarkdownPresentation.BoundaryScanner' does not conform to protocol 'Equatable', preventing synthesized conformance of 'TranscriptMarkdownPresentation' to 'Equatable'
+ 14 | 
+ 15 |     /// Creates a presentation with an optional initial answer snapshot.
+
+Swift.==:1:24: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'RawRepresentable'
+1 | @inlinable public func == <T>(lhs: T, rhs: T) -> Bool where T : RawRepresentable, T.RawValue : Equatable
+  |                        `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'RawRepresentable'
+
+Swift.FloatingPoint.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'FloatingPoint'
+1 | protocol FloatingPoint {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'FloatingPoint'
+3 | 
+
+Swift.BinaryInteger.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'BinaryInteger'
+1 | protocol BinaryInteger {
+2 | public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'BinaryInteger'
+3 | 
+
+Swift._Pointer.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_Pointer'
+1 | protocol _Pointer {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_Pointer'
+3 | 
+
+Swift._Pointer.==:2:31: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_Pointer'
+1 | protocol _Pointer {
+2 | @inlinable public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : _Pointer}
+  |                               `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_Pointer'
+3 | 
+
+Swift.Strideable.==:2:31: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'Strideable'
+1 | protocol Strideable {
+2 | @inlinable public static func == (x: Self, y: Self) -> Bool}
+  |                               `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'Strideable'
+3 | 
+
+Swift.StringProtocol.==:2:31: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'StringProtocol'
+1 | protocol StringProtocol {
+2 | @inlinable public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol}
+  |                               `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'StringProtocol'
+3 | 
+
+Swift.SIMD.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'SIMD'
+1 | protocol SIMD {
+2 | public static func == (a: Self, b: Self) -> Bool}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'SIMD'
+3 | 
+
+Foundation.AttributedStringProtocol.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'AttributedStringProtocol'
+1 | protocol AttributedStringProtocol {
+2 | public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to 'AttributedStringProtocol'
+3 | 
+
+Foundation._BridgedStoredNSError.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_BridgedStoredNSError'
+1 | protocol _BridgedStoredNSError {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_BridgedStoredNSError'
+3 | 
+
+CoreFoundation._CFObject.==:2:20: note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_CFObject'
+1 | protocol _CFObject {
+2 | public static func == (left: Self, right: Self) -> Bool}
+  |                    `- note: candidate would match if 'TranscriptMarkdownPresentation' conformed to '_CFObject'
+3 | 
+
+Swift.Equatable.==:2:13: note: protocol requires function '==' with type '(TranscriptMarkdownPresentation, TranscriptMarkdownPresentation) -> Bool'
+1 | protocol Equatable {
+2 | static func == (lhs: Self, rhs: Self) -> Bool}
+  |             `- note: protocol requires function '==' with type '(TranscriptMarkdownPresentation, TranscriptMarkdownPresentation) -> Bool'
+3 | 
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -c <PROJECT>/Sources/ForgetfulChatApp/App.swift <PROJECT>/Sources/ForgetfulChatApp/AudioController.swift <PROJECT>/Sources/ForgetfulChatApp/AudioSettingsView.swift <PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift <PROJECT>/Sources/ForgetfulChatApp/ChatStatusBar.swift <PROJECT>/Sources/ForgetfulChatApp/ComposerDivider.swift <PROJECT>/Sources/ForgetfulChatApp/ExportFileName.swift <PROJECT>/Sources/ForgetfulChatApp/ImagePreviewController.swift <PROJECT>/Sources/ForgetfulChatApp/PasteboardOwner.swift <PROJECT>/Sources/ForgetfulChatApp/SaveCoordinator.swift <PROJECT>/Sources/ForgetfulChatApp/SelectedTextView.swift <PROJECT>/Sources/ForgetfulChatApp/SettingsViews.swift -primary-file <PROJECT>/Sources/ForgetfulChatApp/TranscriptRenderModel.swift <PROJECT>/Sources/ForgetfulChatApp/TranscriptScrollModel.swift <PROJECT>/Sources/ForgetfulChatApp/TranscriptScrollObserver.swift <PROJECT>/Sources/ForgetfulChatApp/TranscriptViews.swift -emit-dependencies-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.d -emit-const-values-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.swiftconstvalues -emit-reference-dependencies-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.swiftdeps -serialize-diagnostics-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.dia -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/ForgetfulChatApp-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -I <PROJECT>/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F <PROJECT>/.build/out/Products/Debug/PackageFrameworks -F <PROJECT>/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path <PROJECT>/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file <PROJECT>/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc <USER>/Documents -enable-anonymous-context-mangled-names -file-compilation-dir <USER>/Documents -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc <PROJECT>/.build/out/SDKStatCaches.noindex/macosx26.5-25F70-1aa54e4a50e311dbd51de5aafe7eca3d742078817fd907cefe959747f00b8bba.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I<PROJECT>/.build/out/Products/Debug/include -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/DerivedSources-normal/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/DerivedSources/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ForgetfulChatApp -package-name forgetfulchat -const-gather-protocols-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/ForgetfulChatApp_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.o -debug-module-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/ForgetfulChatApp.swiftmodule -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatApp-p.build/Objects-normal/arm64/TranscriptRenderModel.o -index-store-path <PROJECT>/.build/out -index-system-modules
+error: Build failed
+error: fatalError

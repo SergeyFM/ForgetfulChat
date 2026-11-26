@@ -1,0 +1,20 @@
+{
+  "scope": "single-asset-gui-save-only",
+  "status": "passed",
+  "started_utc": "20261112-150237-740360",
+  "candidate_binary_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+  "asset": "img-NEXT.png",
+  "expected_chat_posts": 1,
+  "preflight": "passed",
+  "fixture_sha256": "0ca403c495f937cda451576cec8833c6020ca147043793c76e488d515b49b2cd",
+  "app_pid": 3771,
+  "saved_file": {
+    "name": "save-probe-20261112-150237-740360.png",
+    "bytes": 124,
+    "sha256": "d510442084d2777b60bfb9be1a0ba7ae79bd3404092b2d330fd0dc27998fc361",
+    "mode": "0o600"
+  },
+  "owned_processes_stopped": true,
+  "main_settings_unchanged": true,
+  "elapsed_seconds": 4.95
+}

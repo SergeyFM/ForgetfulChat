@@ -1,0 +1,58 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ThoughtExtractorTests started.
+◇ Test testUnclosedThoughtAndOpeningPrefixAtEOF() started.
+◇ Test testInlineCodeAndFencesRemainLiteral() started.
+◇ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() started.
+◇ Test testThoughtNeverLeaksIntoAnswer() started.
+◇ Test testOrdinaryTildeIsNotInlineCode() started.
+◇ Test testPlainTextStreamsWithoutNewline() started.
+◇ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() started.
+◇ Test testOnlyMatchingBlankFenceLineClosesCode() started.
+◇ Test testBothNativeOnlyMarkersOnlyAndOff() started.
+◇ Test testAutoMarkerSourceIgnoresLaterNativeFields() started.
+◇ Test testRepeatedPairsOrphanCloseAndNestedOpener() started.
+◇ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() started.
+◇ Test testLongLineDoesNotWaitForNewline() started.
+✔ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() passed after 0.001 seconds.
+✔ Test testPlainTextStreamsWithoutNewline() passed after 0.001 seconds.
+✔ Test testAutoMarkerSourceIgnoresLaterNativeFields() passed after 0.001 seconds.
+✔ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() passed after 0.001 seconds.
+✔ Test testBothNativeOnlyMarkersOnlyAndOff() passed after 0.001 seconds.
+✔ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() passed after 0.004 seconds.
+✔ Test testOrdinaryTildeIsNotInlineCode() passed after 0.005 seconds.
+✔ Test testUnclosedThoughtAndOpeningPrefixAtEOF() passed after 0.006 seconds.
+✔ Test testThoughtNeverLeaksIntoAnswer() passed after 0.011 seconds.
+✔ Test testRepeatedPairsOrphanCloseAndNestedOpener() passed after 0.014 seconds.
+✔ Test testOnlyMatchingBlankFenceLineClosesCode() passed after 0.021 seconds.
+✔ Test testInlineCodeAndFencesRemainLiteral() passed after 0.024 seconds.
+✔ Test testLongLineDoesNotWaitForNewline() passed after 0.250 seconds.
+✔ Suite ThoughtExtractorTests passed after 0.251 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.251 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[32 / 46] ForgetfulChatApp
+[55 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChat
+[58 / 72] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,42 sec)

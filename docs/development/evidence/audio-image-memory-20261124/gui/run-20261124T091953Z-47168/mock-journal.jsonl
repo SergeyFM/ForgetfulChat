@@ -1,0 +1,3 @@
+{"kind": "chat", "model_match": true, "prompt_match": true, "request_bytes": 171, "stream": true}
+{"actual_response_wav": true, "exact_first_sentence_match": true, "held_response": false, "input_bytes": 39, "kind": "tts", "model_match": true, "request_bytes": 128, "requested_mp3": true, "response_bytes": 256044, "voice_match": true}
+{"kind": "image", "request_bytes": 113, "source_pixels": 1048576, "synthetic_prompt_match": true}

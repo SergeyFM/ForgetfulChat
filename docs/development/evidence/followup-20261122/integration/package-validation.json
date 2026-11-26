@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-22",
+  "build": "0.2.1",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "zip_crc_passed": true,
+  "manifest_members_verified": 10,
+  "original_and_fresh_signature_passed": true,
+  "executable_mode": "0755",
+  "executable_sha256": "b2eb6d199cadedd245f239f23e455e0c14b42e102b8c95e132091e38fcc88c33",
+  "archive_sha256": "8ec8435b8cfdfd150c383e0f9ef8e2352aefc36ae7c825780e80ee3a4f536a46",
+  "artifact": "verified staging archive; final notes pending complete core run"
+}

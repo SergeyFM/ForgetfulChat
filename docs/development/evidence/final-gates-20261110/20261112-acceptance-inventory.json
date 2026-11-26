@@ -1,0 +1,606 @@
+{
+  "assignment_id": "acceptance-inventory-20261112",
+  "checked_date": "2026-11-13",
+  "scope": "Read-only reconciliation; this inventory is the only assigned deliverable. Approved acceptance definitions are referenced by exact source path and SHA-256 and are not changed.",
+  "definition_sources": {
+    "acceptance": {
+      "path": "docs/testing/acceptance.md",
+      "sha256": "b629afbfb1f1eadf329af5c7a3eb7e7b07e47ac5dd543ddec2775326295a1b5c"
+    },
+    "privacy": {
+      "path": "docs/testing/privacy.md",
+      "sha256": "5cd5dd912fbcfd6181f9db4440e4f1fe9049ebf86a62f992a34952563cc7f4a2"
+    },
+    "requirements": "docs/requirements.json"
+  },
+  "candidate": {
+    "release_label": "0.1.0-dev.20261112",
+    "app_path": "release/0.1.0-dev.20261112/ForgetfulChat.app",
+    "executable_path": "release/0.1.0-dev.20261112/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "executable_sha256_checked": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "zip_path": "release/0.1.0-dev.20261112/ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+    "zip_sha256_checked": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_version": "0.1.0",
+    "minimum_macos": "14.0",
+    "checked_host": "macOS 26.7.1 arm64",
+    "identity_caveat": "The 2026-11-12 chat/image GUI smoke reports status=passed but its binary_sha256 and release_sha256 are 33a4213fdaec842801dd0db4f8a6c23ebe89d72040bd14f1304c509d5960ba6e, not this packaged executable's 7ca2c510...6924df. Its signed_binary_sha256 is 5282287819d8429cfda422ade96ba1fd5a51ebf3fae44396156f3e26fa059bf2. Treat the smoke as a successful separate run, not as proof for this exact candidate. This conflicts with the save-repair note's 'current-build' wording and must be resolved by rerunning the mock smoke against the exact packaged executable."
+  },
+  "evidence_reuse": [
+    {
+      "artifact": "docs/development/evidence/final-gates-20261110/20261112-core-tests.log",
+      "result": "269 core tests passed; component/unit evidence only, not a full acceptance run."
+    },
+    {
+      "artifact": "docs/development/evidence/final-gates-20261110/20261112-asset-policy-tests.log",
+      "result": "12 ApplicationMaintenanceTests passed; component evidence only."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261112-150456-177480/evidence.json",
+      "result": "Candidate executable SHA matches 7ca2c510...6924df; image save passed, 124 bytes, SHA-256 d510442084d2777b60bfb9be1a0ba7ae79bd3404092b2d330fd0dc27998fc361, mode 0600; one expected mock chat POST. Reuse; do not repeat."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261112-150322-795526/evidence.json",
+      "result": "Candidate executable SHA matches 7ca2c510...6924df; text-file save passed, 94 bytes, SHA-256 3925af21be1915aff56e023f72314db9878b285ce76215cff4ae673233668528, mode 0600; one expected mock chat POST. Reuse; do not repeat."
+    },
+    {
+      "artifact": "docs/development/evidence/gui-smoke/20261112-150616-313427/evidence.json",
+      "result": "Mock chat/image smoke status=passed; one chat POST, one image POST, one image-asset GET, one SSE body write, elapsed 1.75 seconds. Binary identity mismatch documented above; not accepted as candidate-bound UI/REL evidence."
+    },
+    {
+      "artifact": "docs/development/evidence/final-gates-20261110/20261112-save-repair.md",
+      "result": "Records candidate ZIP integrity, metadata exclusion and strict bundle signature checks as passed; packaging script validated its payload. Does not close all acceptance cases, full privacy traces, save cancel/overwrite/failure variants, remaining UI, or cross-OS gates."
+    },
+    {
+      "artifact": "docs/development/evidence/final-gates-20261110/report.md",
+      "result": "The earlier 2026-11-10 candidate did not exist and its REL gates were not run. DOC-01 passed then, but current documentation/usage files have since changed; that result is historical, not a fresh current-tree check."
+    },
+    {
+      "artifact": "docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json",
+      "result": "52 case records: 40 focused probes passed as component evidence; API-05 (302), ERR-01 (401), ERR-02 (503), and ERR-03 (429) mismatch expected HTTP 200. Single-case evidence does not establish full acceptance; all 52 matrix cases remain partial. Loopback only; no authorization header."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-diagnosis/probe-2.json",
+      "result": "probe-2 reports send_verified (Send path live-verified): canary wait exit 0 and one POST /v1/chat/completions 200 in the metadata-only journal after one launch; stopped before any save-panel action. Does not close SAVE acceptance."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-diagnosis/diagnosis.json",
+      "result": "Records three root causes: earlier canary wait preceded Send (corrected and probe-verified); after-snapshots captured after temporary-home cleanup; stale support-path comparison. Save-variant evidence remains partial and protected."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-open.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-save.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-02-out-of-space.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-02-permission.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-01-overwrite.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    },
+    {
+      "artifact": "docs/development/evidence/save-smoke/20261113-save-variants/save-02-cancel-during.json",
+      "result": "Protected 2026-11-13 save-variant receipt; partial evidence only; never rerun in this refresh."
+    }
+  ],
+  "status_semantics": "passed means the complete approved case has candidate-bound evidence; partial means relevant component or narrower scenario evidence exists but the whole case is not established; missing means no evidence for this candidate. A passing component suite is never promoted to full acceptance.",
+  "status_counts": {
+    "passed": 3,
+    "partial": 73,
+    "missing": 2,
+    "total": 78
+  },
+  "case_groups": [
+    {
+      "case_ids": [
+        "STATE-01",
+        "STATE-02",
+        "STATE-03",
+        "STATE-04",
+        "STATE-05",
+        "STATE-06",
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-06",
+        "SSE-01",
+        "SSE-02",
+        "SSE-03",
+        "SSE-04",
+        "SSE-05",
+        "SSE-06",
+        "THOUGHT-01",
+        "THOUGHT-02",
+        "THOUGHT-03",
+        "THOUGHT-04",
+        "THOUGHT-05",
+        "THOUGHT-06",
+        "THOUGHT-07",
+        "MD-01",
+        "MD-02",
+        "MD-03",
+        "MD-04",
+        "IMG-01",
+        "IMG-02",
+        "IMG-03",
+        "IMG-04",
+        "FILE-01",
+        "FILE-02",
+        "FILE-03",
+        "FILE-04",
+        "FILE-05",
+        "ATT-01",
+        "ATT-02",
+        "ATT-03",
+        "ATT-04",
+        "ATT-05",
+        "ATT-06",
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "ERR-01",
+        "ERR-02",
+        "ERR-03",
+        "ERR-04"
+      ],
+      "status": "partial",
+      "evidence": [
+        "20261112-core-tests.log: 269 passing component tests; the run is not indexed to acceptance case IDs and does not demonstrate each full stimulus/outcome.",
+        "2026-11-13 probe result: partial; receipt records no observed HTTP response; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[0].",
+        "2026-11-13 probe result: partial; receipt records no observed HTTP response; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[1].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[2].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[3].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 503, 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[4].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[5].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[6].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[7].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[8].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[9].",
+        "2026-11-13 probe result: status-mismatch, observed HTTP 302 vs expected HTTP 200; remains partial pending expectation-alignment decision; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[10].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[11].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[12].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[13].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[14].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[15].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[16].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[17].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[18].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[19].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[20].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[21].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[22].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[23].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[24].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[25].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[26].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[27].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[28].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[29].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[30].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[31].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[32].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[33].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[34].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[35].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[36].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[37].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[38].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[39].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[40].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[41].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[42].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[43].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[44].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[45].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[46].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[47].",
+        "2026-11-13 probe result: status-mismatch, observed HTTP 401 vs expected HTTP 200; remains partial pending expectation-alignment decision; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[48].",
+        "2026-11-13 probe result: status-mismatch, observed HTTP 503 vs expected HTTP 200; remains partial pending expectation-alignment decision; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[49].",
+        "2026-11-13 probe result: status-mismatch, observed HTTP 429 vs expected HTTP 200; remains partial pending expectation-alignment decision; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[50].",
+        "2026-11-13 probe result: pass-partial (receipt status passed; observed HTTP 200); single-case evidence only, not full acceptance; source docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json#records[51]."
+      ],
+      "gap": "For each listed ID, the complete stimulus and observable outcome in docs/testing/acceptance.md lacks a candidate-bound case receipt; component-test success alone does not verify the end-to-end scenario.",
+      "next_task": "T-CASE-MATRIX"
+    },
+    {
+      "case_ids": [
+        "SAVE-01",
+        "SAVE-02",
+        "SAVE-03"
+      ],
+      "status": "partial",
+      "evidence": [
+        "Both passed save-smoke receipts above are bound to the candidate executable; ApplicationMaintenanceTests cover bounded fetch/writer components.",
+        "2026-11-13 docs/development/evidence/save-smoke/20261113-save-diagnosis/probe-2.json: probe-2 reports send_verified (Send path live-verified) (canary wait exit 0; one metadata-only POST /v1/chat/completions 200 after one launch); stopped before any save-panel action, so SAVE cases remain partial.",
+        "2026-11-13 docs/development/evidence/save-smoke/20261113-save-diagnosis/diagnosis.json#root_causes: three diagnosed causes—missing Send press before canary wait (corrected and probe-verified), after-snapshot capture after temporary-home cleanup, and stale support-path comparison.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-open.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-save.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-02-out-of-space.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-02-permission.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-01-overwrite.json.",
+        "Protected partial receipt (never rerun): docs/development/evidence/save-smoke/20261113-save-variants/save-02-cancel-during.json.",
+        "The seven protected variants remain partial: one support-path preflight refusal, six assistant-wait exit 3; the out-of-space fixture was unavailable."
+      ],
+      "gap": "The passed image and text success path is already covered and must not be repeated. Missing are cancel and overwrite, permission/out-of-space/cancel failure behavior, and URL-card Save/Open behavior with the full expected disclosure and no unintended writes.",
+      "next_task": "T-SAVE-REMAINDER"
+    },
+    {
+      "case_ids": [
+        "UI-01"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/gui-smoke/20261112-candidate-smoke/evidence.json (2026-11-12; build 0.1.0-dev.20261112; macOS 26.7.1 arm64): candidate SHA 7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df verified before launch; the exact three-request loopback mock contract (chat POST, image POST, asset GET; one SSE body write) passed and the first chat reply was visible; LaunchServices app remained alive 5.26 s; Cmd+Q produced a matching TERMINATED event; zero crash reports and full teardown including ECONNREFUSED probe. Check IDs: candidate_preflight_sha256_and_host_prerequisites=20261112-194659-python3-12a342da; single_candidate_bound_attempt=20261112-195100-python3-472acaba; receipt_assertions=20261112-195432-python3-c9931446; json_validation=20261112-195357-python3-5ea984f9; check_docs=20261112-195358-python3-8a0a105d."
+      ],
+      "gap": "No remaining gap for the approved UI-01 first-response-visible-without-crash scenario; other UI cases remain separately tracked.",
+      "next_task": "T-CANDIDATE-SMOKE"
+    },
+    {
+      "case_ids": [
+        "UI-02",
+        "UI-03",
+        "UI-05",
+        "UI-07",
+        "UI-09"
+      ],
+      "status": "partial",
+      "evidence": [
+        "269 core component tests passed; no candidate-bound full UI case receipts are present."
+      ],
+      "gap": "Sidebar, thought disclosure, drop, appearance, window/quit and preference workflows have not each been exercised and recorded through their complete UI stimuli.",
+      "next_task": "T-UI-MATRIX"
+    },
+    {
+      "case_ids": [
+        "UI-04",
+        "UI-08"
+      ],
+      "status": "partial",
+      "operator_only": true,
+      "operator_reason": "VoiceOver, actual keyboard focus, and live IME composition require an interactive operator judgment on the active console account.",
+      "evidence": [
+        "Component/UI logic is covered only to the extent of the passing core suite; no VoiceOver or live IME acceptance receipt."
+      ],
+      "gap": "Actual accessibility labels/focus and IME marked-text behavior with the specified shortcuts have not been observed on the candidate.",
+      "next_task": "T-UI-OPERATOR"
+    },
+    {
+      "case_ids": [
+        "UI-06"
+      ],
+      "status": "partial",
+      "operator_only": true,
+      "operator_reason": "Only the explicitly billable live-provider test requires separate human approval; configuration/discovery UI can use synthetic endpoints.",
+      "evidence": [
+        "ApplicationMaintenanceTests passed synthetic connection-test and redacted/offline preview checks."
+      ],
+      "gap": "No full settings-tab/discovery UI receipt or authorized explicit billable test exists for this candidate.",
+      "next_task": "T-UI-OPERATOR"
+    },
+    {
+      "case_ids": [
+        "PRIV-01",
+        "PRIV-02",
+        "PRIV-04",
+        "PRIV-05"
+      ],
+      "status": "partial",
+      "evidence": [
+        "Privacy and transport component tests passed within the 269-test core run; the save-repair evidence explicitly says full privacy trace coverage is still open."
+      ],
+      "gap": "No complete current-candidate filesystem/process trace demonstrates each scenario's no-write, bounded-ephemeral, cancellation, restart and recovery outcomes. OS crash artifacts must remain distinguished from app-controlled writes.",
+      "next_task": "T-PRIVACY-TRACE"
+    },
+    {
+      "case_ids": [
+        "PRIV-03"
+      ],
+      "status": "partial",
+      "evidence": [
+        "Candidate-bound image and text saves verified exact bytes and mode 0600; atomic writer and bounded-fetch components passed."
+      ],
+      "gap": "Need trace-backed settings persistence and the remaining overwrite/cancel/failure panel variants; reuse the two successful save receipts and do not rerun the passed chain.",
+      "next_task": "T-SAVE-REMAINDER"
+    },
+    {
+      "case_ids": [
+        "PRIV-06"
+      ],
+      "status": "partial",
+      "operator_only": true,
+      "operator_reason": "Clipboard ownership and browser handoff affect shared desktop state; use an operator-approved synthetic clipboard sentinel and active console account.",
+      "evidence": [
+        "Clipboard component tests passed in the core suite; no current-candidate external browser/clipboard trace exists."
+      ],
+      "gap": "No observed end-to-end copy, copy-elsewhere, browser handoff and external-retention boundary check; must prove own unchanged clipboard is cleared and newer clipboard is preserved.",
+      "next_task": "T-PRIVACY-OPERATOR"
+    },
+    {
+      "case_ids": [
+        "REL-01"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/gui-smoke/20261112-candidate-smoke/evidence.json (2026-11-12; build 0.1.0-dev.20261112; macOS 26.7.1 arm64): release executable SHA 7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df verified immediately before LaunchServices launch; app remained alive 5.26 s, Cmd+Q produced a TERMINATED event for the matching PID, launcher exited 0 and no crash reports were found. Check IDs: candidate_preflight_sha256_and_host_prerequisites=20261112-194659-python3-12a342da; single_candidate_bound_attempt=20261112-195100-python3-472acaba; receipt_assertions=20261112-195432-python3-c9931446; json_validation=20261112-195357-python3-5ea984f9; check_docs=20261112-195358-python3-8a0a105d."
+      ],
+      "gap": "No remaining candidate-bound launch/clean-exit gap for REL-01; cross-OS and operator-only release gates remain separately tracked.",
+      "next_task": "T-CANDIDATE-SMOKE"
+    },
+    {
+      "case_ids": [
+        "REL-02"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/final-gates-20261110/20261112-archive-audit.json (2026-11-12; build 0.1.0-dev.20261112; macOS 26.7.1 arm64): recomputed ZIP SHA-256 d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78 matched; all 16 members exactly matched the allowlist, modes passed, all 9 embedded and 2 external checksum rows passed, strict signature checks passed, and the audit was redacted. Check IDs: archive_inspection_and_signature=20261112-200939-python3-b891cda6; archive_sha256=20261112-200417-shasum-35dd187d; checksum_manifest_path_safety_recheck=20261112-201141-python3-e4a44852; mode_source_comparison=20261112-201532-python3-ca444857; json_tool=20261112-201625-python3-c3882756; check_docs=20261112-201625-python3-de317869."
+      ],
+      "gap": "No remaining archive-integrity, allowlist, mode, checksum or signature gap for REL-02; the separately recorded bundle-identifier contract finding remains open for user decision.",
+      "next_task": "T-ARCHIVE-AUDIT"
+    },
+    {
+      "case_ids": [
+        "REL-03"
+      ],
+      "status": "missing",
+      "evidence": [],
+      "notes": [
+        "Additional open contract item: SPEC §11 pins fm.sergey.ForgetfulChat (docs/SPEC.md:426-427), while package_release.py and the archived Info.plist declare com.sergeyfm.ForgetfulChat; recorded by t-archive-audit-20261112a in docs/development/evidence/final-gates-20261110/20261112-archive-audit.json#cross_reference_findings. A user decision is required: minimal authorized spec amendment or candidate rebuild with the spec identifier (which invalidates passing smoke/audit evidence). This does not supply the unavailable macOS 14/Intel host evidence required by REL-03."
+      ],
+      "gap": "No current-candidate fresh external-scratch extraction, post-extract signature check and smoke/quit receipt. Host evidence is macOS 26.7.1 arm64 only; minimum macOS 14.0 and Intel are unverified.",
+      "next_task": "T-CROSS-OS"
+    },
+    {
+      "case_ids": [
+        "REL-04"
+      ],
+      "status": "missing",
+      "operator_only": true,
+      "operator_reason": "The quarantined-download first-launch and trusted Open Anyway flow requires an operator on macOS; never disable Gatekeeper globally.",
+      "evidence": [],
+      "notes": [
+        "Additional open contract item: SPEC §11 pins fm.sergey.ForgetfulChat (docs/SPEC.md:426-427), while package_release.py and the archived Info.plist declare com.sergeyfm.ForgetfulChat; recorded by t-archive-audit-20261112a in docs/development/evidence/final-gates-20261110/20261112-archive-audit.json#cross_reference_findings. A user decision is required: minimal authorized spec amendment or candidate rebuild with the spec identifier (which invalidates passing smoke/audit evidence). REL-04 remains operator-only and still requires the quarantined-download and trusted Open Anyway workflow."
+      ],
+      "gap": "No current-candidate quarantine attribute, first-launch warning, recovery and trusted Open Anyway workflow receipt. Any older artifact workflow is not transferable to this candidate.",
+      "next_task": "T-GATEKEEPER-OPERATOR"
+    },
+    {
+      "case_ids": [
+        "DOC-01",
+        "DOC-02",
+        "DOC-03",
+        "DOC-04"
+      ],
+      "status": "partial",
+      "evidence": [
+        "2026-11-10 report records DOC-01 passing and requirements.json records R-18 verified; current README, release notes, requirements and usage views have since changed; candidate ZIP identity differs from the earlier report."
+      ],
+      "gap": "No current-tree docs consistency run or complete current candidate documentation/usage/export/artifact scan is recorded after the 2026-11-12 edits.",
+      "next_task": "T-DOC-CLOSEOUT"
+    }
+  ],
+  "follow_up_tasks": [
+    {
+      "id": "T-CANDIDATE-SMOKE",
+      "priority": 1,
+      "objective": "Resolve the 33a4213f... versus 7ca2c510... smoke/candidate identity mismatch; rerun only the mock chat/image smoke and the REL-01 LaunchServices/clean-exit check against the exact existing release executable. Do not repeat either passed save chain or package again.",
+      "scope": [
+        "scripts/gui-smoke.py",
+        "scripts/launch-smoke.sh",
+        "docs/development/evidence/gui-smoke/<new-candidate-bound-receipt>/"
+      ],
+      "prerequisites": [
+        "release executable exists and its checked SHA is 7ca2c510...6924df",
+        "active console account",
+        "synthetic mock server/fixtures; no live inference"
+      ],
+      "verification": "Pin the GUI driver input to the release executable, record its SHA before launch, confirm one expected mock chat and image flow, keep the candidate alive at least five seconds through LaunchServices, then quit and record clean exit/crash state."
+    },
+    {
+      "id": "T-CASE-MATRIX",
+      "priority": 2,
+      "objective": "Execute the listed STATE/API/SSE/THOUGHT/MD/IMG/FILE/ATT/CFG/ERR acceptance stimuli from docs/testing/acceptance.md against deterministic local fixtures and record observed outputs per exact case ID; retain component-test results as supporting evidence only.",
+      "scope": [
+        "docs/testing/acceptance.md (read-only)",
+        "existing Tests/ForgetfulChatTests/ (read-only unless a new focused test is separately authorized)",
+        "docs/development/evidence/final-gates-20261110/<new-case-matrix-receipt>.json"
+      ],
+      "prerequisites": [
+        "current candidate identity resolved by T-CANDIDATE-SMOKE",
+        "synthetic local provider/asset fixtures",
+        "no live inference or new packaging"
+      ]
+    },
+    {
+      "id": "T-SAVE-REMAINDER",
+      "priority": 3,
+      "objective": "Cover only the untested Save cancel/overwrite/failure and URL-card Save/Open cases, plus PRIV-03 trace assertions. Reuse the existing successful image/text save receipts; do not regenerate seeds or repeat the passed save chain.",
+      "scope": [
+        "scripts/save-smoke.py",
+        "docs/testing/acceptance.md (read-only)",
+        "docs/testing/privacy.md (read-only)",
+        "docs/development/evidence/save-smoke/<new-variant-receipts>/"
+      ],
+      "prerequisites": [
+        "candidate-bound smoke established",
+        "active console account",
+        "synthetic assets/URL server and controlled destination fixtures",
+        "explicitly verify destination before any Save-panel commit"
+      ]
+    },
+    {
+      "id": "T-UI-MATRIX",
+      "priority": 4,
+      "objective": "Run UI-02/03/05/07/09 from the approved checklist on the exact candidate with synthetic settings/data and record each outcome; do not send live inference.",
+      "scope": [
+        "docs/testing/acceptance.md (read-only)",
+        "scripts/gui-smoke.py (read-only unless a separate approved test change is assigned)",
+        "docs/development/evidence/gui-smoke/<new-ui-receipts>/"
+      ],
+      "prerequisites": [
+        "candidate identity established",
+        "active console account",
+        "temporary app home and synthetic fixtures"
+      ]
+    },
+    {
+      "id": "T-UI-OPERATOR",
+      "priority": 5,
+      "objective": "Operator checklist for UI-04, UI-06 and UI-08: inspect VoiceOver/focus, run real IME composition, and only if explicitly approved run the billable-provider test; otherwise record that subcase deferred.",
+      "scope": [
+        "docs/testing/acceptance.md (read-only)",
+        "docs/development/evidence/gui-smoke/<operator-receipt>/"
+      ],
+      "prerequisites": [
+        "exact candidate available in active console session",
+        "operator present for VoiceOver/IME",
+        "separate user approval and chosen endpoint for any billable request"
+      ]
+    },
+    {
+      "id": "T-PRIVACY-TRACE",
+      "priority": 6,
+      "objective": "Run remaining PRIV-01/02/04/05 scenarios with the existing privacy driver and mock server; preserve raw trace artifacts privately and publish only redacted evidence. Do not rerun the already-passed save chain.",
+      "scope": [
+        "scripts/privacy-check.sh",
+        "scripts/privacy-driver.swift",
+        "scripts/privacy-mock-server.py",
+        "docs/testing/privacy.md (read-only)",
+        "docs/development/evidence/<new-redacted-privacy-receipts>/"
+      ],
+      "prerequisites": [
+        "candidate identity established",
+        "active console account",
+        "filesystem tracing available",
+        "synthetic mock endpoints",
+        "temporary app home; classify OS crash files separately"
+      ]
+    },
+    {
+      "id": "T-PRIVACY-OPERATOR",
+      "priority": 7,
+      "objective": "With operator approval and a synthetic clipboard sentinel, verify PRIV-06 ownership clearing, preservation of a newer clipboard, browser handoff behavior and external-retention boundary; avoid personal clipboard data.",
+      "scope": [
+        "docs/testing/privacy.md (read-only)",
+        "docs/development/evidence/<new-redacted-clipboard-receipt>/"
+      ],
+      "prerequisites": [
+        "exact candidate and active console account",
+        "exclusive operator control of clipboard",
+        "synthetic sentinel only"
+      ]
+    },
+    {
+      "id": "T-ARCHIVE-AUDIT",
+      "priority": 8,
+      "objective": "Audit the existing ZIP without regenerating it: enumerate members, compare to the approved allowlist and modes, recompute all declared checksum rows from bytes, and retain a redacted current-candidate audit.",
+      "scope": [
+        "release/0.1.0-dev.20261112/ (read-only)",
+        "scripts/package_release.py (read-only)",
+        "docs/development/evidence/final-gates-20261110/<new-archive-audit>.json"
+      ],
+      "prerequisites": [
+        "existing ZIP SHA d4614f46...72e78",
+        "approved allowlist and expected mode rules from project package contract"
+      ]
+    },
+    {
+      "id": "T-CROSS-OS",
+      "priority": 9,
+      "objective": "Fresh-extract the existing archive into external scratch, recheck signature, smoke/quit and record OS/architecture; repeat on macOS 14.0 and a supported Intel host before claiming those environments.",
+      "scope": [
+        "release/0.1.0-dev.20261112/ (read-only)",
+        "docs/development/evidence/final-gates-20261110/<new-rel03-receipts>/"
+      ],
+      "prerequisites": [
+        "current candidate-bound REL-01 result",
+        "macOS 14.0 test host/VM and Intel host are not present in observed environment; defer those runs until available",
+        "no package rebuild"
+      ]
+    },
+    {
+      "id": "T-GATEKEEPER-OPERATOR",
+      "priority": 10,
+      "objective": "Test the exact candidate as a quarantined downloaded artifact and document the first-launch/trusted Open Anyway path without changing global Gatekeeper settings.",
+      "scope": [
+        "release/0.1.0-dev.20261112/ (read-only)",
+        "docs/development/evidence/final-gates-20261110/<new-rel04-operator-receipt>/"
+      ],
+      "prerequisites": [
+        "operator approval",
+        "candidate-bound artifact available through a download/quarantine path",
+        "active macOS console account"
+      ]
+    },
+    {
+      "id": "T-DOC-CLOSEOUT",
+      "priority": 11,
+      "objective": "Run the current docs checker and review documentation, usage/export values and public artifacts against the current candidate; preserve exact output and do not revise acceptance definitions.",
+      "scope": [
+        "scripts/check_docs.py",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "docs/requirements.json",
+        "docs/usage/usage.csv",
+        "docs/usage/usage.xlsx",
+        "release/0.1.0-dev.20261112/ (read-only)",
+        "docs/development/evidence/final-gates-20261110/<new-doc-closeout>/"
+      ],
+      "prerequisites": [
+        "current inventory and candidate hashes fixed",
+        "run `python3 scripts/check_docs.py`; inspect checker exit/output",
+        "retain original approved acceptance/privacy definitions"
+      ]
+    },
+    {
+      "id": "T-BUNDLE-ID-DECISION",
+      "priority": 12,
+      "objective": "SPEC §11 pins bundle identifier fm.sergey.ForgetfulChat (docs/SPEC.md:426-427) while package_release.py and the archived Info.plist declare com.sergeyfm.ForgetfulChat; recorded by t-archive-audit-20261112a (20261112-archive-audit.json cross_reference_findings); requires user decision: authorized spec amendment (minimal; candidate identity already consistent on com.sergeyfm.ForgetfulChat across smoke and audit) or candidate rebuild with the spec identifier (invalidates passing smoke/audit evidence). Neither changed by the audit.",
+      "scope": [
+        "docs/SPEC.md §11",
+        "scripts/package_release.py",
+        "release/0.1.0-dev.20261112/",
+        "candidate-bound smoke and archive-audit receipts"
+      ],
+      "prerequisites": [
+        "User selects an authorized minimal SPEC §11 amendment or a candidate rebuild with fm.sergey.ForgetfulChat; until then, preserve current candidate and passing smoke/audit evidence."
+      ]
+    },
+    {
+      "id": "T-EXPECTATION-ALIGNMENT",
+      "priority": 13,
+      "objective": "The case-matrix receipt records HTTP 302 for API-05, 401 for ERR-01, 503 for ERR-02, and 429 for ERR-03 against expected HTTP 200. A user expectation-alignment decision is required before any authorized 52-case matrix rerun; keep all four cases partial until that decision is recorded.",
+      "scope": [
+        "docs/testing/acceptance.md",
+        "docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json",
+        "docs/development/evidence/final-gates-20261110/20261112-acceptance-inventory.json"
+      ],
+      "prerequisites": [
+        "Record the user decision on whether the four observed HTTP outcomes align with the acceptance expectation.",
+        "Obtain explicit authorization before rerunning the 52-case matrix; preserve the existing receipt."
+      ]
+    }
+  ],
+  "notes": [
+    "The 2026-11-12 mock save chain is deliberately reused; no seed regeneration or repeat save action is part of this inventory task.",
+    "No GUI action, live inference, new packaging, or product edit was performed for this inventory.",
+    "Current git worktree contains extensive unrelated pre-existing modifications/untracked artifacts; only the assigned inventory path is written by this assignment. Do not clean or stage unrelated paths.",
+    "Case status is not implementation status: even the documented passed test suites do not close an acceptance case without the full approved observable scenario and candidate identity."
+  ]
+}

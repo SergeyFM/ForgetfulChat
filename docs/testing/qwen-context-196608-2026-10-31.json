@@ -1,0 +1,77 @@
+{
+  "at": "2026-10-31T11:43:58.780645+03:00",
+  "context_tokens": 196608,
+  "base_models": 2,
+  "profiles": [
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "fast"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-4bit",
+      "profile": "fast-no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "fast"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "no-mtp"
+    },
+    {
+      "model": "Qwen3.8-27B-U-MLX-8bit",
+      "profile": "fast-no-mtp"
+    }
+  ],
+  "live_advertised_models": {
+    "Qwen3.8-27B-U-MLX-4bit": 196608,
+    "Qwen3.8-27B-U-MLX-8bit": 196608,
+    "Qwen3.8-27B-U-MLX-8bit:fast": 196608,
+    "Qwen3.8-27B-U-MLX-8bit:mtp": 196608,
+    "Qwen3.8-27B-U-MLX-8bit:no-mtp": 196608,
+    "Qwen3.8-27B-U-MLX-8bit:fast-no-mtp": 196608,
+    "Qwen3.8-27B-U-MLX-4bit:fast": 196608,
+    "Qwen3.8-27B-U-MLX-4bit:mtp": 196608,
+    "Qwen3.8-27B-U-MLX-4bit:no-mtp": 196608,
+    "Qwen3.8-27B-U-MLX-4bit:fast-no-mtp": 196608
+  },
+  "hermes_configs_updated": [
+    ".hermes/config.yaml",
+    ".hermes/profiles/lunadeveloper/config.yaml",
+    ".hermes/profiles/qwenorchestrator/config.yaml",
+    ".hermes/profiles/qwenbuilder/config.yaml",
+    ".hermes/profiles/solarchitect/config.yaml",
+    ".hermes/profiles/qwentester/config.yaml",
+    "Documents/Inference_engines/hermes/qwenbuilder/config.yaml"
+  ],
+  "hermes_cache_files_updated": [
+    "provider_models_cache.json",
+    "profiles/lunadeveloper/provider_models_cache.json",
+    "profiles/qwenorchestrator/provider_models_cache.json",
+    "profiles/qwenbuilder/provider_models_cache.json",
+    "profiles/qwenbuilder/context_length_cache.yaml",
+    "profiles/solarchitect/provider_models_cache.json",
+    "profiles/qwentester/provider_models_cache.json"
+  ],
+  "native_hermes_route_checks": 75,
+  "engines_reloaded": [],
+  "backups_created": true,
+  "unrelated_profile_settings_preserved": true,
+  "model_inference_requests": 0,
+  "near_limit_stress_test": false,
+  "semantic_diff_audit": "Seven Hermes configuration files changed only context_length fields; oMLX files changed only max_context_window and update timestamps.",
+  "launcher_shell_syntax": "Both updated launchers pass bash -n."
+}

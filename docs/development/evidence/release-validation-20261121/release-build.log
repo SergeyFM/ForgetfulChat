@@ -1,0 +1,4 @@
+$ sh scripts/build.sh -c release
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Release build completed successfully. The linker reported missing auxiliary search paths under the active CLT installation.
+EXIT=0

@@ -1,0 +1,22 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestedControlsTests started.
+◇ Test promptRecallReturnsToEmpty() started.
+◇ Test deletingImageDefaultClearsReference() started.
+◇ Test recallRestoresDraftAndHomeEndMoveCaret() started.
+◇ Test historyPreferenceDisablesRecallAndRoundTrips() started.
+◇ Test copyNamesSkipExistingProfiles() started.
+◇ Test galleryContextSaveDispatches() started.
+✔ Test promptRecallReturnsToEmpty() passed after 0.099 seconds.
+✔ Test deletingImageDefaultClearsReference() passed after 0.102 seconds.
+✔ Test recallRestoresDraftAndHomeEndMoveCaret() passed after 0.102 seconds.
+✔ Test historyPreferenceDisablesRecallAndRoundTrips() passed after 0.102 seconds.
+✔ Test copyNamesSkipExistingProfiles() passed after 0.103 seconds.
+✔ Test galleryContextSaveDispatches() passed after 0.103 seconds.
+✔ Suite RequestedControlsTests passed after 0.103 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.103 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 10] ForgetfulChatApp
+Build complete! (0,25 sec)

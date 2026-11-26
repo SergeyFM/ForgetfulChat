@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.3-uat.20261124.3",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "release-initial.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter 'AudioControllerTests|LiveSpeakTests'",
+      "exit": 0,
+      "artifact": "focused-18.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "artifact": "core-495.log"
+    },
+    {
+      "command": "python3 scripts/chat-voice-smoke.py --validate-harness",
+      "exit": 0,
+      "artifact": "harness.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.3-uat.20261124.3",
+      "exit": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "python3 scripts/chat-voice-smoke.py --trace --bundle <absolute candidate app path>",
+      "exit": 0,
+      "artifact": "privacy/run-20261124T152005Z-55648-01/run.json"
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/chat-voice-smoke.py",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "cleanup": {
+    "owned_app_and_helpers_absent": true,
+    "pgrep_exit": 1
+  }
+}

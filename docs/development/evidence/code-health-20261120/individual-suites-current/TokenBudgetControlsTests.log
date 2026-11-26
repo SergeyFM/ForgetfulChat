@@ -1,0 +1,23 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite TokenBudgetControlsTests started.
+◇ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() started.
+◇ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() started.
+◇ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() started.
+◇ Test essentialContentOverBudgetFailsActionably() started.
+◇ Test validationAndLongStoryPresetPreserveUserChoices() started.
+◇ Test legacySettingsAndNewLimitsRoundTrip() started.
+◇ Test outputLimitsRespectReportedCapsAndContextReservation() started.
+◇ Test discoveryDoesNotInventMissingOrInvalidCapacities() started.
+✔ Test legacySettingsAndNewLimitsRoundTrip() passed after 0.001 seconds.
+✔ Test validationAndLongStoryPresetPreserveUserChoices() passed after 0.001 seconds.
+✔ Test discoveryDoesNotInventMissingOrInvalidCapacities() passed after 0.001 seconds.
+✔ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() passed after 0.001 seconds.
+✔ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() passed after 0.003 seconds.
+✔ Test essentialContentOverBudgetFailsActionably() passed after 0.003 seconds.
+✔ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() passed after 0.003 seconds.
+✔ Test outputLimitsRespectReportedCapsAndContextReservation() passed after 0.003 seconds.
+✔ Suite TokenBudgetControlsTests passed after 0.003 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.003 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

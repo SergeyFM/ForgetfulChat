@@ -1,0 +1,163 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 16]
+[3 / 17] ForgetfulChat
+[7 / 21] ForgetfulChat
+[14 / 24] ForgetfulChatApp
+[16 / 26] ForgetfulChat
+[27 / 38] ForgetfulChatTests-product
+[27 / 38] ForgetfulChat
+HOSTHOME/Documents/ForgetfulChat/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[36 / 47] ForgetfulChatApp-product
+HOSTHOME/Documents/ForgetfulChat/Sources/ForgetfulChatApp/App.swift:250:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+248 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+249 |         guard settingsStore.networkingEnabled,
+250 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+251 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+252 |         }
+
+HOSTHOME/Documents/ForgetfulChat/Sources/ForgetfulChatApp/App.swift:267:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+265 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+266 |         guard settingsStore.networkingEnabled,
+267 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+268 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+269 |     }
+HOSTHOME/Documents/ForgetfulChat/Sources/ForgetfulChatApp/App.swift:250:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+248 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+249 |         guard settingsStore.networkingEnabled,
+250 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+251 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+252 |         }
+
+HOSTHOME/Documents/ForgetfulChat/Sources/ForgetfulChatApp/App.swift:267:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+265 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+266 |         guard settingsStore.networkingEnabled,
+267 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+268 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+269 |     }
+[36 / 47] ForgetfulChatApp
+HOSTHOME/Documents/ForgetfulChat/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+HOSTHOME/Documents/ForgetfulChat/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[39 / 48] ForgetfulChatApp-product
+[42 / 47] ForgetfulChatTests-product
+[67 / 72] ForgetfulChatTests-product
+[72 / 75] ForgetfulChatTests-product
+HOSTHOME/Documents/ForgetfulChat/Tests/ForgetfulChatTests/AppShellTests.swift:641:14: warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+639 |     @Test
+640 |     func eligibleModelsIncludeAllCapabilitiesInListOrder() throws {
+641 |         let (shell, supportDirectory) = try makeShell()
+    |              `- warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+642 |         defer { removeSupportDirectory(supportDirectory) }
+643 |         let provider = makePickerProvider(models: [
+
+HOSTHOME/Documents/ForgetfulChat/Tests/ForgetfulChatTests/AppShellTests.swift:657:14: warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+655 |     @Test
+656 |     func modelOverrideCanChangeChatEligibility() throws {
+657 |         let (shell, supportDirectory) = try makeShell()
+    |              `- warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+658 |         defer { removeSupportDirectory(supportDirectory) }
+659 |         var provider = makePickerProvider(models: [ModelEntry(id: "override-model", chat: .unsupported)])
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+HOSTHOME/Documents/ForgetfulChat/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+HOSTHOME/Documents/ForgetfulChat/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[74 / 78] ForgetfulChatTests-product
+Build complete! (7,86 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestBuilderTests started.
+◇ Suite ConfigModelsTests started.
+◇ Suite UniversalImageActionTests started.
+◇ Test testThoughtProfileValidationAndWireFormats() started.
+◇ Test testExtraJSONReservedFieldsTypesAndSizeDepth() started.
+◇ Test testCaseInsensitiveHeaderReplacementAndDuplicates() started.
+◇ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() started.
+◇ Test testImageRequestBodyAndAccept() started.
+◇ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() started.
+◇ Test testAppearanceValidationAndSettingsAggregate() started.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+◇ Test testVisionMetadataDoesNotBlockImages() started.
+◇ Test testBothOutputLimitsFail() started.
+◇ Test testEncodedRequestBodyLimit() started.
+◇ Test testGlobalImageProviderValidation() started.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+◇ Test testBinaryBlockAndOversizedNote() started.
+◇ Test testBaseURLNormalizationAndOperationAppend() started.
+◇ Test testAllTransportHeadersProtectedAndInjectionRejected() started.
+◇ Test testConfiguredHTTPNeedsNoAcknowledgement() started.
+◇ Test testPathTraversalAndDuplicateSuffix() started.
+◇ Test testModelListPathValidation() started.
+◇ Test testStringAndImageArrayContent() started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+◇ Test exactPlanBoundariesAndRepeatedScene() started.
+◇ Test repeatPreviousPlanAcceptsResolutionOverride() started.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+◇ Test invalidDecisionRepairsOnceThenFailsClearly() started.
+◇ Test testImageResolutionSettingsMigration() started.
+◇ Test sceneModeRejectsConflictingPromptLists() started.
+◇ Test testImageResolutionOverrideAndProviderDefault() started.
+◇ Test stopInvalidatesReceivedToolArguments() started.
+◇ Test chatImageActionUsesDefaultOrRequestedResolution() started.
+◇ Test testSensitiveHeaderDefaults() started.
+◇ Test regenerationRetainsActionContract() started.
+◇ Test structuredImageDecisionStartsCapturedDestination() started.
+◇ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() started.
+◇ Test structuredReplyAndClarificationStayTextOnly() started.
+◇ Test reportedStoryRequestUsesToolsAndContext() started.
+◇ Test testStableDiffusionResolutionOverrideAndProviderDefault() started.
+◇ Test testParametersValidateAllOverridesAndBoundaryValues() started.
+◇ Test retryKeepsToolDestinationAndOriginalRequest() started.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+◇ Test disabledModeStaysOrdinaryChat() started.
+◇ Test imageActionResolutionMustComeFromCurrentUserRequest() started.
+✔ Test testAppearanceValidationAndSettingsAggregate() passed after 0.002 seconds.
+✔ Test testConfiguredHTTPNeedsNoAcknowledgement() passed after 0.001 seconds.
+✔ Test testSensitiveHeaderDefaults() passed after 0.001 seconds.
+✔ Test testThoughtProfileValidationAndWireFormats() passed after 0.002 seconds.
+✔ Test testGlobalImageProviderValidation() passed after 0.002 seconds.
+✔ Test testCaseInsensitiveHeaderReplacementAndDuplicates() passed after 0.002 seconds.
+✔ Test testBothOutputLimitsFail() passed after 0.002 seconds.
+✔ Test testParametersValidateAllOverridesAndBoundaryValues() passed after 0.001 seconds.
+✔ Test testModelListPathValidation() passed after 0.002 seconds.
+✔ Test testBaseURLNormalizationAndOperationAppend() passed after 0.002 seconds.
+✔ Test testImageResolutionSettingsMigration() passed after 0.002 seconds.
+✔ Test testBackwardCompatibleModelOverrideDecodeAndSettingsRoundTrip() passed after 0.002 seconds.
+✔ Test testModelListPathDefaultsRoundTripsAndDecodesOldSettings() passed after 0.002 seconds.
+✔ Test testAllTransportHeadersProtectedAndInjectionRejected() passed after 0.002 seconds.
+✔ Test testPathTraversalAndDuplicateSuffix() passed after 0.002 seconds.
+✔ Test testExtraJSONReservedFieldsTypesAndSizeDepth() passed after 0.003 seconds.
+✔ Suite ConfigModelsTests passed after 0.003 seconds.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.005 seconds.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.004 seconds.
+✔ Test testStringAndImageArrayContent() passed after 0.005 seconds.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.005 seconds.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.005 seconds.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.005 seconds.
+✔ Test testImageRequestBodyAndAccept() passed after 0.005 seconds.
+✔ Test testStableDiffusionResolutionOverrideAndProviderDefault() passed after 0.005 seconds.
+✔ Test testVisionMetadataDoesNotBlockImages() passed after 0.005 seconds.
+✔ Test testImageResolutionOverrideAndProviderDefault() passed after 0.005 seconds.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.005 seconds.
+✔ Test exactPlanBoundariesAndRepeatedScene() passed after 0.014 seconds.
+✔ Test invalidDecisionRepairsOnceThenFailsClearly() passed after 0.014 seconds.
+✔ Test repeatPreviousPlanAcceptsResolutionOverride() passed after 0.014 seconds.
+✔ Test sceneModeRejectsConflictingPromptLists() passed after 0.014 seconds.
+✔ Test stopInvalidatesReceivedToolArguments() passed after 0.014 seconds.
+✔ Test chatImageActionUsesDefaultOrRequestedResolution() passed after 0.014 seconds.
+✔ Test regenerationRetainsActionContract() passed after 0.014 seconds.
+✔ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() passed after 0.014 seconds.
+✔ Test reportedStoryRequestUsesToolsAndContext() passed after 0.014 seconds.
+✔ Test structuredImageDecisionStartsCapturedDestination() passed after 0.014 seconds.
+✔ Test imageActionResolutionMustComeFromCurrentUserRequest() passed after 0.014 seconds.
+✔ Test structuredReplyAndClarificationStayTextOnly() passed after 0.014 seconds.
+✔ Test disabledModeStaysOrdinaryChat() passed after 0.014 seconds.
+✔ Test retryKeepsToolDestinationAndOriginalRequest() passed after 0.014 seconds.
+✔ Suite UniversalImageActionTests passed after 0.015 seconds.
+✔ Test testEncodedRequestBodyLimit() passed after 0.181 seconds.
+✔ Suite RequestBuilderTests passed after 0.181 seconds.
+✔ Test run with 42 tests in 3 suites passed after 0.181 seconds.

@@ -1,0 +1,3 @@
+# Accessibility text tree: role, title, value, description and help
+role="AXWindow" title="Enlarged image"
+  role="AXButton" description="Close enlarged image" help="Click the image or press Escape to return to the chat."

@@ -1,0 +1,16 @@
+{
+  "pid": 84931,
+  "version": "0.1.0-uat.20261117.3",
+  "chat_requests": 3,
+  "image_requests": 1,
+  "exact_singular_story_request": true,
+  "text_only_prompt_did_not_generate": true,
+  "story_selected_despite_intervening_red_ant_prompt": true,
+  "image_controls": 1,
+  "provider_mode_visible": true,
+  "action_instructions_visible": true,
+  "settings_cancelled": true,
+  "owned_app_exited": true,
+  "driver_radio_ax_press_unsupported": true,
+  "native_radio_mouse_click_succeeded": true
+}

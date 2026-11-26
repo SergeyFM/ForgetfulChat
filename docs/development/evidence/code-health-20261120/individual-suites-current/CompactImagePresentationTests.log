@@ -1,0 +1,11 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite CompactImagePresentationTests started.
+◇ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() started.
+✔ Test shortReplyKeepsThoughtAndAnswerAdjacentWithoutChangingRetainedText() passed after 0.091 seconds.
+◇ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() started.
+✔ Test enlargedImageDismissesOnClickEscapeAndAccessibilityPress() passed after 0.001 seconds.
+✔ Suite CompactImagePresentationTests passed after 0.092 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.092 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

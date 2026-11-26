@@ -1,0 +1,176 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 7] ForgetfulChatTests-product
+[5 / 10] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[12 / 16] ForgetfulChatTests-product
+Build complete! (3,10 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SelectedTextActionTests started.
+◇ Suite AudioControllerTests started.
+◇ Suite SubmissionQueueTests started.
+◇ Suite AppShellTests started.
+◇ Suite TranscriptStreamingTests started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test fullQueuePreservesRejectedDraft() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() started.
+◇ Test voiceReceiptPreservesComposerThroughQueueExecution() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() started.
+◇ Test imageActionQueuesDuringImageGeneration() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+◇ Test destructiveSessionActionsDropQueuedWork() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test queuedChatWaitsForGlobalExecutionSlot() started.
+◇ Test partialInlineMarkdownDoesNotAlternateBlockKinds() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test renameChatWithSameTitleMarksManualWithoutRefreshing() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test answerActionsUseStableMessageIdentifiers() started.
+◇ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test composerReturnCanQueueDuringActiveSelectedChatOperation() started.
+◇ Test queuedRequestKeepsCapturedProviderSettings() started.
+◇ Test fencedCodeCommitsAtItsMatchingClose() started.
+◇ Test completedBlocksRemainStableAsTailGrows() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+◇ Test eligibleModelsIncludeAllCapabilitiesInListOrder() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+✔ Test answerActionsUseStableMessageIdentifiers() passed after 0.001 seconds.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.002 seconds.
+✔ Test completedBlocksRemainStableAsTailGrows() passed after 0.002 seconds.
+✔ Test fencedCodeCommitsAtItsMatchingClose() passed after 0.002 seconds.
+✔ Test partialInlineMarkdownDoesNotAlternateBlockKinds() passed after 0.002 seconds.
+✔ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() passed after 0.002 seconds.
+✔ Suite TranscriptStreamingTests passed after 0.002 seconds.
+✔ Test composerReturnCanQueueDuringActiveSelectedChatOperation() passed after 0.012 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.071 seconds.
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.742 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.744 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unrecognized colorspace number -1
+2026-11-22 18:48:34.746 swiftpm-testing-helper[23271:29480208] Unknown number of components for colorspace model -1
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.132 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.133 seconds.
+✔ Test fullQueuePreservesRejectedDraft() passed after 0.138 seconds.
+✔ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() passed after 0.138 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.156 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.156 seconds.
+✔ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() passed after 0.156 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 0.156 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.156 seconds.
+✔ Test destructiveSessionActionsDropQueuedWork() passed after 0.156 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.156 seconds.
+✔ Test voiceReceiptPreservesComposerThroughQueueExecution() passed after 0.156 seconds.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 0.156 seconds.
+✔ Test queuedChatWaitsForGlobalExecutionSlot() passed after 0.156 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 0.156 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 0.156 seconds.
+✔ Test eligibleModelsIncludeAllCapabilitiesInListOrder() passed after 0.155 seconds.
+✔ Test renameChatWithSameTitleMarksManualWithoutRefreshing() passed after 0.156 seconds.
+✔ Test imageActionQueuesDuringImageGeneration() passed after 0.156 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.156 seconds.
+✔ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() passed after 0.156 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 0.155 seconds.
+✔ Test queuedRequestKeepsCapturedProviderSettings() passed after 0.156 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 0.155 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 0.156 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 0.155 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 0.156 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 0.156 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 0.156 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 0.156 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 0.155 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 0.156 seconds.
+✔ Suite SelectedTextActionTests passed after 0.157 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 0.155 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 0.156 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 0.155 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 0.155 seconds.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 0.156 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.156 seconds.
+✔ Suite SubmissionQueueTests passed after 0.157 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 0.155 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 0.156 seconds.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 0.156 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.157 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.163 seconds.
+✘ Test testFailedAssistantTurnDoesNotStartSpeech() recorded an issue at AudioControllerTests.swift:275:9: Expectation failed: await budget.reservedBytes == 0
+↳ await budget.reservedBytes == 0 → <not evaluated>
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.163 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.163 seconds.
+✘ Test testFailedAssistantTurnDoesNotStartSpeech() failed after 0.163 seconds with 1 issue.
+↳ /// A failed chat response becomes a visible unsuccessful-turn state and is never sent to TTS.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.163 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.164 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 0.167 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 0.166 seconds.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 0.167 seconds.
+✔ Suite AppShellTests passed after 0.168 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.168 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.168 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.175 seconds.
+✘ Suite AudioControllerTests failed after 0.175 seconds with 1 issue.
+✘ Test run with 62 tests in 5 suites failed after 0.175 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

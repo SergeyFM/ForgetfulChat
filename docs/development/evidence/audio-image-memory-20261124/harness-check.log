@@ -1,0 +1,2 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+{"driver_compiled": true, "gui_launched": false, "microphone_used": false, "mock": {"chat_route": true, "held_speech_release": true, "loopback_port_closed": true, "speech_route": true, "transcription_fixture_in_memory": true, "transcription_route": true}, "status": "passed"}

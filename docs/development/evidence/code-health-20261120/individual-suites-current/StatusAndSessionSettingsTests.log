@@ -1,0 +1,21 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite StatusAndSessionSettingsTests started.
+◇ Test estimatedTokenSpeedIsExplicitAndFrozen() started.
+◇ Test nativeStatusHoverTrackingIsStable() started.
+◇ Test queuedElapsedIncludesWaiting() started.
+◇ Test settingsStayPendingUntilSave() started.
+◇ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() started.
+◇ Test legacyDefaultsAndSettingsRoundTrip() started.
+◇ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() started.
+✔ Test settingsStayPendingUntilSave() passed after 0.001 seconds.
+✔ Test nativeStatusHoverTrackingIsStable() passed after 0.008 seconds.
+✔ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() passed after 0.011 seconds.
+✔ Test queuedElapsedIncludesWaiting() passed after 0.011 seconds.
+✔ Test legacyDefaultsAndSettingsRoundTrip() passed after 0.011 seconds.
+✔ Test estimatedTokenSpeedIsExplicitAndFrozen() passed after 0.011 seconds.
+✔ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() passed after 0.011 seconds.
+✔ Suite StatusAndSessionSettingsTests passed after 0.011 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.011 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

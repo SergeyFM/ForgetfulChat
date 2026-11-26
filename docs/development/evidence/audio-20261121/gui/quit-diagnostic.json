@@ -1,0 +1,10 @@
+{
+  "diagnostic": "targeted_quit_after_focus",
+  "pid": 13778,
+  "normal_termination_observed": false,
+  "quit_action": {
+    "command_q_posted": true,
+    "event": "QUIT_KEY"
+  },
+  "chat_request_count": 1
+}

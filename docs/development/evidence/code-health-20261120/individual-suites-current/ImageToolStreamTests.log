@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageToolStreamTests started.
+◇ Test splitNativeCallDeliversOnceAtTerminal() started.
+✔ Test splitNativeCallDeliversOnceAtTerminal() passed after 0.017 seconds.
+◇ Test unsolicitedToolRemainsUnsupported() started.
+✔ Test unsolicitedToolRemainsUnsupported() passed after 0.015 seconds.
+◇ Test invalidOrIncompleteCallsNeverReachObserver() started.
+✔ Test invalidOrIncompleteCallsNeverReachObserver() passed after 0.060 seconds.
+◇ Test stopBeforeToolTerminalDiscardsArguments() started.
+✔ Test stopBeforeToolTerminalDiscardsArguments() passed after 0.022 seconds.
+✔ Suite ImageToolStreamTests passed after 0.116 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.116 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

@@ -1,0 +1,16 @@
+{
+  "scope": "mock-gui-smoke-only",
+  "started_utc": "20261110-151025-354221",
+  "binary_sha256": "bca3e45ce9b953cdcce436876d833d41bac6dd4811e373fc4de4915b24cf0576",
+  "status": "passed",
+  "release_sha256": "bca3e45ce9b953cdcce436876d833d41bac6dd4811e373fc4de4915b24cf0576",
+  "signed_binary_sha256": "b338c1963a002596a70388b1c67357e4963f4a20dd2c6e2bcf96802ce2fcbab0",
+  "app_pid": 62809,
+  "requests": {
+    "chat": 1,
+    "image": 1,
+    "image_asset_gets": 1,
+    "sse_body_writes": 1
+  },
+  "elapsed_seconds": 2.27
+}

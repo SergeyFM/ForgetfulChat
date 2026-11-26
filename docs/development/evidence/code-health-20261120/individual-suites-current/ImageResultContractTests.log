@@ -1,0 +1,21 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageResultContractTests started.
+◇ Test testBase64ImageBytesAreDeliveredThroughEngineExistential() started.
+✔ Test testBase64ImageBytesAreDeliveredThroughEngineExistential() passed after 0.049 seconds.
+◇ Test testURLImageBytesAreDeliveredThroughEngineExistential() started.
+✔ Test testURLImageBytesAreDeliveredThroughEngineExistential() passed after 0.049 seconds.
+◇ Test testStopBeforeImageWorkProducesStoppedOutcomeWithoutBytes() started.
+✔ Test testStopBeforeImageWorkProducesStoppedOutcomeWithoutBytes() passed after 0.049 seconds.
+◇ Test testStopDuringImageGenerationProducesStoppedOutcomeWithoutBytes() started.
+✔ Test testStopDuringImageGenerationProducesStoppedOutcomeWithoutBytes() passed after 0.070 seconds.
+◇ Test testInvalidMissingAndOversizedImagePayloadsFailWithoutBytes() started.
+✔ Test testInvalidMissingAndOversizedImagePayloadsFailWithoutBytes() passed after 0.162 seconds.
+◇ Test testChatCompletionRemainsCompletedFinishReason() started.
+✔ Test testChatCompletionRemainsCompletedFinishReason() passed after 0.053 seconds.
+◇ Test testStoreDecodesImageResultsAndClearsOneShotOwnership() started.
+✔ Test testStoreDecodesImageResultsAndClearsOneShotOwnership() passed after 0.004 seconds.
+✔ Suite ImageResultContractTests passed after 0.441 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.441 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

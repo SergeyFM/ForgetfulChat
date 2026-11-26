@@ -1,0 +1,4 @@
+$ sh scripts/test-core.sh
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Core verification passed: 440 tests in 65 isolated runs.
+EXIT=0

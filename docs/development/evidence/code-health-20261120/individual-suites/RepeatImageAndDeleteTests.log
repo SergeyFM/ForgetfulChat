@@ -1,0 +1,36 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RepeatImageAndDeleteTests started.
+◇ Test repeatPlanBoundsAndExactSourceContract() started.
+◇ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() started.
+◇ Test deletingActiveAnswerCancelsBeforeRemoval() started.
+◇ Test deletingCompletedReplyRemovesFutureContext() started.
+◇ Test repeatWithoutSourceCannotGenerate() started.
+◇ Test anotherImageUsesCapturedExactPrompt() started.
+◇ Test outputLimitRetainsStoryAsCompletedWarning() started.
+◇ Test deletingRegenerationInputInvalidatesCandidate() started.
+2026-11-20 14:58:42.382 swiftpm-testing-helper[56175:27192046] Unrecognized colorspace number -1
+2026-11-20 14:58:42.382 swiftpm-testing-helper[56175:27192046] Unknown number of components for colorspace model -1
+2026-11-20 14:58:42.384 swiftpm-testing-helper[56175:27192046] Unrecognized colorspace number -1
+2026-11-20 14:58:42.384 swiftpm-testing-helper[56175:27192046] Unknown number of components for colorspace model -1
+2026-11-20 14:58:42.385 swiftpm-testing-helper[56175:27192046] Unrecognized colorspace number -1
+2026-11-20 14:58:42.385 swiftpm-testing-helper[56175:27192046] Unknown number of components for colorspace model -1
+2026-11-20 14:58:42.385 swiftpm-testing-helper[56175:27192046] Unrecognized colorspace number -1
+2026-11-20 14:58:42.385 swiftpm-testing-helper[56175:27192046] Unknown number of components for colorspace model -1
+✔ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() passed after 0.010 seconds.
+✔ Test deletingActiveAnswerCancelsBeforeRemoval() passed after 0.010 seconds.
+✔ Test repeatWithoutSourceCannotGenerate() passed after 0.010 seconds.
+✔ Test repeatPlanBoundsAndExactSourceContract() passed after 0.010 seconds.
+✔ Test deletingCompletedReplyRemovesFutureContext() passed after 0.012 seconds.
+2026-11-20 14:58:42.388 swiftpm-testing-helper[56175:27192046] Unrecognized colorspace number -1
+2026-11-20 14:58:42.388 swiftpm-testing-helper[56175:27192046] Unknown number of components for colorspace model -1
+✔ Test deletingRegenerationInputInvalidatesCandidate() passed after 0.014 seconds.
+✔ Test outputLimitRetainsStoryAsCompletedWarning() passed after 0.014 seconds.
+✔ Test anotherImageUsesCapturedExactPrompt() passed after 0.014 seconds.
+✔ Suite RepeatImageAndDeleteTests passed after 0.014 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.014 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,28 sec)

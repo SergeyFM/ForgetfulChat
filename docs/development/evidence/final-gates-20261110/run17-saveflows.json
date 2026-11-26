@@ -1,0 +1,49 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 17,
+  "assignment_id": "gui-priv-p03j-20261111j",
+  "outcome": "partial",
+  "timestamp": "2026-11-12T03:10:20+03:00",
+  "case": "PRIV-03",
+  "canary": {
+    "verdict": "PASS_ROUTING_AND_RENDER",
+    "app_post_counts": {"8791": 0, "8899": 1},
+    "port_8899": ["POST /v1/chat/completions 200", "SSE_BODY_SENT 777 bytes SHA-256 22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2", "GET /assets/img-NEXT.png 200"],
+    "port_8791": ["GET /__health 200 only"],
+    "gui": "Canary assistant, attachment/file/image fixtures and both Save buttons rendered. An exploratory image Save panel was opened and cancelled; this is not recorded as a committed F-flow."
+  },
+  "flows": [
+    {"flow":"F1","name":"save generated image","verdict":"UNVERIFIED","reason":"No F1–F6 flow was executed to commit a file; no per-flow before/after listing, committed file metadata, or asset-byte cross-check exists."},
+    {"flow":"F2","name":"save decoded file","verdict":"UNVERIFIED","reason":"No F1–F6 flow was executed to commit a file; no per-flow before/after listing, committed file metadata, or asset-byte cross-check exists."},
+    {"flow":"F3","name":"overwrite existing file","verdict":"UNVERIFIED","reason":"No F1–F6 flow was executed; no overwrite confirmation or before/after commit evidence exists."},
+    {"flow":"F4","name":"cancel save panel","verdict":"UNVERIFIED","reason":"The exploratory image panel cancellation was not run as the prescribed F4 flow; no F4-specific before/after listing or flow evidence was recorded."},
+    {"flow":"F5","name":"fail protected target under /System/Library/","verdict":"UNVERIFIED","reason":"No protected-target save attempt was made; no app-level error or target no-write evidence exists."},
+    {"flow":"F6","name":"save settings","verdict":"UNVERIFIED","reason":"No settings-save operation or changed-config commit evidence was produced."}
+  ],
+  "verified_facts": {
+    "app_executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "fixture_config_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "fixture_config_mode": "0600",
+    "real_home_config_restored_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "real_home_config_mode": "0600",
+    "support_directory_mode": "0700",
+    "canonical_saves_directory": "CASE_ROOT/saves/; the earlier temp-home target in the dispatch was a path error",
+    "saves_after": [{"name":"control.txt","bytes":50,"sha256":"4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2","mode":"0644"}],
+    "fs_usage": "Not run; the run-17 trace reports that fs_usage must be run as root.",
+    "credential_values": "Not read or recorded."
+  },
+  "docs_check": {"status":"not_run","reason":"The assigned run-17 evidence write and docs check were deferred to a follow-on run."},
+  "evidence_files": [
+    "docs/development/handoffs/gui-priv-p03j-20261111j.json",
+    "CASE_ROOT/mock-run17-8791.journal.txt",
+    "CASE_ROOT/mock-run17-8899.journal.txt",
+    "CASE_ROOT/fs-usage-run17.txt",
+    "CASE_ROOT/launch-run17.stdout.txt"
+  ],
+  "invariants": {
+    "case_fixture_config": "verified d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d / 0600",
+    "real_home_config": "restored byte-exact d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402 / 0600; support directory 0700",
+    "saves_control": "CASE_ROOT/saves/control.txt unchanged: 50 bytes, SHA-256 4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2, mode 0644"
+  },
+  "teardown": {"status":"verified_clean","app_and_mocks":"stopped","ports_connect_ex":{"8791":61,"8899":61},"fs_usage":"not running"}
+}

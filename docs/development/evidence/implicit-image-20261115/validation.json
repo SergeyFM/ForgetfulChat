@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-15",
+  "build": "0.1.0-uat.20261115.6",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "checks": {
+    "focused": {
+      "exit": 0,
+      "tests": 17,
+      "suites": 4
+    },
+    "full_serial": {
+      "exit": 0,
+      "tests": 338,
+      "suites": 44
+    },
+    "release_build_exit": 0,
+    "packaging_exit": 0,
+    "docs_check_exit": 0
+  },
+  "gui": {
+    "bundle": "release/0.1.0-uat.20261115.6/ForgetfulChat.app",
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "pid": 73100,
+    "launchservices_path_matches": true,
+    "termination_observed": true,
+    "active_console_matches": true,
+    "existing_accessibility_input_permissions": true,
+    "permissions_changed": false,
+    "clipboard_changed": false,
+    "commands": [
+      "write a story about an ant looking for home",
+      "make 3 images"
+    ],
+    "real_qwen": "Qwen3.8-27B-U-MLX-8bit:no-mtp",
+    "real_sd_checkpoint": "CyberRealistic_FINAL_FP16",
+    "dimensions": "512x512",
+    "steps": 8,
+    "real_services_via_metadata_only_loopback_relay": true,
+    "qwen_completions": 2,
+    "sd_completions": 3,
+    "visible_images": 3,
+    "prompt_sha256": "734f7ccae62d638cf39aaf42b2ef1c180d97fa296ebb310b04e189a85827380e",
+    "seeds": [
+      1327790999,
+      1327791000,
+      1327791001
+    ],
+    "same_prompt_distinct_seeds": true
+  },
+  "cleanup": {
+    "owned_app_exited": true,
+    "personal_settings_unchanged": true,
+    "temporary_home_files": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "relay_stopped": true,
+    "real_services_left_running": true,
+    "temporary_home_removed": true,
+    "relay_port_closed": true
+  },
+  "initial_check_failure": "New Swift Testing macro required separating the throwing parser call from #require; corrected before final passes. An initial full check repeated that compile error before it was corrected.",
+  "limitations": [
+    "No continuous OS/filesystem privacy trace",
+    "Minimum macOS14/Intel, quarantine and real IME acceptance remain open",
+    "Image semantic quality remains dependent on configured provider/model"
+  ]
+}

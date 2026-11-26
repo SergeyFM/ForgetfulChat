@@ -1,0 +1,33 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RepeatImageAndDeleteTests started.
+◇ Test repeatWithoutSourceCannotGenerate() started.
+◇ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() started.
+◇ Test deletingRegenerationInputInvalidatesCandidate() started.
+◇ Test anotherImageUsesCapturedExactPrompt() started.
+◇ Test outputLimitRetainsStoryAsCompletedWarning() started.
+◇ Test deletingCompletedReplyRemovesFutureContext() started.
+◇ Test deletingActiveAnswerCancelsBeforeRemoval() started.
+◇ Test repeatPlanBoundsAndExactSourceContract() started.
+2026-11-20 16:46:56.819 swiftpm-testing-helper[70180:27308785] Unrecognized colorspace number -1
+2026-11-20 16:46:56.820 swiftpm-testing-helper[70180:27308785] Unknown number of components for colorspace model -1
+✔ Test anotherImageUsesCapturedExactPrompt() passed after 0.007 seconds.
+✔ Test deletingRegenerationInputInvalidatesCandidate() passed after 0.009 seconds.
+✔ Test outputLimitRetainsStoryAsCompletedWarning() passed after 0.009 seconds.
+✔ Test deletingActiveAnswerCancelsBeforeRemoval() passed after 0.009 seconds.
+2026-11-20 16:46:56.828 swiftpm-testing-helper[70180:27308785] Unrecognized colorspace number -1
+2026-11-20 16:46:56.828 swiftpm-testing-helper[70180:27308785] Unknown number of components for colorspace model -1
+2026-11-20 16:46:56.829 swiftpm-testing-helper[70180:27308785] Unrecognized colorspace number -1
+2026-11-20 16:46:56.829 swiftpm-testing-helper[70180:27308785] Unknown number of components for colorspace model -1
+2026-11-20 16:46:56.830 swiftpm-testing-helper[70180:27308785] Unrecognized colorspace number -1
+2026-11-20 16:46:56.830 swiftpm-testing-helper[70180:27308785] Unknown number of components for colorspace model -1
+2026-11-20 16:46:56.830 swiftpm-testing-helper[70180:27308785] Unrecognized colorspace number -1
+2026-11-20 16:46:56.830 swiftpm-testing-helper[70180:27308785] Unknown number of components for colorspace model -1
+✔ Test deletingCompletedReplyRemovesFutureContext() passed after 0.014 seconds.
+✔ Test repeatWithoutSourceCannotGenerate() passed after 0.014 seconds.
+✔ Test queuedRepeatUsesJustCompletedImageAndCanRepeatThree() passed after 0.014 seconds.
+✔ Test repeatPlanBoundsAndExactSourceContract() passed after 0.014 seconds.
+✔ Suite RepeatImageAndDeleteTests passed after 0.014 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.014 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

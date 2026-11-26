@@ -1,0 +1,60 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SceneBatchIntegrationTests started.
+◇ Test directSubjectAndSixteenImageLimit() started.
+◇ Test butterflyForestAndFieldUseTwoPrompts() started.
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.385 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.394 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.394 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unrecognized colorspace number -1
+2026-11-20 14:56:10.395 swiftpm-testing-helper[54159:27180417] Unknown number of components for colorspace model -1
+✔ Test butterflyForestAndFieldUseTwoPrompts() passed after 0.021 seconds.
+✔ Test directSubjectAndSixteenImageLimit() passed after 0.021 seconds.
+✔ Suite SceneBatchIntegrationTests passed after 0.021 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.021 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[28 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp-product
+[58 / 72] ForgetfulChatApp
+[61 / 72] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[67 / 76] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,69 sec)

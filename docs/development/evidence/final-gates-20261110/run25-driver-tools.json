@@ -1,0 +1,490 @@
+{
+  "recorded_local": "2026-11-12T15:57:22+03:00",
+  "implementation": {
+    "compile": {
+      "command": "swiftc scripts/privacy-driver.swift -o <local-scratch>/privacy-driver-priv03-20261112",
+      "exit_code": 0,
+      "warnings": [
+        "scripts/privacy-driver.swift:42:37: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect."
+      ],
+      "check_id": "20261112-155559-swiftc-22194fba"
+    },
+    "cli_usage_exit_matrix": {
+      "driver_path": "<local-scratch>/privacy-driver-priv03-20261112 (temporary executable path redacted)",
+      "cases": [
+        {
+          "case": "press-missing",
+          "arguments": [
+            "press"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver press <pid> <title>\n"
+        },
+        {
+          "case": "press-invalid-pid",
+          "arguments": [
+            "press",
+            "bad",
+            "T"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver press <pid> <title>\n"
+        },
+        {
+          "case": "wait-text-missing",
+          "arguments": [
+            "wait-text"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver wait-text <pid> <text> [seconds 0...60]\n"
+        },
+        {
+          "case": "wait-text-invalid-pid",
+          "arguments": [
+            "wait-text",
+            "bad",
+            "T"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver wait-text <pid> <text> [seconds 0...60]\n"
+        },
+        {
+          "case": "wait-text-invalid-seconds",
+          "arguments": [
+            "wait-text",
+            "1",
+            "T",
+            "61"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver wait-text <pid> <text> [seconds 0...60]\n"
+        },
+        {
+          "case": "dump-missing",
+          "arguments": [
+            "dump"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver dump <pid> <output-path>\n"
+        },
+        {
+          "case": "dump-invalid-pid",
+          "arguments": [
+            "dump",
+            "bad",
+            "/tmp/x"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver dump <pid> <output-path>\n"
+        },
+        {
+          "case": "panel-goto-missing",
+          "arguments": [
+            "panel-goto"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-goto <pid> <directory>\n"
+        },
+        {
+          "case": "panel-goto-invalid-pid",
+          "arguments": [
+            "panel-goto",
+            "bad",
+            "/tmp"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-goto <pid> <directory>\n"
+        },
+        {
+          "case": "panel-name-missing",
+          "arguments": [
+            "panel-name"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-name <pid> <basename>\n"
+        },
+        {
+          "case": "panel-name-invalid-pid",
+          "arguments": [
+            "panel-name",
+            "bad",
+            "<basename>"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-name <pid> <basename>\n"
+        },
+        {
+          "case": "panel-press-missing",
+          "arguments": [
+            "panel-press"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-press <pid> <title>\n"
+        },
+        {
+          "case": "panel-press-invalid-pid",
+          "arguments": [
+            "panel-press",
+            "bad",
+            "x"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-press <pid> <title>\n"
+        },
+        {
+          "case": "panel-cancel-missing",
+          "arguments": [
+            "panel-cancel"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-cancel <pid>\n"
+        },
+        {
+          "case": "panel-cancel-invalid-pid",
+          "arguments": [
+            "panel-cancel",
+            "bad"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver panel-cancel <pid>\n"
+        },
+        {
+          "case": "legacy-missing",
+          "arguments": [],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver <pid> <draft|send|quit> <synthetic-text>\n"
+        },
+        {
+          "case": "legacy-missing-value",
+          "arguments": [
+            "123",
+            "draft"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver <pid> <draft|send|quit> <synthetic-text>\n"
+        },
+        {
+          "case": "legacy-invalid-pid",
+          "arguments": [
+            "0",
+            "draft",
+            "x"
+          ],
+          "exit_code": 2,
+          "stdout": "",
+          "stdout_token": "<empty>",
+          "stderr": "Usage: privacy-driver <pid> <draft|send|quit> <synthetic-text>\n"
+        }
+      ],
+      "check_id": "20261112-155612-python3-beb31571"
+    },
+    "diff_summary": {
+      "legacy_path_unchanged": true,
+      "details": "The change adds AX/keyboard helpers and seven args[1] dispatch branches before the existing preflight, support-path, smoke and legacy fallback paths. The original runScenario and main implementations, existing subcommand conditions/actions, and the fallback call to main() remain unchanged. No mouse events or dependencies were added."
+    },
+    "checks": {
+      "json_validation": {
+        "status": "passed",
+        "check_id": "20261112-155722-python3-c87f099b"
+      },
+      "python3_scripts_check_docs": {
+        "status": "passed",
+        "check_id": "20261112-155722-python3-5f757ba6"
+      }
+    },
+    "live_gui_chain": "Not run by design; delegated to the following live-chain task."
+  },
+  "live_run": {
+    "host_prerequisites": {
+      "machine_context_read": true,
+      "active_console_session": "console user matched process user",
+      "exclusive_gui_session": true,
+      "synthetic_data_only": true,
+      "network_scope": "loopback mock only at 127.0.0.1:8899",
+      "inference_limit": "exactly one POST /v1/chat/completions",
+      "accessibility_permission": "PASS via privacy-driver preflight",
+      "keyboard_event_posting_permission": "PASS via privacy-driver preflight",
+      "separate_login_coverage": "not exercised"
+    },
+    "case_root": "$TMPDIR/fc-priv03-savechain-20261112-ufbefgog",
+    "preflight": {
+      "seed_sources": [
+        {
+          "source": "SEED_A",
+          "bytes": 2267,
+          "mode": "0600",
+          "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+        },
+        {
+          "source": "SEED_B",
+          "bytes": 2267,
+          "mode": "0600",
+          "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+        }
+      ],
+      "seed_copies": [
+        {
+          "path": "CASE_ROOT/config.json",
+          "bytes": 2267,
+          "mode": "0600",
+          "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+        },
+        {
+          "path": "CASE_ROOTHOSTHOME/Application Support/ForgetfulChat/config.json",
+          "bytes": 2267,
+          "mode": "0600",
+          "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+        }
+      ],
+      "directory_modes": {
+        "CASE_ROOT": "0700",
+        "CASE_ROOT/home": "0700",
+        "CASE_ROOT/probe-dir": "0700"
+      },
+      "port_8899_before_mock": "free; lsof exit 1",
+      "stale_forgetfulchat_app": "none; pgrep -x exit 1",
+      "mock": {
+        "command": "python3 scripts/privacy-mock-server.py 8899 CASE_ROOT/mock.log",
+        "pid": 1557,
+        "ready_stdout": "READY 8899",
+        "health_request": "GET http://127.0.0.1:8899/__health",
+        "health_status": 200,
+        "health_body": "ok"
+      },
+      "fresh_home": {
+        "home": "CASE_ROOT/home",
+        "settings_before": {
+          "path": "CASE_ROOTHOSTHOME/Application Support/ForgetfulChat/config.json",
+          "bytes": 2267,
+          "mode": "0600",
+          "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d"
+        }
+      }
+    },
+    "launch": {
+      "method": "direct executable; no LaunchServices",
+      "command": "env HOME=CASE_ROOT/home CFFIXED_USER_HOME=CASE_ROOT/home release/0.1.0-dev.20261110/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+      "cwd": "CASE_ROOT",
+      "environment": {
+        "HOME": "CASE_ROOT/home",
+        "CFFIXED_USER_HOME": "CASE_ROOT/home",
+        "both_resolved_to_fresh_home": true
+      },
+      "pid": 1628,
+      "bundle_path": "release/0.1.0-dev.20261110/ForgetfulChat.app",
+      "bundle_id": "com.sergeyfm.ForgetfulChat",
+      "short_version": "0.1.0",
+      "build_version": "0.1.0",
+      "window": {
+        "title": "ForgetfulChat",
+        "window_id": 11089,
+        "size": "760x532",
+        "observation": "computer_use capture on app window"
+      }
+    },
+    "driver_steps": [
+      {
+        "step": 1,
+        "invocation": "CASE_ROOT/privacy-driver smoke PID CASE_ROOT",
+        "arguments": [
+          "smoke",
+          "1628",
+          "CASE_ROOT"
+        ],
+        "stdout": "WAIT app window\nWAIT composer\nWAIT composer readback\nWAIT enabled Send\nWAIT chat reply\nPASS chat reply visible\nWAIT composer\nWAIT composer readback\nWAIT enabled Generate Image\nWAIT generated image\nFAIL generated image\n",
+        "stderr": "",
+        "exit_code": 1,
+        "check_id": "20261112-165219-privacy-driver-fd100c78",
+        "status": "failed"
+      },
+      {
+        "step": 2,
+        "invocation": "not run",
+        "status": "blocked to preserve exactly-one POST /v1/chat/completions; step 1 already sent one chat inference"
+      },
+      {
+        "step": 3,
+        "invocation": "CASE_ROOT/privacy-driver wait-text 1628 PRIVACY_CANARY_ASSISTANT_003 20",
+        "stdout": "WAIT text PRIVACY_CANARY_ASSISTANT_003\nWAIT_TEXT_OK text=PRIVACY_CANARY_ASSISTANT_003\n",
+        "stderr": "",
+        "exit_code": 0,
+        "check_id": "20261112-165425-privacy-driver-35176698",
+        "status": "passed; reply came from step 1 chat1 smoke canary, not the unrun probe"
+      },
+      {
+        "step": 4,
+        "invocation": "CASE_ROOT/privacy-driver dump 1628 CASE_ROOT/ax-after-reply.txt",
+        "stdout": "WAIT app window\nAX_DUMP path=CASE_ROOT/ax-after-reply.txt nodes=77\n",
+        "stdout_path_note": "Absolute CASE_ROOT prefix normalized to CASE_ROOT-relative name for privacy.",
+        "stderr": "",
+        "exit_code": 0,
+        "check_id": "20261112-165434-privacy-driver-037447a3",
+        "status": "passed; required Save PRIVACY_CANARY_GENERATED_IMAGE_010 absent"
+      }
+    ],
+    "save_verification": {
+      "status": "not_run",
+      "reason": "The expected image-card Save button is absent from the smoke reply AX tree; no probe send or save-panel interaction was attempted."
+    },
+    "journal_verification": {
+      "journal": "CASE_ROOT/mock.log",
+      "append_only": true,
+      "loopback_only": true,
+      "entries": [
+        "GET\t/__health\t200",
+        "POST\t/v1/chat/completions\t200",
+        "SSE_BODY_SENT\t772\tafdf66e8d5e8dc55e78a2d1ad8ddadaad1d65ca960a712f4a292dffd75cf2e72\t1794491539.974867",
+        "POST\t/v1/images/generations\t200",
+        "GET\t/assets/img-NEXT.png\t200"
+      ],
+      "route_counts": {
+        "GET /__health": 1,
+        "POST /v1/chat/completions": 1,
+        "POST /v1/images/generations": 1,
+        "GET /assets/img-NEXT.png": 1
+      },
+      "comment": "Only mock-server journal entries observed; one chat POST is already consumed by the failed smoke, so step 2 was blocked to preserve the one-chat-POST limit."
+    },
+    "teardown": {
+      "app_stop_command": "kill -TERM 1628",
+      "app_stop_command_exit_code": 0,
+      "app_owned_process": {
+        "pid": 1628,
+        "status": "exited",
+        "session_exit_code": 0
+      },
+      "mock_stop_command": "kill -TERM 1557",
+      "mock_stop_command_exit_code": 0,
+      "mock_owned_process": {
+        "pid": 1557,
+        "status": "exited after SIGTERM",
+        "session_exit_code": -15,
+        "ready_line": "READY 8899"
+      },
+      "post_teardown_checks": {
+        "ForgetfulChatApp_pids": "none",
+        "pgrep_exit_code": 1,
+        "port_8899_listener": "none",
+        "lsof_exit_code": 1,
+        "ForgetfulChat_window": "absent from window list"
+      },
+      "case_root": "$TMPDIR/fc-priv03-savechain-20261112-ufbefgog",
+      "case_root_cleanup": {
+        "status": "removed after evidence was written",
+        "command": "python3 -c shutil.rmtree(CASE_ROOT)",
+        "result": "removed CASE_ROOT=$TMPDIR/fc-priv03-savechain-20261112-ufbefgog; parent confinement verified; exists_after=false"
+      }
+    },
+    "checks": [
+      {
+        "name": "swiftc driver compile",
+        "check_id": "20261112-165112-swiftc-421ca179",
+        "exit_code": 0
+      },
+      {
+        "name": "driver GUI preflight",
+        "check_id": "20261112-165119-privacy-driver-490ac670",
+        "exit_code": 0
+      },
+      {
+        "name": "driver step 1 smoke",
+        "check_id": "20261112-165219-privacy-driver-fd100c78",
+        "exit_code": 1
+      },
+      {
+        "name": "driver step 3 wait-text",
+        "check_id": "20261112-165425-privacy-driver-35176698",
+        "exit_code": 0
+      },
+      {
+        "name": "driver step 4 dump",
+        "check_id": "20261112-165434-privacy-driver-037447a3",
+        "exit_code": 0
+      },
+      {
+        "name": "teardown",
+        "command_results": [
+          "kill -TERM 1628: exit 0",
+          "kill -TERM 1557: exit 0",
+          "pgrep -x ForgetfulChatApp: exit 1 (none)",
+          "lsof -nP -iTCP:8899 -sTCP:LISTEN: exit 1 (free)"
+        ],
+        "owned_processes_remaining": false
+      },
+      {
+        "name": "python3 -m json.tool docs/development/evidence/final-gates-20261110/run25-driver-tools.json",
+        "check_id": "20261112-165851-python3-01200981",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "python3 scripts/check_docs.py",
+        "check_id": "20261112-165852-python3-113f0801",
+        "exit_code": 0,
+        "status": "passed",
+        "summary": "18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local links and usage views"
+      },
+      {
+        "name": "CASE_ROOT cleanup",
+        "command": "python3 -c shutil.rmtree(CASE_ROOT)",
+        "exit_code": 0,
+        "status": "passed; confined directly under TMPDIR"
+      }
+    ],
+    "driver_compile": {
+      "command": "swiftc scripts/privacy-driver.swift -o CASE_ROOT/privacy-driver",
+      "exit_code": 0,
+      "check_id": "20261112-165112-swiftc-421ca179",
+      "warning": "activateIgnoringOtherApps deprecated on macOS 14+"
+    },
+    "gui_preflight": {
+      "command": "CASE_ROOT/privacy-driver preflight",
+      "stdout": "PASS GUI input permissions",
+      "exit_code": 0,
+      "check_id": "20261112-165119-privacy-driver-490ac670"
+    },
+    "fresh_home_settings_after": {
+      "path": "CASE_ROOTHOSTHOME/Application Support/ForgetfulChat/config.json",
+      "bytes": 2267,
+      "mode": "0600",
+      "sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+      "matches_before": true,
+      "real_home_touched": false
+    },
+    "blocker": "Legacy smoke exited 1 at FAIL generated image. Its AX dump contains Save img-NEXT.png and Save file-NEXT.txt, but not Save PRIVACY_CANARY_GENERATED_IMAGE_010. The smoke also consumed the sole allowed POST /v1/chat/completions. Do not issue step 2 unless the one-POST contract is revised."
+  }
+}

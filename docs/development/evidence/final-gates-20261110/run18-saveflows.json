@@ -1,0 +1,53 @@
+{
+  "record_type": "PRIV-03 save-flow evidence",
+  "run": 18,
+  "assignment_id": "gui-priv-p03k-20261111k",
+  "outcome": "partial",
+  "timestamp": "2026-11-12T03:46:01+03:00",
+  "case": "PRIV-03",
+  "canary": {
+    "verdict": "UNVERIFIED_NOT_SENT",
+    "app_post_counts": {"8791": 0, "8899": 0},
+    "probe_posts": {"8791": 1, "8899": 1},
+    "gui": "Canary text did not appear in the editor after accessibility and foreground click/type attempts; screenshots remained blank. No send, app-originated request, or config-selection result."
+  },
+  "flows": [
+    {"flow":"F1","name":"save generated image","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F1 was not attempted and no commit evidence exists."},
+    {"flow":"F2","name":"save decoded file","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F2 was not attempted and no commit evidence exists."},
+    {"flow":"F3","name":"overwrite existing file","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F3 was not attempted and no overwrite evidence exists."},
+    {"flow":"F4","name":"cancel save panel","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F4 was not attempted and no panel/listing evidence exists."},
+    {"flow":"F5","name":"fail protected target under /System/Library/","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F5 was not attempted and no protected-target result exists."},
+    {"flow":"F6","name":"save settings","verdict":"UNVERIFIED","reason":"No canary was sent or rendered; F6 was not attempted and no settings-save evidence exists."}
+  ],
+  "verified_facts": {
+    "app_pid": 5925,
+    "sanitized_process_check": {"PID_PRESENT":true,"HOME_TEMP_PRESENT":true,"EXEC_PRESENT":true},
+    "app_executable_sha256": "dd10eedfa085109f6e10a0b1c0a97b708e9c16b964539e9444e6957d49f5c1ad",
+    "real_home_config": {"sha256":"d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402","mode":"0600","support_directory_mode":"0700","patched":false},
+    "fixture_config_sha256": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d",
+    "saves": [{"name":"control.txt","bytes":50,"sha256":"4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2","mode":"0644"}],
+    "fs_usage": "Captured in CASE_ROOT/fs-usage-run18.txt via sudo -n before app launch; it is not save-flow evidence.",
+    "credential_values": "Not read or recorded."
+  },
+  "probe_baseline": {
+    "8791": {"health":"HTTP 200, 3 bytes, SHA-256 dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22","sse_bytes":777,"sse_sha256":"1d326f8d2872dbb057be52ef2cf7b7ed052b4c02901bc3fc5672d7b1d575389f"},
+    "8899": {"health":"HTTP 200, 3 bytes, SHA-256 dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22","sse_bytes":777,"sse_sha256":"22025129b7e622a1abd036d056e25bf4dece7183815ad0b39401cffd44ed63b2"},
+    "note":"These prior probes were not established as the required identical-body baseline; the observed 8791/8899 digests differ and do not indicate app routing."
+  },
+  "docs_check": {"status":"not_run","reason":"The run-18 docs check was not produced or run."},
+  "evidence_files": [
+    "docs/development/handoffs/gui-priv-p03k-20261111k.json",
+    "CASE_ROOT/mock-run18-8791.journal.txt",
+    "CASE_ROOT/mock-run18-8899.journal.txt",
+    "CASE_ROOT/fs-usage-run18.txt",
+    "CASE_ROOT/fs-usage-run18.stderr.txt",
+    "CASE_ROOT/app-run18.stdout.txt",
+    "CASE_ROOT/app-run18.stderr.txt"
+  ],
+  "invariants": {
+    "real_home_config": "unchanged at d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402 / 0600; parent 0700",
+    "fixture_configs": "d6348d57a4248f2f3a13265671a07745d86968d5ce8939a1aa02bd735e08933d / 0600",
+    "saves_control": "CASE_ROOT/saves/control.txt unchanged: 50 bytes, SHA-256 4b1797390ce617b32b583ba2cda26e3c759bbe995669f0be9d7a7bcfb09eb0a2"
+  },
+  "teardown": {"status":"verified_clean","app_and_mocks":"stopped","fs_usage":"stopped","ports_connect_ex":{"8791":61,"8899":61}}
+}

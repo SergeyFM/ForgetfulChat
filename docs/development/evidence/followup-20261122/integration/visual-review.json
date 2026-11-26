@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-22",
+  "build": "0.2.1",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "artifact": "../scroll/run-20261122T160017Z-25467/transcript-window.png",
+  "reviewed": true,
+  "observations": [
+    "Wrapped final paragraphs stay within transcript width.",
+    "One footer speaker sits beside Copy, Regenerate, Image and Delete.",
+    "Speak thoughts is beside STT/TTS selectors.",
+    "Dictate and Voice Mode use compact icon buttons.",
+    "No large trailing answer gap is visible."
+  ],
+  "limitations": [
+    "Static final screenshot; dynamic scrolling is recorded separately."
+  ]
+}

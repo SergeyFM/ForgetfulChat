@@ -1,0 +1,73 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 2 / 153]
+[Planning deferred tasks]
+[1 / 25]
+[2 / 26] ForgetfulChat
+[27 / 51] ForgetfulChat
+[32 / 56] ForgetfulChat
+[36 / 102]
+[39 / 102]
+[40 / 102] ForgetfulChat
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[45 / 102] ForgetfulChat-product
+[46 / 102]
+[47 / 102]
+[49 / 102]
+[51 / 102]
+[76 / 102] ForgetfulChatApp-product
+[81 / 102] ForgetfulChatApp
+[87 / 106] ForgetfulChatApp
+[87 / 104] ForgetfulChatApp-product
+[87 / 104] ForgetfulChatApp
+[87 / 104] ForgetfulChatApp-product
+[87 / 104] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[89 / 104] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[91 / 106] ForgetfulChatApp-product
+[95 / 106] ForgetfulChatTests-product
+[120 / 131] ForgetfulChatTests-product
+[125 / 131] ForgetfulChatTests-product
+[127 / 131] ForgetfulChatTests-product<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (11,37 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioProviderTests started.
+◇ Test testAudioSettingsDraftCRUDAndDefaults() started.
+◇ Test testCancellationCancelsActiveHandle() started.
+◇ Test testSynthesisPayloadAuthenticationAndBinaryResponse() started.
+◇ Test testAudioAndTranscriptCaps() started.
+◇ Test testTranscriptionMultipartAndResponseText() started.
+◇ Test testProviderErrorsAreSanitized() started.
+◇ Test testAudioSettingsSemanticValidation() started.
+◇ Test testLegacySettingsDefaultAudioProfilesAndRoundTrip() started.
+◇ Test testAudioClientBudgetAdmissionUsesOwnedBufferPeak() started.
+◇ Test testAudioClientBudgetReservationsReleaseOnAllTerminals() started.
+✔ Test testTranscriptionMultipartAndResponseText() passed after 0.004 seconds.
+✔ Test testAudioSettingsDraftCRUDAndDefaults() passed after 0.004 seconds.
+✔ Test testAudioSettingsSemanticValidation() passed after 0.007 seconds.
+✔ Test testSynthesisPayloadAuthenticationAndBinaryResponse() passed after 0.007 seconds.
+✔ Test testProviderErrorsAreSanitized() passed after 0.007 seconds.
+✔ Test testLegacySettingsDefaultAudioProfilesAndRoundTrip() passed after 0.007 seconds.
+✘ Test testCancellationCancelsActiveHandle() recorded an issue at AudioProviderTests.swift:302:13: Expectation failed: error == .cancelled
+↳ error == .cancelled → false
+↳   error → .invalidResponse
+✘ Test testCancellationCancelsActiveHandle() failed after 0.007 seconds with 1 issue.
+↳ /// Confirms transport cancellation cancels the live handle and surfaces only the stable cancellation error.
+✔ Test testAudioClientBudgetAdmissionUsesOwnedBufferPeak() passed after 0.007 seconds.
+✔ Test testAudioAndTranscriptCaps() passed after 0.009 seconds.
+✘ Test testAudioClientBudgetReservationsReleaseOnAllTerminals() recorded an issue at AudioProviderTests.swift:265:13: Expectation failed: error == .cancelled
+↳ error == .cancelled → false
+↳   error → .invalidResponse
+✘ Test testAudioClientBudgetReservationsReleaseOnAllTerminals() failed after 0.009 seconds with 1 issue.
+↳ /// Verifies audio buffer reservations release after success, HTTP failure and cancellation.
+✘ Suite AudioProviderTests failed after 0.010 seconds with 2 issues.
+✘ Test run with 10 tests in 1 suite failed after 0.010 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)
+exit=1

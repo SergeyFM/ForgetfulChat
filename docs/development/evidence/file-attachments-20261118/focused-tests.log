@@ -1,0 +1,122 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 67 / 153]
+[Planning deferred tasks]
+[2 / 16] ForgetfulChat
+[3 / 44]
+[4 / 44]
+[30 / 44] ForgetfulChat
+[35 / 50] ForgetfulChat
+[58 / 74] ForgetfulChatApp
+[59 / 74] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[63 / 74] ForgetfulChatApp
+[66 / 77] ForgetfulChatApp
+[66 / 77] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+[66 / 77] ForgetfulChatApp
+[66 / 77] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[70 / 79] ForgetfulChatApp-product
+[74 / 79] ForgetfulChatTests-product
+[99 / 104] ForgetfulChatTests-product
+[103 / 106] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[105 / 109] ForgetfulChatTests-product
+Build complete! (8,34 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AttachmentProcessorTests started.
+◇ Test transformsSupportedImagesAndReportsOutputMIME() started.
+✔ Test transformsSupportedImagesAndReportsOutputMIME() passed after 0.113 seconds.
+◇ Test convertsGIFAndAvailableWebPAndHEICInputs() started.
+✔ Test convertsGIFAndAvailableWebPAndHEICInputs() passed after 0.094 seconds.
+◇ Test rejectsImageAboveSourceByteLimitBeforeRead() started.
+✔ Test rejectsImageAboveSourceByteLimitBeforeRead() passed after 0.001 seconds.
+◇ Test rejectsImageAboveDecodedPixelLimit() started.
+✔ Test rejectsImageAboveDecodedPixelLimit() passed after 0.182 seconds.
+◇ Test enforcesCountAndAggregateBoundaries() started.
+✔ Test enforcesCountAndAggregateBoundaries() passed after 0.004 seconds.
+◇ Test stripsBOMAndTruncatesOnUTF8Boundary() started.
+✔ Test stripsBOMAndTruncatesOnUTF8Boundary() passed after 0.030 seconds.
+◇ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() started.
+✔ Test rejectsInvalidKnownTextAndEncodesSmallBinaryExactly() passed after 0.001 seconds.
+◇ Test notesOversizedBinaryWithoutReadingContents() started.
+✔ Test notesOversizedBinaryWithoutReadingContents() passed after 0.001 seconds.
+◇ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() started.
+✔ Test rejectsUnsafeAndUnsupportedSourcesWithSanitizedReasons() passed after 0.001 seconds.
+◇ Test rejectsFileMutatedDuringRead() started.
+✔ Test rejectsFileMutatedDuringRead() passed after 0.001 seconds.
+◇ Test cancelsBeforeAdmissionAndDuringRead() started.
+✔ Test cancelsBeforeAdmissionAndDuringRead() passed after 0.055 seconds.
+◇ Test usesNoDiskStaging() started.
+✔ Test usesNoDiskStaging() passed after 0.001 seconds.
+◇ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() started.
+✔ Test validatesEncodedRequestCapacityWithOverflowSafeBase64Length() passed after 0.001 seconds.
+✔ Suite AttachmentProcessorTests passed after 0.487 seconds.
+◇ Suite FileDropFollowupTests started.
+◇ Test nativeEditorRoutesFileURLs() started.
+✔ Test nativeEditorRoutesFileURLs() passed after 0.068 seconds.
+◇ Test settingsDetectEffectiveChanges() started.
+✔ Test settingsDetectEffectiveChanges() passed after 0.001 seconds.
+◇ Test textAndPDFContentsAreExtracted() started.
+✔ Test textAndPDFContentsAreExtracted() passed after 0.028 seconds.
+✔ Suite FileDropFollowupTests passed after 0.097 seconds.
+◇ Suite RequestBuilderTests started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.001 seconds.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.001 seconds.
+◇ Test testStringAndImageArrayContent() started.
+✔ Test testStringAndImageArrayContent() passed after 0.001 seconds.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.001 seconds.
+◇ Test testBinaryBlockAndOversizedNote() started.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.001 seconds.
+◇ Test testVisionGateUnsupportedAndUnknown() started.
+✔ Test testVisionGateUnsupportedAndUnknown() passed after 0.001 seconds.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.001 seconds.
+◇ Test testBothOutputLimitsFail() started.
+✔ Test testBothOutputLimitsFail() passed after 0.001 seconds.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.001 seconds.
+◇ Test testEncodedRequestBodyLimit() started.
+✔ Test testEncodedRequestBodyLimit() passed after 0.173 seconds.
+◇ Test testImageRequestBodyAndAccept() started.
+✔ Test testImageRequestBodyAndAccept() passed after 0.001 seconds.
+✔ Suite RequestBuilderTests passed after 0.175 seconds.
+✔ Test run with 27 tests in 3 suites passed after 0.760 seconds.

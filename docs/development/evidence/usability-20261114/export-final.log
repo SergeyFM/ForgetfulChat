@@ -1,0 +1,29 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[3 / 21] ForgetfulChat
+[5 / 22] ForgetfulChat
+[9 / 17] ForgetfulChatApp
+[13 / 21] ForgetfulChatApp-product
+[13 / 21] ForgetfulChatApp
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[21 / 30] ForgetfulChatApp-product
+[24 / 29] ForgetfulChatTests-product
+[26 / 31] ForgetfulChatTests-product
+[31 / 35] ForgetfulChatTests-product<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (3,86 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ChatExportTests started.
+◇ Test offlineHTMLRetainsContentAndEscapesMarkup() started.
+◇ Test oversizedChatIsRejected() started.
+◇ Test exportNamesUseChatAndTimestamp() started.
+✔ Test offlineHTMLRetainsContentAndEscapesMarkup() passed after 0.001 seconds.
+✔ Test exportNamesUseChatAndTimestamp() passed after 0.002 seconds.
+✔ Test oversizedChatIsRejected() passed after 0.269 seconds.
+✔ Suite ChatExportTests passed after 0.270 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.270 seconds.

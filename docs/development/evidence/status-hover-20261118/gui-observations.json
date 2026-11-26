@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-18",
+  "build": "0.1.0-uat.20261118.6",
+  "pid": 6085,
+  "os": "macOS26.7.1 (25G241) arm64",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "synthetic_home": true,
+  "synthetic_loopback_provider": true,
+  "native_help_bubble_visible_for_memory": true,
+  "native_help_bubble_visible_for_speed": true,
+  "help_visible_while_receiving": true,
+  "help_persisted_across_refreshes": true,
+  "speed_display": "approximate tok/s",
+  "order": [
+    "state",
+    "elapsed",
+    "context",
+    "speed",
+    "output limit",
+    "queue if pending",
+    "app RAM"
+  ],
+  "observed_speed_samples": [
+    55.9,
+    48.2,
+    58.0
+  ],
+  "output_limit": 128,
+  "normal_quit": true,
+  "permission_changes_observed": false,
+  "limitations": [
+    "The computer-use tool positions the pointer through clicks; native mouse entry/exit callbacks and tracking-area stability were additionally tested in-process.",
+    "Screenshots were inspected in the tool; no separate image artifact was saved.",
+    "No real provider token counts were used."
+  ]
+}

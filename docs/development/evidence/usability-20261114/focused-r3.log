@@ -1,0 +1,154 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 25] ForgetfulChat
+[27 / 50] ForgetfulChat
+[32 / 56] ForgetfulChat
+[32 / 56] ForgetfulChatApp-product
+[52 / 76] ForgetfulChat
+[52 / 76] ForgetfulChatApp-product
+[52 / 76] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[59 / 76] ForgetfulChatApp-product
+[59 / 76] ForgetfulChatApp
+[59 / 76] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[63 / 78] ForgetfulChatApp-product<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[67 / 78] ForgetfulChatTests-product
+[92 / 103] ForgetfulChatTests-product
+[97 / 103] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[99 / 103] ForgetfulChatTests-product
+Build complete! (7,18 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ChatExportTests started.
+◇ Suite UATSettingsPresentationTests started.
+◇ Suite UATChatBehaviorTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Test exportNamesUseChatAndTimestamp() started.
+◇ Suite AppShellTests started.
+◇ Suite SelectedTextActionTests started.
+◇ Test oversizedChatIsRejected() started.
+◇ Test localImagePresetPreservesCustomService() started.
+◇ Test generateThisImageUsesLastCompletedDescription() started.
+◇ Test thoughtVisibilityUsesSaveAndCancel() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test imageMenuAddsIndependentProfiles() started.
+◇ Test newChatsInheritDisplayedProviderChoices() started.
+◇ Test explicitPromptUsesSelectedImageProviderAndPreservesDraft() started.
+◇ Test offlineHTMLRetainsContentAndEscapesMarkup() started.
+◇ Test multipleImageProfilesAndThoughtPreferenceRoundTrip() started.
+◇ Test legacySettingsRetainPrimaryAndVisibleThoughts() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test composerReturnIsIgnoredDuringActiveSelectedChatOperation() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+◇ Test eligibleModelsOrderSupportedThenUnknownAndFlagUnknownBadge() started.
+◇ Test thoughtDisclosureTerminalDelayIsTwoSeconds() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+✔ Test offlineHTMLRetainsContentAndEscapesMarkup() passed after 0.001 seconds.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.002 seconds.
+✔ Test thoughtVisibilityUsesSaveAndCancel() passed after 0.002 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test exportNamesUseChatAndTimestamp() passed after 0.002 seconds.
+✔ Test composerReturnIsIgnoredDuringActiveSelectedChatOperation() passed after 0.008 seconds.
+✘ Test generateThisImageUsesLastCompletedDescription() recorded an issue at UATChatBehaviorTests.swift:104:9: Expectation failed: ConversationalImageIntent.parse("create that picture, in watercolor") == .previousDescription(additionalInstructions: "in watercolor")
+↳ ConversationalImageIntent.parse("create that picture, in watercolor") == .previousDescription(additionalInstructions: "in watercolor") → false
+↳   ConversationalImageIntent.parse("create that picture, in watercolor") → nil
+↳     some → .previousDescription(additionalInstructions: "in watercolor")
+↳       previousDescription → (additionalInstructions: "in watercolor")
+↳         additionalInstructions → "in watercolor"
+✘ Test unicodeSelectionUsesNativeRanges() recorded an issue at SelectedTextActionTests.swift:26:9: Expectation failed: selectedText(in: text, range: NSRange(location: 7, length: 1)) == nil
+↳ selectedText(in: text, range: NSRange(location: 7, length: 1)) == nil → false
+↳   selectedText(in: text, range: NSRange(location: 7, length: 1)) → ""
+↳     some → ""
+✔ Test localImagePresetPreservesCustomService() passed after 0.060 seconds.
+✔ Test imageMenuAddsIndependentProfiles() passed after 0.060 seconds.
+✔ Test explicitPromptUsesSelectedImageProviderAndPreservesDraft() passed after 0.060 seconds.
+✘ Test generateThisImageUsesLastCompletedDescription() failed after 0.060 seconds with 1 issue.
+↳ /// The short natural follow-up resolves the latest successful answer without leaking private thoughts.
+✔ Test multipleImageProfilesAndThoughtPreferenceRoundTrip() passed after 0.060 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 0.060 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.060 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 0.059 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 0.060 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 0.060 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 0.060 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.060 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 0.060 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 0.060 seconds.
+✔ Test legacySettingsRetainPrimaryAndVisibleThoughts() passed after 0.060 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 0.059 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 0.060 seconds.
+✔ Test newChatsInheritDisplayedProviderChoices() passed after 0.060 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 0.059 seconds.
+✘ Test unicodeSelectionUsesNativeRanges() failed after 0.060 seconds with 1 issue.
+↳ /// UTF-16 native selections copy exact Unicode substrings and reject invalid or empty ranges.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 0.060 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 0.060 seconds.
+✔ Test thoughtDisclosureTerminalDelayIsTwoSeconds() passed after 0.059 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 0.060 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 0.059 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.060 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 0.059 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.059 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.060 seconds.
+✔ Test eligibleModelsOrderSupportedThenUnknownAndFlagUnknownBadge() passed after 0.059 seconds.
+✔ Suite UATSettingsPresentationTests passed after 0.061 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 0.059 seconds.
+✘ Suite UATChatBehaviorTests failed after 0.061 seconds with 1 issue.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 0.060 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 0.060 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 0.060 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 0.059 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 0.060 seconds.
+✘ Suite SelectedTextActionTests failed after 0.061 seconds with 1 issue.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 0.060 seconds.
+✔ Test presetChoicesPreserveConfiguredProviders() passed after 0.059 seconds.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.001 seconds.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 0.063 seconds.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 0.075 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 0.075 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 0.075 seconds.
+✔ Suite AppShellTests passed after 0.076 seconds.
+✔ Test oversizedChatIsRejected() passed after 0.258 seconds.
+✔ Suite ChatExportTests passed after 0.258 seconds.
+✘ Test run with 50 tests in 6 suites failed after 0.259 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

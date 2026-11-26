@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "candidate": "0.1.0-uat.20261120.5",
+  "artifact": "release/0.1.0-uat.20261120.5/ForgetfulChat-0.1.0-uat.20261120.5-arm64.zip",
+  "host": {
+    "macos": "26.7.1",
+    "architecture": "arm64"
+  },
+  "bundle": {
+    "identifier": "fm.sergey.ForgetfulChat",
+    "build_label": "0.1.0-uat.20261120.5",
+    "minimum_macos": "14.0",
+    "architecture": "arm64",
+    "executable_sha256": "b292fe1b85ed35263d33c1f721ab41b2fbaabf18de4609012d03925f2cde14c3",
+    "original_signature_verified": true,
+    "fresh_extract_signature_verified": true
+  },
+  "archive": {
+    "sha256": "c76e24407517c93dadce6f3e5003ca5093e7d3813bcf54d35c66d85db85553aa",
+    "crc": "passed",
+    "payload_manifest_entries": 10,
+    "payload_hashes": "all passed",
+    "allowlist_and_metadata_checks": "passed",
+    "external_checksums": "matched"
+  },
+  "launchservices_smoke": {
+    "exit_code": 0,
+    "output": [
+      "PASS: bundle=fm.sergey.ForgetfulChat build=0.1.0-uat.20261120.5 pid=76311 path=extracted-bundle",
+      "PASS: extracted app launched through LaunchServices, stayed alive five seconds, and terminated normally."
+    ],
+    "elapsed_liveness_seconds": 5,
+    "normal_termination": true,
+    "synthetic_home_empty_after_quit": true,
+    "temporary_home_removed": true,
+    "temporary_home_cleanup": "TemporaryDirectory cleanup completed after smoke and before evidence serialization; no validation temp directory remained.",
+    "pid_terminated_confirmed_after_smoke": true
+  },
+  "signing": {
+    "style": "ad-hoc (dash identity)",
+    "developer_id_application_identity_available": false,
+    "notarized": false,
+    "distribution_class": "UAT candidate only"
+  },
+  "limits": [
+    "macOS 14 runtime not tested",
+    "Intel not tested",
+    "quarantined download first launch not tested",
+    "full UI/IME/privacy matrix remains open"
+  ]
+}

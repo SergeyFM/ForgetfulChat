@@ -1,0 +1,4 @@
+$ python3 scripts/package_release.py --version 0.1.0-uat.20261121.2 --skip-build
+EXIT=0
+release/0.1.0-uat.20261121.2/ForgetfulChat-0.1.0-uat.20261121.2-arm64.zip
+App signature verified by the packager; archive CRC and sidecar SHA-256 created.

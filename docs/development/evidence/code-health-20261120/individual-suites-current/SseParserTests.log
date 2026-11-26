@@ -1,0 +1,27 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SseParserTests started.
+◇ Test testOversizedUnterminatedAndUnknownLinesFailOnce() started.
+◇ Test testBOMAndBareCRAtEveryByteSplit() started.
+◇ Test testMalformedUTF8IsTerminal() started.
+◇ Test testDoneStopsFurtherEvents() started.
+◇ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() started.
+◇ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() started.
+◇ Test testColonAndExactlyOneOptionalSpace() started.
+◇ Test testChunkIndexZeroFinishReasonAndUsage() started.
+◇ Test testMalformedAndProviderErrorChunks() started.
+◇ Test testStandardFramingAtEveryByteSplit() started.
+✔ Test testUnterminatedFinalEventIsDiscardedAndNoInventedDone() passed after 0.001 seconds.
+✔ Test testMalformedUTF8IsTerminal() passed after 0.001 seconds.
+✔ Test testMultilineBudgetCannotBeResetWithoutEventBoundary() passed after 0.001 seconds.
+✔ Test testDoneStopsFurtherEvents() passed after 0.001 seconds.
+✔ Test testColonAndExactlyOneOptionalSpace() passed after 0.001 seconds.
+✔ Test testChunkIndexZeroFinishReasonAndUsage() passed after 0.001 seconds.
+✔ Test testMalformedAndProviderErrorChunks() passed after 0.001 seconds.
+✔ Test testBOMAndBareCRAtEveryByteSplit() passed after 0.001 seconds.
+✔ Test testStandardFramingAtEveryByteSplit() passed after 0.001 seconds.
+✔ Test testOversizedUnterminatedAndUnknownLinesFailOnce() passed after 0.003 seconds.
+✔ Suite SseParserTests passed after 0.003 seconds.
+✔ Test run with 10 tests in 1 suite passed after 0.003 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

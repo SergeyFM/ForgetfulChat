@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-19",
+  "build": "0.1.0-uat.20261119.1",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "bundle_path": "release/0.1.0-uat.20261119.1/ForgetfulChat.app",
+  "pid": 26555,
+  "os": {
+    "product_version": "26.7.1",
+    "build": "25G241",
+    "architecture": "arm64",
+    "console_account_matched_invoking_account": true
+  },
+  "permissions": {
+    "AXIsProcessTrusted": true,
+    "CGPreflightPostEventAccess": true,
+    "input_monitoring_changed": false,
+    "other_permissions_changed": false
+  },
+  "temporary_app_home": true,
+  "saved_config_written": false,
+  "operator_actions": [
+    "Launched the packaged app with HOME and CFFIXED_USER_HOME set to a fresh temporary home.",
+    "Created Chat 1; opened Rename and committed the existing title with Return.",
+    "Created Chat 2; selected Chat 1 from its sidebar title.",
+    "Renamed Chat 1 to Release plan and committed with Return.",
+    "Resized the main window to its 760-point minimum width and inspected the UI/accessibility tree.",
+    "Quit the test app through its confirmation dialog."
+  ],
+  "observed": {
+    "sidebar_brand_above_chats": true,
+    "upper_right_new_chat_control_absent": true,
+    "same_name_commit_restored_open_rename_delete": true,
+    "changed_name_commit_restored_open_rename_delete": true,
+    "select_title_opened_chat_without_rename_field": true,
+    "status_and_send_shared_row_at_minimum_width": true,
+    "send_remained_visible": true,
+    "network_requests": 0,
+    "clipboard_changed": false
+  },
+  "cleanup": {
+    "post_quit_AX_refresh_reopened_pid": 26603,
+    "reopened_process_terminated_via_SIGTERM_handler": true,
+    "settings_saved": false,
+    "temporary_home_removed": true,
+    "app_process_remaining": false
+  },
+  "scope_limit": "No active-stream Stop interaction or long-status overflow scenario was exercised; the complete UI/privacy/platform matrix remains open."
+}

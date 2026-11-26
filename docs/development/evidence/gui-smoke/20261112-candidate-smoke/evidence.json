@@ -1,0 +1,110 @@
+{
+  "scope": "candidate-bound-mock-gui-smoke-only",
+  "started_utc": "2026-11-12T16:51:32.957831+00:00",
+  "status": "passed",
+  "requirement_ids": [
+    "UI-01",
+    "REL-01"
+  ],
+  "candidate_sha256": {
+    "path": "release/0.1.0-dev.20261112/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "expected": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "actual": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "verified_before_launch": true,
+    "immediately_before_launch": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+  },
+  "bundle_id": "com.sergeyfm.ForgetfulChat",
+  "gui_preflight_stdout": "PASS GUI input permissions\n",
+  "host_prerequisites": {
+    "active_console_session": "invoking user matched /dev/console",
+    "macos_version": "26.7.1",
+    "architecture": "arm64",
+    "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "sdk_version": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+    "temporary_app_home": true,
+    "synthetic_settings_fixture": true,
+    "exclusive_gui_lock": "held",
+    "live_inference": false,
+    "expected_mock_requests": {
+      "chat_post": 1,
+      "image_post": 1,
+      "image_asset_get": 1,
+      "sse_body_write": 1
+    }
+  },
+  "check_ids": {
+    "candidate_preflight_sha256_and_host_prerequisites": "20261112-194659-python3-12a342da",
+    "python_syntax": "20261112-195053-python3-35ed8e09",
+    "single_candidate_bound_attempt": "20261112-195100-python3-472acaba",
+    "receipt_assertions": "20261112-195432-python3-c9931446",
+    "json_validation": "20261112-195357-python3-5ea984f9",
+    "check_docs": "20261112-195358-python3-8a0a105d"
+  },
+  "teardown": {
+    "app_stopped": true,
+    "launcher_stopped": true,
+    "mock_stopped": true,
+    "temporary_home_removed": true,
+    "port_freed": true,
+    "app_process_state": "absent",
+    "mock_exit_code": -15,
+    "port_refusal_proven": true,
+    "port_probe_errno": 61
+  },
+  "mock": {
+    "bind_host": "127.0.0.1",
+    "port": 56729,
+    "base_url": "http://127.0.0.1:56729/v1",
+    "journal_path": "docs/development/evidence/gui-smoke/20261112-candidate-smoke/mock.log",
+    "journal": {
+      "request_lines": [
+        "POST\t/v1/chat/completions\t200",
+        "POST\t/v1/images/generations\t200",
+        "GET\t/assets/img-NEXT.png\t200"
+      ],
+      "sse_body_writes": 1,
+      "all_lines": [
+        "POST\t/v1/chat/completions\t200",
+        "SSE_BODY_SENT\t775\t12fcb67ed9ac40687f730ccf20a6a7d97b4e831ffc2270bac7b335415918a526\t1794502294.676925",
+        "POST\t/v1/images/generations\t200",
+        "GET\t/assets/img-NEXT.png\t200"
+      ]
+    }
+  },
+  "app": {
+    "pid": 8579,
+    "bundle_path": "release/0.1.0-dev.20261112/ForgetfulChat.app",
+    "bundle_id": "com.sergeyfm.ForgetfulChat",
+    "bundle_path_matches": true
+  },
+  "window": {
+    "observed": true,
+    "accessibility_nodes": 34,
+    "observation": "privacy-driver dump of the first app window"
+  },
+  "observed_stdout": {
+    "gui_driver": "WAIT app window\nWAIT composer\nWAIT composer readback\nWAIT enabled Send\nWAIT chat reply\nPASS chat reply visible\nWAIT composer\nWAIT composer readback\nWAIT enabled Generate Image\nWAIT generated image\nPASS generated image visible; clipboard unchanged\n",
+    "quit_driver": "",
+    "launchservices": "{\"bundle_id\":\"com.sergeyfm.ForgetfulChat\",\"bundle_path_matches\":true,\"event\":\"LAUNCHSERVICES\",\"pid\":8579}\n{\"elapsed_seconds\":6.7120363749563694,\"event\":\"TERMINATED\",\"pid\":8579}\n",
+    "mock_server": "READY 56729\n"
+  },
+  "launchservices_alive": {
+    "minimum_seconds": 5.0,
+    "observed_seconds_before_quit": 5.26,
+    "alive_at_quit": true,
+    "process_state": "S"
+  },
+  "clean_exit_no_crash": {
+    "quit_action": "Cmd+Q followed by Return using privacy-driver quit sequence",
+    "terminated_pid": 8579,
+    "terminated_pid_matches_app": true,
+    "process_terminated": true,
+    "launchservices_observed_elapsed_seconds": 6.71,
+    "launcher_exit_code": 0,
+    "crash_report_count": 0,
+    "crash_reports": [],
+    "process_exit_status_available": false,
+    "process_exit_status_note": "LaunchServices owns the process; no wait status is exposed by NSRunningApplication."
+  },
+  "elapsed_seconds": 8.33
+}

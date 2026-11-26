@@ -1,0 +1,195 @@
+# ForgetfulChat
+
+<img src="img/ForgetfulChat.png" alt="ForgetfulChat icon" width="112">
+
+**A self-contained macOS chat interface that does not save your conversations unless you ask it to.**
+
+Chat, generate images, and use speech with providers you choose. Conversations,
+drafts, attachments, generated images and audio stay in RAM. There is no automatic
+chat history or session recovery. Export a conversation or save an individual
+result when you want to keep it; close the main window or quit to forget the session.
+Provider settings and interface preferences persist.
+
+![ForgetfulChat conversation with synthetic demonstration content](img/chat.png)
+
+[User guide](USER_GUIDE.md) · [Agent configuration](docs/configuration.md) · [Release notes](docs/release/RELEASE_NOTES.md)
+
+## What it does
+
+- **Chat with your own models.** Configure local or remote OpenAI-compatible
+  services, switch providers and models, attach files, and read streamed Markdown,
+  tables, code and separately displayed thoughts.
+- **Generate images in the conversation.** Send `/imagine a quiet forest at dawn`,
+  use Generate Image on a reply, or ask for pictures based on a story. Browse
+  results in the image viewer and save only the images you choose.
+- **Talk and listen.** Dictate into the composer, use Voice Mode, or speak an
+  answer or selected text. Reply speech supports Pause, Resume and Stop.
+- **Keep control of the session.** Queue requests, stop generation, regenerate
+  a reply, delete messages, and export the retained chat as one offline HTML file.
+
+No model weights, inference server, subscription or API credentials are bundled.
+You supply compatible services; provider requests and explicit tests may incur charges.
+
+## Install
+
+Use the current build from the local `release/` folder or the repository's
+GitHub Releases area. The packaged app targets **Apple silicon (arm64)** and
+requires **macOS 14 or later**.
+
+1. Extract the release ZIP for your Mac.
+2. Move `ForgetfulChat.app` to Applications and open it.
+3. Configure at least one chat provider and model in Settings, then create a chat.
+
+The app is ad-hoc signed and **not notarized**. macOS may require approval in
+System Settings → Privacy & Security for a trusted download. Do not disable
+Gatekeeper globally. Minimum-OS runtime, Intel and quarantined-download validation
+remain separate from the accepted local build; see the release notes for test scope.
+
+Building from source is also supported; see [Development](#development).
+
+## Configure with your agent
+
+The easiest setup is to ask your own coding agent to configure ForgetfulChat for
+the services and models available on your machine. The app includes a settings
+CLI and a configuration guide. For example:
+
+> Configure ForgetfulChat for my chat, image and speech services. Read
+> `docs/configuration.md` and the installed `ForgetfulChatConfig --help` first.
+> Preserve my existing profiles, validate the settings, and import them while
+> the app is closed. Keep credentials and settings exports private.
+
+The installed helper is
+`/Applications/ForgetfulChat.app/Contents/MacOS/ForgetfulChatConfig`.
+The [configuration guide](docs/configuration.md) explains template generation,
+validation, import/export, and how agents can adapt endpoints and model IDs.
+It is also bundled at `Contents/Resources/configuration.md`.
+
+For manual setup, open **Settings → Providers**, add the appropriate provider
+kind, enter its endpoint, model and authentication, then **Save**. Fresh installs
+include credential-free local presets; the corresponding services must already
+be running. Existing saved configurations load as saved.
+
+![Provider settings using synthetic configuration](img/settings.png)
+
+Chat, image generation, text-to-speech (TTS) and speech-to-text (STT) use separate
+profiles. Settings edits remain a draft until Save; Cancel discards them.
+Import replaces the complete draft, and Clear Settings empties its providers.
+Settings exports include credentials, so treat them as private files.
+
+## A few things to try
+
+**Chat and attach:** create a chat, select a provider/model, type a question and
+press Return. Shift+Return inserts a newline. Drop a document or image into the
+window to attach it; inspect the attachment chip before sending.
+
+**Illustrate a story:** ask for a short story, then ask “Generate two pictures
+based on the story.” A compatible LLM prepares image actions for your selected
+image provider. Native tool calling is the default; Structured JSON is an
+explicit fallback for services without tools. Batches run sequentially, up to
+the configured limit of 99 images.
+
+**Listen:** configure TTS and select it in the chat, then click the speaker beside
+an answer. It can follow an answer that is still streaming. Configure STT to use
+Dictate or Voice Mode; microphone access is requested when capture starts.
+
+![Speech settings using a synthetic provider](img/audio.png)
+
+**Keep a result:** use Export Chat for one offline HTML file, right-click an image
+to Save Image, or use Save on code and file cards. The [user guide](USER_GUIDE.md)
+covers these workflows and keyboard shortcuts in detail.
+
+## Privacy boundaries
+
+ForgetfulChat has no automatic conversation database, content logging, cloud sync
+or background chat recovery. Network traffic uses ephemeral URL sessions; content
+is processed in bounded memory. Explicit Save, Export, Copy, Share, Search and
+Open in Browser actions transfer content to a destination you choose.
+
+“RAM-only” describes the app's storage behavior. It does not guarantee erasure of
+macOS swap, crash reports, backups, clipboard managers, external applications or
+provider-side records. A remote provider receives the content needed for your
+request, including eligible conversation context and selected attachments.
+Choose providers according to your retention requirements. Saved settings may
+contain credentials; they are separate from conversation content.
+
+The [specification](docs/SPEC.md) defines the contract, and the
+[privacy protocol](docs/testing/privacy.md) records verification scope and limits.
+
+## Development
+
+The app is written in **Swift**, with a native **SwiftUI and AppKit** interface.
+It uses Foundation/URLSession for networking, AVFoundation for audio, and Apple
+frameworks for image and document processing. **Swift Package Manager** builds
+the core library, GUI and settings CLI. There are no third-party app runtime
+dependencies, embedded browser or bundled JavaScript runtime. The package uses
+Swift language mode 5 with a Swift 6 toolchain.
+
+The design separates chat state, provider transport, parsing, settings persistence
+and explicit saves. MainActor owns UI state; immutable request snapshots preserve
+provider choices during concurrent work. Incremental SSE parsing, semantic settings
+validation, bounded buffers and memory reservations, cancellation identities and
+late-response rejection address streaming and resource failure cases. Synthetic
+provider fixtures and Swift Testing support focused checks. The project maintains
+an approved specification, stable requirement IDs and dated acceptance evidence;
+see the [coding standards](agents/CODING_STANDARDS.md) and
+[architecture](docs/diagrams/architecture.svg).
+
+Build prerequisites: macOS, Command Line Tools or Xcode, a Swift toolchain with
+Swift Testing, and Python 3 for documentation checks and packaging. The tested
+wrapper handles the selected toolchain and SDK; it installs no tools.
+
+```sh
+sh scripts/build.sh -c release
+.build/release/ForgetfulChatApp
+
+# Run a focused check, or omit --filter for the complete core suite.
+sh scripts/test-core.sh --filter AppShellTests
+python3 scripts/check_docs.py
+
+# Choose an unused version; existing release directories are preserved.
+python3 scripts/package_release.py --version 0.2.4
+```
+
+Packaging creates the host-architecture app, a metadata-clean ZIP and checksum
+manifests under `release/<version>/`. Its explicit allowlist excludes repository
+history, private fixtures and credentials. Packaging does not publish anything.
+The [acceptance matrix](docs/testing/acceptance.md),
+[requirements register](docs/requirements-and-tests.md) and
+[current checkpoint](docs/development/RESUME.md) distinguish measured results
+from checks still open.
+
+## Why this project exists
+
+ForgetfulChat started as a test of multiagent development approaches using
+**Hermes with subagents**, rather than as a planned standalone product. In the
+author's assessment, that experiment essentially failed: the project ultimately
+needed to be finished with **Codex and GPT-6 Sol**. The experience also prompted
+work on **Zuht**, the author's own agent orchestration platform.
+
+That history explains both the app and its detailed development evidence.
+Hermes/QwenBuilder, local Qwen and remote GPT workers contributed along the way;
+Codex and **GPT-6.1 Sol** are credited for specification preparation.
+
+## Development token usage
+
+Observed development usage through **26 November 2026, 09:08 Moscow time**:
+
+| Evidence source | Input tokens | Output tokens | Observed total |
+|---|---:|---:|---:|
+| Hermes project ledger | 825,974,667 | 21,892,500 | 847,867,167 |
+| Later Codex task exports | 92,582,283 | 290,843 | 92,873,126 |
+| Available native Codex project sessions | 814,252,356 | 3,335,805 | 817,588,161 |
+| **Observed subtotal** | **1,732,809,306** | **25,519,148** | **1,758,328,454** |
+
+This is a partial measured subtotal, not complete lifetime usage or a cost
+estimate. Overlapping exports were counted once. Cached input (1,608,144,648)
+and reasoning output (10,938,762) are included subsets. Repeated context is
+counted on each call; missing records and work after the cutoff are excluded.
+Detailed accounting files are retained locally and excluded from public source
+and future release packages.
+
+## License
+
+Copyright © 2026 **SergeyFM**. Distributed under the [MIT license](LICENSE).
+See [third-party notices](docs/release/THIRD_PARTY_NOTICES.md) for assistance and
+asset credits.

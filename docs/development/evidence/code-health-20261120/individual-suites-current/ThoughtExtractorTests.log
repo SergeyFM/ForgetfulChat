@@ -1,0 +1,33 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ThoughtExtractorTests started.
+◇ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() started.
+◇ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() started.
+◇ Test testBothNativeOnlyMarkersOnlyAndOff() started.
+◇ Test testPlainTextStreamsWithoutNewline() started.
+◇ Test testOrdinaryTildeIsNotInlineCode() started.
+◇ Test testThoughtNeverLeaksIntoAnswer() started.
+◇ Test testUnclosedThoughtAndOpeningPrefixAtEOF() started.
+◇ Test testAutoMarkerSourceIgnoresLaterNativeFields() started.
+◇ Test testInlineCodeAndFencesRemainLiteral() started.
+◇ Test testOnlyMatchingBlankFenceLineClosesCode() started.
+◇ Test testLongLineDoesNotWaitForNewline() started.
+◇ Test testRepeatedPairsOrphanCloseAndNestedOpener() started.
+◇ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() started.
+✔ Test testPlainTextStreamsWithoutNewline() passed after 0.001 seconds.
+✔ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() passed after 0.001 seconds.
+✔ Test testAutoMarkerSourceIgnoresLaterNativeFields() passed after 0.001 seconds.
+✔ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() passed after 0.001 seconds.
+✔ Test testBothNativeOnlyMarkersOnlyAndOff() passed after 0.001 seconds.
+✔ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() passed after 0.003 seconds.
+✔ Test testOrdinaryTildeIsNotInlineCode() passed after 0.004 seconds.
+✔ Test testUnclosedThoughtAndOpeningPrefixAtEOF() passed after 0.005 seconds.
+✔ Test testThoughtNeverLeaksIntoAnswer() passed after 0.009 seconds.
+✔ Test testRepeatedPairsOrphanCloseAndNestedOpener() passed after 0.013 seconds.
+✔ Test testOnlyMatchingBlankFenceLineClosesCode() passed after 0.018 seconds.
+✔ Test testInlineCodeAndFencesRemainLiteral() passed after 0.021 seconds.
+✔ Test testLongLineDoesNotWaitForNewline() passed after 0.252 seconds.
+✔ Suite ThoughtExtractorTests passed after 0.253 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.253 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

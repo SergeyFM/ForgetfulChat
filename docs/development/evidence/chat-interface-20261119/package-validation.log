@@ -1,0 +1,10 @@
+candidate=0.1.0-uat.20261119.3 architecture=arm64
+external_sha256=PASS fc9ffe62d456da00e7d95fe2c05ff91b18d0f8f12ac19518f72a40856c660228
+zip_crc=PASS payload_hashes=PASS payload_files=10 archive_members=18
+zip_allowlist=PASS
+staged_signature=PASS
+fresh_extract_signature=PASS
+build_label=0.1.0-uat.20261119.3
+minimum_macos=14.0
+extracted_binary_architecture=Mach-O 64-bit executable arm64
+package_validation=PASS

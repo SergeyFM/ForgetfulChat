@@ -1,0 +1,5 @@
+GUI preflight: compile_exit=0
+GUI preflight: command_exit=0
+PASS GUI input permissions
+OS: macOS 26.7.1 (25G241), arm64
+Active console account matches invoking UID: True

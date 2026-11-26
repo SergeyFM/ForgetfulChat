@@ -1,0 +1,3 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+{"driver_compiled": true, "gui_launched": false, "status": "passed"}
+exit=0

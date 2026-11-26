@@ -1,0 +1,20 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite OutputControlsTests started.
+◇ Test yearTableFitsViewport() started.
+◇ Test clearStartsFreshChat() started.
+◇ Test codeSaveExtensions() started.
+◇ Test vectorSourceDoesNotDelegate() started.
+◇ Test calibratedTokenConversion() started.
+✔ Test yearTableFitsViewport() passed after 0.043 seconds.
+✔ Test clearStartsFreshChat() passed after 0.044 seconds.
+✔ Test calibratedTokenConversion() passed after 0.045 seconds.
+✔ Test codeSaveExtensions() passed after 0.045 seconds.
+✔ Test vectorSourceDoesNotDelegate() passed after 0.045 seconds.
+✔ Suite OutputControlsTests passed after 0.046 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.046 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,28 sec)

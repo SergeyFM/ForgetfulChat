@@ -1,0 +1,210 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Another instance of SwiftPM (PID: 60665) is already running using 'PROJECT/.build', waiting until that process has finished execution...Building for debugging...
+[3 / 27] ForgetfulChat
+[28 / 52] ForgetfulChat
+[36 / 52] ForgetfulChat
+[36 / 52] ForgetfulChatConfig-product
+[38 / 55] ForgetfulChatApp
+[61 / 90] ForgetfulChatApp-product
+[70 / 90] ForgetfulChatApp-product
+[73 / 90] ForgetfulChatApp
+[78 / 90] ForgetfulChat
+PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[86 / 97] ForgetfulChatApp
+[86 / 97] ForgetfulChatApp-product
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[86 / 97] ForgetfulChatConfig-product
+[86 / 97] ForgetfulChatApp
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:307:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+305 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+306 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+307 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+308 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+309 |             isSpeechPaused: audioController.isSpeechPaused,
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:581:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+579 |         if let message {
+580 |             actions.contextText = message.answerText
+581 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+582 |             if message.role == .assistant {
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:583:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+581 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+582 |             if message.role == .assistant {
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+584 |             } else {
+585 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:585:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+584 |             } else {
+585 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+586 |             }
+587 |             actions.onDelete = {
+[86 / 97] ForgetfulChatApp-product
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:307:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+305 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+306 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+307 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+308 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+309 |             isSpeechPaused: audioController.isSpeechPaused,
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:581:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+579 |         if let message {
+580 |             actions.contextText = message.answerText
+581 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+582 |             if message.role == .assistant {
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:583:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+581 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+582 |             if message.role == .assistant {
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+584 |             } else {
+585 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:585:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+583 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+584 |             } else {
+585 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+586 |             }
+587 |             actions.onDelete = {
+[86 / 97] ForgetfulChatApp
+[86 / 97] ForgetfulChatApp-product
+[88 / 99] ForgetfulChatApp
+PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[90 / 99] ForgetfulChatApp-product
+[96 / 101] ForgetfulChatTests-product
+[121 / 126] ForgetfulChatTests-product
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[124 / 127] ForgetfulChatTests-product
+[126 / 130] ForgetfulChatTests-productPROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (10,39 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SettingsStoreTests started.
+◇ Suite AudioControllerTests started.
+◇ Suite MessageBlockActionTests started.
+◇ Suite SettingsApiTests started.
+◇ Suite LiveSpeakTests started.
+◇ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() started.
+◇ Test testSaveFailureRetainsCommittedAndDraft() started.
+◇ Suite AudioImageMemoryTests started.
+◇ Test testDraftBeginCancelAndAppearancePreview() started.
+◇ Test testRecoveryPreventsOrdinarySave() started.
+◇ Test testLoadStatesControlNetworking() started.
+◇ Test testCommitBlockedByWholeDraftValidation() started.
+◇ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() started.
+◇ Test editableMenusKeepComposerBoundaries() started.
+◇ Test galleryUsesExactClickedMessageAndPartOrder() started.
+◇ Test unselectedContextActionsUseOwningAnswer() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test testThoughtVoicingOptionAndExplicitSelection() started.
+◇ Test selectedCopyAndKeyboardCopyKeepExactSelection() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testDataEnvelopeDiscovery() started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+◇ Test chatVoiceSelectionIsScopedAndValidated() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test selectedContextActionsUseExactSelection() started.
+◇ Test boundedCursorPreservesUnicodeAndSourceOrder() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+◇ Test stopWhileWaitingDiscardsLateSpeechOnly() started.
+◇ Test parallelCancellationReleasesEveryReservation() started.
+◇ Test speakFollowsReplyAndSurvivesSettings() started.
+◇ Test audioAndImagesCoexistWithinDefaultBudget() started.
+◇ Test audioLeaseResizeIsAtomicAndBounded() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+✔ Test testRecoveryPreventsOrdinarySave() passed after 0.002 seconds.
+✔ Test testCommitBlockedByWholeDraftValidation() passed after 0.002 seconds.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.003 seconds.
+✔ Test testSaveFailureRetainsCommittedAndDraft() passed after 0.012 seconds.
+✔ Test testDraftBeginCancelAndAppearancePreview() passed after 0.132 seconds.
+✔ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() passed after 0.132 seconds.
+✔ Test testDataEnvelopeDiscovery() passed after 0.132 seconds.
+◇ Test testBareArrayDiscovery() started.
+✔ Test unselectedContextActionsUseOwningAnswer() passed after 0.132 seconds.
+✔ Test testLoadStatesControlNetworking() passed after 0.132 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.132 seconds.
+✔ Test editableMenusKeepComposerBoundaries() passed after 0.132 seconds.
+✔ Test selectedCopyAndKeyboardCopyKeepExactSelection() passed after 0.132 seconds.
+✔ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() passed after 0.132 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.132 seconds.
+✔ Suite SettingsStoreTests passed after 0.132 seconds.
+✔ Test chatVoiceSelectionIsScopedAndValidated() passed after 0.132 seconds.
+✔ Test galleryUsesExactClickedMessageAndPartOrder() passed after 0.132 seconds.
+✔ Test selectedContextActionsUseExactSelection() passed after 0.132 seconds.
+✔ Suite MessageBlockActionTests passed after 0.133 seconds.
+✔ Test boundedCursorPreservesUnicodeAndSourceOrder() passed after 0.132 seconds.
+✔ Test testBareArrayDiscovery() passed after 0.001 seconds.
+◇ Test testInvalidListPathIsSanitizedAndPrevalidated() started.
+✔ Test audioLeaseResizeIsAtomicAndBounded() passed after 0.133 seconds.
+✔ Test testInvalidListPathIsSanitizedAndPrevalidated() passed after 0.001 seconds.
+◇ Test testNotJSONErrorIsSanitized() started.
+✔ Test testNotJSONErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testEmptyListErrorIsSanitized() started.
+✔ Test testEmptyListErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testBodyTooLargeErrorIsSanitized() started.
+✔ Test testBodyTooLargeErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterSuccess() started.
+✔ Test testCoordinatorReleasesBudgetAfterSuccess() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterFailure() started.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.137 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.137 seconds.
+✔ Test testCoordinatorReleasesBudgetAfterFailure() passed after 0.001 seconds.
+◇ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() started.
+✔ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() passed after 0.001 seconds.
+✔ Suite SettingsApiTests passed after 0.138 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.138 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.138 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.139 seconds.
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.143 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.143 seconds.
+✔ Test testThoughtVoicingOptionAndExplicitSelection() passed after 0.150 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.150 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.150 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.150 seconds.
+✔ Suite AudioControllerTests passed after 0.150 seconds.
+✔ Test parallelCancellationReleasesEveryReservation() passed after 0.166 seconds.
+✔ Test stopWhileWaitingDiscardsLateSpeechOnly() passed after 0.190 seconds.
+✔ Test audioAndImagesCoexistWithinDefaultBudget() passed after 0.263 seconds.
+✔ Suite AudioImageMemoryTests passed after 0.264 seconds.
+✔ Test speakFollowsReplyAndSurvivesSettings() passed after 0.376 seconds.
+✔ Suite LiveSpeakTests passed after 0.377 seconds.
+✔ Test run with 42 tests in 6 suites passed after 0.377 seconds.

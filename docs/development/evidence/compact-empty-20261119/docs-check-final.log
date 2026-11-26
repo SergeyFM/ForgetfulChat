@@ -1,0 +1,6 @@
+Final source and documentation checks — 2026-11-19
+
+git diff --check: exit 0
+python3 scripts/check_docs.py: exit 0
+  PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.
+  Documentation consistency only; no app behavior or privacy verification is implied.

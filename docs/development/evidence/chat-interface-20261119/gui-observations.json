@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-11-19T14:59:45+00:00",
+  "candidate": {
+    "version": "0.1.0-uat.20261119.3",
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "pid": 32721,
+    "architecture": "arm64",
+    "minimum_macos": "14.0",
+    "signature": "ad-hoc"
+  },
+  "host": {
+    "os": "macOS 26.7.1",
+    "build": "25G241",
+    "architecture": "arm64"
+  },
+  "preflight": {
+    "active_console_uid_matches_invoking_uid": true,
+    "accessibility_permission": true,
+    "keyboard_event_posting_permission": true,
+    "temporary_application_support_path_verified": true
+  },
+  "operator_actions": [
+    "Launch candidate through LaunchServices with an isolated temporary home.",
+    "Create Chat 1 from the sidebar.",
+    "Drag the transcript/composer separator upward by 60 points.",
+    "Quit the app."
+  ],
+  "observed": {
+    "ForgetfulChat_title_above_sidebar_chat_list": true,
+    "new_chat_aligned_with_chat_list": true,
+    "no_upper_right_new_chat_button": true,
+    "clear_and_export_buttons_icon_only_with_accessible_names": true,
+    "unused_toolbar_row_hidden_and_top_gap_reduced": true,
+    "transcript_prompt_centered_without_empty_state_scroll_indicator": true,
+    "composer_bottom_anchored": true,
+    "status_line_shares_send_row": true,
+    "no_extra_blank_right_hand_pane": true,
+    "separator_drag": {
+      "divider_y_change_points": -60,
+      "composer_height_before_points": 110,
+      "composer_height_after_points": 170,
+      "preference_saved": true
+    }
+  },
+  "privacy_scope": {
+    "chat_message_sent": false,
+    "provider_request_initiated": false,
+    "clipboard_interaction": "none",
+    "temporary_home_files_after_exit": 1,
+    "saved_file": "settings-only config.json",
+    "saved_composer_height_points": 170,
+    "settings_file_mode": "0600",
+    "chat_title_or_message_in_settings": false,
+    "full_filesystem_trace_collected": false,
+    "full_privacy_acceptance": "open"
+  },
+  "result": "PASS scoped packaged UI layout and divider persistence check; not full release acceptance",
+  "artifacts": [
+    "gui-chat-interface.png",
+    "gui-divider-drag.log",
+    "gui-preflight.log",
+    "gui-environment-check.log",
+    "gui-storage-check.log",
+    "gui-quit.log"
+  ]
+}

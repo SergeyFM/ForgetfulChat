@@ -1,0 +1,70 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 23] ForgetfulChatApp-product
+[3 / 24] ForgetfulChatApp-product
+[17 / 38] ForgetfulChatApp
+[23 / 40] ForgetfulChatApp
+[23 / 40] ForgetfulChatApp-product
+[23 / 40] ForgetfulChatApp
+[23 / 40] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[27 / 42] ForgetfulChatApp-product
+[31 / 42] ForgetfulChatTests-product
+[56 / 67] ForgetfulChatTests-product
+[61 / 67] ForgetfulChatTests-product
+[63 / 67] ForgetfulChatTests-product<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (6,52 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageSeedUATTests started.
+◇ Suite ApplicationMaintenanceTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Test stableDiffusionRequestsReceiveDistinctSeeds() started.
+◇ Test openAISeedIsOnlySentWhenConfigured() started.
+◇ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test fileAndImageSaveLimitsMatchSpecification() started.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.006 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() passed after 0.016 seconds.
+✔ Test stableDiffusionRequestsReceiveDistinctSeeds() passed after 0.016 seconds.
+✔ Test openAISeedIsOnlySentWhenConfigured() passed after 0.016 seconds.
+✔ Suite ImageSeedUATTests passed after 0.017 seconds.
+✔ Test fileAndImageSaveLimitsMatchSpecification() passed after 0.016 seconds.
+✔ Test presetChoicesPreserveConfiguredProviders() passed after 0.010 seconds.
+◇ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() started.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+✔ Test fileCardParserFindsCompanionsWithoutFetchingOrDuplicating() passed after 0.001 seconds.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.001 seconds.
+◇ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() started.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test fileCardParserRejectsMalformedDataAndUnsupportedSchemes() passed after 0.001 seconds.
+◇ Test fileCardParserDecodesDataURIs() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Test fileCardParserDecodesDataURIs() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 0.018 seconds.
+◇ Test inlineCardMaterializesUnderSharedBudgetAndReleases() started.
+✔ Test inlineCardMaterializesUnderSharedBudgetAndReleases() passed after 0.001 seconds.
+◇ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() started.
+✔ Test assetSaveURLPolicyAllowsLoopbackWithoutRemoteHTTPPermission() passed after 0.001 seconds.
+◇ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() started.
+✔ Test atomicAssetWriterReplacesOnlyTheChosenFileWithPrivateMode() passed after 0.002 seconds.
+◇ Test atomicAssetWriterRefusesSymlinkDestination() started.
+✔ Test atomicAssetWriterRefusesSymlinkDestination() passed after 0.001 seconds.
+◇ Test explicitFileFetchUsesAndReleasesSharedBudget() started.
+✔ Test explicitFileFetchUsesAndReleasesSharedBudget() passed after 0.001 seconds.
+◇ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() started.
+✔ Test providerConnectionTestUsesSyntheticRequestAndNoChatState() passed after 0.001 seconds.
+◇ Test providerConnectionPreviewIsRedactedAndOffline() started.
+✔ Test providerConnectionPreviewIsRedactedAndOffline() passed after 0.001 seconds.
+◇ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() started.
+✔ Test appearanceFacadePreviewsAndCancelRestoresCommittedValues() passed after 0.001 seconds.
+✔ Suite ApplicationMaintenanceTests passed after 0.023 seconds.
+✔ Test run with 20 tests in 3 suites passed after 0.024 seconds.

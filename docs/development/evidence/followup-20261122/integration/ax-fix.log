@@ -1,0 +1,133 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 22]
+[3 / 23] ForgetfulChat
+[28 / 48] ForgetfulChat
+[33 / 47] ForgetfulChat
+[34 / 64] ForgetfulChatApp-product
+[56 / 81] ForgetfulChatApp
+[61 / 81] ForgetfulChatApp
+[65 / 81] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[70 / 81] ForgetfulChat
+[71 / 81] ForgetfulChatApp
+[75 / 86] ForgetfulChatApp
+[75 / 86] ForgetfulChatApp-product
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+[75 / 86] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:306:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+304 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+305 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+306 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+307 |             onTranscriptLayoutChange: { changedMessageID, revision in
+308 |                 guard transcriptLayoutRevisions[changedMessageID] != revision else { return }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:555:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+553 |         if let message {
+554 |             actions.contextText = message.answerText
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:557:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+555 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+556 |             if message.role == .assistant {
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:559:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+557 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+558 |             } else {
+559 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+560 |             }
+561 |             actions.onDelete = {
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[79 / 88] ForgetfulChatApp-product
+[83 / 88] ForgetfulChatTests-product
+[108 / 113] ForgetfulChatTests-product
+[111 / 114] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[113 / 117] ForgetfulChatTests-product
+Build complete! (9,29 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SelectedTextActionTests started.
+◇ Suite MessageBlockActionTests started.
+◇ Suite TranscriptStreamingTests started.
+◇ Test searchEncodesOnlySelectedText() started.
+◇ Test thoughtsStayVisibleUnlessConfiguredOtherwise() started.
+◇ Test selectedContextActionsUseExactSelection() started.
+◇ Test unicodeSelectionUsesNativeRanges() started.
+◇ Test markdownSelectionDoesNotActivateRemoteLinks() started.
+◇ Test nativeMenuDisablesSystemInsertions() started.
+◇ Test selectionMenusAreRestricted() started.
+◇ Test answerActionsUseStableMessageIdentifiers() started.
+◇ Test galleryUsesExactClickedMessageAndPartOrder() started.
+◇ Test editableMenusKeepComposerBoundaries() started.
+◇ Test selectedCopyAndKeyboardCopyKeepExactSelection() started.
+◇ Test completedBlocksRemainStableAsTailGrows() started.
+◇ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() started.
+◇ Test fencedCodeCommitsAtItsMatchingClose() started.
+◇ Test partialInlineMarkdownDoesNotAlternateBlockKinds() started.
+◇ Test unselectedContextActionsUseOwningAnswer() started.
+◇ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() started.
+✔ Test answerActionsUseStableMessageIdentifiers() passed after 0.001 seconds.
+✔ Test completedBlocksRemainStableAsTailGrows() passed after 0.001 seconds.
+✔ Test fencedCodeCommitsAtItsMatchingClose() passed after 0.001 seconds.
+✔ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() passed after 0.001 seconds.
+✔ Test partialInlineMarkdownDoesNotAlternateBlockKinds() passed after 0.001 seconds.
+✔ Suite TranscriptStreamingTests passed after 0.001 seconds.
+✔ Test searchEncodesOnlySelectedText() passed after 0.067 seconds.
+✔ Test selectedContextActionsUseExactSelection() passed after 0.067 seconds.
+✔ Test selectionMenusAreRestricted() passed after 0.094 seconds.
+✔ Test nativeMenuDisablesSystemInsertions() passed after 0.107 seconds.
+✔ Test markdownSelectionDoesNotActivateRemoteLinks() passed after 0.108 seconds.
+✔ Test selectedCopyAndKeyboardCopyKeepExactSelection() passed after 0.107 seconds.
+✔ Test thoughtsStayVisibleUnlessConfiguredOtherwise() passed after 0.108 seconds.
+✔ Test galleryUsesExactClickedMessageAndPartOrder() passed after 0.107 seconds.
+✔ Test unicodeSelectionUsesNativeRanges() passed after 0.108 seconds.
+✔ Test editableMenusKeepComposerBoundaries() passed after 0.107 seconds.
+✔ Test unselectedContextActionsUseOwningAnswer() passed after 0.108 seconds.
+✔ Suite SelectedTextActionTests passed after 0.108 seconds.
+✔ Test outputSelectionClearsOutsideClickButComposerSelectionIsUntouched() passed after 0.108 seconds.
+✔ Suite MessageBlockActionTests passed after 0.108 seconds.
+✔ Test run with 17 tests in 3 suites passed after 0.108 seconds.

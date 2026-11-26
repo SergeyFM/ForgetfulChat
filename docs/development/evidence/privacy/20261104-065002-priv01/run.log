@@ -1,0 +1,4 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage started-before-launch.
+SELFTEST: dummy bundle only; the real GUI application is not launched.
+RESULT status=complete exit=0 trace=fs_usage evidence=PROJECT/docs/development/evidence/privacy/20261104-065002-priv01

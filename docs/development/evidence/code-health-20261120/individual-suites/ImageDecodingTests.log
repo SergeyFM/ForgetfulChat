@@ -1,0 +1,54 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageDecodingTests started.
+◇ Test rejectsUnsupportedAndInvalidImageData() started.
+◇ Test rejectsPayloadAboveAssetLimit() started.
+◇ Test convertsHEICToPNG() started.
+◇ Test preservesPNGJPEGAndWebPBytes() started.
+◇ Test rejectsDecodedPixelCountAboveLimit() started.
+◇ Test convertsFirstGIFFrameToPNG() started.
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.800 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.958 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:31.959 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+✔ Test convertsHEICToPNG() passed after 0.160 seconds.
+✔ Test rejectsPayloadAboveAssetLimit() passed after 0.162 seconds.
+✔ Test rejectsUnsupportedAndInvalidImageData() passed after 0.162 seconds.
+✔ Test preservesPNGJPEGAndWebPBytes() passed after 0.162 seconds.
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unrecognized colorspace number -1
+2026-11-20 14:58:32.222 swiftpm-testing-helper[56008:27191104] Unknown number of components for colorspace model -1
+✔ Test rejectsDecodedPixelCountAboveLimit() passed after 0.425 seconds.
+✔ Test convertsFirstGIFFrameToPNG() passed after 0.425 seconds.
+✔ Suite ImageDecodingTests passed after 0.425 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.425 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 6] ForgetfulChatTests-product
+Build complete! (0,25 sec)

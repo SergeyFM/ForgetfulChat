@@ -1,0 +1,355 @@
+{
+  "candidate": {
+    "expected_sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+    "path": "release/0.1.0-dev.20261112/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "sha256": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df"
+  },
+  "driver_actions": [
+    {
+      "exit": 0,
+      "operation": "preflight",
+      "output": "driver_preflight returned without error; permission preflight passed"
+    },
+    {
+      "exit": 0,
+      "operation": "support-path",
+      "output": "matched expected temporary Application Support path"
+    },
+    {
+      "exit": 0,
+      "operation": "fill_synthetic_chat",
+      "output": "WAIT app window\nWAIT composer\nWAIT composer readback\nFILL_OK"
+    },
+    {
+      "exit": 0,
+      "operation": "send_synthetic_chat",
+      "output": "WAIT enabled Send\nPRESS_OK title=Send"
+    },
+    {
+      "exit": 0,
+      "operation": "wait_for_synthetic_assistant",
+      "output": "WAIT text [REDACTED-SYNTHETIC]\nWAIT_TEXT_OK text=[REDACTED-SYNTHETIC]"
+    }
+  ],
+  "driver_source": {
+    "expected_sha256": "765a0211256f729c2660ce768f2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+    "path": "scripts/privacy-driver.swift",
+    "sha256": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60"
+  },
+  "execution": {
+    "app_launches": 1,
+    "app_pid": 30982,
+    "app_processes_after_teardown": [],
+    "crash_reports_after": {},
+    "crash_reports_before": {},
+    "driver_tmp_removed": true,
+    "graceful_quit_verified": false,
+    "mock_port_freed": true,
+    "mock_server_launches": 1,
+    "new_crash_reports": {},
+    "no_new_crash_reports": true,
+    "signal_fallback_used": false,
+    "support_path_verified": true,
+    "temporary_app_home_removed": true,
+    "temporary_home_path_redacted": "[TEMP]/home",
+    "temporary_work_removed": true
+  },
+  "final_checks": {
+    "all_read_only_unchanged": true,
+    "all_required_checks_pass": true,
+    "check_docs": {
+      "argv": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.\nDocumentation consistency only; no app behavior or privacy verification is implied."
+    },
+    "py_compile": {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/save-smoke.py"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    "teardown_pass": true
+  },
+  "finished_at_utc": "2026-11-13T11:46:15Z",
+  "mock": {
+    "host": "127.0.0.1",
+    "metadata_only": true,
+    "port": 63080
+  },
+  "mock_summary": {
+    "events": {
+      "SSE_BODY_SENT": 1
+    },
+    "metadata_only": true,
+    "payloads_recorded": false,
+    "request_count": 1,
+    "routes": [
+      {
+        "count": 1,
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "status": "200"
+      }
+    ]
+  },
+  "read_only_drift_paths": [],
+  "read_only_sha256": {
+    "Sources/ForgetfulChat/Core/AttachmentProcessor.swift": {
+      "after": "1f8f42dba31c8217790f226c514b2476ac12cba0b23acef32105885b16d8892e",
+      "before": "1f8f42dba31c8217790f226c514b2476ac12cba0b23acef32105885b16d8892e",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/FileCards.swift": {
+      "after": "45f96c1f42277603e740c67b934bb8ad476307d1405846f62954fc86683c177f",
+      "before": "45f96c1f42277603e740c67b934bb8ad476307d1405846f62954fc86683c177f",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/ImageDecoding.swift": {
+      "after": "fb179652e390ce66296033488bac52d9a6622f12bb1829cf47141e8de247b01b",
+      "before": "fb179652e390ce66296033488bac52d9a6622f12bb1829cf47141e8de247b01b",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/JsonHelpers.swift": {
+      "after": "008bdb3ed071f31187200f39c24ec7a0ca88dec1ee2b7c0d276c806b74503e59",
+      "before": "008bdb3ed071f31187200f39c24ec7a0ca88dec1ee2b7c0d276c806b74503e59",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/Limits.swift": {
+      "after": "910b01dae865e6b49c7f437fc7b2f209f77305380463c04815f44a955acb9a4c",
+      "before": "910b01dae865e6b49c7f437fc7b2f209f77305380463c04815f44a955acb9a4c",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/ModelDiscovery.swift": {
+      "after": "5d15b266e9df14e95e3879cd933f5f0defd1cbcd00035d07931e9294bb3433fd",
+      "before": "5d15b266e9df14e95e3879cd933f5f0defd1cbcd00035d07931e9294bb3433fd",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/RequestBuilder.swift": {
+      "after": "3839158d5f063e1c7ff0d3d997e9198e3004d44ae4f2c8ecb65366d045674d20",
+      "before": "3839158d5f063e1c7ff0d3d997e9198e3004d44ae4f2c8ecb65366d045674d20",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/RequestBuilding.swift": {
+      "after": "cf0d05fd12fe5c3058e2b008239ebd3c5dd090ebb8cce8fad92aa181fa05fbcf",
+      "before": "cf0d05fd12fe5c3058e2b008239ebd3c5dd090ebb8cce8fad92aa181fa05fbcf",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/SseParser.swift": {
+      "after": "29aaff243f65065670ed2be24cc9ef2cf4c4827c0e0b771b4adf04ed9884cb8d",
+      "before": "29aaff243f65065670ed2be24cc9ef2cf4c4827c0e0b771b4adf04ed9884cb8d",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Core/ThoughtExtractor.swift": {
+      "after": "2686e7cb6a54c9e3a50c321fc18d5279b39f041a1fdd32428b5d28ce353fd7ae",
+      "before": "2686e7cb6a54c9e3a50c321fc18d5279b39f041a1fdd32428b5d28ce353fd7ae",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Models/ChatModels.swift": {
+      "after": "7eab5f03b9e5d0fd2cc0700d3768fbcaf95b81e6c843d413f79b5abcd2f9c72e",
+      "before": "7eab5f03b9e5d0fd2cc0700d3768fbcaf95b81e6c843d413f79b5abcd2f9c72e",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Models/ConfigModels.swift": {
+      "after": "82353e0943b59bea6e890eafacec2e0e9bf5a0d952cc6ccf31997d89e3207bbd",
+      "before": "82353e0943b59bea6e890eafacec2e0e9bf5a0d952cc6ccf31997d89e3207bbd",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Models/Selection.swift": {
+      "after": "c5ad1108f63beb0739db3f4df66da3babb5c988958f0ee0ae2a66d528de4954c",
+      "before": "c5ad1108f63beb0739db3f4df66da3babb5c988958f0ee0ae2a66d528de4954c",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Net/EphemeralTransport.swift": {
+      "after": "fd6f0d7957b6b1dffa1698177601890b4a8ae63cb994fc13e431d50520d2091c",
+      "before": "fd6f0d7957b6b1dffa1698177601890b4a8ae63cb994fc13e431d50520d2091c",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Net/StreamTransport.swift": {
+      "after": "358a6273571fef59b6e577cb6d172ff10b23227d51ae35960e1d5a90fe8aed08",
+      "before": "358a6273571fef59b6e577cb6d172ff10b23227d51ae35960e1d5a90fe8aed08",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/Render/Markdown.swift": {
+      "after": "890f4af6c6fbb1b28d6e00bfa7ce153d3acc8569e393355ab7b4d360099a07cf",
+      "before": "890f4af6c6fbb1b28d6e00bfa7ce153d3acc8569e393355ab7b4d360099a07cf",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/ChatsStore.swift": {
+      "after": "b11c3692e24d5c68fe7eea98ed00da5df85bbd3ad2f8ee7595a4b85409cbaae5",
+      "before": "b11c3692e24d5c68fe7eea98ed00da5df85bbd3ad2f8ee7595a4b85409cbaae5",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/ConfigRepository.swift": {
+      "after": "e4463608beb7e353fdb1e8577ffc1a8ea0375ef6432134809d5857374d25357f",
+      "before": "e4463608beb7e353fdb1e8577ffc1a8ea0375ef6432134809d5857374d25357f",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/FileConfigRepository.swift": {
+      "after": "b4deba950cb4ed2d5a1d1d8d8f61d189300ebee038fe36c6aad24c2fb25a07e1",
+      "before": "b4deba950cb4ed2d5a1d1d8d8f61d189300ebee038fe36c6aad24c2fb25a07e1",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/MemoryBudget.swift": {
+      "after": "fd8a935e034cb9aa518448227f2c03d713ff4613772a273f26fbb532db8d00fc",
+      "before": "fd8a935e034cb9aa518448227f2c03d713ff4613772a273f26fbb532db8d00fc",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/OperationEngine.swift": {
+      "after": "9852bda0f0e9fcac0719c35199d865a9bf6683c03f0f6b51d9a3fa1d219144ae",
+      "before": "9852bda0f0e9fcac0719c35199d865a9bf6683c03f0f6b51d9a3fa1d219144ae",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/ProviderConnectionTest.swift": {
+      "after": "71c510682db8ce89af51b6c62edc50e2225c5fd24cbceaf60fddaf12609cce69",
+      "before": "71c510682db8ce89af51b6c62edc50e2225c5fd24cbceaf60fddaf12609cce69",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/RequestCoordinator.swift": {
+      "after": "22a4b247bf05d2a8e752e5f1d9271a6f6f6ab6a1c05da2e0237f9016fe78a0d1",
+      "before": "22a4b247bf05d2a8e752e5f1d9271a6f6f6ab6a1c05da2e0237f9016fe78a0d1",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChat/State/SettingsStore.swift": {
+      "after": "d56e5814ceaa810b01b4ba42772885e490436531de047f2a5e0a0c85c48f3443",
+      "before": "d56e5814ceaa810b01b4ba42772885e490436531de047f2a5e0a0c85c48f3443",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/App.swift": {
+      "after": "4aa5a449efb67b7d7171e3ad25a23b6f4575cf87f31187dbcf078c13df9bdec7",
+      "before": "4aa5a449efb67b7d7171e3ad25a23b6f4575cf87f31187dbcf078c13df9bdec7",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/ChatDetailView.swift": {
+      "after": "fd63d9386293b4b86e9fe25c8b6785cf20bdd214ee9170d8c593b4a85a9f4235",
+      "before": "fd63d9386293b4b86e9fe25c8b6785cf20bdd214ee9170d8c593b4a85a9f4235",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/PasteboardOwner.swift": {
+      "after": "90bc9de84b5df713d19be9ca8842cd7f100f003a1ecd2abfd483cc57e04bba6d",
+      "before": "90bc9de84b5df713d19be9ca8842cd7f100f003a1ecd2abfd483cc57e04bba6d",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/SaveCoordinator.swift": {
+      "after": "c20fbadfe5f10282dfbcbec17e9434e6b82bcc234cb3d031752663e00661afe5",
+      "before": "c20fbadfe5f10282dfbcbec17e9434e6b82bcc234cb3d031752663e00661afe5",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/SettingsViews.swift": {
+      "after": "35ff25586852f580eed30ea15b2f808c0bc2113b30cf8dfb604062a6ffbf5a76",
+      "before": "35ff25586852f580eed30ea15b2f808c0bc2113b30cf8dfb604062a6ffbf5a76",
+      "unchanged": true
+    },
+    "Sources/ForgetfulChatApp/TranscriptViews.swift": {
+      "after": "8375c08f0742ab19e122402275ce259c9629952374e4f7027168434158975f71",
+      "before": "8375c08f0742ab19e122402275ce259c9629952374e4f7027168434158975f71",
+      "unchanged": true
+    },
+    "docs/SPEC.md": {
+      "after": "d7b705bc06b130904d0fb0347976e7c9344c92d3786503d8c2fe7aacf2a4e1c9",
+      "before": "d7b705bc06b130904d0fb0347976e7c9344c92d3786503d8c2fe7aacf2a4e1c9",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-diagnosis/diagnosis.json": {
+      "after": "f69339ea14e1dcdf4fc8b2fd3424af8a4790b8a9affc1be88422d2ee8e1a4c30",
+      "before": "f69339ea14e1dcdf4fc8b2fd3424af8a4790b8a9affc1be88422d2ee8e1a4c30",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-diagnosis/probe-1.json": {
+      "after": "eb6ef29fe445d4445951435050aaa13f7c60c1f816becf971a051b08b4a379e2",
+      "before": "eb6ef29fe445d4445951435050aaa13f7c60c1f816becf971a051b08b4a379e2",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-01-cancel.json": {
+      "after": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "before": "b58f64e658ac0f4a7153e782c41be2801dbc34b3d1a520126fd3cd7b11351d0a",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-01-overwrite.json": {
+      "after": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "before": "d874f5754c7d914d8db47752903697289a5a727338fbc7e5f93de48092b5b3ef",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-02-cancel-during.json": {
+      "after": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "before": "46a4b5737b157c72948116e95f605041fbec77ff40c9f73320655f0da0e73c24",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-02-out-of-space.json": {
+      "after": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "before": "c35714c62445694ab8fce74da2a3409d753be94784bc84dc86a75248e8d44e34",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-02-permission.json": {
+      "after": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "before": "09e3fd15d189bd2af30f3d0f98f6eac9ae5df0d5a25f8bc16d4d2dfa74741c8f",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-open.json": {
+      "after": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "before": "fa09285c9857fafc5d01f9d4c706b7f36e3755af2551a61db01dc1b36a3f57b5",
+      "unchanged": true
+    },
+    "docs/development/evidence/save-smoke/20261113-save-variants/save-03-url-save.json": {
+      "after": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a",
+      "before": "475c252e04a39c148e62dcfae2f3fdc19adee0677e729e697ba6b2f43172135a",
+      "unchanged": true
+    },
+    "docs/requirements.json": {
+      "after": "36c5b3f309e59e3beff90676ab4f5ee9e2ef00ecad8b7f75e0da1fb46fa18219",
+      "before": "36c5b3f309e59e3beff90676ab4f5ee9e2ef00ecad8b7f75e0da1fb46fa18219",
+      "unchanged": true
+    },
+    "docs/testing/acceptance.md": {
+      "after": "b629afbfb1f1eadf329af5c7a3eb7e7b07e47ac5dd543ddec2775326295a1b5c",
+      "before": "b629afbfb1f1eadf329af5c7a3eb7e7b07e47ac5dd543ddec2775326295a1b5c",
+      "unchanged": true
+    },
+    "docs/testing/privacy.md": {
+      "after": "5cd5dd912fbcfd6181f9db4440e4f1fe9049ebf86a62f992a34952563cc7f4a2",
+      "before": "5cd5dd912fbcfd6181f9db4440e4f1fe9049ebf86a62f992a34952563cc7f4a2",
+      "unchanged": true
+    },
+    "release/0.1.0-dev.20261112/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp": {
+      "after": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "before": "7ca2c510db5986f2950d81fc60f24584fec52359f1f04d582ea4152b0a6924df",
+      "unchanged": true
+    },
+    "scripts/gui-smoke.py": {
+      "after": "48f8befffb94098f0a441c8554583ba0de41d6e6a68f26d0f81f436de444bfb1",
+      "before": "48f8befffb94098f0a441c8554583ba0de41d6e6a68f26d0f81f436de444bfb1",
+      "unchanged": true
+    },
+    "scripts/privacy-driver.swift": {
+      "after": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "before": "765a0211256f729c2660ce768c2f5d3d1a63a4981c8b292ac4c3ed8c07134d60",
+      "unchanged": true
+    },
+    "scripts/privacy-mock-server.py": {
+      "after": "4a4a15a89342f73c160b330c1f5ca874430e6a888986a30e986224863805f9bf",
+      "before": "4a4a15a89342f73c160b330c1f5ca874430e6a888986a30e986224863805f9bf",
+      "unchanged": true
+    },
+    "scripts/save-smoke.py": {
+      "after": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+      "before": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+      "unchanged": true
+    }
+  },
+  "schema": "forgetfulchat-save-probe-2",
+  "scripts_save_smoke_sha256_after": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+  "scripts_save_smoke_sha256_before": "96c09e8b678618bac4b278fcf9bf5b953e82a350f3c7f67346772470df5d80ed",
+  "scripts_save_smoke_sha256_unchanged": true,
+  "started_at_utc": "2026-11-13T11:45:41Z",
+  "stopping_point": "after_assistant_canary_before_save_panel",
+  "verdict": {
+    "reason": "Canary wait exited 0 and the metadata journal contains at least one POST /v1/chat/completions.",
+    "status": "send_verified"
+  }
+}

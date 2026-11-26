@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.2-uat.20261124.1",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/test-core.sh --filter SettingsFollowupTests|ImageBatchMemoryTests|UATDefaultsTests|ProviderStartupIntegrationTests",
+      "exit": 1,
+      "artifact": "focused-initial.log",
+      "note": "Invalid new fixtures, corrected before final checks"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter SettingsFollowupTests|ImageBatchMemoryTests|UATDefaultsTests|ProviderStartupIntegrationTests",
+      "exit": 0,
+      "tests": 14,
+      "suites": 4,
+      "artifact": "focused-14.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter SettingsFollowupTests|ImageBatchMemoryTests|UATDefaultsTests|ProviderStartupIntegrationTests|SelectedTextActionTests",
+      "exit": 0,
+      "tests": 21,
+      "suites": 5,
+      "artifact": "focused-21.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "tests": 481,
+      "isolated_runs": 70,
+      "artifact": "core-final.log"
+    },
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "release-build.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.2-uat.20261124.1",
+      "exit": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "python3 scripts/configuration-smoke.py --binary <packaged CLI>",
+      "exit": 0,
+      "artifact": "cli.json"
+    },
+    {
+      "command": "python3 scripts/settings-followup-smoke.py --bundle <absolute packaged app>",
+      "exit": 0,
+      "artifact": "gui/run-20261124T082624Z-42225/run.json"
+    },
+    {
+      "command": "audio-trace wrapper with SMOKE_SCRIPT=settings-followup-smoke.py and scoped evidence root",
+      "exit": 3,
+      "child_exit": 0,
+      "artifact": "privacy/run-20261124T082728Z-42305-01/run.json",
+      "reconciliation": "privacy/run-20261124T082728Z-42305-01/reconciliation.json"
+    },
+    {
+      "command": "fresh extraction, signatures, help, modes, ZIP CRC and manifest hashes",
+      "exit": 0,
+      "artifact": "package.json"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 1,
+      "artifact": "docs-check-initial-register.log",
+      "note": "New canonical evidence needed corresponding register table row synchronization; corrected."
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0,
+      "artifact": "docs-check.log"
+    }
+  ]
+}

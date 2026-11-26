@@ -1,0 +1,18 @@
+{
+  "pid": 85087,
+  "version": "0.1.0-uat.20261117.3",
+  "chat_requests": 2,
+  "native_tools_advertised": false,
+  "story_reply_decoded_without_json_envelope": true,
+  "different_story_image_requests": 2,
+  "prompt_hashes": [
+    "47a2b82ca22ebd9e099f18875fcee6bb6f46ac1e1fa39b0dc2fcba1718a2bfaf",
+    "b9621bcb4677b7a7d626c3b58375a26de6fe5ead37c70189e7c10595751862c1"
+  ],
+  "seeds": [
+    1067312123,
+    1067312124
+  ],
+  "two_image_controls": true,
+  "story_butterfly_preserved": true
+}

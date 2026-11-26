@@ -1,0 +1,37 @@
+{
+  "build": "0.1.0-uat.20261114.3",
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "bundle_id": "fm.sergey.ForgetfulChat",
+  "launch_pid": 53244,
+  "original_pid_exited": true,
+  "launchservices_bundle_path_matched": true,
+  "launcher_exit": 2,
+  "launcher_limit_seconds": 120,
+  "launcher_limitation": "Timed out during slow CUA binding; GUI continued on the running test app and quit was observed separately.",
+  "bundle_executable_sha256": "a608085975735c642a2ec0d593a965d526b8b887d8c049f3b77525249b0aad2b",
+  "archive_sha256": "b4cbc5b74ae867e4f2851983c9164abab450e4d81e8fd69000d1b620eeedd958",
+  "checks": {
+    "settings_list": [
+      "Mock",
+      "Local Qwen",
+      "Stable Diffusion"
+    ],
+    "image_subtitle": "Stable Diffusion image generation",
+    "add_menu": [
+      "Local Qwen",
+      "Stable Diffusion",
+      "Custom OpenAI-compatible provider",
+      "Image generation provider"
+    ],
+    "chat_provider_choices": [
+      "Choose provider",
+      "Mock",
+      "Local Qwen"
+    ],
+    "selected_provider": "Local Qwen",
+    "selected_model": "Qwen 3.8 27B",
+    "fixture_sha256_unchanged": true,
+    "personal_settings_unchanged": true
+  },
+  "gui_permissions": "Existing active console account; CUA AX/keyboard/click actions succeeded; no permission changes, clipboard edits, provider calls or settings Save."
+}

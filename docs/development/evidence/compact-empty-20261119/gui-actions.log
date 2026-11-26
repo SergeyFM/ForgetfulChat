@@ -1,0 +1,22 @@
+Packaged GUI actions — 2026-11-19
+release label 0.1.0-uat.20261119.2; PID 28186; bundle fm.sergey.ForgetfulChat; fresh temporary app home.
+
+WAIT enabled New Chat
+PRESS_OK title=New Chat
+WAIT enabled Rename chat: Chat 1
+PRESS_OK title=Rename chat: Chat 1
+before Chat 1 focused true
+focus_set 0 value_set 0
+after <gone>
+WAIT app window
+AX_DUMP path=<temporary-run>/after-blank-final.txt nodes=41
+blank_commit_checks={"delete_action": true, "old_title_open_action": true, "rename_action": true, "rename_field_absent": true}
+WAIT enabled Open chat: Chat 1
+PRESS_OK title=Open chat: Chat 1
+WAIT app window
+AX_DUMP path=<temporary-run>/after-open-final.txt nodes=41
+title_open_checks={"chat_title_visible": true, "rename_field_absent": true, "row_actions_present": true}
+quit_driver_exit=0
+app_process_exited=true
+temporary_home_file_count=0
+temporary_home_removed=true

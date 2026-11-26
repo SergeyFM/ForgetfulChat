@@ -1,0 +1,6 @@
+$ python3 scripts/package_release.py --version 0.1.0
+EXIT=0
+release/0.1.0/ForgetfulChat-0.1.0-arm64.zip
+Bundle version/build metadata: 0.1.0
+App executable SHA-256: 12adf6d4fb25f882b26415e3f4e9a3605dbc00017b219491e6bb43efdecb7228
+Archive SHA-256: 28a97c004cb685ae56bdd7795f166f0efa0fe0837bd4e8db791a30cb3e24e147

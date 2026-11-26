@@ -1,0 +1,45 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite StatusAndSessionSettingsTests started.
+◇ Test estimatedTokenSpeedIsExplicitAndFrozen() started.
+◇ Test settingsStayPendingUntilSave() started.
+◇ Test queuedElapsedIncludesWaiting() started.
+◇ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() started.
+◇ Test legacyDefaultsAndSettingsRoundTrip() started.
+◇ Test nativeStatusHoverTrackingIsStable() started.
+◇ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() started.
+✔ Test settingsStayPendingUntilSave() passed after 0.003 seconds.
+✔ Test estimatedTokenSpeedIsExplicitAndFrozen() passed after 0.011 seconds.
+✔ Test queuedElapsedIncludesWaiting() passed after 0.018 seconds.
+✔ Test nativeStatusHoverTrackingIsStable() passed after 0.018 seconds.
+✔ Test statusLifecycleIsPerAttemptAndClearedOnDeletion() passed after 0.018 seconds.
+✔ Test memoryLimitCanGrowAndShrinkWithoutLosingAccounting() passed after 0.018 seconds.
+✔ Test legacyDefaultsAndSettingsRoundTrip() passed after 0.018 seconds.
+✔ Suite StatusAndSessionSettingsTests passed after 0.018 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.018 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[54 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChat
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[67 / 76] ForgetfulChatApp-product
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+[103 / 107] ForgetfulChatTests-product$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (8,57 sec)

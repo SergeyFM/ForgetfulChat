@@ -1,0 +1,54 @@
+
+
+# Local files and generated releases
+.DS_Store
+__MACOSX/
+._*
+.env
+.env.*
+!.env.example
+/release/
+__pycache__/
+.pytest_cache/
+
+# Private test inputs and future Swift build products
+.build/
+build/
+.swiftpm/
+docs/testing/private/
+*.local.json
+
+# Private settings, credentials and local editor state
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+/config.json
+/settings.json
+/settings-*.json
+/previous-settings.json
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated icons are reproducible from the public PNG
+/img/*.icns
+
+# Raw orchestration records and host-specific check output
+/docs/development/checks/
+/docs/development/handoffs/*
+!/docs/development/handoffs/packager-contract-fix.json
+!/docs/development/handoffs/provider-transport-real-send.json
+/docs/development/NEXT_TASK.json
+/docs/development/DEVLOG.md
+# Compiled helper caches are reproducible; portable evidence is retained.
+/docs/development/evidence/**/swift-modules/
+/docs/development/evidence/**/driver
+
+# Detailed development token records remain local; README contains the public summary.
+/docs/usage/
+
+# Private GitHub upload access details and deployment keys.
+/git_upload/

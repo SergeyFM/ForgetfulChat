@@ -1,0 +1,11 @@
+{
+  "non_audio_settings_preserved": true,
+  "profiles_added": 2,
+  "status": "passed",
+  "stt_default_present": true,
+  "tts_default_present": true,
+  "date": "2026-11-21",
+  "settings_mode": "0600",
+  "audio_profile_count": 2,
+  "secrets_in_release": false
+}

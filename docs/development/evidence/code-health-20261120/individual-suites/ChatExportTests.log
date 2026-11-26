@@ -1,0 +1,16 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ChatExportTests started.
+◇ Test exportNamesUseChatAndTimestamp() started.
+◇ Test oversizedChatIsRejected() started.
+◇ Test offlineHTMLRetainsContentAndEscapesMarkup() started.
+✔ Test offlineHTMLRetainsContentAndEscapesMarkup() passed after 0.001 seconds.
+✔ Test exportNamesUseChatAndTimestamp() passed after 0.001 seconds.
+✔ Test oversizedChatIsRejected() passed after 0.256 seconds.
+✔ Suite ChatExportTests passed after 0.257 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.257 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 5] ForgetfulChatTests-product
+Build complete! (0,26 sec)

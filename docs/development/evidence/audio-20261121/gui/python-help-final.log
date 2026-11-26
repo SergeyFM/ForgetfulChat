@@ -1,0 +1,13 @@
+usage: audio-smoke.py [-h] [--bundle BUNDLE] [--validate-harness]
+                      [--preflight-only]
+
+Run a synthetic, temporary-home speech UI smoke against an exact app bundle.
+
+optional arguments:
+  -h, --help          show this help message and exit
+  --bundle BUNDLE     Absolute path to the exact ForgetfulChat.app bundle.
+  --validate-harness  Compile the native driver in a temporary directory
+                      without launching an app.
+  --preflight-only    Check active-console and AX/post-event access without
+                      launching the app.
+exit=0

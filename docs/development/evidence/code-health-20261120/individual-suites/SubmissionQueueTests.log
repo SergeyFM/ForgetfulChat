@@ -1,0 +1,69 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SubmissionQueueTests started.
+◇ Test queuedRequestKeepsCapturedProviderSettings() started.
+◇ Test fullQueuePreservesRejectedDraft() started.
+◇ Test destructiveSessionActionsDropQueuedWork() started.
+◇ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() started.
+◇ Test imageActionQueuesDuringImageGeneration() started.
+◇ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() started.
+◇ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() started.
+◇ Test queuedChatWaitsForGlobalExecutionSlot() started.
+✔ Test destructiveSessionActionsDropQueuedWork() passed after 0.024 seconds.
+✔ Test queuedRequestKeepsCapturedProviderSettings() passed after 0.024 seconds.
+✔ Test fullQueuePreservesRejectedDraft() passed after 0.025 seconds.
+✔ Test stopResumesQueueOnlyAfterTerminalAcknowledgement() passed after 0.025 seconds.
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.173 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.182 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unrecognized colorspace number -1
+2026-11-20 14:54:03.183 swiftpm-testing-helper[52129:27169094] Unknown number of components for colorspace model -1
+✔ Test imageActionQueuesDuringImageGeneration() passed after 0.041 seconds.
+✔ Test cancellingQueuedTurnPreservesFIFOAndVisibleIdentity() passed after 0.041 seconds.
+✔ Test queuedChatWaitsForGlobalExecutionSlot() passed after 0.041 seconds.
+✔ Test queuedStoryFollowupUsesCompletedContextAndSerialBatch() passed after 0.041 seconds.
+✔ Suite SubmissionQueueTests passed after 0.042 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.042 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 15] ForgetfulChat
+[27 / 40] ForgetfulChat
+[32 / 46] ForgetfulChat
+[55 / 72] ForgetfulChatApp
+[58 / 72] ForgetfulChatApp-product
+[64 / 75] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[65 / 76] ForgetfulChatApp-product
+[65 / 76] ForgetfulChatApp
+$PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 78] ForgetfulChatApp-product
+[73 / 78] ForgetfulChatTests-product
+[98 / 103] ForgetfulChatTests-product
+[101 / 104] ForgetfulChatTests-product
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+$PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[103 / 107] ForgetfulChatTests-product
+Build complete! (8,45 sec)

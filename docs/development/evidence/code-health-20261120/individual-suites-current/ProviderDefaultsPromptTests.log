@@ -1,0 +1,17 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProviderDefaultsPromptTests started.
+◇ Test exclusiveDefaultsDetermineFirstSelectionAndRoundTrip() started.
+◇ Test legacySettingsDecodeWithVisibleInstructionDefaults() started.
+◇ Test defaultDraftSaveCancelAndRemovalAreCoherent() started.
+◇ Test requestIncludesOnlyVisibleGlobalAndEffectiveScopedPrompt() started.
+◇ Test localDefaultsReuseConfiguredEndpointsAndKeepExplicitChoices() started.
+✔ Test legacySettingsDecodeWithVisibleInstructionDefaults() passed after 0.002 seconds.
+✔ Test defaultDraftSaveCancelAndRemovalAreCoherent() passed after 0.002 seconds.
+✔ Test requestIncludesOnlyVisibleGlobalAndEffectiveScopedPrompt() passed after 0.005 seconds.
+✔ Test localDefaultsReuseConfiguredEndpointsAndKeepExplicitChoices() passed after 0.005 seconds.
+✔ Test exclusiveDefaultsDetermineFirstSelectionAndRoundTrip() passed after 0.005 seconds.
+✔ Suite ProviderDefaultsPromptTests passed after 0.005 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.006 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

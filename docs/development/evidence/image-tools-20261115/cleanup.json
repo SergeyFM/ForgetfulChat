@@ -1,0 +1,32 @@
+{
+  "owned_app_pids": [
+    84118,
+    84693,
+    84931,
+    85087
+  ],
+  "owned_apps_exited": true,
+  "owned_relay_stopped_port_closed": true,
+  "temporary_homes_removed": true,
+  "temporary_home_files": {
+    "nativeTools": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "structured-v3": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "nativeTools-v3": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ],
+    "nativeTools-v2": [
+      "Library/Application Support/ForgetfulChat/config.json"
+    ]
+  },
+  "personal_settings_unchanged": true,
+  "clipboard_changed": false,
+  "permissions_changed": false,
+  "active_console_matches": true,
+  "real_services_left_running": true,
+  "os": "macOS 26.7.1 (25G241) arm64",
+  "sd_model": "CyberRealistic_FINAL_FP16"
+}

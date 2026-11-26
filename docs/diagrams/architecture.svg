@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1590 929" role="img">
+<title>Architecture — RAM session, speech providers and explicit writes</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58717b" /></marker></defs>
+<rect width="100%" height="100%" fill="#f4f8fa" />
+<path d="M410 89.5 L530 89.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="470.0" y="103.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>send / stop</title>
+<tspan x="470.0" dy="0">send / stop</tspan>
+</text>
+<path d="M900 89.5 L1020 100.0" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="960.0" y="108.75" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>request snapshot</title>
+<tspan x="960.0" dy="0">request</tspan>
+<tspan x="960.0" dy="15">snapshot</tspan>
+</text>
+<path d="M225.0 139 L225.0 270" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="233.0" y="218.5" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>RAM state</title>
+<tspan x="233.0" dy="0">RAM state</tspan>
+</text>
+<path d="M1205.0 160 L1205.0 270" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="1213.0" y="229.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>API / explicit GET</title>
+<tspan x="1213.0" dy="0">API / explicit GET</tspan>
+</text>
+<path d="M715.0 139 L715.0 270" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="723.0" y="218.5" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>bounded processing</title>
+<tspan x="723.0" dy="0">bounded processing</tspan>
+</text>
+<path d="M530 319.5 L410 319.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="470.0" y="333.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>parts / assets</title>
+<tspan x="470.0" dy="0">parts / assets</tspan>
+</text>
+<path d="M410 559.5 L530 559.5" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="470.0" y="573.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#183f4b"><title>Save settings</title>
+<tspan x="470.0" dy="0">Save settings</tspan>
+</text>
+<path d="M715.0 609 L715.0 750" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="723.0" y="693.5" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>settings only</title>
+<tspan x="723.0" dy="0">settings only</tspan>
+</text>
+<path d="M1205.0 630 L1205.0 750" stroke="#58717b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+<text x="1213.0" y="704.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#183f4b"><title>explicit Save</title>
+<tspan x="1213.0" dy="0">explicit Save</tspan>
+</text>
+<g data-node="ui"><title>Native UI: live whole-reply Speak waits for output; selections exact; Settings keeps audio active and stoppable</title><rect x="40" y="40" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">Native UI: live whole-reply Speak waits</tspan><tspan x="58" dy="21">for output; selections exact; Settings</tspan><tspan x="58" dy="21">keeps audio active and stoppable</tspan></text></g>
+<g data-node="coord"><title>RequestCoordinator: FIFO; AudioController: sentence speech, bounded queue, mic/playback</title><rect x="530" y="40" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">RequestCoordinator: FIFO;</tspan><tspan x="548" dy="21">AudioController: sentence speech,</tspan><tspan x="548" dy="21">bounded queue, mic/playback</tspan></text></g>
+<g data-node="transport"><title>Ephemeral HTTP for chat/assets/TTS/STT; bounded reads, no cache or download files</title><rect x="1020" y="40" width="370" height="86" rx="12" fill="#123d4a" /><text x="1038" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">Ephemeral HTTP for chat/assets/TTS/STT;</tspan><tspan x="1038" dy="21">bounded reads, no cache or download</tspan><tspan x="1038" dy="21">files</tspan></text></g>
+<g data-node="store"><title>ChatsStore: RAM-only chats; AudioController owns transient audio; shared MemoryBudget accounts peaks</title><rect x="40" y="270" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="299" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">ChatsStore: RAM-only chats;</tspan><tspan x="58" dy="21">AudioController owns transient audio;</tspan><tspan x="58" dy="21">shared MemoryBudget accounts peaks</tspan></text></g>
+<g data-node="parsers"><title>Bounded SSE/images; reserve actual source pixels before decode; audio stages network and playback peaks</title><rect x="530" y="270" width="370" height="128" rx="12" fill="#123d4a" /><text x="548" y="299" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Bounded SSE/images; reserve actual</tspan><tspan x="548" dy="21">source pixels before decode; audio</tspan><tspan x="548" dy="21">stages network and playback peaks</tspan></text></g>
+<g data-node="remote"><title>Configured chat/image/TTS/STT providers and explicit asset fetches; no credential forwarding</title><rect x="1020" y="270" width="370" height="107" rx="12" fill="#123d4a" /><text x="1038" y="299" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">Configured chat/image/TTS/STT providers</tspan><tspan x="1038" dy="21">and explicit asset fetches; no</tspan><tspan x="1038" dy="21">credential forwarding</tspan></text></g>
+<g data-node="settings"><title>SettingsStore: profile/default drafts and committed settings only; no chat-store dependency</title><rect x="40" y="510" width="370" height="107" rx="12" fill="#123d4a" /><text x="58" y="539" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="58" dy="0">SettingsStore: profile/default drafts</tspan><tspan x="58" dy="21">and committed settings only; no</tspan><tspan x="58" dy="21">chat-store dependency</tspan></text></g>
+<g data-node="config"><title>SettingsTransfer + ConfigRepository: validated JSON; UI/agent CLI full replacement; atomic private settings writes</title><rect x="530" y="510" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="539" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">SettingsTransfer + ConfigRepository:</tspan><tspan x="548" dy="21">validated JSON; UI/agent CLI full</tspan><tspan x="548" dy="21">replacement; atomic private settings</tspan><tspan x="548" dy="21">writes</tspan></text></g>
+<g data-node="save"><title>SaveCoordinator + ChatHTMLExporter: explicit text, code, image and file saves; offline chat export through native Save panels</title><rect x="1020" y="510" width="370" height="128" rx="12" fill="#123d4a" /><text x="1038" y="539" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">SaveCoordinator + ChatHTMLExporter:</tspan><tspan x="1038" dy="21">explicit text, code, image and file</tspan><tspan x="1038" dy="21">saves; offline chat export through</tspan><tspan x="1038" dy="21">native Save panels</tspan></text></g>
+<g data-node="configdisk"><title>Persisted settings: config.json; explicit private JSON exports; short-lived settings-only atomic temps</title><rect x="530" y="750" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="779" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Persisted settings: config.json;</tspan><tspan x="548" dy="21">explicit private JSON exports;</tspan><tspan x="548" dy="21">short-lived settings-only atomic temps</tspan></text></g>
+<g data-node="userfiles"><title>User-selected text, code, image and file, or offline HTML; atomic writes; no automatic chat history</title><rect x="1020" y="750" width="370" height="107" rx="12" fill="#123d4a" /><text x="1038" y="779" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="1038" dy="0">User-selected text, code, image and</tspan><tspan x="1038" dy="21">file, or offline HTML; atomic writes; no</tspan><tspan x="1038" dy="21">automatic chat history</tspan></text></g>
+</svg>

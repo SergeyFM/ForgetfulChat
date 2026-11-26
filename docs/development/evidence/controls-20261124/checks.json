@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Moscow",
+  "build": "0.2.3-uat.20261124.1",
+  "os": "macOS26.7.1 (25G241) arm64",
+  "commands": [
+    {
+      "command": "sh scripts/build.sh -c release",
+      "exit": 0,
+      "artifact": "release-initial.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh --filter <controls/settings/audio/action/queue suites>",
+      "exit": 0,
+      "tests": 58,
+      "suites": 6,
+      "artifact": "focused-58.log"
+    },
+    {
+      "command": "sh scripts/test-core.sh",
+      "exit": 0,
+      "tests": 491,
+      "isolated_runs": 72,
+      "artifact": "core-491.log"
+    },
+    {
+      "command": "python3 scripts/controls-smoke.py --validate-harness",
+      "exit": 0,
+      "artifact": "harness.log"
+    },
+    {
+      "command": "python3 scripts/package_release.py --version 0.2.3-uat.20261124.1",
+      "exit": 0,
+      "artifact": "package.log",
+      "note": "Includes final release rebuild"
+    },
+    {
+      "command": "python3 scripts/controls-smoke.py --trace --bundle <absolute packaged app>",
+      "exit": 0,
+      "artifact": "gui/run-20261124T100651Z-49598/run.json",
+      "trace_rows": 4297
+    },
+    {
+      "command": "fresh extraction/signatures/modes/CLI help/ZIP CRC/12 hashes",
+      "exit": 0,
+      "artifact": "package.json"
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit": 0,
+      "artifact": "docs-check.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/controls-smoke.py scripts/audio-smoke.py",
+      "exit": 0
+    }
+  ]
+}

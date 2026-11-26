@@ -1,0 +1,139 @@
+{
+  "assignment_id": "priv03-launchdiag-20261112",
+  "status": "partial",
+  "recorded_date": "2026-11-12",
+  "host": {
+    "os": "macOS 26.7.1",
+    "candidate_required": "0.1.0-dev.20261110",
+    "candidate_bundle": "release/0.1.0-dev.20261110/ForgetfulChat.app",
+    "bundle_identifier": "com.sergeyfm.ForgetfulChat",
+    "executable": "release/0.1.0-dev.20261110/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+    "active_console_and_command_user_match": true,
+    "user": "sergey"
+  },
+  "preflight": {
+    "driver_preflight_was_run_before_the_matrix": true,
+    "driver_session_ownership_and_AXIsProcessTrusted_and_CGPreflightPostEventAccess_results": "The exact check output is not available in the retrievable evidence; no pass is claimed.",
+    "no_real_inference_calls": true,
+    "no_gui_input_or_save_attempt": true
+  },
+  "result": {
+    "windowserver_finding": "The independent PID-scoped WindowServer listing reported an on-screen ForgetfulChat window for all three branches, including the fresh dual-home direct-executable branch. Thus the app did create a visible window under the fresh temporary home; none of the tested launch/home factors prevented window creation.",
+    "factor_comparison": {
+      "fresh_temporary_home_vs_main_home": "No difference in WindowServer on-screen window existence: A and B both had one.",
+      "direct_executable_vs_launchservices": "No difference in WindowServer on-screen window existence: B and C both had one.",
+      "session_attachment": "Each branch logged a SkyLight main-session connection and had an on-screen PID-owned window in the active WindowServer listing. Branch B also logged AppKit's warning that its window was ordered from a non-active application and may be beneath active-app windows; branch C logged ordering all windows front. The GUI automation enumeration/capture results for each branch were not retained, so the separate app-list/capture mismatch from Run 23 is not conclusively localized.",
+      "app_level_failure": "None observed in these branches: no DiagnosticReports entry for any PID; each PID had unified-log evidence and an on-screen window at the sample."
+    },
+    "verified_fresh_home_visible_window_recipe": {
+      "launch": "/usr/bin/env HOME=<new private temporary home> CFFIXED_USER_HOME=<the same new private temporary home> release/0.1.0-dev.20261110/ForgetfulChat.app/Contents/MacOS/ForgetfulChatApp",
+      "observed": "PID 60512 owned an on-screen 760x532 window titled/owned by ForgetfulChat (WindowServer window ID 11060). No Save action was attempted.",
+      "scope_note": "This verifies WindowServer visibility, not actionable computer_use.list_apps/capture visibility by bundle identifier."
+    }
+  },
+  "launch_matrix": {
+    "A": {
+      "launch_mode": "Direct executable",
+      "home_mode": "Fresh temporary home; HOME and CFFIXED_USER_HOME both set to that same home.",
+      "pid": 60512,
+      "sample_wait_seconds": 0.77,
+      "process_stat_at_sample": "Not retained.",
+      "windowserver_on_screen": [
+        {
+          "window_id": 11060,
+          "owner": "ForgetfulChat",
+          "title": "ForgetfulChat",
+          "bounds": {"x": 447, "y": 195, "width": 760, "height": 532},
+          "on_screen": true
+        }
+      ],
+      "unified_log": {
+        "query_exit_code": 0,
+        "pid_line_count": 252,
+        "excerpt": "2026-11-12 12:05:27.420: SkyLight New connection ... main; earlier AppKit AutomaticTermination reported 'No windows open yet'.",
+        "diagnostic_reports_for_pid": []
+      },
+      "cleanup": "The launch was stopped after capture; the final process check found no ForgetfulChatApp process."
+    },
+    "B": {
+      "launch_mode": "Direct executable",
+      "home_mode": "Main home; no HOME or CFFIXED_USER_HOME override.",
+      "pid": 67172,
+      "sample_wait_seconds": 1.17,
+      "windowserver_on_screen": [
+        {
+          "window_id": 11061,
+          "owner": "ForgetfulChat",
+          "title": "ForgetfulChat",
+          "bounds": {"x": 447, "y": 195, "width": 760, "height": 532},
+          "on_screen": true
+        }
+      ],
+      "unified_log": {
+        "query_exit_code": 0,
+        "pid_line_count": 252,
+        "excerpts": [
+          "2026-11-12 12:07:15.278: SkyLight New connection ... main.",
+          "2026-11-12 12:07:15.458: AppKit said the SwiftUI.AppKitWindow was ordered front from a non-active application and may order beneath the active application's windows."
+        ],
+        "diagnostic_reports_for_pid": []
+      },
+      "cleanup": "PID absent after stop."
+    },
+    "C": {
+      "launch_mode": "LaunchServices via /usr/bin/open -n on the staged .app bundle; open exit code 0.",
+      "home_mode": "Main home; HOME resolves to main home and CFFIXED_USER_HOME is unset.",
+      "pid": 73839,
+      "sample_wait_seconds": 1.22,
+      "process_stat_at_sample": "S",
+      "windowserver_on_screen": [
+        {
+          "window_id": 11066,
+          "owner": "ForgetfulChat",
+          "title": "ForgetfulChat",
+          "bounds": {"x": 447, "y": 195, "width": 760, "height": 532},
+          "on_screen": true
+        }
+      ],
+      "unified_log": {
+        "query_exit_code": 0,
+        "pid_line_count": 309,
+        "excerpts": [
+          "2026-11-12 12:10:04.941: SkyLight New connection ... main.",
+          "2026-11-12 12:10:05.154: AppKit logged ordering all windows front."
+        ],
+        "diagnostic_reports_for_pid": []
+      },
+      "cleanup": "PID absent after stop."
+    }
+  },
+  "gui_automation_enumeration": {
+    "required_checks": "computer_use.list_apps and capture(app=com.sergeyfm.ForgetfulChat) for each branch.",
+    "actual_results": "The per-branch list_apps/capture outputs are not preserved in the available evidence. Do not treat the WindowServer listing as proof that computer_use exposed an actionable app window.",
+    "run23_comparison": "Run 23 recorded the app absent from GUI app enumeration and capture(app=com.sergeyfm.ForgetfulChat) as non-actionable; this matrix proves a WindowServer window existed under the same fresh-home recipe, so the remaining discrepancy is in GUI app/window enumeration or activation rather than failure to create a window."
+  },
+  "main_settings": {
+    "baseline_from_run23": {
+      "bytes": 3703,
+      "mode": "0600",
+      "sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402"
+    },
+    "branch_B_before_after_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "branch_C_before_after_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "current_sha256": "d255fde280fa39f13b5f50bec45a83b5d52562954b4dcb54734f01be5caf3402",
+    "changed_or_restored": false
+  },
+  "teardown": {
+    "final_forgetfulchatapp_process_list": [],
+    "save_action_count": 0,
+    "main_settings_hash_unchanged": true,
+    "temporary_home_cleanup": "Branches A, B, and C temporary-home directories and the temporary launch state file were removed; the cleanup check also verified all three recorded PIDs and the ForgetfulChatApp process list are empty. Check 20261112-122539-python3-9af01067 passed."
+  },
+  "documentation_check": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "check_id": "20261112-122606-python3-db835a02",
+    "result": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views."
+  },
+  "next_step": "Do not repeat the launch matrix or make a Save attempt in this diagnosis. For the single-save retry, first run/record the GUI preflight, then use the verified direct-executable recipe with a new private temporary home supplied identically as HOME and CFFIXED_USER_HOME. Before any UI input, capture list_apps and try the actual display owner name ForgetfulChat as well as the bundle identifier, recording which yields an actionable window. Proceed with the previously specified single Save only if an actionable window is available; otherwise address that precise automation-enumeration/activation mapping gap."
+}

@@ -1,0 +1,21 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImplicitImageFollowupTests started.
+◇ Test bareCommandsCanClarifyMissingContext() started.
+◇ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() started.
+◇ Test antLookingForHomeThenMakeThreeImages() started.
+✔ Test bareCommandsCanClarifyMissingContext() passed after 0.008 seconds.
+✔ Test ordinaryTextAndExplicitSubjectsAreNotBareFollowups() passed after 0.008 seconds.
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unrecognized colorspace number -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unknown number of components for colorspace model -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unrecognized colorspace number -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unknown number of components for colorspace model -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unrecognized colorspace number -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unknown number of components for colorspace model -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unrecognized colorspace number -1
+2026-11-20 16:46:47.172 swiftpm-testing-helper[69810:27306918] Unknown number of components for colorspace model -1
+✔ Test antLookingForHomeThenMakeThreeImages() passed after 0.012 seconds.
+✔ Suite ImplicitImageFollowupTests passed after 0.012 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.012 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.

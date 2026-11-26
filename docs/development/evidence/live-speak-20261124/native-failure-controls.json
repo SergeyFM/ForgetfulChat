@@ -1,0 +1,155 @@
+{
+  "controls": [
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "sidebar-settings",
+      "role": "AXButton",
+      "title": "Settings"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Add LLM Provider"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Add Image Provider"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Add TTS Provider"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Add STT Provider"
+    },
+    {
+      "id": "settings-import",
+      "role": "AXButton",
+      "title": "Import Settings\u2026"
+    },
+    {
+      "id": "settings-export",
+      "role": "AXButton",
+      "title": "Export Settings\u2026"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Cancel"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Save"
+    },
+    {
+      "id": "sidebar-new-chat",
+      "role": "AXButton",
+      "title": "New Chat"
+    },
+    {
+      "id": "chat-row-EA38CA60-8C14-450C-898C-6E97FAB9EB00",
+      "role": "AXButton",
+      "title": "Open chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "chat-row-EA38CA60-8C14-450C-898C-6E97FAB9EB00",
+      "role": "AXButton",
+      "title": "Rename chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "chat-row-EA38CA60-8C14-450C-898C-6E97FAB9EB00",
+      "role": "AXButton",
+      "title": "Delete chat: AUDIO_SMOKE_CANARY_83A1: return one\u2026"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Make a Copy"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Delete Provider"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": ""
+    },
+    {
+      "id": "audio-discover-voices",
+      "role": "AXButton",
+      "title": "Discover Voices"
+    },
+    {
+      "id": "",
+      "role": "AXButton",
+      "title": "Add Header"
+    },
+    {
+      "id": "settings-provider-7C454EC0-5B88-4CF8-9BB5-17A6603CAAA1",
+      "role": "AXButton",
+      "title": "Rename provider: Synthetic audio smoke chat"
+    },
+    {
+      "id": "settings-provider-7C454EC0-5B88-4CF8-9BB5-17A6603CAAA1",
+      "role": "AXButton",
+      "title": "Delete provider: Synthetic audio smoke chat"
+    },
+    {
+      "id": "settings-audio-provider-B5274B40-E0C8-41A4-B6A4-E8A0480271E1",
+      "role": "AXButton",
+      "title": "Rename provider: Synthetic TTS"
+    },
+    {
+      "id": "settings-audio-provider-B5274B40-E0C8-41A4-B6A4-E8A0480271E1",
+      "role": "AXButton",
+      "title": "Delete provider: Synthetic TTS"
+    },
+    {
+      "id": "settings-audio-provider-C8082D54-1952-4A6C-A617-DADAF70916B4",
+      "role": "AXButton",
+      "title": "Rename provider: Synthetic STT"
+    },
+    {
+      "id": "settings-audio-provider-C8082D54-1952-4A6C-A617-DADAF70916B4",
+      "role": "AXButton",
+      "title": "Delete provider: Synthetic STT"
+    }
+  ],
+  "event": "DIAGNOSE"
+}

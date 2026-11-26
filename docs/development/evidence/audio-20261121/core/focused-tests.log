@@ -1,0 +1,115 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 24] ForgetfulChat
+[3 / 26] ForgetfulChatApp
+[23 / 46] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/AudioController.swift:785:74: warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+783 | /// Plays compressed provider data after checking decoded duration and format limits.
+784 | @MainActor
+785 | final class NativeAudioPlaybackService: NSObject, AudioPlaybackManaging, AVAudioPlayerDelegate {
+    |                                                                          |- warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                                                                          |- note: isolate this conformance to the main actor with '@MainActor'
+    |                                                                          `- note: turn data races into runtime errors with '@preconcurrency'
+786 |     private var player: AVAudioPlayer?
+787 |     private var playerID: UUID?
+    :
+840 | 
+841 |     /// Completes the playback task with the player's actual completion result.
+842 |     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    |          |- note: main actor-isolated instance method 'audioPlayerDidFinishPlaying(_:successfully:)' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'audioPlayerDidFinishPlaying(_:successfully:)' 'nonisolated'
+843 |         guard self.player === player, let playerID else { return }
+844 |         if flag { finish(.success(()), playerID: playerID) }
+
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+<PROJECT>/Sources/ForgetfulChatApp/AudioController.swift:785:74: warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+783 | /// Plays compressed provider data after checking decoded duration and format limits.
+784 | @MainActor
+785 | final class NativeAudioPlaybackService: NSObject, AudioPlaybackManaging, AVAudioPlayerDelegate {
+    |                                                                          |- warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                                                                          |- note: isolate this conformance to the main actor with '@MainActor'
+    |                                                                          `- note: turn data races into runtime errors with '@preconcurrency'
+786 |     private var player: AVAudioPlayer?
+787 |     private var playerID: UUID?
+    :
+840 | 
+841 |     /// Completes the playback task with the player's actual completion result.
+842 |     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    |          |- note: main actor-isolated instance method 'audioPlayerDidFinishPlaying(_:successfully:)' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'audioPlayerDidFinishPlaying(_:successfully:)' 'nonisolated'
+843 |         guard self.player === player, let playerID else { return }
+844 |         if flag { finish(.success(()), playerID: playerID) }
+
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+[29 / 48] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/AudioController.swift:785:74: warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+783 | /// Plays compressed provider data after checking decoded duration and format limits.
+784 | @MainActor
+785 | final class NativeAudioPlaybackService: NSObject, AudioPlaybackManaging, AVAudioPlayerDelegate {
+    |                                                                          |- warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                                                                          |- note: isolate this conformance to the main actor with '@MainActor'
+    |                                                                          `- note: turn data races into runtime errors with '@preconcurrency'
+786 |     private var player: AVAudioPlayer?
+787 |     private var playerID: UUID?
+    :
+840 | 
+841 |     /// Completes the playback task with the player's actual completion result.
+842 |     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    |          |- note: main actor-isolated instance method 'audioPlayerDidFinishPlaying(_:successfully:)' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'audioPlayerDidFinishPlaying(_:successfully:)' 'nonisolated'
+843 |         guard self.player === player, let playerID else { return }
+844 |         if flag { finish(.success(()), playerID: playerID) }
+
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+<PROJECT>/Sources/ForgetfulChatApp/AudioController.swift:785:74: warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+783 | /// Plays compressed provider data after checking decoded duration and format limits.
+784 | @MainActor
+785 | final class NativeAudioPlaybackService: NSObject, AudioPlaybackManaging, AVAudioPlayerDelegate {
+    |                                                                          |- warning: conformance of 'NativeAudioPlaybackService' to protocol 'AVAudioPlayerDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                                                                          |- note: isolate this conformance to the main actor with '@MainActor'
+    |                                                                          `- note: turn data races into runtime errors with '@preconcurrency'
+786 |     private var player: AVAudioPlayer?
+787 |     private var playerID: UUID?
+    :
+840 | 
+841 |     /// Completes the playback task with the player's actual completion result.
+842 |     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    |          |- note: main actor-isolated instance method 'audioPlayerDidFinishPlaying(_:successfully:)' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'audioPlayerDidFinishPlaying(_:successfully:)' 'nonisolated'
+843 |         guard self.player === player, let playerID else { return }
+844 |         if flag { finish(.success(()), playerID: playerID) }
+
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+[29 / 48] ForgetfulChatApp-product
+[30 / 49] ForgetfulChatApp
+[30 / 49] ForgetfulChatApp-product
+[30 / 49] ForgetfulChatApp
+error: SwiftCompile normal arm64 <PROJECT>/Sources/ForgetfulChatApp/App.swift failed with a nonzero exit code. Command line:     cd <WORKSPACE>
+    builtin-SwiftPerFileCompile App.swift
+<PROJECT>/Sources/ForgetfulChatApp/App.swift:387:29: error: value of type 'AudioController' has no member 'showFailure'
+ 385 |               chatsStore.activeOperations[chatID] == nil,
+ 386 |               chatsStore.queuedRequestCount(chatID: chatID) == 0 else {
+ 387 |             audioController.showFailure(chatID: chatID, message: "Select a chat provider and finish active or queued requests before starting Voice Mode.")
+     |                             `- error: value of type 'AudioController' has no member 'showFailure'
+ 388 |             refresh()
+ 389 |             return
+
+<PROJECT>/Sources/ForgetfulChatApp/App.swift:393:29: error: value of type 'AudioController' has no member 'showFailure'
+ 391 |         guard chat.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+ 392 |               chat.draft.attachments.isEmpty else {
+ 393 |             audioController.showFailure(chatID: chatID, message: "Send or clear the current draft before Voice Mode. Use Dictate to add speech to an existing draft.")
+     |                             `- error: value of type 'AudioController' has no member 'showFailure'
+ 394 |             refresh()
+ 395 |             return
+
+<PROJECT>/Sources/ForgetfulChatApp/App.swift:499:28: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+ 497 |     /// Waits for the exact new assistant message and returns only its completed answer text.
+ 498 |     private func waitForVoiceAnswer(chatID: UUID, messageID: UUID, generation: UUID) async -> String {
+ 499 |         let totalTimeout = chatsStore.chats.first(where: { $0.id == chatID })
+     |                            `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+ 500 |             .flatMap { chat in settingsStore.committed.providers.first(where: { $0.id == chat.providerID }) }
+ 501 |             .map { Double($0.totalTimeoutSeconds) } ?? 300
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -c -primary-file <PROJECT>/Sources/ForgetfulChatApp/App.swift <PROJECT>/Sources/ForgetfulChatApp/AudioController.swift <PROJECT>/Sources/ForgetfulChatApp/AudioSettingsView.swift <PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift <PROJECT>/Sources/ForgetfulChatApp/ChatStatusBar.swift <PROJECT>/Sources/ForgetfulChatApp/ComposerDivider.swift <PROJECT>/Sources/ForgetfulChatApp/ExportFileName.swift <PROJECT>/Sources/ForgetfulChatApp/ImagePreviewController.swift <PROJECT>/Sources/ForgetfulChatApp/PasteboardOwner.swift <PROJECT>/Sources/ForgetfulChatApp/SaveCoordinator.swift <PROJECT>/Sources/ForgetfulChatApp/SelectedTextView.swift <PROJECT>/Sources/ForgetfulChatApp/SettingsViews.swift <PROJECT>/Sources/ForgetfulChatApp/TranscriptScrollObserver.swift <PROJECT>/Sources/ForgetfulChatApp/TranscriptViews.swift -emit-dependencies-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.d -emit-const-values-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.swiftconstvalues -emit-reference-dependencies-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.swiftdeps -serialize-diagnostics-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.dia -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/ForgetfulChatApp-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -I <PROJECT>/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F <PROJECT>/.build/out/Products/Debug/PackageFrameworks -F <PROJECT>/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path <PROJECT>/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -entry-point-function-name ForgetfulChatApp_main -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file <PROJECT>/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc <WORKSPACE> -enable-anonymous-context-mangled-names -file-compilation-dir <WORKSPACE> -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc <PROJECT>/.build/out/SDKStatCaches.noindex/macosx26.5-25F70-1aa54e4a50e311dbd51de5aafe7eca3d742078817fd907cefe959747f00b8bba.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I<PROJECT>/.build/out/Products/Debug/include -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/DerivedSources-normal/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/DerivedSources/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ForgetfulChatApp -package-name forgetfulchat -const-gather-protocols-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/ForgetfulChatApp-782FE6EDF7B4D5F-testable_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.o -debug-module-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/ForgetfulChatApp.swiftmodule -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatApp-782FE6EDF7B4D5F-testable-t.build/Objects-normal/arm64/App.o -index-store-path <PROJECT>/.build/out -index-system-modules
+error: Build failed
+error: fatalError

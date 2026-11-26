@@ -1,0 +1,72 @@
+{
+  "title": "Settings — chat, image and audio provider profiles",
+  "nodes": [
+    {
+      "id": "general",
+      "label": "Separate LLM, Image Generation and Audio sections; shared editors; add/copy/rename/delete profiles",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "auth",
+      "label": "TTS voice discovery, numeric sentences/request and labelled speed; 1.01x = 1% faster; STT language",
+      "x": 40,
+      "y": 220
+    },
+    {
+      "id": "models",
+      "label": "Chat models: manual/discovery, reported limits and overrides; TTS/STT IDs and defaults stay independent",
+      "x": 40,
+      "y": 400
+    },
+    {
+      "id": "params",
+      "label": "Editable prompts and context/generation limits; TTS JSON/binary; STT multipart/JSON text; validate actual audio",
+      "x": 40,
+      "y": 580
+    },
+    {
+      "id": "thought",
+      "label": "Thought parsing modes: auto, native, markers, both or off; native paths and marker pair (provider-wide)",
+      "x": 530,
+      "y": 40
+    },
+    {
+      "id": "image",
+      "label": "Global image batch maximum 1–99; captured model schema and validation; profile dimensions and resolution policy",
+      "x": 530,
+      "y": 220
+    },
+    {
+      "id": "test",
+      "label": "Selected-profile previews + explicit tests with progress/results; image tests use fresh seeds when supported",
+      "x": 530,
+      "y": 400
+    },
+    {
+      "id": "save",
+      "label": "Clear/Import replace draft; Save commits; Cancel discards; export private JSON; agent CLI shares validation",
+      "x": 530,
+      "y": 580
+    },
+    {
+      "id": "appearance",
+      "label": "Appearance: color scheme, UI/message/code fonts and sizes; prompt history; collapse thoughts by default (off)",
+      "x": 1020,
+      "y": 40
+    },
+    {
+      "id": "behavior",
+      "label": "Audio continues in Settings with phase/Stop; completion beep threshold, memory allowance and confirmations",
+      "x": 1020,
+      "y": 220
+    },
+    {
+      "id": "boundary",
+      "label": "Saved config loads exactly; fresh local presets; settings and explicit exports only; 0600 files, no chat or audio",
+      "x": 1020,
+      "y": 580
+    }
+  ],
+  "edges": []
+}

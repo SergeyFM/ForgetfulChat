@@ -1,0 +1,23 @@
+{
+  "original_failure_mode": "a: no request reached the mock",
+  "root_cause": "The original send scenario issued Cmd+N, the prompt, and Return immediately after the app launch event without waiting for an accessibility-visible window; those keystrokes could be lost before the window was ready.",
+  "fix_applied": "Added a privacy-driver dump gate before GUI sends. Sends run only after dump exits 0 and stdout contains AX_DUMP; readiness failure instead records a partial result without attempting input. Added durable partial receipt handling for wait-text timeouts and a --debug evidence path that does not append receipts.",
+  "probe_observations": {
+    "case_id": "STATE-02",
+    "window_readiness_gate": "passed; raw AX contained role=AXWindow title=ForgetfulChat",
+    "send_attempts": [
+      {"attempt": 1, "return_code": 0}
+    ],
+    "mock_request_count": 0,
+    "mock_request_statuses": [],
+    "wait_result": "WAIT_TEXT_TIMEOUT text=Synthetic pilot reply",
+    "reply_text_visible_in_raw_ax": false,
+    "probe_exit_code": 2,
+    "interpretation": "The debug probe reproduced the no-request/no-visible-reply condition even though the new window-readiness gate passed; the gate change alone has not yet established the expected mock interaction."
+  },
+  "evidence_paths": [
+    "docs/development/evidence/final-gates-20261110/case-matrix-20261112/probe-state-02.txt",
+    "docs/development/checks/20261113-020152-python3-de4064ff.log",
+    "docs/development/evidence/final-gates-20261110/case-matrix-20261112/receipt.json"
+  ]
+}

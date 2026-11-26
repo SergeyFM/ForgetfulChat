@@ -1,0 +1,4 @@
+before_divider=(451.0, 768.0, 731.0, 20.0) before_composer=(461.0, 798.0, 696.0, 110.0)
+after_divider=(451.0, 708.0, 731.0, 20.0) after_composer=(461.0, 738.0, 696.0, 170.0)
+divider_y_delta=-60.0 composer_height_delta=60.0
+PASS separator drag moved divider and resized composer

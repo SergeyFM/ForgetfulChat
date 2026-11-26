@@ -1,0 +1,16 @@
+{
+  "synthetic_sentinel_set_before_copy": true,
+  "selection_length": 0,
+  "copy_enabled": true,
+  "copied_whole_block": true,
+  "utf8_bytes": 48,
+  "copied_sha256": "7f83f6767de7075b4d7900a9b6952117d1aac0e22161b58d0129a1893b8333af",
+  "initial_ax_press_returned_success_without_copy": true,
+  "initial_clipboard_remained_sentinel": true,
+  "native_pointer_menu_click_copied_correctly": true,
+  "clipboard_contains_only_synthetic_test_data": true,
+  "delete_enabled": true,
+  "owning_message_text_area_removed": true,
+  "initial_delete_verifier_included_unchanged_chat_title": true,
+  "synthetic_sentinel_restored_after_copy": true
+}

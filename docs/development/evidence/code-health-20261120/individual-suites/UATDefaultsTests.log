@@ -1,0 +1,20 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite UATDefaultsTests started.
+◇ Test startupProviderDraftCancelPreservesCommittedProfiles() started.
+◇ Test startupPreservesCustomizedProfilesAndRecovery() started.
+◇ Test legacySettingsGainLocalProvidersWithoutWriting() started.
+◇ Test absentSettingsUsePresetsWithoutWriting() started.
+◇ Test existingSettingsAndRecoveryArePreserved() started.
+✔ Test absentSettingsUsePresetsWithoutWriting() passed after 0.001 seconds.
+✔ Test startupPreservesCustomizedProfilesAndRecovery() passed after 0.001 seconds.
+✔ Test existingSettingsAndRecoveryArePreserved() passed after 0.001 seconds.
+✔ Test legacySettingsGainLocalProvidersWithoutWriting() passed after 0.001 seconds.
+✔ Test startupProviderDraftCancelPreservesCommittedProfiles() passed after 0.001 seconds.
+✔ Suite UATDefaultsTests passed after 0.001 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.001 seconds.
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,27 sec)

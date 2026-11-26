@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-26",
+  "baseline": "accepted local0.2.4; documentation only",
+  "python_modules_compile_exit": 0,
+  "synthetic_package_probe_exit": 0,
+  "package_inputs_need_no_usage": true,
+  "unexpected_usage_directory_rejected": true,
+  "working_publication_pattern_audit_exit": 0,
+  "clean_source_export_has_usage_directory": false,
+  "clean_source_documentation_check_exit": 0,
+  "clean_source_documentation_check_stdout": "PASS: 18 requirements, weight 69, 87 acceptance cases, four full-label diagram pairs, local documentation links and public usage-summary arithmetic.\nDocumentation consistency only; no app behavior or privacy verification is implied."
+}

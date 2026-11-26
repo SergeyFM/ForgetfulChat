@@ -1,0 +1,149 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 133 / 153]
+[Planning deferred tasks]
+[6 / 36] ForgetfulChat
+[31 / 61] ForgetfulChat
+[38 / 62] ForgetfulChat
+[38 / 62] ForgetfulChatApp
+[61 / 86] ForgetfulChatApp
+[62 / 86] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[72 / 89] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+<project>/Sources/ForgetfulChatApp/App.swift:238:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+236 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+237 |         guard settingsStore.networkingEnabled,
+238 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+239 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+240 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:255:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+253 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+254 |         guard settingsStore.networkingEnabled,
+255 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+256 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+257 |     }
+[72 / 89] ForgetfulChatApp
+[72 / 89] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[76 / 91] ForgetfulChatApp-product
+[80 / 91] ForgetfulChatTests-product
+[105 / 116] ForgetfulChatTests-product
+error: SwiftCompile normal arm64 <project>/Tests/ForgetfulChatTests/ImageBatchMemoryTests.swift failed with a nonzero exit code. Command line:     cd <local-home>/Documents
+    builtin-SwiftPerFileCompile ImageBatchMemoryTests.swift
+error: SwiftCompile normal arm64 <project>/Tests/ForgetfulChatTests/ImageDecodingTests.swift failed with a nonzero exit code. Command line:     cd <local-home>/Documents
+    builtin-SwiftPerFileCompile ImageDecodingTests.swift
+error: SwiftCompile normal arm64 <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift failed with a nonzero exit code. Command line:     cd <local-home>/Documents
+    builtin-SwiftPerFileCompile ImageGalleryNavigationTests.swift
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:15:36: note: expanded code originates here
+ 13 |     @Test func gallerySelectionPreservesRequestedIndexAndBounds() throws {
+ 14 |         var selection = try #require(ImageGallerySelection(count: 3, selectedIndex: 1))
+ 15 |         #expect(selection.move(-1))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },-1,expression: .__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("-1"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 16 |         #expect(selection.index == 0)
+ 17 |         #expect(!selection.move(-1))
+
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:17:37: note: expanded code originates here
+ 15 |         #expect(selection.move(-1))
+ 16 |         #expect(selection.index == 0)
+ 17 |         #expect(!selection.move(-1))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },-1,expression: .__fromNegation(.__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("-1"))), false),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 18 |         #expect(selection.index == 0)
+ 19 |         #expect(selection.move(1))
+
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:19:35: note: expanded code originates here
+ 17 |         #expect(!selection.move(-1))
+ 18 |         #expect(selection.index == 0)
+ 19 |         #expect(selection.move(1))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },1,expression: .__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("1"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 20 |         #expect(selection.move(1))
+ 21 |         #expect(selection.index == 2)
+
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:20:35: note: expanded code originates here
+ 18 |         #expect(selection.index == 0)
+ 19 |         #expect(selection.move(1))
+ 20 |         #expect(selection.move(1))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },1,expression: .__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("1"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 21 |         #expect(selection.index == 2)
+ 22 |         #expect(!selection.move(1))
+
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:22:36: note: expanded code originates here
+ 20 |         #expect(selection.move(1))
+ 21 |         #expect(selection.index == 2)
+ 22 |         #expect(!selection.move(1))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },1,expression: .__fromNegation(.__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("1"))), false),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 23 |         #expect(!selection.move(Int.max))
+ 24 |         #expect(selection.index == 2)
+
+macro expansion #expect:2:6: error: cannot use mutating member on immutable value: '$0' is immutable
+`- <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift:23:42: note: expanded code originates here
+ 21 |         #expect(selection.index == 2)
+ 22 |         #expect(!selection.move(1))
+ 23 |         #expect(!selection.move(Int.max))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkFunctionCall(selection.self,calling: {
+    |2 |   $0.move($1)
+    |  |      `- error: cannot use mutating member on immutable value: '$0' is immutable
+    |3 | },Int.max,expression: .__fromNegation(.__fromFunctionCall(.__fromSyntaxNode("selection"),"move",(nil,.__fromSyntaxNode("Int.max"))), false),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    +-------------------------------------------------------------------
+ 24 |         #expect(selection.index == 2)
+ 25 |         #expect(ImageGallerySelection(count: 0, selectedIndex: 0) == nil)
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -c <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/test_entry_point.swift <project>/Tests/ForgetfulChatTests/AdversarialTransportSocketTests.swift <project>/Tests/ForgetfulChatTests/AppShellTests.swift <project>/Tests/ForgetfulChatTests/ApplicationMaintenanceTests.swift <project>/Tests/ForgetfulChatTests/AttachmentProcessorTests.swift <project>/Tests/ForgetfulChatTests/ChatExportTests.swift <project>/Tests/ForgetfulChatTests/ChatsStoreTests.swift <project>/Tests/ForgetfulChatTests/CombinedImageRequestTests.swift <project>/Tests/ForgetfulChatTests/CompactImagePresentationTests.swift <project>/Tests/ForgetfulChatTests/ComposerLayoutSettingsTests.swift <project>/Tests/ForgetfulChatTests/ConcurrentDropBudgetTests.swift <project>/Tests/ForgetfulChatTests/ConfigModelsTests.swift <project>/Tests/ForgetfulChatTests/ConfigRepositoryTests.swift <project>/Tests/ForgetfulChatTests/ContextualImageBatchTests.swift <project>/Tests/ForgetfulChatTests/ConversationalImageUATTests.swift <project>/Tests/ForgetfulChatTests/EphemeralTransportTests.swift <project>/Tests/ForgetfulChatTests/HTTPProviderPolicyTests.swift <project>/Tests/ForgetfulChatTests/ImageActionSettingsTests.swift -primary-file <project>/Tests/ForgetfulChatTests/ImageBatchMemoryTests.swift -primary-file <project>/Tests/ForgetfulChatTests/ImageDecodingTests.swift -primary-file <project>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift <project>/Tests/ForgetfulChatTests/ImageResultContractTests.swift <project>/Tests/ForgetfulChatTests/ImageScenePlanTests.swift <project>/Tests/ForgetfulChatTests/ImageSeedUATTests.swift <project>/Tests/ForgetfulChatTests/ImageStoreWiringTests.swift <project>/Tests/ForgetfulChatTests/ImageToolStreamTests.swift <project>/Tests/ForgetfulChatTests/ImplicitImageFollowupTests.swift <project>/Tests/ForgetfulChatTests/JsonHelpersTests.swift <project>/Tests/ForgetfulChatTests/LocalProviderCompatibilityTests.swift <project>/Tests/ForgetfulChatTests/LocalUATProviderTests.swift <project>/Tests/ForgetfulChatTests/MarkdownTests.swift <project>/Tests/ForgetfulChatTests/MemoryBudgetTests.swift <project>/Tests/ForgetfulChatTests/MessageBlockActionTests.swift <project>/Tests/ForgetfulChatTests/ModelDiscoveryTests.swift <project>/Tests/ForgetfulChatTests/PrivacyScenarioTests.swift <project>/Tests/ForgetfulChatTests/ProviderControlUATTests.swift <project>/Tests/ForgetfulChatTests/ProviderDefaultsPromptTests.swift <project>/Tests/ForgetfulChatTests/ProviderSettingsUATTests.swift <project>/Tests/ForgetfulChatTests/ProviderStartupIntegrationTests.swift <project>/Tests/ForgetfulChatTests/RealTransportHangTests.swift <project>/Tests/ForgetfulChatTests/RepeatImageAndDeleteTests.swift <project>/Tests/ForgetfulChatTests/RequestBuilderTests.swift <project>/Tests/ForgetfulChatTests/RequestCoordinatorTests.swift <project>/Tests/ForgetfulChatTests/RetainedMemoryTests.swift <project>/Tests/ForgetfulChatTests/SceneBatchIntegrationTests.swift <project>/Tests/ForgetfulChatTests/SelectedTextActionTests.swift <project>/Tests/ForgetfulChatTests/SettingsApiTests.swift <project>/Tests/ForgetfulChatTests/SettingsStoreTests.swift <project>/Tests/ForgetfulChatTests/SseParserTests.swift <project>/Tests/ForgetfulChatTests/SubmissionQueueTests.swift <project>/Tests/ForgetfulChatTests/Support/ScriptedTransport.swift <project>/Tests/ForgetfulChatTests/ThoughtExtractorTests.swift <project>/Tests/ForgetfulChatTests/TokenBudgetControlsTests.swift <project>/Tests/ForgetfulChatTests/UATChatBehaviorTests.swift <project>/Tests/ForgetfulChatTests/UATDefaultsTests.swift <project>/Tests/ForgetfulChatTests/UATSettingsPresentationTests.swift <project>/Tests/ForgetfulChatTests/UniversalImageActionTests.swift -supplementary-output-file-map <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/supplementaryOutputs-7 -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -I <project>/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F <project>/.build/out/Products/Debug/PackageFrameworks -F <project>/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path <project>/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file <project>/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc <local-home>/Documents -enable-anonymous-context-mangled-names -file-compilation-dir <local-home>/Documents -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc <project>/.build/out/SDKStatCaches.noindex/macosx26.5-25F70-a0facfad118c1a7a18f0aad9463f6549742078817fd907cefe959747f00b8bba.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I<project>/.build/out/Products/Debug/include -Xcc -I<project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources-normal/arm64 -Xcc -I<project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/arm64 -Xcc -I<project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ForgetfulChatTests -package-name forgetfulchat -const-gather-protocols-file <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageBatchMemoryTests.o -o <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageDecodingTests.o -o <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageGalleryNavigationTests.o -debug-module-path <project>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests.swiftmodule -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageBatchMemoryTests.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageDecodingTests.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ImageGalleryNavigationTests.o -index-store-path <project>/.build/out -index-system-modules
+error: Build failed
+error: fatalError

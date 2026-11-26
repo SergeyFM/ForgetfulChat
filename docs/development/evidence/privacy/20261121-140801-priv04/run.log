@@ -1,0 +1,8 @@
+ASSERTION mock-selectors-and-assets=passed
+TRACE method=fs_usage; process-name-filtered filesystem capture starts before each app launch.
+ASSERTION synthetic-loopback-settings=seeded-in-temporary-home mode=0600
+OPERATOR: synthetic loopback settings are preseeded in the temporary home at http://127.0.0.1:8899/v1; do not enter a real credential or save any other settings.
+OPERATOR: synthetic attachment for applicable cases: SCRATCH/PRIVACY_CANARY_ATTACHMENT_007.txt
+OPERATOR: close during two streams, cancel quit once then confirm; repeat with confirmation disabled.
+ASSERTION priv04-explicit-settings-only-change=passed
+RESULT status=complete exit=0 trace=fs_usage evidence=PROJECT/docs/development/evidence/privacy/20261121-140801-priv04

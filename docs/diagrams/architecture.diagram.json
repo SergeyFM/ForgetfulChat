@@ -1,0 +1,118 @@
+{
+  "title": "Architecture — RAM session, speech providers and explicit writes",
+  "nodes": [
+    {
+      "id": "ui",
+      "label": "Native UI: live whole-reply Speak waits for output; selections exact; Settings keeps audio active and stoppable",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "coord",
+      "label": "RequestCoordinator: FIFO; AudioController: sentence speech, bounded queue, mic/playback",
+      "x": 530,
+      "y": 40
+    },
+    {
+      "id": "transport",
+      "label": "Ephemeral HTTP for chat/assets/TTS/STT; bounded reads, no cache or download files",
+      "x": 1020,
+      "y": 40
+    },
+    {
+      "id": "store",
+      "label": "ChatsStore: RAM-only chats; AudioController owns transient audio; shared MemoryBudget accounts peaks",
+      "x": 40,
+      "y": 270
+    },
+    {
+      "id": "parsers",
+      "label": "Bounded SSE/images; reserve actual source pixels before decode; audio stages network and playback peaks",
+      "x": 530,
+      "y": 270
+    },
+    {
+      "id": "remote",
+      "label": "Configured chat/image/TTS/STT providers and explicit asset fetches; no credential forwarding",
+      "x": 1020,
+      "y": 270
+    },
+    {
+      "id": "settings",
+      "label": "SettingsStore: profile/default drafts and committed settings only; no chat-store dependency",
+      "x": 40,
+      "y": 510
+    },
+    {
+      "id": "config",
+      "label": "SettingsTransfer + ConfigRepository: validated JSON; UI/agent CLI full replacement; atomic private settings writes",
+      "x": 530,
+      "y": 510
+    },
+    {
+      "id": "save",
+      "label": "SaveCoordinator + ChatHTMLExporter: explicit text, code, image and file saves; offline chat export through native Save panels",
+      "x": 1020,
+      "y": 510
+    },
+    {
+      "id": "configdisk",
+      "label": "Persisted settings: config.json; explicit private JSON exports; short-lived settings-only atomic temps",
+      "x": 530,
+      "y": 750
+    },
+    {
+      "id": "userfiles",
+      "label": "User-selected text, code, image and file, or offline HTML; atomic writes; no automatic chat history",
+      "x": 1020,
+      "y": 750
+    }
+  ],
+  "edges": [
+    {
+      "from": "ui",
+      "to": "coord",
+      "label": "send / stop"
+    },
+    {
+      "from": "coord",
+      "to": "transport",
+      "label": "request snapshot"
+    },
+    {
+      "from": "ui",
+      "to": "store",
+      "label": "RAM state"
+    },
+    {
+      "from": "transport",
+      "to": "remote",
+      "label": "API / explicit GET"
+    },
+    {
+      "from": "coord",
+      "to": "parsers",
+      "label": "bounded processing"
+    },
+    {
+      "from": "parsers",
+      "to": "store",
+      "label": "parts / assets"
+    },
+    {
+      "from": "settings",
+      "to": "config",
+      "label": "Save settings"
+    },
+    {
+      "from": "config",
+      "to": "configdisk",
+      "label": "settings only"
+    },
+    {
+      "from": "save",
+      "to": "userfiles",
+      "label": "explicit Save"
+    }
+  ]
+}

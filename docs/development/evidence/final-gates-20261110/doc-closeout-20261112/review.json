@@ -1,0 +1,123 @@
+{
+  "assignment_id": "t-doc-closeout-20261112",
+  "checked_at": "2026-11-12 20:58:26+03:00",
+  "spec_revision": "sha256:d7b705bc06b130904d0fb0347976e7c9344c92d3786503d8c2fe7aacf2a4e1c9",
+  "candidate": "0.1.0-dev.20261112",
+  "scope": {
+    "read_only_inputs": [
+      "README.md",
+      "RELEASE_NOTES.md",
+      "docs/requirements.json",
+      "docs/usage/usage.csv",
+      "docs/usage/usage.xlsx",
+      "docs/SPEC.md",
+      "release/0.1.0-dev.20261112/",
+      "docs/development/evidence/final-gates-20261110/20261112-archive-audit.json",
+      "docs/development/evidence/final-gates-20261110/20261112-acceptance-inventory.json",
+      "docs/development/evidence/final-gates-20261110/20261112-save-repair.md"
+    ],
+    "writes_in_assigned_scope": [
+      "docs/development/evidence/final-gates-20261110/doc-closeout-20261112/check_docs.output.txt",
+      "docs/development/evidence/final-gates-20261110/doc-closeout-20261112/review.json"
+    ],
+    "source_or_candidate_edits": false,
+    "gui_or_app_launch": false,
+    "scope_note": "The native check runner records its own check JSON/log under docs/development/checks/20261112-205825-python3-5cf42053.{json,log}, outside this receipt folder. Those tool-managed records were read, not relocated or edited; strict no-file-outside-scope conformance cannot be claimed for those runner-generated records."
+  },
+  "docs_checker": {
+    "command": "python3 scripts/check_docs.py",
+    "exit_code": 0,
+    "status": "passed",
+    "timed_out": false,
+    "output_truncated": false,
+    "native_record": "docs/development/checks/20261112-205825-python3-5cf42053.json",
+    "native_output_log": "docs/development/checks/20261112-205825-python3-5cf42053.log",
+    "exact_output_file": "docs/development/evidence/final-gates-20261110/doc-closeout-20261112/check_docs.output.txt",
+    "output_exact": "PASS: 18 requirements, weight 69, 78 acceptance cases, four full-label diagram pairs, local documentation links and measured usage views.\nDocumentation consistency only; no app behavior or privacy verification is implied."
+  },
+  "documentation_review": {
+    "README.md": {
+      "candidate_relevance": "The development usage table is recorded through 2026-11-12 20:39:11+03:00 and explicitly excludes in-flight or unreported usage.",
+      "usage_table_matches_current_csv_and_xlsx_selected_values": true,
+      "package_command_note": "The example still names 0.1.0-dev.20261107; README explicitly labels it a recorded one-shot run, so it is historical rather than a current-candidate packaging instruction.",
+      "candidate_zip_readme": "The packaged README title is ForgetfulChat 0.1.0-dev.20261112 and describes the arm64 macOS 14+ development snapshot, explicit saves, ad-hoc signing and remaining acceptance checks."
+    },
+    "RELEASE_NOTES.md": {
+      "candidate_title": "ForgetfulChat 0.1.0-dev.20261112",
+      "review": "The 269-test/26-suite result is identified as core regression evidence, while GUI-save and remaining release acceptance evidence are separately tracked. The 268-test and four-test results are explicitly historical evidence; the notes do not claim full application acceptance. Packaged notes match the candidate title/content."
+    },
+    "docs/requirements.json": {
+      "requirement_count": 18,
+      "total_weight": 69,
+      "status_counts": {
+        "implemented": 4,
+        "in_progress": 13,
+        "verified": 1
+      },
+      "review": "Counts match the current docs checker. The register remains short of all-verified release status. No requirement definition or status was changed."
+    },
+    "docs/SPEC.md": {
+      "section_10": "Requires candidate-relevant evidence and says release needs all 18 requirements verified plus packaging checks; weighted percentage alone is insufficient.",
+      "section_11": "Specifies fm.sergey.ForgetfulChat as the expected bundle identifier and an explicit allowlist that includes sanitized usage CSV/XLSX."
+    },
+    "candidate_validation": "VALIDATION.md states that fresh-extract signature/LaunchServices, quarantine, privacy, minimum-OS and full acceptance checks remain separate before release readiness."
+  },
+  "usage_export_review": {
+    "current_csv_sha256": "a3350901c027f0e4d3c90d453e9142c190ec1ab5cd68fb053f0954a0c4ff7929",
+    "current_xlsx_sha256": "a882394235a279918caf9689293bbffe2e6eeb5c3399d8946e0a30d9e67756a3",
+    "candidate_archive_csv_sha256": "a9e167df13c4946e753abb6ac074e0953c85b86eea15d4531c941a5efa4262e0",
+    "candidate_archive_xlsx_sha256": "edf07dd2d91846b8fb8c17f5cde81313a3d9391d6c7af2551d8a4acad432a44f",
+    "current_csv_matches_current_xlsx_values": true,
+    "candidate_archive_csv_matches_candidate_archive_xlsx_values": true,
+    "README_table_matches_current_csv_selected_columns": true,
+    "candidate_archive_exports_match_current_source_bytes": false,
+    "candidate_archive_export_values_match_current_source": false,
+    "current_rows": [
+      {"model":"Qwen3.8-27B-U-MLX-8bit:no-mtp","provider":"custom","calls":"4582","input_tokens":"249961880","output_tokens":"5556194","total_tokens":"incomplete","summed_api_seconds":"546630.154"},
+      {"model":"Qwen3.8-27B-U-MLX-8bit:no-mtp","provider":"mac","calls":"15","input_tokens":"42531","output_tokens":"2418","total_tokens":"44949","summed_api_seconds":"418.889"},
+      {"model":"gpt-6-luna","provider":"openai (Codex desktop)","calls":"678","input_tokens":"87942450","output_tokens":"409530","total_tokens":"88351980","summed_api_seconds":"unavailable"},
+      {"model":"gpt-6-luna","provider":"openai-codex","calls":"7589","input_tokens":"356483183","output_tokens":"12550503","total_tokens":"incomplete","summed_api_seconds":"224169.284"},
+      {"model":"gpt-6.1-sol","provider":"openai (Codex desktop)","calls":"217","input_tokens":"44819981","output_tokens":"129802","total_tokens":"44949783","summed_api_seconds":"unavailable"}
+    ],
+    "candidate_archive_rows": [
+      {"model":"Qwen3.8-27B-U-MLX-8bit:no-mtp","provider":"custom","calls":"4534","input_tokens":"247449052","output_tokens":"5507964","total_tokens":"incomplete","summed_api_seconds":"542358.468"},
+      {"model":"Qwen3.8-27B-U-MLX-8bit:no-mtp","provider":"mac","calls":"15","input_tokens":"42531","output_tokens":"2418","total_tokens":"44949","summed_api_seconds":"418.889"},
+      {"model":"gpt-6-luna","provider":"openai (Codex desktop)","calls":"678","input_tokens":"87942450","output_tokens":"409530","total_tokens":"88351980","summed_api_seconds":"unavailable"},
+      {"model":"gpt-6-luna","provider":"openai-codex","calls":"7380","input_tokens":"346873807","output_tokens":"12292694","total_tokens":"incomplete","summed_api_seconds":"218356.447"},
+      {"model":"gpt-6.1-sol","provider":"openai (Codex desktop)","calls":"217","input_tokens":"44819981","output_tokens":"129802","total_tokens":"44949783","summed_api_seconds":"unavailable"}
+    ],
+    "finding": "The candidate ZIP contains mutually consistent but older CSV/XLSX usage values for the custom and openai-codex rows. Current root README/CSV/XLSX values agree with one another; other three rows match the packaged export. No package/export files were modified."
+  },
+  "public_artifact_review": {
+    "archive": "release/0.1.0-dev.20261112/ForgetfulChat-0.1.0-dev.20261112-arm64.zip",
+    "archive_sha256": "d4614f46ee58646733d4195216eaa742f7ed57c074f115a432de137f97372e78",
+    "archive_sha256_matches_prior_audit": true,
+    "prior_audit_extraction_status": "pass",
+    "prior_audit_content_manifest_rows": 9,
+    "prior_audit_content_manifest_errors": [],
+    "archive_file_members_including_directories": 16,
+    "app_metadata": {
+      "CFBundleIdentifier": "com.sergeyfm.ForgetfulChat",
+      "CFBundleShortVersionString": "0.1.0",
+      "CFBundleVersion": "0.1.0",
+      "LSMinimumSystemVersion": "14.0"
+    },
+    "cross_reference_finding": {
+      "source": "docs/development/evidence/final-gates-20261110/20261112-archive-audit.json#cross_reference_findings",
+      "archive_actual_and_package_script_declares": "com.sergeyfm.ForgetfulChat",
+      "spec_section_11_expected": "fm.sergey.ForgetfulChat",
+      "status_in_source_audit": "mismatch",
+      "tracking": "T-BUNDLE-ID-DECISION remains open; re-cited only, not re-decided."
+    },
+    "existing_candidate_identity_caveat": {
+      "source": "docs/development/evidence/final-gates-20261110/20261112-acceptance-inventory.json#candidate.identity_caveat",
+      "finding": "The recorded 2026-11-12 chat/image smoke binary SHA differs from the packaged candidate executable SHA; the acceptance inventory says it is not proof for this exact candidate. This also conflicts with the save-repair note's 'current-build' wording. Retained as an existing open caveat; not adjudicated or repaired here."
+    },
+    "release_readiness": "Not established: the acceptance inventory records 3 passed, 73 partial, and 2 missing cases; the candidate validation file also lists separate checks still required."
+  },
+  "limits": [
+    "This was a documentation/export/archive review; it does not establish app behavior, privacy acceptance, GUI acceptance, minimum-OS behavior, or release readiness.",
+    "The candidate archive was read and compared; no release artifact was rebuilt or modified.",
+    "The reviewed mismatch findings remain open and require resolution by their assigned owner/task."
+  ]
+}

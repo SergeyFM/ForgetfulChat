@@ -1,0 +1,92 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Planning 110 / 153]
+[Planning deferred tasks]
+[2 / 26] ForgetfulChat
+[27 / 51] ForgetfulChat
+[28 / 51] ForgetfulChat
+[32 / 56] ForgetfulChat
+[32 / 56] ForgetfulChatApp-product
+[55 / 82] ForgetfulChatApp
+[58 / 82] ForgetfulChat
+<project>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[61 / 82] ForgetfulChatApp
+[65 / 82] ForgetfulChatApp-product
+[65 / 82] ForgetfulChatApp
+<project>/Sources/ForgetfulChatApp/App.swift:248:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+246 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+247 |         guard settingsStore.networkingEnabled,
+248 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+249 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+250 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:265:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+263 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+264 |         guard settingsStore.networkingEnabled,
+265 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+266 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+267 |     }
+[65 / 82] ForgetfulChatApp-product
+<project>/Sources/ForgetfulChatApp/App.swift:248:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+246 |     public func testImageProvider(providerID: UUID? = nil) async -> ProviderConnectionTestResult {
+247 |         guard settingsStore.networkingEnabled,
+248 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else {
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+249 |             return .failed("Review settings validation messages and configure an image provider before testing.")
+250 |         }
+
+<project>/Sources/ForgetfulChatApp/App.swift:265:45: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+263 |     public func imageProviderPreview(providerID: UUID? = nil) -> ProviderConnectionPreview? {
+264 |         guard settingsStore.networkingEnabled,
+265 |               let provider = providerID.map { settingsStore.imageProviderDraft(id: $0) } ?? settingsStore.imageProviderDraft else { return nil }
+    |                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+266 |         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
+267 |     }
+[65 / 82] ForgetfulChatApp
+[65 / 82] ForgetfulChatApp-product
+<project>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 84] ForgetfulChatApp-product
+[73 / 84] ForgetfulChatTests-product
+[98 / 109] ForgetfulChatTests-product
+[102 / 108] ForgetfulChatTests-product
+<project>/Tests/ForgetfulChatTests/AppShellTests.swift:624:14: warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+622 |     @Test
+623 |     func eligibleModelsIncludeAllCapabilitiesInListOrder() throws {
+624 |         let (shell, supportDirectory) = try makeShell()
+    |              `- warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+625 |         defer { removeSupportDirectory(supportDirectory) }
+626 |         let provider = makePickerProvider(models: [
+
+<project>/Tests/ForgetfulChatTests/AppShellTests.swift:640:14: warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+638 |     @Test
+639 |     func modelOverrideCanChangeChatEligibility() throws {
+640 |         let (shell, supportDirectory) = try makeShell()
+    |              `- warning: immutable value 'shell' was never used; consider replacing with '_' or removing it [#NoUsage]
+641 |         defer { removeSupportDirectory(supportDirectory) }
+642 |         var provider = makePickerProvider(models: [ModelEntry(id: "override-model", chat: .unsupported)])
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[104 / 108] ForgetfulChatTests-product
+Build complete! (8,36 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite OutputControlsTests started.
+◇ Test calibratedTokenConversion() started.
+✔ Test calibratedTokenConversion() passed after 0.001 seconds.
+◇ Test yearTableFitsViewport() started.
+✔ Test yearTableFitsViewport() passed after 0.050 seconds.
+◇ Test codeSaveExtensions() started.
+✔ Test codeSaveExtensions() passed after 0.001 seconds.
+◇ Test vectorSourceDoesNotDelegate() started.
+✔ Test vectorSourceDoesNotDelegate() passed after 0.002 seconds.
+◇ Test clearStartsFreshChat() started.
+✔ Test clearStartsFreshChat() passed after 0.001 seconds.
+✔ Suite OutputControlsTests passed after 0.055 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.055 seconds.

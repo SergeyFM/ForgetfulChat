@@ -1,0 +1,10 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+error: Process '/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path <PROJECT_ROOT>/.build/out/Products/Debug/ForgetfulChatTests.xctest/Contents/MacOS/ForgetfulChatTests --package-path <PROJECT_ROOT> --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk --disable-xctest -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/bin/../lib/swift/host/plugins/testing --skip-build --filter ForgetfulChatTests.ImageGalleryNavigationTests/openGalleryReceivesNewImages() <PROJECT_ROOT>/.build/out/Products/Debug/ForgetfulChatTests.xctest/Contents/MacOS/ForgetfulChatTests --testing-library swift-testing' exited with unexpected signal code 5
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ImageGalleryNavigationTests started.
+◇ Test openGalleryReceivesNewImages() started.
+ForgetfulChatApp/ImagePreviewController.swift:60: Fatal error: Unexpectedly found nil while implicitly unwrapping an Optional value
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-31T10:47:28.862468+03:00",
+  "os": "26.7.1",
+  "os_build": "25G241",
+  "architecture": "arm64",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0",
+  "sdk": "27.0",
+  "commands": [
+    {
+      "command": "scripts/test-core.sh --scratch-path ${SCRATCH}",
+      "exit": 0,
+      "seconds": 4.076,
+      "tail": [
+        "\u2714 Test testOnlyMatchingBlankFenceLineClosesCode() passed after 0.019 seconds.",
+        "\u2714 Test testInlineCodeAndFencesRemainLiteral() passed after 0.024 seconds.",
+        "\u2714 Test testLongLineDoesNotWaitForNewline() passed after 0.253 seconds.",
+        "\u2714 Suite ThoughtExtractorTests passed after 0.254 seconds.",
+        "\u2714 Test run with 40 tests in 4 suites passed after 0.255 seconds."
+      ]
+    },
+    {
+      "command": "swift build --scratch-path ${SCRATCH}",
+      "exit": 0,
+      "seconds": 2.295,
+      "tail": [
+        "[2\u2009/\u20096] ForgetfulChat",
+        "[9\u2009/\u200913] ForgetfulChat",
+        "[12\u2009/\u200914] ForgetfulChat",
+        "${PROJECT}/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found",
+        "Build complete! (1,29 sec)"
+      ]
+    }
+  ],
+  "sha256": {
+    "Package.swift": "78a682ef04e8c2803ad5db6a394366b61fee5d9a4ed5f6f5bc08ad4033b0b3b8",
+    "scripts/test-core.sh": "53b3c6561235d16316241b9e2c8fc96165ebeb31e5366ac1aa3c30fa12626069",
+    "Sources/ForgetfulChat/Core/JsonHelpers.swift": "008bdb3ed071f31187200f39c24ec7a0ca88dec1ee2b7c0d276c806b74503e59",
+    "Sources/ForgetfulChat/Core/Limits.swift": "f4d6c40987e9b95845c72cd988cc7f1624d698b3c0db5251c09cfb66ba3c6d71",
+    "Sources/ForgetfulChat/Core/SseParser.swift": "29aaff243f65065670ed2be24cc9ef2cf4c4827c0e0b771b4adf04ed9884cb8d",
+    "Sources/ForgetfulChat/Core/ThoughtExtractor.swift": "2686e7cb6a54c9e3a50c321fc18d5279b39f041a1fdd32428b5d28ce353fd7ae",
+    "Sources/ForgetfulChat/Models/ChatModels.swift": "a5e11622a57b6b1e5c2e7e8ab90b1a109dd9bbf127e0584f68ce40225c2fa45d",
+    "Sources/ForgetfulChat/Models/ConfigModels.swift": "50943c733a49d21e80dc4044fbd6281acd69cbc12c989bf7f2f0f4bd0f98f46e",
+    "Tests/ForgetfulChatTests/ConfigModelsTests.swift": "cea1f9d92312dd3065520e7333d1855fce4310111e8454682f6525c4770105d4",
+    "Tests/ForgetfulChatTests/JsonHelpersTests.swift": "d4fea78cba5fb1ca355715c3cd6d4a1c5f28385122bafced89b6bf85b082da4a",
+    "Tests/ForgetfulChatTests/SseParserTests.swift": "9c01854ad7551e1d5358e8046bdc27fb21623499a7d82db018cddea9fdc65ff4",
+    "Tests/ForgetfulChatTests/ThoughtExtractorTests.swift": "02974a4899a3d32321f441d6b6083f5560cf2d4a531dd363552bfe554e3072e7"
+  }
+}

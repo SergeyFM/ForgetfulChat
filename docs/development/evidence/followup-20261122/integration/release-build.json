@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-22",
+  "command": "sh scripts/build.sh -c release",
+  "exit": 0,
+  "os": "macOS 26.7.1 (25G241)",
+  "architecture": "arm64",
+  "swift": "6.4",
+  "sdk": "26.5",
+  "log": "release-build.log"
+}

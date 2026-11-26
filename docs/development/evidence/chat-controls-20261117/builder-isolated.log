@@ -1,0 +1,32 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+Build complete! (0,26 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestBuilderTests started.
+◇ Test testStringAndImageArrayContent() started.
+◇ Test testImageRequestBodyAndAccept() started.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+◇ Test testBinaryBlockAndOversizedNote() started.
+◇ Test testVisionGateUnsupportedAndUnknown() started.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+◇ Test testBothOutputLimitsFail() started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+◇ Test testEncodedRequestBodyLimit() started.
+✔ Test testBothOutputLimitsFail() passed after 0.001 seconds.
+✔ Test testVisionGateUnsupportedAndUnknown() passed after 0.003 seconds.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.003 seconds.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.003 seconds.
+✔ Test testStringAndImageArrayContent() passed after 0.003 seconds.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.003 seconds.
+✔ Test testImageRequestBodyAndAccept() passed after 0.003 seconds.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.003 seconds.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.003 seconds.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.003 seconds.
+✔ Test testEncodedRequestBodyLimit() passed after 0.175 seconds.
+✔ Suite RequestBuilderTests passed after 0.175 seconds.
+✔ Test run with 11 tests in 1 suite passed after 0.175 seconds.

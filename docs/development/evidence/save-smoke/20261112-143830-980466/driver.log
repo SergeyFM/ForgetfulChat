@@ -1,0 +1,7 @@
+WAIT app window
+WAIT composer
+WAIT composer readback
+WAIT enabled Send
+WAIT save probe reply
+WAIT enabled Save img-NEXT.png
+FAIL enabled Save img-NEXT.png
