@@ -1,3 +1,18 @@
+# 2026-12-02 — GitHub release 0.2.6 published
+
+User explicitly requested publication using the ready script. Ran
+`git_upload/upload.command --dry-run` and the real upload (both exit0), publishing
+a clean snapshot to main without exporting private original history or access
+files. Published the normal GitHub release via the signed-in browser, with tag
+0.2.6 at commit 08467e2430f6e28c0e468c994710d50dea9ccce2, release notes and the arm64 ZIP.
+GitHub asset digest matches local SHA256; public README artwork matches local.
+[Release](https://github.com/SergeyFM/ForgetfulChat/releases/tag/0.2.6).
+Ad-hoc signing and prior validation limits remain as documented. Private uploader
+credentials are unchanged and ignored; local receipt is in git_upload. Earlier
+“no remote publication” entries below describe their historical checkpoints.
+
+---
+
 # 2026-12-02 — README soap-bubble artwork refreshed
 
 Used the actual configured app/providers as explicitly requested: one-sentence
