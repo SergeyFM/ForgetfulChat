@@ -32,8 +32,8 @@
 <tspan x="548" dy="0">Images: gallery arrows; Save Image in</tspan>
 <tspan x="548" dy="21">viewer; new images added live</tspan>
 </text></g>
-<g data-node="composer"><title>Composer: Dictate/Voice Mode and voices; reply Pause/Resume/Stop; icon help; one encoded speech chunk ahead; RAM only</title><rect x="530" y="700" width="370" height="128" rx="12" fill="#123d4a" /><text x="548" y="729" fill="white" font-family="sans-serif" font-size="15">
-<tspan x="548" dy="0">Composer: Dictate/Voice Mode and voices;</tspan><tspan x="548" dy="21">reply Pause/Resume/Stop; icon help; one</tspan><tspan x="548" dy="21">encoded speech chunk ahead; RAM only</tspan></text></g>
+<g data-node="composer"><title>Dictate, Read Replies (no microphone), Voice Mode; Speak thoughts; adjacent pause, mute and single stop</title><rect x="530" y="700" width="370" height="128" rx="12" fill="#123d4a" /><text x="548" y="729" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Dictate, Read Replies (no microphone),</tspan><tspan x="548" dy="21">Voice Mode; Speak thoughts; adjacent pause,</tspan><tspan x="548" dy="21">mute and single stop</tspan></text></g>
 <g data-node="privacy"><title>Quit/Stop/switch/delete cancel audio and release buffers; no chat/audio persisted; only settings and explicit files persist</title><rect x="530" y="885" width="370" height="107" rx="12" fill="#123d4a" /><text x="548" y="914" fill="white" font-family="sans-serif" font-size="15">
 <tspan x="548" dy="0">Quit/Stop/switch/delete cancel audio and</tspan>
 <tspan x="548" dy="21">release buffers; no chat/audio persisted;</tspan>

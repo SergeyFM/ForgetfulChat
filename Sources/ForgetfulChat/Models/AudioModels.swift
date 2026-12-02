@@ -66,6 +66,8 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
     public var availableVoices: [String] = []
     /// Sentences combined per TTS request; larger groups reduce network pauses (1–8).
     public var sentencesPerChunk: Int = 2
+    /// Quiet seconds after detected speech before Voice Mode submits an utterance (0.5–10).
+    public var voiceSilenceSeconds: Double = 2
     /// Speech rate multiplier, in the OpenAI-compatible 0.25–4 range.
     public var speed: Double
     /// Optional language hint sent with transcription requests.
@@ -104,7 +106,7 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
     /// Persisted profile keys; missing newer values are restored to operation defaults.
     private enum CodingKeys: String, CodingKey {
         case id, name, kind, baseURL, path, auth, customHeaders, modelID, voice, speed, language
-        case responseFormat, firstByteTimeoutSeconds, idleTimeoutSeconds, totalTimeoutSeconds, voicesPath, availableVoices, sentencesPerChunk
+        case responseFormat, firstByteTimeoutSeconds, idleTimeoutSeconds, totalTimeoutSeconds, voicesPath, availableVoices, sentencesPerChunk, voiceSilenceSeconds
     }
 
     /// Decodes an audio profile with backward-compatible defaults for optional tuning fields.
@@ -122,6 +124,7 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
         voicesPath = try values.decodeIfPresent(String.self, forKey: .voicesPath) ?? "audio/voices"
         availableVoices = try values.decodeIfPresent([String].self, forKey: .availableVoices) ?? []
         sentencesPerChunk = try values.decodeIfPresent(Int.self, forKey: .sentencesPerChunk) ?? 2
+        voiceSilenceSeconds = try values.decodeIfPresent(Double.self, forKey: .voiceSilenceSeconds) ?? 2
         speed = try values.decodeIfPresent(Double.self, forKey: .speed) ?? 1
         language = try values.decodeIfPresent(String.self, forKey: .language)
         responseFormat = try values.decodeIfPresent(String.self, forKey: .responseFormat)

@@ -127,6 +127,10 @@ public final class AppShellModel: ObservableObject {
     /// Owns only the pasteboard generation written by an explicit Copy action.
     let pasteboardOwner: PasteboardOwner
     /// Keeps one final UI refresh pending after an observed active operation ends.
+    /// Session-only automatic reply reading; it never starts a microphone or sends a prompt.
+    @Published private(set) var readRepliesChatID: UUID?
+    private var readRepliesTask: Task<Void, Never>?
+    private var readRepliesSeen = Set<UUID>()
     private var activityWasObserved = false
     private var didEndSession = false
     private var terminationApproved = false
@@ -197,6 +201,8 @@ public final class AppShellModel: ObservableObject {
             engine: coordinator,
             budget: budget
         )
+        self.lastSpeakThoughts = settings.committed.speakThoughts
+        self.audioController.setVoiceModeThoughtVoicingEnabled(settings.committed.speakThoughts, chatID: UUID())
         self.chatsStore.onTaskCompleted = { [weak self] duration in
             guard let self else { return }
             let settings = self.settingsStore.current
@@ -257,6 +263,7 @@ public final class AppShellModel: ObservableObject {
     /// Ends Voice Mode work when leaving its chat while preserving unrelated background requests.
     private func stopAudioBeforeLeaving(chatID: UUID?) {
         guard let chatID else { return }
+        disableReadReplies(chatID: chatID)
         if audioController.isVoiceModeActive(chatID: chatID) {
             stopAudio(chatID: chatID)
         } else {
@@ -332,6 +339,7 @@ public final class AppShellModel: ObservableObject {
 
     /// Clears a conversation through the store's cancellation and asset-release path.
     public func resetChat(chatID: UUID) {
+        disableReadReplies(chatID: chatID)
         audioController.stop(chatID: chatID)
         chatsStore.resetChat(chatID: chatID)
         sendErrors[chatID] = nil
@@ -436,7 +444,9 @@ public final class AppShellModel: ObservableObject {
     public func stopChat(chatID: UUID) -> Bool {
         let hasChatOperation = chatsStore.activeOperations[chatID] != nil
         let hasAudioOperation = audioController.isBusy(chatID: chatID)
-        guard hasChatOperation || hasAudioOperation else { return false }
+        let hadReadReplies = readRepliesChatID == chatID
+        disableReadReplies(chatID: chatID)
+        guard hasChatOperation || hasAudioOperation || hadReadReplies else { return false }
         if hasAudioOperation { audioController.stop(chatID: chatID) }
         if hasChatOperation { chatsStore.stop(chatID: chatID) }
         refresh()
@@ -472,6 +482,7 @@ public final class AppShellModel: ObservableObject {
 
     /// Starts or stops continuous Voice Mode after validating the selected chat and provider configuration.
     public func toggleVoiceMode(chatID: UUID) {
+        if readRepliesChatID == chatID { disableReadReplies(chatID: chatID); audioController.stop(chatID: chatID) }
         guard chatsStore.selectedChatID == chatID,
               chatsStore.chats.contains(where: { $0.id == chatID }) else { return }
         if audioController.isVoiceModeActive(chatID: chatID) {
@@ -521,6 +532,49 @@ public final class AppShellModel: ObservableObject {
         refresh()
     }
 
+    /// Toggles microphone-free reading of current/future LLM replies; already completed history is not replayed.
+    public func toggleReadReplies(chatID: UUID) {
+        if readRepliesChatID == chatID { stopAudio(chatID: chatID); return }
+        guard chatsStore.selectedChatID == chatID,
+              let chat = chatsStore.chats.first(where: { $0.id == chatID }) else { return }
+        let tts = audioController.selectedProvider(kind: .tts, chatID: chatID, settings: settingsStore.committed)
+        guard settingsStore.networkingEnabled, let tts, tts.validationIssues.isEmpty else {
+            audioController.showFailure(chatID: chatID, message: "Choose a valid text-to-speech provider before reading replies.")
+            return
+        }
+        if audioController.isVoiceModeActive(chatID: chatID) { audioController.stop(chatID: chatID) }
+        readRepliesChatID = chatID
+        readRepliesSeen = Set(chat.messages.filter { $0.state != .sending && $0.state != .queued }.map(\.id))
+        readRepliesTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self, readRepliesChatID == chatID, chatsStore.selectedChatID == chatID,
+                      let current = chatsStore.chats.first(where: { $0.id == chatID }) else { return }
+                readRepliesSeen.formIntersection(Set(current.messages.map(\.id)))
+                if audioController.status.chatID == chatID && audioController.status.failureMessage != nil {
+                    disableReadReplies(chatID: chatID)
+                    return
+                }
+                // Dictate can finish into the composer between replies. Never interrupt its capture or any active reader.
+                if audioController.canStartWorkflow,
+                   let message = current.messages.first(where: { $0.isSpeakableReply && !readRepliesSeen.contains($0.id) && ($0.state == .sending || $0.state == .completed) }) {
+                    readRepliesSeen.insert(message.id)
+                    speakAnswer(chatID: chatID, messageID: message.id)
+                }
+                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+            }
+        }
+        refresh()
+    }
+
+    /// Retires the mode before navigation, Stop or termination; current playback is stopped by the caller's existing path.
+    private func disableReadReplies(chatID: UUID) {
+        guard readRepliesChatID == chatID else { return }
+        readRepliesChatID = nil
+        readRepliesTask?.cancel()
+        readRepliesTask = nil
+        readRepliesSeen.removeAll()
+    }
+
     /// Finishes the active utterance without ending Voice Mode.
     public func finishAudioUtterance(chatID: UUID) {
         audioController.finishUtterance(chatID: chatID)
@@ -529,6 +583,7 @@ public final class AppShellModel: ObservableObject {
 
     /// Stops microphone and audio provider/playback work while leaving admitted chat requests running.
     public func stopAudio(chatID: UUID) {
+        disableReadReplies(chatID: chatID)
         audioController.stop(chatID: chatID)
         refresh()
     }
@@ -651,8 +706,26 @@ public final class AppShellModel: ObservableObject {
         !chatSelectionValid(chat, in: settings)
     }
 
+    private var lastSpeakThoughts: Bool?
+
+    /// Commits the global checkbox before applying it to current and future speech; failures preserve the prior choice.
+    public func saveSpeakThoughts(_ enabled: Bool, chatID: UUID) async {
+        do {
+            try await settingsStore.persistSpeakThoughts(enabled)
+            audioController.setVoiceModeThoughtVoicingEnabled(enabled, chatID: chatID)
+        } catch {
+            audioController.showFailure(chatID: chatID, message: "Speak thoughts could not be saved: " + error.localizedDescription)
+        }
+        refresh()
+    }
+
     /// Refreshes the UI after changes made by the non-observable core stores or async operations.
     public func refresh() {
+        let saved = settingsStore.committed.speakThoughts
+        if lastSpeakThoughts != saved {
+            lastSpeakThoughts = saved
+            audioController.setVoiceModeThoughtVoicingEnabled(saved, chatID: audioController.status.chatID ?? UUID())
+        }
         memoryBudget.setLimit(bytes: Int64(settingsStore.current.sessionMemoryLimitMiB) * 1024 * 1024)
         viewGeneration = UUID()
     }
@@ -717,6 +790,7 @@ public final class AppShellModel: ObservableObject {
     public func endSessionOnce() {
         guard !didEndSession else { return }
         didEndSession = true
+        if let chatID = readRepliesChatID { disableReadReplies(chatID: chatID) }
         audioController.endSession()
         chatsStore.endSession()
         pasteboardOwner.clearOwnedIfUnchanged()
@@ -1008,10 +1082,10 @@ private struct ApplicationRoot: View {
                 .accessibilityIdentifier("chat-open-button-\(chat.id.uuidString)")
                 HStack(spacing: 8) {
                     Button { beginRename(chat) } label: { Image(systemName: "pencil") }
-                        .help("Rename chat").accessibilityLabel("Rename chat: \(chat.title)")
+                        .reliableHelp("Rename chat").accessibilityLabel("Rename chat: \(chat.title)")
                         .accessibilityIdentifier("chat-rename-button-\(chat.id.uuidString)")
                     Button { requestChatDeletion(chat.id) } label: { Image(systemName: "trash") }
-                        .help("Delete chat").accessibilityLabel("Delete chat: \(chat.title)")
+                        .reliableHelp("Delete chat").accessibilityLabel("Delete chat: \(chat.title)")
                         .accessibilityIdentifier("chat-delete-button-\(chat.id.uuidString)")
                 }.buttonStyle(.borderless).font(.caption)
             }

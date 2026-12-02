@@ -3,6 +3,7 @@ import Foundation
 import Testing
 @testable import ForgetfulChat
 import AVFoundation
+import SwiftUI
 @testable import ForgetfulChatApp
 
 /// Exercises audio orchestration with synthetic capture and playback services only.
@@ -253,6 +254,178 @@ struct AudioControllerTests {
         #expect(await budget.reservedBytes == 0)
     }
 
+    /// Mute discards capture, keeps admitted speech alive, and permits pause/stop without restarting the microphone.
+    @Test func voiceMuteAndPauseHaveIndependentLifecycles() async throws {
+        let budget = MemoryBudget()
+        let capture = TestAudioCapture()
+        let playback = TestAudioPlayback(holdPlayback: true)
+        let client = TestAudioProvider()
+        let controller = AudioController(client: client, capture: capture, playback: playback, budget: budget)
+        let chat = UUID(), message = UUID()
+        var sent = 0
+        controller.startVoiceMode(chatID: chat, sttProvider: provider(.stt), ttsProvider: provider(.tts), networkingEnabled: true,
+            submitTranscript: { _, _ in sent += 1; return TextSubmissionReceipt(result: .started, userMessageID: UUID(), assistantMessageID: message) },
+            awaitAssistant: { _, _, _, emit in
+                try await emit(.answer, "Synthetic reply.")
+                try await Task.sleep(for: .seconds(30))
+                return true
+            })
+        try await waitUntil { capture.activeCaptureCount == 1 }
+        controller.toggleVoiceMute(chatID: chat)
+        #expect(controller.isVoiceMuted)
+        try await waitUntil { capture.activeCaptureCount == 0 }
+        try await Task.sleep(for: .milliseconds(70))
+        #expect(capture.recordingIDs.count == 1)
+        #expect(sent == 0)
+        #expect(await client.transcriptionCount() == 0)
+        controller.toggleVoiceMute(chatID: chat)
+        try await waitUntil { capture.activeCaptureCount == 1 }
+        capture.complete(try #require(capture.recordingIDs.last), with: .success(Data([1])))
+        try await waitUntil { playback.playCount == 1 }
+        #expect(sent == 1)
+        #expect(controller.isSpeakingMessage(chatID: chat, messageID: message))
+        controller.toggleSpeechPause(chatID: chat)
+        #expect(controller.isSpeechPaused)
+        #expect(playback.pauseCount == 1)
+        controller.toggleVoiceMute(chatID: chat)
+        #expect(controller.isVoiceMuted)
+        #expect(capture.activeCaptureCount == 0)
+        #expect(controller.isSpeechPaused)
+        controller.toggleSpeechPause(chatID: chat, messageID: message)
+        #expect(!controller.isSpeechPaused)
+        #expect(playback.resumeCount == 1)
+        controller.stop(chatID: chat)
+        try await waitUntilAsync { await budget.reservedBytes == 0 }
+        #expect(!controller.isSpeechPaused && !controller.isVoiceMuted)
+        #expect(!controller.isVoiceModeActive(chatID: chat))
+    }
+
+    /// The rendered production chat keeps one Voice Mode stop and places mute/finish/pause before the voice picker.
+    @Test func voiceModeControlsAreAdjacentAndHaveOneStop() async throws {
+        _ = NSApplication.shared
+        var settings = LocalProviderPresets.settings
+        let stt = provider(.stt)
+        var tts = provider(.tts)
+        tts.availableVoices = ["synthetic-voice", "other-voice"]
+        settings.audioProviders = [stt, tts]
+        settings.defaultSTTProviderID = stt.id
+        settings.defaultTTSProviderID = tts.id
+        let budget = MemoryBudget()
+        let capture = TestAudioCapture()
+        let controller = AudioController(client: TestAudioProvider(), capture: capture, playback: TestAudioPlayback(), budget: budget)
+        let shell = AppShellModel(repository: AudioControllerTestRepository(), budget: budget, pasteboardOwner: nil,
+                                  initialSettings: settings, audioController: controller)
+        let chat = shell.newChat()
+        controller.startVoiceMode(chatID: chat, sttProvider: stt, ttsProvider: tts, networkingEnabled: true,
+            submitTranscript: { _, _ in TextSubmissionReceipt(result: .started, userMessageID: UUID(), assistantMessageID: UUID()) },
+            awaitAssistant: { _, _, _, _ in true })
+        try await waitUntil { capture.activeCaptureCount == 1 }
+        let hosting = NSHostingView(rootView: ChatDetailView(shell: shell, audioController: controller, chatID: chat, openSettings: {}))
+        let window = NSWindow(contentRect: NSRect(x: 100, y: 100, width: 1000, height: 700), styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.isRestorable = false
+        window.title = "Synthetic Voice Mode layout"
+        window.contentView = hosting
+        window.makeKeyAndOrderFront(nil)
+        defer { shell.endSessionOnce(); window.orderOut(nil); window.contentView = nil; window.close() }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ForgetfulChat-voice-layout-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("scripts/voice-layout-driver.swift")
+        let binary = directory.appendingPathComponent("voice-layout-driver")
+        let compiler = Process()
+        compiler.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+        compiler.arguments = ["swiftc", "-parse-as-library", "-module-cache-path", directory.appendingPathComponent("cache").path,
+                              source.path, "-o", binary.path]
+        compiler.standardOutput = FileHandle.nullDevice
+        compiler.standardError = FileHandle.nullDevice
+        try compiler.run()
+        let compilationDeadline = ProcessInfo.processInfo.systemUptime + 60
+        while compiler.isRunning && ProcessInfo.processInfo.systemUptime < compilationDeadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        if compiler.isRunning { compiler.terminate() }
+        compiler.waitUntilExit()
+        try #require(compiler.terminationStatus == 0)
+        let driver = Process()
+        driver.executableURL = binary
+        driver.arguments = [String(ProcessInfo.processInfo.processIdentifier)]
+        if let destination = ProcessInfo.processInfo.environment["FC_VOICE_LAYOUT_SCREENSHOT"] { driver.arguments?.append(destination) }
+        let output = Pipe()
+        driver.standardOutput = output
+        driver.standardError = FileHandle.nullDevice
+        try driver.run()
+        let deadline = ProcessInfo.processInfo.systemUptime + 12
+        let timer = Timer(timeInterval: 0.05, repeats: true) { timer in
+            MainActor.assumeIsolated {
+                guard !driver.isRunning || ProcessInfo.processInfo.systemUptime >= deadline else { return }
+                if driver.isRunning { driver.terminate() }
+                timer.invalidate()
+                NSApp.stop(nil)
+                if let wake = NSEvent.otherEvent(with: .applicationDefined, location: .zero, modifierFlags: [], timestamp: 0,
+                    windowNumber: 0, context: nil, subtype: 0, data1: 0, data2: 0) { NSApp.postEvent(wake, atStart: false) }
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        // Only an external AX client sees SwiftUI's unignored accessibility tree. Keep its server's native loop alive.
+        NSApp.run()
+        timer.invalidate()
+        driver.waitUntilExit()
+        let recordBytes = output.fileHandleForReading.readDataToEndOfFile()
+        let record = try JSONSerialization.jsonObject(with: recordBytes) as? [String: Any]
+        if let destination = ProcessInfo.processInfo.environment["FC_VOICE_LAYOUT_SCREENSHOT"] {
+            try recordBytes.write(to: URL(fileURLWithPath: destination).deletingLastPathComponent().appendingPathComponent("voice-layout-result.json"), options: .atomic)
+        }
+        #expect(driver.terminationStatus == 0)
+        #expect(record?["one_voice_mode_stop"] as? Bool == true)
+        #expect(record?["controls_adjacent_before_voice_picker"] as? Bool == true)
+        controller.stop(chatID: chat)
+        try await waitUntilAsync { await budget.reservedBytes == 0 }
+    }
+
+    /// A mute during a pending STT request discards its result and prevents automatic input from restarting.
+    @Test func muteDuringTranscriptionDiscardsPendingTurn() async throws {
+        let capture = TestAudioCapture()
+        let client = TestAudioProvider(holdTranscription: true)
+        let budget = MemoryBudget()
+        let controller = AudioController(client: client, capture: capture, playback: TestAudioPlayback(), budget: budget)
+        let chat = UUID()
+        var sent = 0
+        controller.startVoiceMode(chatID: chat, sttProvider: provider(.stt), ttsProvider: provider(.tts), networkingEnabled: true,
+            submitTranscript: { _, _ in sent += 1; return TextSubmissionReceipt(result: .started, userMessageID: UUID(), assistantMessageID: UUID()) },
+            awaitAssistant: { _, _, _, _ in true })
+        try await waitUntil { capture.activeCaptureCount == 1 }
+        capture.complete(try #require(capture.recordingIDs.last), with: .success(Data([1])))
+        try await waitUntilAsync { await client.transcriptionCount() == 1 }
+        controller.toggleVoiceMute(chatID: chat)
+        try await Task.sleep(for: .milliseconds(70))
+        #expect(sent == 0)
+        #expect(capture.activeCaptureCount == 0)
+        #expect(controller.isVoiceModeActive(chatID: chat))
+        #expect(controller.isVoiceMuted)
+        controller.stop(chatID: chat)
+        try await waitUntilAsync { await budget.reservedBytes == 0 }
+    }
+
+    /// Mute before the initial capture task runs cannot turn the session into a terminal cancellation failure.
+    @Test func immediateMuteAndUnmuteRemainActive() async throws {
+        let capture = TestAudioCapture()
+        let budget = MemoryBudget()
+        let controller = AudioController(client: TestAudioProvider(), capture: capture, playback: TestAudioPlayback(), budget: budget)
+        let chat = UUID()
+        controller.startVoiceMode(chatID: chat, sttProvider: provider(.stt), ttsProvider: provider(.tts), networkingEnabled: true,
+            submitTranscript: { _, _ in TextSubmissionReceipt(result: .started, userMessageID: UUID(), assistantMessageID: UUID()) },
+            awaitAssistant: { _, _, _, _ in true })
+        controller.toggleVoiceMute(chatID: chat)
+        try await Task.sleep(for: .milliseconds(70))
+        #expect(controller.isVoiceModeActive(chatID: chat))
+        #expect(capture.activeCaptureCount == 0)
+        controller.toggleVoiceMute(chatID: chat)
+        try await waitUntil { capture.activeCaptureCount == 1 }
+        controller.stop(chatID: chat)
+        try await waitUntilAsync { await budget.reservedBytes == 0 }
+    }
+
     /// Unsuccessful or empty recognition never creates an unrelated queued voice turn.
     @Test func testEmptyRecognitionDoesNotSendVoiceTurn() async throws {
         let budget = MemoryBudget()
@@ -366,7 +539,7 @@ struct AudioControllerTests {
         #expect(wav.count == 50)
     }
 
-    /// Voice silence endpointing uses a deterministic 900 ms sample threshold and capture stops at its frame cap.
+    /// Voice silence endpointing uses a configurable sample threshold and capture stops at its frame cap.
     @Test func testNativeCaptureSilenceEndpointAndDurationLimit() throws {
         let mono = try #require(AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 8_000,
                                               channels: 1, interleaved: false))
@@ -380,7 +553,7 @@ struct AudioControllerTests {
         finalSilence.frameLength = 8
         finalSilence.floatChannelData![0].update(repeating: 0, count: 8)
 
-        let endpointCapture = AudioCaptureBuffer(sampleRate: 8_000, channels: 1, maximumDuration: 1)
+        let endpointCapture = AudioCaptureBuffer(sampleRate: 8_000, channels: 1, maximumDuration: 1, silenceSeconds: 0.9)
         #expect(!endpointCapture.append(speech, endpointSilence: true))
         #expect(!endpointCapture.append(firstSilence, endpointSilence: true))
         #expect(endpointCapture.append(finalSilence, endpointSilence: true))
@@ -389,7 +562,7 @@ struct AudioControllerTests {
         let fullSecond = try #require(AVAudioPCMBuffer(pcmFormat: mono, frameCapacity: 8_000))
         fullSecond.frameLength = 8_000
         fullSecond.floatChannelData![0].update(repeating: 0.2, count: 8_000)
-        let durationCapture = AudioCaptureBuffer(sampleRate: 8_000, channels: 1, maximumDuration: 1)
+        let durationCapture = AudioCaptureBuffer(sampleRate: 8_000, channels: 1, maximumDuration: 1, silenceSeconds: 0.9)
         #expect(durationCapture.append(fullSecond, endpointSilence: false))
         durationCapture.discard()
     }
@@ -522,20 +695,33 @@ private final class TestAudioCapture: AudioCaptureManaging {
 private actor TestAudioProvider: AudioProviderServing {
     private let transcript: String
     private let holdSynthesis: Bool
+    private let holdTranscription: Bool
+    private var transcriptionWaiter: CheckedContinuation<String, any Error>?
     private var transcriptions = 0
     private var synthesisRequests: [String] = []
     private var synthesisWaiter: CheckedContinuation<Data, any Error>?
 
     /// Creates a provider spy with an optional held synthesis continuation.
-    init(transcript: String = "recognized speech", holdSynthesis: Bool = false) {
+    init(transcript: String = "recognized speech", holdSynthesis: Bool = false, holdTranscription: Bool = false) {
         self.transcript = transcript
         self.holdSynthesis = holdSynthesis
+        self.holdTranscription = holdTranscription
     }
 
     /// Counts the WAV operation and returns its configured synthetic recognition.
     func transcribe(wav: Data, provider: AudioProviderConfig) async throws -> String {
         transcriptions += 1
-        return transcript
+        guard holdTranscription else { return transcript }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { transcriptionWaiter = $0 }
+        } onCancel: { Task { await self.cancelTranscription() } }
+    }
+
+    /// Resolves a held transcription when its capture task is muted or stopped.
+    private func cancelTranscription() {
+        let waiter = transcriptionWaiter
+        transcriptionWaiter = nil
+        waiter?.resume(throwing: CancellationError())
     }
 
     /// Captures exact spoken text and returns synthetic bytes or waits for cancellation.
@@ -571,6 +757,8 @@ private final class TestAudioPlayback: AudioPlaybackManaging {
     private var waiter: CheckedContinuation<Void, any Error>?
     private let holdPlayback: Bool
     private(set) var playCount = 0
+    private(set) var pauseCount = 0
+    private(set) var resumeCount = 0
 
     /// Creates an immediately finishing player or a held player for sequencing checks.
     init(holdPlayback: Bool = false) { self.holdPlayback = holdPlayback }
@@ -583,6 +771,12 @@ private final class TestAudioPlayback: AudioPlaybackManaging {
             waiter = continuation
         }
     }
+
+    /// Records a pause without completing the held decoder.
+    func pause() { pauseCount += 1 }
+
+    /// Records resume without changing its held completion.
+    func resume() { resumeCount += 1 }
 
     /// Cancels the current synthetic player once.
     func stop() {

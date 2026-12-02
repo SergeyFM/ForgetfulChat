@@ -1,0 +1,121 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 17]
+[2 / 18] ForgetfulChat
+[27 / 43] ForgetfulChat
+[33 / 50] ForgetfulChat
+[33 / 50] ForgetfulChatConfig-product
+[35 / 52] ForgetfulChatApp-product
+[58 / 92] ForgetfulChatConfig-product
+[63 / 92] ForgetfulChatApp-product
+[69 / 92] ForgetfulChatApp-product
+[70 / 92] ForgetfulChatApp
+[77 / 92] ForgetfulChatApp-product
+[81 / 95] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[85 / 96] ForgetfulChatApp
+[85 / 96] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:634:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+632 |         if let message {
+633 |             actions.contextText = message.answerText
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:636:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:638:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+639 |             }
+640 |             actions.onDelete = {
+[85 / 96] ForgetfulChatApp
+[85 / 96] ForgetfulChatApp-product
+[85 / 96] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:634:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+632 |         if let message {
+633 |             actions.contextText = message.answerText
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:636:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:638:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+639 |             }
+640 |             actions.onDelete = {
+[85 / 96] ForgetfulChatApp-product
+[85 / 96] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[87 / 96] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[89 / 98] ForgetfulChatApp-product
+[95 / 100] ForgetfulChatTests-product
+[120 / 125] ForgetfulChatTests-product
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[124 / 127] ForgetfulChatTests-product
+[126 / 130] ForgetfulChatTests-product<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (11,05 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioControllerTests started.
+◇ Test voiceModeControlsAreAdjacentAndHaveOneStop() started.
+✔ Test voiceModeControlsAreAdjacentAndHaveOneStop() passed after 33.638 seconds.
+✔ Suite AudioControllerTests passed after 33.638 seconds.
+✔ Test run with 1 test in 1 suite passed after 33.639 seconds.

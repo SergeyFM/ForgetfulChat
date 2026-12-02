@@ -91,8 +91,8 @@ public final class SettingsStore {
             }
         }
     }
-    /// A layout-only save permits unrelated in-memory editor changes while it awaits disk.
-    private var isPersistingLayout = false
+    /// A single-preference save permits unrelated in-memory editor changes while it awaits disk.
+    private var isPersistingPreference = false
     /// Only the most recent pending divider gesture needs to be saved after another writer finishes.
     private var latestLayoutRevision: UInt64 = 0
     private var draftRevision: UInt64 = 0
@@ -106,6 +106,9 @@ public final class SettingsStore {
     }
 
     /// Settings available to networking; recovery mode blocks network use until repaired.
+    /// Prevents overlapping preference actions while an atomic settings write is pending.
+    public var isSavingSettings: Bool { isCommitting }
+
     public var networkingEnabled: Bool { recoveryProblem == nil }
 
     /// Settings available to requests; editing a draft cannot change network inputs.
@@ -176,7 +179,7 @@ public final class SettingsStore {
 
     /// Begins an edit by copying committed settings into the isolated draft.
     public func beginDraft() {
-        guard !isCommitting || isPersistingLayout else { return }
+        guard !isCommitting || isPersistingPreference else { return }
         guard draft == nil else { return }
         draft = committed
         advanceDraftRevision()
@@ -184,7 +187,7 @@ public final class SettingsStore {
 
     /// Applies an in-memory settings edit without touching committed state or disk.
     public func updateDraft(_ transform: (inout AppSettings) -> Void) {
-        guard !isCommitting || isPersistingLayout, var updatedDraft = draft else { return }
+        guard !isCommitting || isPersistingPreference, var updatedDraft = draft else { return }
         let previous = updatedDraft
         transform(&updatedDraft)
         // A deliberate provider removal clears its old default reference. A newly
@@ -326,7 +329,7 @@ public final class SettingsStore {
 
     /// Discards the draft and restores the committed appearance preview.
     public func cancelDraft() {
-        guard !isCommitting || isPersistingLayout else { return }
+        guard !isCommitting || isPersistingPreference else { return }
         draft = nil
         advanceDraftRevision()
     }
@@ -354,10 +357,10 @@ public final class SettingsStore {
         saving.composerHeight = height
         let validation = ConfigValidator.validateSettings(saving)
         guard validation.isEmpty else { throw SettingsStoreError.invalidDraft(validation) }
-        isPersistingLayout = true
+        isPersistingPreference = true
         isCommitting = true
         defer {
-            isPersistingLayout = false
+            isPersistingPreference = false
             isCommitting = false
         }
         try await repository.save(saving)
@@ -365,6 +368,63 @@ public final class SettingsStore {
         loadState = .loaded(saving)
         if var editing = draft {
             editing.composerHeight = height
+            draft = editing
+            advanceDraftRevision()
+        }
+    }
+
+    /// Atomically saves the global speech preference without committing an unrelated Settings draft.
+    public func persistSpeakThoughts(_ enabled: Bool) async throws {
+        guard !isCommitting, draft == nil else { throw SettingsStoreError.commitInProgress }
+        guard recoveryProblem == nil else { throw SettingsStoreError.recoveryRepairRequired }
+        var saving = committed
+        saving.speakThoughts = enabled
+        isCommitting = true
+        isPersistingPreference = true
+        defer { isCommitting = false; isPersistingPreference = false }
+        try await repository.save(saving)
+        committed = saving
+        loadState = .loaded(saving)
+        if var editing = draft {
+            editing.speakThoughts = enabled
+            draft = editing
+            advanceDraftRevision()
+        }
+    }
+
+    /// Persists a chat picker's explicit default without committing a Settings draft or changing active request snapshots.
+    public func persistThinkingLevel(_ level: ThinkingLevel?, providerID: UUID, modelID: String) async throws {
+        guard !isCommitting, draft == nil else { throw SettingsStoreError.commitInProgress }
+        guard recoveryProblem == nil else { throw SettingsStoreError.recoveryRepairRequired }
+        var saving = committed
+        guard let index = saving.providers.firstIndex(where: { $0.id == providerID }),
+              saving.providers[index].models.contains(where: { $0.id == modelID }) else {
+            throw SettingsStoreError.invalidDraft(["Choose a configured provider and model."])
+        }
+        let previousThinking = saving.providers[index].modelOverrides[modelID]?.thinking
+        var thinking = saving.providers[index].thinkingSettings(modelID: modelID)
+        guard thinking.format != .unsupported, (level.map { thinking.levels.contains($0) } ?? true) else {
+            throw SettingsStoreError.invalidDraft(["Choose a supported thinking level."])
+        }
+        thinking.level = level
+        var override = saving.providers[index].modelOverrides[modelID] ?? .empty
+        override.thinking = thinking
+        saving.providers[index].modelOverrides[modelID] = override
+        let issues = ConfigValidator.validateSettings(saving)
+        guard issues.isEmpty else { throw SettingsStoreError.invalidDraft(issues) }
+        isPersistingPreference = true
+        isCommitting = true
+        defer { isPersistingPreference = false; isCommitting = false }
+        try await repository.save(saving)
+        committed = saving
+        loadState = .loaded(saving)
+        // A Settings window opened during the write sees the same saved default without losing its other edits.
+        if var editing = draft,
+           let draftIndex = editing.providers.firstIndex(where: { $0.id == providerID }),
+           editing.providers[draftIndex].modelOverrides[modelID]?.thinking == previousThinking {
+            var draftOverride = editing.providers[draftIndex].modelOverrides[modelID] ?? .empty
+            draftOverride.thinking = thinking
+            editing.providers[draftIndex].modelOverrides[modelID] = draftOverride
             draft = editing
             advanceDraftRevision()
         }

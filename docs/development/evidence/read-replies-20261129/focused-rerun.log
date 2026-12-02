@@ -1,0 +1,97 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 12] ForgetfulChat
+[4 / 14] ForgetfulChat
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[12 / 19] ForgetfulChatConfig-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[17 / 18] ForgetfulChatTests-product
+Build complete! (2,02 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ModelDiscoveryTests started.
+◇ Suite NativeThinkingLevelsTests started.
+◇ Suite ThinkingControlsTests started.
+◇ Suite LiveSpeakTests started.
+◇ Test legacyBinarySettingsRemainManual() started.
+◇ Test pickerSaveRaceAndFailure() started.
+◇ Test testNonJSONBody() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test silenceDelayMigrationAndSampleBoundaries() started.
+◇ Test noModelNameHeuristics() started.
+◇ Test rawChoicesAndManualOverrides() started.
+◇ Test omittedThinkingControlsAreNotMisrepresented() started.
+◇ Test temperatureDefaultAndOverrides() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test reportedThinkingMetadata() started.
+◇ Test customNamesRoundTripAndValidation() started.
+◇ Test adaptersOverrideConflictsAndPreserveTemplateFields() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test pickerPersistenceAndCapturedRequests() started.
+◇ Test reportedLevelsAndActualDefault() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test lookaheadFallsBackWhenPlaybackOwnsBudget() started.
+◇ Test testEmptyDataList() started.
+◇ Test readRepliesFollowsCurrentAndFutureAnswers() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+◇ Test boundedCursorPreservesUnicodeAndSourceOrder() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() started.
+◇ Test speakFollowsReplyAndSurvivesSettings() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test stopWhileWaitingDiscardsLateSpeechOnly() started.
+◇ Test capabilityResolutionAndInvalidChoices() started.
+◇ Test readRepliesDoesNotListenAndStopsOnNavigation() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+✔ Test noModelNameHeuristics() passed after 0.001 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.001 seconds.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.001 seconds.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.001 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.002 seconds.
+✔ Test testEmptyDataList() passed after 0.002 seconds.
+✔ Test testNonJSONBody() passed after 0.002 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.002 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.002 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.002 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.002 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.002 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.002 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.002 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.002 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.002 seconds.
+✔ Test reportedThinkingMetadata() passed after 0.003 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.003 seconds.
+✔ Test omittedThinkingControlsAreNotMisrepresented() passed after 0.005 seconds.
+✔ Test rawChoicesAndManualOverrides() passed after 0.005 seconds.
+✔ Test customNamesRoundTripAndValidation() passed after 0.005 seconds.
+✔ Test legacyBinarySettingsRemainManual() passed after 0.006 seconds.
+✔ Test reportedLevelsAndActualDefault() passed after 0.006 seconds.
+✔ Suite NativeThinkingLevelsTests passed after 0.006 seconds.
+✔ Test temperatureDefaultAndOverrides() passed after 0.031 seconds.
+✔ Test adaptersOverrideConflictsAndPreserveTemplateFields() passed after 0.031 seconds.
+✔ Test silenceDelayMigrationAndSampleBoundaries() passed after 0.031 seconds.
+✔ Test pickerPersistenceAndCapturedRequests() passed after 0.031 seconds.
+✔ Test boundedCursorPreservesUnicodeAndSourceOrder() passed after 0.031 seconds.
+✔ Test capabilityResolutionAndInvalidChoices() passed after 0.030 seconds.
+✔ Test pickerSaveRaceAndFailure() passed after 0.040 seconds.
+✔ Suite ThinkingControlsTests passed after 0.040 seconds.
+✔ Test stopWhileWaitingDiscardsLateSpeechOnly() passed after 0.082 seconds.
+✔ Test readRepliesDoesNotListenAndStopsOnNavigation() passed after 0.167 seconds.
+✔ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() passed after 0.169 seconds.
+✔ Test lookaheadFallsBackWhenPlaybackOwnsBudget() passed after 0.169 seconds.
+✔ Test speakFollowsReplyAndSurvivesSettings() passed after 0.279 seconds.
+✔ Test readRepliesFollowsCurrentAndFutureAnswers() passed after 0.279 seconds.
+✔ Suite LiveSpeakTests passed after 0.280 seconds.
+✔ Test run with 35 tests in 4 suites passed after 0.280 seconds.

@@ -1,0 +1,45 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_tree_sha256": "399a59197f172fb873aeb304987975aff868b3a5ade25a76bf279b6f5ab2eb54",
+    "bundle_version": "0.2.6",
+    "executable_sha256": "67193588b2c60691c88ae7d291a5e68ac6ce5350998753a0a57c9a7d9c2a9ee8",
+    "short_version": "0.2.6"
+  },
+  "child": {
+    "bundle_argument_was_absolute": true,
+    "command": "python3 scripts/read-replies-smoke.py --bundle <absolute bundle path>",
+    "executable_hash_matches": false,
+    "normal_quit_observed": false,
+    "result": null,
+    "returncode": 1,
+    "run_record": null,
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "duration_seconds": 82.02,
+  "host": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "os_version": "26.7.1"
+  },
+  "outcome": "audio_smoke_failed",
+  "schema": "audio-trace-v1",
+  "scope_note": "Process-attributed filesystem trace only; not a full privacy matrix or proof of OS/provider erasure.",
+  "setup_failure_stage": null,
+  "started_utc": "2026-11-29T15:11:12.335771+00:00",
+  "trace": {
+    "app_attributed_rows": 4276,
+    "artifact": "fs_usage.txt",
+    "method": "fs_usage",
+    "process_filter": "ForgetfulChatApp",
+    "raw_trace_retained": false,
+    "started_before_audio_smoke": true,
+    "status": "observed",
+    "summary_artifact": "trace-summary.json",
+    "trace_process_stopped": true,
+    "tracer_returncode": 0
+  }
+}

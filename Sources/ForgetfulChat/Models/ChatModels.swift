@@ -206,6 +206,8 @@ public struct Message: Identifiable, Sendable {
     public var providerBaseURL: URL? { requestSnapshot?.baseURL }
     /// Prompt captured for a generated-image user turn, when present.
     public var generatedImagePrompt: String? { imagePrompt }
+    /// Eligible LLM reply for automatic speech, excluding image planning and generated-image turns.
+    public var isSpeakableReply: Bool { role == .assistant && imagePrompt == nil && !isImagePreparation && requestSnapshot?.operationKind != .image }
     /// Captured request kind for controls such as retry and regeneration.
     public var operationKind: OperationKind? { requestSnapshot?.operationKind }
     var hasContent: Bool { !answerText.isEmpty || !thoughtText.isEmpty }

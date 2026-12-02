@@ -15,6 +15,8 @@ struct ChatDetailView: View {
     @StateObject private var thoughtDisclosure = ThoughtDisclosureStore()
     @State private var transcriptFollow = TranscriptAutoFollowState()
     @State private var exportError: String?
+    @State private var thinkingError: String?
+    @State private var isSavingThinking = false
     @State private var pendingFollow: Task<Void, Never>?
     @State private var measuredBottomY: CGFloat = .greatestFiniteMagnitude
     @State private var measuredViewportHeight: CGFloat = 0
@@ -49,13 +51,13 @@ struct ChatDetailView: View {
                             if settings.confirmBeforeDeleting { showClearConfirmation = true }
                             else { clearChat() }
                         } label: { Image(systemName: "eraser") }
-                        .help("Clear Chat")
+                        .reliableHelp("Clear Chat")
                         .accessibilityLabel("Clear Chat")
                         .accessibilityIdentifier("chat-clear-button")
                         Button {
                             performExport { try await shell.saveCoordinator.exportChat(chat) }
                         } label: { Image(systemName: "square.and.arrow.up") }
-                        .help("Export Chat")
+                        .reliableHelp("Export Chat")
                         .accessibilityLabel("Export Chat")
                         .accessibilityIdentifier("chat-export-button")
                     }
@@ -70,10 +72,11 @@ struct ChatDetailView: View {
                         audioProviderPicker(kind: .tts, chatID: chatID, settings: committedSettings)
                         Toggle("Speak thoughts", isOn: Binding(
                             get: { audioController.voiceModeThoughtVoicingEnabled(chatID: chatID) },
-                            set: { audioController.setVoiceModeThoughtVoicingEnabled($0, chatID: chatID) }
+                            set: { enabled in Task { await shell.saveSpeakThoughts(enabled, chatID: chatID) } }
                         ))
+                        .disabled(shell.settingsStore.draft != nil || shell.settingsStore.isSavingSettings)
                         .toggleStyle(.checkbox)
-                        .help("Include assistant thoughts when speaking a whole answer or during Voice Mode. This choice lasts for this chat session.")
+                        .reliableHelp("Include assistant thoughts when speaking a whole answer or during Voice Mode. Saved across chats and app launches.")
                         .accessibilityIdentifier("audio-voice-thoughts-toggle")
                     }
                     .font(.callout)
@@ -88,7 +91,7 @@ struct ChatDetailView: View {
                             .foregroundStyle(.orange)
                             .font(.callout)
                             Spacer()
-                            Button("Open Settings", action: openSettings).help("Settings")
+                            Button("Open Settings", action: openSettings).reliableHelp("Settings")
                         }
                         .accessibilityIdentifier("chat-selection-notice")
                     }
@@ -199,7 +202,7 @@ struct ChatDetailView: View {
                                     Label("Jump to Latest", systemImage: "arrow.down")
                                 }
                                 .buttonStyle(.borderedProminent)
-                                .help("Jump to Latest")
+                                .reliableHelp("Jump to Latest")
                                 .accessibilityIdentifier("chat-jump-to-latest")
                                 .padding(16)
                             }
@@ -228,6 +231,7 @@ struct ChatDetailView: View {
                     .accessibilityIdentifier("chat-composer")
                     .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary))
                     attachmentDraftRows(chat: chat)
+                    if let thinkingError { Text(thinkingError).font(.caption).foregroundStyle(.red) }
                     HStack(spacing: 10) {
                         ChatStatusBar(statistics: shell.chatsStore.requestStatistics[chatID],
                                       queued: shell.chatsStore.queuedRequestCount(chatID: chatID),
@@ -235,12 +239,13 @@ struct ChatDetailView: View {
                             // Keep the actions at their natural width; status indicators can scroll in the remaining space.
                             .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                             .layoutPriority(-1)
+                        thinkingPicker(chat: chat, provider: provider)
                         if hasActiveOperation {
-                            Button("Stop") { _ = shell.stopChat(chatID: chatID) }.help("Stop Generation")
+                            Button("Stop") { _ = shell.stopChat(chatID: chatID) }.reliableHelp("Stop Generation")
                                 .buttonStyle(.bordered)
                                 .accessibilityIdentifier("chat-stop-button")
                         }
-                        Button("Send") { _ = shell.send(chatID: chatID) }.help("Send")
+                        Button("Send") { _ = shell.send(chatID: chatID) }.reliableHelp("Send")
                             .buttonStyle(.borderedProminent)
                             .disabled(!canSend || (chat.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && chat.draft.attachments.isEmpty))
                     }
@@ -328,7 +333,7 @@ struct ChatDetailView: View {
             ForEach(providers) { provider in Text(provider.name).tag(Optional(provider.id)) }
         }
         .frame(maxWidth: 210)
-        .help(kind == .tts ? "Speech voice provider for this chat" : "Dictation provider for this chat")
+        .reliableHelp(kind == .tts ? "Speech voice provider for this chat" : "Dictation provider for this chat")
         .accessibilityIdentifier(kind == .tts ? "audio-tts-provider-picker" : "audio-stt-provider-picker")
     }
 
@@ -347,8 +352,38 @@ struct ChatDetailView: View {
                 ForEach(provider.availableVoices, id: \.self) { Text($0).tag(Optional($0)) }
             }
             .frame(maxWidth: 200)
-            .help("Speech Voice")
+            .reliableHelp("Speech Voice")
             .accessibilityIdentifier("audio-chat-voice-picker")
+        }
+    }
+
+    /// Offers only supported levels and saves the explicit selection as this provider/model's default.
+    @ViewBuilder
+    private func thinkingPicker(chat: Chat, provider: ProviderConfig?) -> some View {
+        if let provider, let modelID = chat.modelID {
+            let thinking = provider.thinkingSettings(modelID: modelID)
+            if !thinking.levels.isEmpty, thinking.format != .unsupported, let chosen = thinking.effectiveLevel {
+                Picker("Thinking level", selection: Binding<ThinkingLevel>(
+                    get: { chosen },
+                    set: { level in
+                        isSavingThinking = true
+                        thinkingError = nil
+                        Task { @MainActor in
+                            defer { isSavingThinking = false; shell.refresh() }
+                            do { try await shell.settingsStore.persistThinkingLevel(level, providerID: provider.id, modelID: modelID) }
+                            catch { thinkingError = "Thinking default could not be saved: " + error.localizedDescription }
+                        }
+                    }
+                )) {
+                    ForEach(thinking.levels, id: \.self) { level in Text(level.label).tag(level) }
+                }
+                .labelsHidden()
+                .accessibilityLabel("Thinking level")
+                .fixedSize()
+                .disabled(isSavingThinking || shell.settingsStore.draft != nil)
+                .reliableHelp("Thinking level. Your choice is saved as the default for this provider and model. Close Settings before changing it here.")
+                .accessibilityIdentifier("chat-thinking-picker")
+            }
         }
     }
 
@@ -368,40 +403,66 @@ struct ChatDetailView: View {
             }
                 .buttonStyle(.bordered)
                 .disabled(!recordingDictate && !requestingDictate && !audioController.canStartWorkflow)
-                .help(dictateLabel)
+                .reliableHelp(dictateLabel)
                 .accessibilityLabel(dictateLabel)
                 .accessibilityIdentifier("audio-dictate-button")
+            Button { shell.toggleReadReplies(chatID: chat.id) } label: {
+                Image(systemName: shell.readRepliesChatID == chat.id ? "speaker.wave.2.circle.fill" : "speaker.wave.2.circle")
+            }
+            .buttonStyle(.bordered)
+            .reliableHelp(shell.readRepliesChatID == chat.id ? "Stop Reading Replies" : "Read Replies — speak LLM answers without listening")
+            .accessibilityLabel(shell.readRepliesChatID == chat.id ? "Stop Reading Replies" : "Read Replies")
+            .accessibilityIdentifier("audio-read-replies-button")
             Button { shell.toggleVoiceMode(chatID: chat.id) } label: {
                 Image(systemName: voiceActive ? "stop.fill" : "waveform")
             }
                 .buttonStyle(.bordered)
                 .disabled(!voiceActive && !audioController.canStartWorkflow)
-                .help(voiceActive ? "Stop Voice Mode" : "Voice Mode")
+                .reliableHelp(voiceActive ? "Stop Voice Mode" : "Voice Mode")
                 .accessibilityLabel(voiceActive ? "Stop Voice Mode" : "Voice Mode")
                 .accessibilityIdentifier("audio-voice-mode-button")
-            chatVoicePicker(chatID: chat.id)
             if voiceActive {
+                Button { audioController.toggleVoiceMute(chatID: chat.id) } label: {
+                    Image(systemName: audioController.isVoiceMuted ? "mic.slash.fill" : "mic.fill")
+                }
+                .buttonStyle(.bordered)
+                .reliableHelp(audioController.isVoiceMuted ? "Unmute Microphone" : "Mute Microphone")
+                .accessibilityLabel(audioController.isVoiceMuted ? "Unmute Microphone" : "Mute Microphone")
+                .accessibilityIdentifier("audio-mute-button")
                 Button { shell.finishAudioUtterance(chatID: chat.id) } label: {
                     Image(systemName: "waveform.badge.mic")
                 }
                     .buttonStyle(.bordered)
                     .disabled(!recordingVoice)
-                    .help("Finish Utterance")
+                    .reliableHelp("Finish Utterance")
                     .accessibilityLabel("Finish utterance")
                     .accessibilityIdentifier("audio-finish-utterance-button")
             }
-            if audioController.isBusy(chatID: chat.id) {
+            if audioController.canPauseSpeech(chatID: chat.id) {
+                Button { audioController.toggleSpeechPause(chatID: chat.id) } label: {
+                    Image(systemName: audioController.isSpeechPaused ? "play.fill" : "pause.fill")
+                }
+                .buttonStyle(.bordered)
+                .reliableHelp(audioController.isSpeechPaused ? "Resume Speech" : "Pause Speech")
+                .accessibilityLabel(audioController.isSpeechPaused ? "Resume Speech" : "Pause Speech")
+                .accessibilityIdentifier("audio-pause-button")
+            }
+            if audioController.isBusy(chatID: chat.id) && !voiceActive {
                 Button { shell.stopAudio(chatID: chat.id) } label: {
-                    Image(systemName: "speaker.slash")
+                    Image(systemName: "stop.fill")
                 }
                     .buttonStyle(.bordered)
-                    .help("Stop Audio")
+                    .reliableHelp("Stop Audio")
                     .accessibilityLabel("Stop Audio")
                     .accessibilityIdentifier("audio-stop-button")
             }
+            chatVoicePicker(chatID: chat.id)
             Spacer(minLength: 0)
             if let failure = status.chatID == chat.id ? status.failureMessage : nil {
                 Text(failure).font(.callout).foregroundStyle(.red)
+                    .accessibilityIdentifier("audio-status-label")
+            } else if shell.readRepliesChatID == chat.id && !audioController.isBusy(chatID: chat.id) {
+                Text("Read Replies on").font(.callout).foregroundStyle(.secondary)
                     .accessibilityIdentifier("audio-status-label")
             } else if let description = audioStatusDescription(status, chatID: chat.id) {
                 Text(description).font(.callout).foregroundStyle(.secondary)
@@ -414,12 +475,14 @@ struct ChatDetailView: View {
     /// Maps the active controller state to short visible status text for this chat only.
     private func audioStatusDescription(_ status: AudioControllerStatus, chatID: UUID) -> String? {
         guard status.chatID == chatID else { return nil }
-        if audioController.isSpeechPaused { return "Speech paused" }
+        if audioController.isSpeechPaused { return audioController.isVoiceMuted ? "Speech paused · Microphone muted" : "Speech paused" }
+        if audioController.isVoiceMuted { return "Microphone muted" }
         switch status {
         case .idle, .failed: return nil
         case .requestingMicrophone: return "Requesting microphone…"
         case .recordingDictation: return "Listening for dictation…"
         case .recordingVoiceMode: return "Listening…"
+        case .mutedVoiceMode: return "Microphone muted"
         case .transcribing: return "Transcribing…"
         case .waitingForAssistant: return "Waiting for reply…"
         case .synthesizing: return "Preparing speech…"
@@ -523,7 +586,7 @@ struct ChatDetailView: View {
             }
         }
         .frame(width: 190)
-        .help("Chat provider")
+        .reliableHelp("Chat provider")
     }
 
     /// Binds selection to eligible models without displaying unreported capability badges.
@@ -547,7 +610,7 @@ struct ChatDetailView: View {
         }
         .frame(width: 180)
         .disabled(models.isEmpty)
-        .help("Chat model")
+        .reliableHelp("Chat model")
     }
 
     /// Uses the selected image profile independently of the language-model picker.
@@ -560,7 +623,7 @@ struct ChatDetailView: View {
             ForEach(settings.allImageProviders) { provider in Text(provider.name).tag(Optional(provider.id)) }
         }
         .frame(maxWidth: 210)
-        .help("Image provider")
+        .reliableHelp("Image provider")
     }
 
     /// Deletes this chat and opens a fresh automatically named conversation.
@@ -654,7 +717,7 @@ struct ChatDetailView: View {
                                     .foregroundStyle(.secondary)
                             }
                             .buttonStyle(.plain)
-                            .help("Remove Attachment")
+                            .reliableHelp("Remove Attachment")
                             .accessibilityLabel("Remove attachment: \(attachment.fileName)")
                         }
                         .padding(.leading, 10)
@@ -684,7 +747,7 @@ struct ChatDetailView: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                .help("Dismiss Error")
+                .reliableHelp("Dismiss Error")
                 .accessibilityLabel("Dismiss attachment error: \(rejection.fileName)")
             }
             .accessibilityIdentifier("attachment-rejection-\(rejection.id.uuidString)")

@@ -111,7 +111,8 @@ public struct ModelDiscovery: Sendable {
                 imageGeneration: model.imageGeneration,
                 isManual: false,
                 reportedContextWindow: model.reportedContextWindow,
-                reportedMaxOutputTokens: model.reportedMaxOutputTokens
+                reportedMaxOutputTokens: model.reportedMaxOutputTokens,
+                reportedThinking: model.reportedThinking
             )
             latestByID[model.id] = normalized
             discoveredOrder.append(normalized)
@@ -128,6 +129,7 @@ public struct ModelDiscovery: Sendable {
                 if let discovered = latestByID[old.id] {
                     manual.reportedContextWindow = discovered.reportedContextWindow
                     manual.reportedMaxOutputTokens = discovered.reportedMaxOutputTokens
+                    manual.reportedThinking = discovered.reportedThinking
                 }
                 result.append(manual)
             } else if !manualIDs.contains(old.id),
@@ -246,11 +248,35 @@ public struct ModelDiscovery: Sendable {
                     capabilities?["imageGeneration"] ?? capabilities?["image_generation"]
                 ),
                 reportedContextWindow: Self.reportedLimit(entry, names: ["max_model_len", "context_length", "context_window", "max_context_length"]),
-                reportedMaxOutputTokens: Self.reportedLimit(entry, names: ["max_output_tokens", "max_completion_tokens"])
+                reportedMaxOutputTokens: Self.reportedLimit(entry, names: ["max_output_tokens", "max_completion_tokens"]),
+                reportedThinking: Self.reportedThinking(entry)
             ))
         }
         guard !models.isEmpty else { throw ModelDiscoveryError.emptyList }
         return models
+    }
+
+    /// Accepts explicit optional API extensions only; a plain OpenAI/oMLX model listing supplies no inferred thinking list.
+    private static func reportedThinking(_ entry: [String: Any]) -> ThinkingSettings? {
+        if let object = entry["thinking"] as? [String: Any], JSONSerialization.isValidJSONObject(object),
+           let bytes = try? JSONSerialization.data(withJSONObject: object),
+           var metadata = try? JSONDecoder().decode(ThinkingSettings.self, from: bytes),
+           metadata.format != .automatic, metadata.format != .unsupported, metadata.validationIssues.isEmpty {
+            metadata.level = nil
+            return metadata
+        }
+        guard let names = entry["reasoning_effort_levels"] as? [String], !names.isEmpty, names.count <= 32 else { return nil }
+        let levels = names.map { ThinkingLevel(rawValue: $0 == "none" ? "off" : $0) }
+        let rawDefault = entry["default_reasoning_effort"] as? String
+        let defaultLevel = rawDefault.map { ThinkingLevel(rawValue: $0 == "none" ? "off" : $0) }
+        let format: ThinkingFormat
+        if let raw = entry["thinking_format"] {
+            guard let name = raw as? String, let parsed = ThinkingFormat(rawValue: name) else { return nil }
+            format = parsed
+        } else { format = .reasoningEffort }
+        let value = ThinkingSettings(format: format, levels: levels, defaultLevel: defaultLevel)
+        guard format != .automatic, format != .unsupported, value.validationIssues.isEmpty else { return nil }
+        return value
     }
 
     /// Accepts only finite explicit positive integer capacities, never booleans, strings, defaults or inferred model-name values.

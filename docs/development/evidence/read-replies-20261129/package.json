@@ -1,0 +1,10 @@
+{
+  "version": "0.2.6-uat.20261129.1",
+  "archive_sha256": "e080ca3da5c5ef9fd458fe9e1c47dc411af3c3403cf823c965e82da4f9543a49",
+  "zip_crc": true,
+  "payload_hashes": 10,
+  "fresh_signature": true,
+  "executable_modes": "0755",
+  "fresh_bytes_match_staged": true,
+  "cli_help_template_validate_exit": 0
+}

@@ -7,6 +7,82 @@ import Testing
 /// Holds production chat events and synthetic playback to verify reading at, behind and ahead of streaming generation.
 @MainActor
 struct LiveSpeakTests {
+    /// Enabling during generation reads the existing prefix and future typed replies, without starting Voice Mode.
+    @Test func readRepliesFollowsCurrentAndFutureAnswers() async throws {
+        let fixture = Fixture()
+        defer { fixture.shell.endSessionOnce() }
+        let id = fixture.shell.newChat()
+        fixture.shell.chatsStore.updateDraft(chatID: id) { $0.text = "First question" }
+        #expect(fixture.shell.send(chatID: id) == .started)
+        try await wait { fixture.transport.handle != nil }
+        fixture.transport.append("Current answer.")
+        try await wait { fixture.shell.chatsStore.chats.first?.messages.last?.answerText == "Current answer." }
+        fixture.shell.toggleReadReplies(chatID: id)
+        #expect(fixture.shell.readRepliesChatID == id)
+        #expect(!fixture.audio.isVoiceModeActive(chatID: id))
+        try await wait { fixture.playback.isPlaying }
+        #expect(await fixture.client.texts() == ["Current answer."])
+        fixture.transport.finish()
+        try await wait { fixture.shell.chatsStore.chats.first?.messages.last?.state == .completed }
+        fixture.playback.finish()
+        try await wait { fixture.audio.status == .idle }
+        let firstHandle = fixture.transport.handle
+        fixture.shell.chatsStore.updateDraft(chatID: id) { $0.text = "Second question" }
+        #expect(fixture.shell.send(chatID: id) == .started)
+        try await wait { fixture.transport.handle !== firstHandle }
+        fixture.transport.append("Next answer.")
+        fixture.transport.finish()
+        try await wait { fixture.playback.isPlaying }
+        #expect(await fixture.client.texts() == ["Current answer.", "Next answer."])
+        fixture.shell.stopAudio(chatID: id)
+        #expect(fixture.shell.readRepliesChatID == nil)
+        try await waitBudget(fixture.budget)
+    }
+
+    /// The reply-only follower applies Speak thoughts before synthesis, for both checkbox states.
+    @Test func readRepliesHonorsSpeakThoughts() async throws {
+        for enabled in [false, true] {
+            let fixture = Fixture()
+            defer { fixture.shell.endSessionOnce() }
+            let id = fixture.shell.newChat()
+            fixture.audio.setVoiceModeThoughtVoicingEnabled(enabled, chatID: id)
+            fixture.shell.chatsStore.updateDraft(chatID: id) { $0.text = "Synthetic thoughts request" }
+            #expect(fixture.shell.send(chatID: id) == .started)
+            try await wait { fixture.transport.handle != nil }
+            fixture.transport.appendThought("A thought.")
+            fixture.transport.append("An answer.")
+            try await wait { fixture.shell.chatsStore.chats.first?.messages.last?.answerText == "An answer." }
+            fixture.shell.toggleReadReplies(chatID: id)
+            fixture.transport.finish()
+            try await wait { fixture.playback.isPlaying }
+            if enabled {
+                #expect(await fixture.client.texts().first == "A thought.")
+                fixture.playback.finish()
+                try await wait { fixture.playback.isPlaying }
+            }
+            fixture.playback.finish()
+            try await wait { fixture.audio.status == .idle }
+            #expect(await fixture.client.texts() == (enabled ? ["A thought.", "An answer."] : ["An answer."]))
+            fixture.shell.stopAudio(chatID: id)
+            try await waitBudget(fixture.budget)
+        }
+    }
+
+    /// An idle mode owns no capture; navigation cancels it before another chat can receive speech.
+    @Test func readRepliesDoesNotListenAndStopsOnNavigation() async throws {
+        let fixture = Fixture()
+        defer { fixture.shell.endSessionOnce() }
+        let id = fixture.shell.newChat()
+        fixture.shell.toggleReadReplies(chatID: id)
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(fixture.audio.status == .idle)
+        #expect(await fixture.client.texts().isEmpty)
+        _ = fixture.shell.newChat()
+        #expect(fixture.shell.readRepliesChatID == nil)
+        #expect(fixture.audio.status == .idle)
+        try await waitBudget(fixture.budget)
+    }
+
     /// Speak starts at the beginning, waits when caught up, continues through Settings and drains the final remainder exactly once.
     @Test func speakFollowsReplyAndSurvivesSettings() async throws {
         let fixture = Fixture()
@@ -237,6 +313,12 @@ private final class LiveSpeakTransport: StreamTransport, @unchecked Sendable {
     /// Appends one valid JSON-escaped SSE delta while preserving production chunk parsing.
     func append(_ text: String) {
         let object: [String: Any] = ["choices": [["index": 0, "delta": ["content": text]]]]
+        let data = try! JSONSerialization.data(withJSONObject: object)
+        handle?.continuation.yield(.bytes(Data("data: ".utf8) + data + Data("\n\n".utf8)))
+    }
+    /// Emits native thought text through the production SSE classifier.
+    func appendThought(_ text: String) {
+        let object: [String: Any] = ["choices": [["index": 0, "delta": ["reasoning_content": text]]]]
         let data = try! JSONSerialization.data(withJSONObject: object)
         handle?.continuation.yield(.bytes(Data("data: ".utf8) + data + Data("\n\n".utf8)))
     }

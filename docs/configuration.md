@@ -118,3 +118,58 @@ them. Export can save the visible draft to an explicitly chosen file independent
 Reply speech has Pause/Resume and Stop controls under the owning message. Explicit
 speech requests one bounded chunk ahead during playback to reduce request gaps;
 provider-generated pauses within a chunk are unchanged.
+
+
+### Temperature, thinking and Voice Mode listening
+
+Provider `parameters.temperature` defaults to 1; blank/null also resolves to 1.
+`modelOverrides[modelID].temperature` inherits or overrides it. Existing advanced
+extra JSON precedence and `omittedParameterNames: ["temperature"]` remain available
+for APIs that reject temperature.
+
+Provider `parameters.thinking` and model `modelOverrides[modelID].thinking` use
+`{"format":"reasoningEffort","levels":["off","low","medium","high"],"level":"medium"}`.
+Use only levels supported by the actual model/server; Off sends `none` for this
+format. `chatTemplate` and `enableThinking` use only `off`/`on` and send a boolean,
+inside `chat_template_kwargs` or at the top level respectively. Missing/automatic
+declarations use explicit `models[].reportedThinking` from Discover Models, with
+no model-name guesses. If absent, add the supported list manually in that model's
+options. The editor shows its source and provides Add Level, editable native names,
+remove controls, API format and default. At most 32 unique names, 1–64 UTF-8 bytes,
+without surrounding whitespace/control characters. A model declaration replaces
+the whole provider declaration; legacy explicit provider lists remain inherited.
+The label-free bottom-right chat picker shows the concrete level and immediately persists its selection as that
+provider/model's default. It is disabled while Settings has a draft; Save/Cancel
+still controls edits made in Settings. Captured requests retain their old choices.
+
+STT `voiceSilenceSeconds` is 0.5–10 seconds, default 2 (also for older profiles).
+Voice Mode waits this quiet interval after detected speech before submitting;
+Finish Utterance sends sooner. Microphone Mute discards pending captured/recognized
+input and prevents recording until Unmute; admitted requests and spoken output
+continue. Pause/Resume controls spoken output separately. Stop ends the audio loop.
+The 120-second capture limit and RAM-only audio policy remain in force.
+
+
+`reasoningEffortWithSwitch` sends the native effort and template enable=true;
+off sends template enable=false without an effort alias. Existing explicit binary
+lists remain unchanged. Supported raw JSON values, optional `defaultLevel`, then
+medium/on/first non-off determine the concrete fallback. An omitted wire control
+hides its picker. Every model row shows Temperature outside collapsed options;
+unconfigured values default to 1, existing provider/model values stay effective,
+and clearing this field sets a model override of 1. All disclosure headings respond
+to clicks anywhere on their row, including their text.
+
+Read Replies is a RAM-only per-chat mode: type or explicitly Dictate and Send;
+only LLM output is voiced. Enabling mid-generation reads the current answer from
+the beginning, honoring Speak thoughts. It continues on future replies without
+starting the microphone. Stop or leaving the chat turns it off; Settings preserves it.
+
+Voice Mode's own button is its single bottom-row stop. Mute, Finish Utterance and
+Pause/Resume sit beside it before the voice selector. Reading outside Voice Mode
+retains a separate Stop Audio control. All app icon help uses refresh-stable
+native tracking with a transient, nonactivating bubble.
+
+`speakThoughts` is a global saved Boolean (default false for older files). The
+chat checkbox saves it immediately across chats and launches. Settings drafts
+disable this checkbox; failed writes keep the previous choice. No speech text
+or conversation content is saved with the preference.

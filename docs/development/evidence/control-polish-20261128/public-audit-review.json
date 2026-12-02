@@ -1,0 +1,90 @@
+{
+  "all_matches_preexisting": true,
+  "review": [
+    {
+      "path": "Sources/ForgetfulChatApp/SettingsViews.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ApplicationMaintenanceTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/AudioProviderTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "category": "url-userinfo",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "category": "email-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/FollowupControlsTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/LocalProviderCompatibilityTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ProviderDefaultsPromptTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/ProviderSettingsUATTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/RequestCoordinatorTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/SettingsFollowupTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/UATDefaultsTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "Tests/ForgetfulChatTests/UATSettingsPresentationTests.swift",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "docs/development/evidence/provider-startup-20261114/focused-initial.log",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "scripts/audio-trace.py",
+      "category": "personal-home-path",
+      "pattern_matches_unchanged_from_HEAD": true
+    },
+    {
+      "path": "scripts/configuration-smoke.py",
+      "category": "credential-assignment-review",
+      "pattern_matches_unchanged_from_HEAD": true
+    }
+  ]
+}

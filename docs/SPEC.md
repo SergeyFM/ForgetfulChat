@@ -1,6 +1,6 @@
 # ForgetfulChat — product and implementation specification
 
-Version: **0.2.4**. Consolidated: **2026-11-26** (Europe/Moscow).
+Version: **0.2.6**. Updated: **2026-12-02** (Europe/Moscow).
 Author: SergeyFM. License: MIT. Specification preparation assistance: Codex and
 GPT-6.1 Sol. Subsequent completion: Codex and GPT-6 Sol.
 
@@ -8,7 +8,7 @@ This file is the standalone normative specification for recreating the accepted
 0.2.4 application. It defines behavior, screens, data, wire formats, limits,
 persistence, failure handling and release expectations. Linked diagrams, code
 paths and test records are supporting material; no archived amendment is needed
-to determine current behavior. “Must” and unqualified behavioral statements are
+to determine current behavior. The 2026-11-28 user-authorized controls amendment below extends that baseline. “Must” and unqualified behavioral statements are
 requirements. A described feature is not a claim that every acceptance case has
 passed. Current release validation limits are stated in §13.
 
@@ -49,7 +49,7 @@ not open in separate document windows.
 
 Included: chat, configurable provider/model profiles, configurable thought
 parsing, a bounded Markdown subset, image generation, authorized Dictate and
-Voice Mode workflows (§3.7), companion file cards,
+Voice Mode workflows (§3.7), microphone-free Read Replies (§3.7a), companion file cards,
 bounded local attachments (including local PDF text extraction), explicit
 exports, appearance and input settings, keyboard access and VoiceOver labels.
 Natural-language image actions use only the app-defined `generate_images`
@@ -336,7 +336,17 @@ pauses, a nonempty utterance is transcribed and submitted to the FIFO before
 playback, then speech plays in bounded ordered chunks. A silent
 capture preemption skips transcription. The microphone stays inactive during
 speaker playback, preventing self-feedback, and resumes after playback while
-Voice Mode remains active. Failed, stopped or deleted turns do not speak. A
+Voice Mode remains active and its microphone is not muted. The STT profile
+controls the silence delay after detected speech: 0.5–10 seconds, default 2
+seconds (including older profiles without this field), replacing the prior 0.9
+seconds. Further speech resets the quiet interval; Finish Utterance sends sooner.
+The 120-second/raw-byte recording caps remain authoritative. Microphone Mute
+cancels/discards the current capture or pending transcription and prevents new
+capture until Unmute. Already admitted chat turns and speaker playback continue.
+Mute is session-only and resets when Voice Mode stops. The Voice Mode button is
+the sole stop in its bottom control group. Place microphone Mute, Finish Utterance
+and speech Pause/Resume directly after it, before the voice picker; omit the
+redundant Stop Audio button while Voice Mode is active. Failed, stopped or deleted turns do not speak. A
 visible Stop Audio control ends audio capture, synthesis and playback without
 cancelling already admitted chat requests; the normal chat Stop/Escape ends both active chat work and active audio for
 that chat.
@@ -346,12 +356,12 @@ remainder flush. A source switch between thought/answer also flushes its remaind
 selected speech speed, and stay within 256–4,096 bytes on grapheme boundaries.
 The queued speech backlog is capped at 64 KiB. At capacity the assistant feed
 producer suspends until playback consumes queued text; it does not drop chunks
-or raise an overflow error. A per-chat “Speak thoughts” checkbox defaults off and
-exists only for the current session. When enabled, whole-answer speech includes
+or raise an overflow error. The global “Speak thoughts” checkbox defaults off and
+is saved across chats and launches. When enabled, whole-answer speech includes
 the thought before the answer; disabling it drops queued thought chunks and
 prevents later thought chunks from being queued. Explicit context-menu Speak
 on a thought reads that thought regardless of this checkbox; selected Speak reads
-exactly the selection. It does not modify the transcript or a persisted preference.
+exactly the selection. Explicit selected Speak does not modify the transcript or saved preference.
 
 Starting Dictate, Voice Mode or an explicit Speak action is a user action.
 Request macOS microphone permission only when an action needs capture; denial
@@ -383,6 +393,19 @@ lease valid for cleanup. Capture admission rechecks cancellation/generation
 before installing a recorder. Audio is never saved or staged to disk. Provider retention after an explicit request is outside the app's
 RAM-only guarantee (§9).
 
+### 3.7a Read Replies
+
+Read Replies is a separate, microphone-free per-chat session mode beside Dictate
+and Voice Mode. The user types or explicitly dictates into the composer and sends
+normally. Enabling it during generation reads the current answer from its beginning
+and follows newly generated text; completed history is not replayed. Future LLM
+replies are read once, excluding image preparation/results, using Speak thoughts,
+voice selection and the existing Pause/Resume/Stop controls. It never starts STT
+or sends recognized input automatically. Stop, disabling the button, leaving or
+resetting/deleting the chat, switching to Voice Mode, or session end retires the
+mode and current speech. Settings navigation preserves it. Failure ends the mode
+with an inline error. State and all speech text/audio remain RAM-only.
+
 ### 3.8 Explicit speech controls and continuity
 
 Whole-reply Speak begins at the owning reply's beginning even while it is still
@@ -395,7 +418,11 @@ a fixed selection; explicit thought-region Speak ignores the “Speak thoughts�
 checkbox, while whole-answer and Voice Mode obey it.
 
 The effective TTS profile captures voice, speed, grouping and transport settings
-at the start. A reply owned by explicit speech exposes Pause/Resume and Stop
+at the start. Chat audio controls and Settings expose Pause/Resume and Stop for
+explicit reading and Voice Mode, including source waiting/synthesis. Voice Mode
+Pause controls speech and keeps capture inactive while paused speaker playback
+owns the turn; it does not cancel chat generation or act as microphone Mute.
+A reply currently owned by reading or Voice Mode exposes Pause/Resume and Stop
 under that exact message, including source-wait/synthesis phases. Pause preserves
 decoder position, gates later playback and suspends the playback wall-clock
 watchdog. Resume restarts it from remaining duration plus 2 seconds of
@@ -725,8 +752,8 @@ playback buffers and a bounded speech queue with cancellation identity. Their
 peak is reserved through the shared session budget, and no audio bytes enter
 chat records, transcript context or settings. Recognized Voice Mode text becomes
 ordinary user turns in the in-memory transcript and FIFO; Dictate appends it to
-the owning composer without sending. The “Speak thoughts” toggle is held only
-in session memory and is not persisted.
+the owning composer without sending. The “Speak thoughts” Boolean is a saved global setting;
+its associated speech content and queues remain session-only.
 
 ### 6.1 Complete persisted settings field names
 
@@ -750,6 +777,7 @@ provider collection; every set default must reference its matching kind.
 | `imagePromptInstructions`, `imageVariationInstructions`, `imageActionInstructions` | UTF-8 strings, at most 64 KiB each; defaults in §6.4 |
 | `appearance` | Required object described below |
 | `behavior` | Required object `{quitConfirm:true,clearOwnedClipboardOnQuit:true}` by default |
+| `speakThoughts` | Boolean, default false; shared across chats and launches, saved atomically from the chat checkbox |
 | `composerHeight` | Finite number of points, 54–600, default 110 |
 | `promptHistoryEnabled` | Boolean, default true |
 | `confirmBeforeDeleting` | Boolean, default true |
@@ -800,16 +828,50 @@ exact duplicate IDs are invalid. Capability fields remain advisory.
 
 `parameters` keys are optional numeric `temperature`, `topP`,
 `outputLimitValue`, `contextWindowTokens`, `seed`; optional string
-`outputLimitName` (`max_tokens` or `max_completion_tokens`); required `stop`
+`outputLimitName` (`max_tokens` or `max_completion_tokens`); optional `thinking`
+(as specified below); required `stop`
 (string array, initially `[]`) and `extraJSON` (JSON-object source string,
 initially empty). Output name and value must be set together. Token bounds are
 1–16,777,216. `modelOverrides` entries use the same optional fields, optional
 `stop`, required `extraJSON` (initially empty), optional
-`omittedParameterNames` (string array), `thoughtProfile`, and `capabilities`.
+`omittedParameterNames` (string array), `thoughtProfile`, `thinking`, and `capabilities`.
 Override capabilities are an object with optional `chat`, `vision`,
 `imageGeneration` strings. Null inherits; omission lists explicitly remove
 optional wire values. `thoughtProfile` uses required `mode`,
 `nativeFieldPaths` and `markerPairs`; each marker pair has `open` and `close`.
+
+Temperature is 0–2 and defaults to 1 for new and older profiles, including blank
+provider input; a model temperature inherits unless explicitly set. Extra JSON
+and model `omittedParameterNames` retain their documented precedence and can
+explicitly omit temperature for incompatible APIs.
+
+`thinking` contains required `format` and `levels` plus optional `level` and
+`defaultLevel`. Formats
+are `automatic`, `unsupported`, `reasoningEffort`, `reasoningEffortWithSwitch`, `chatTemplate`, and
+`enableThinking`. Model declarations replace the whole provider declaration.
+Absent/automatic declarations use explicit model-list API metadata, never model-name
+heuristics. If the API reports no list, the model has no inferred thinking controls.
+Store optional `reportedThinking` on each model; explicit model or legacy provider
+settings take precedence. Discover Models refreshes metadata without replacing
+manual overrides. Accept native names (1–64 UTF-8 bytes, no surrounding whitespace
+or controls), at most 32 unique levels; binary formats accept only off/on.
+The per-model editor shows the source and allows adding, renaming and removing
+levels, selecting the wire format and default. Off is included when declared
+supported. No unsupported catalogue or checkbox grid is offered. Save/Cancel
+applies/discards edits. Existing explicit binary settings remain binary.
+
+For a supported model, show only its concrete level in a bottom-right dropdown
+beside Send, with no visible Thinking label and no generic Default menu entry.
+Names retain native spelling, including `xhigh`; Off appears where supported.
+An unset selection resolves existing supported raw JSON choices first, then the
+model/configured default, then medium/on/first supported non-off as applicable.
+Always serialize this same concrete choice. A selected level is saved immediately
+as that provider/model's default for future requests and restarts. Persist only
+settings, never chat content. Save failure keeps the prior committed choice and
+shows an inline error. Disable this picker while a Settings draft is open. Active
+request snapshots and retry inputs remain immutable. An omission removing a
+thinking wire control hides its picker rather than showing an unsent choice.
+Thinking generation is separate from thought parsing/display and Speak thoughts.
 
 An image profile uses `imagePath`, `apiFormat` (`openAI`, `stableDiffusion`),
 `firstByteTimeoutSeconds`, `idleTimeoutSeconds`, `totalTimeoutSeconds`, `modelID`,
@@ -826,7 +888,8 @@ missing maximum to `2048x2048` for SD/Z-Image, otherwise `3840x2160`.
 
 An audio profile uses `kind` (`tts`, `stt`), `path`, `modelID`, optional `voice`,
 `voicesPath` (default `audio/voices`), `availableVoices` (string array, default
-`[]`), `sentencesPerChunk` (integer, default 2), `speed` (number, default 1),
+`[]`), `sentencesPerChunk` (integer, default 2), `voiceSilenceSeconds`
+(number, 0.5–10, default 2), `speed` (number, default 1),
 optional `language`, `responseFormat`, `firstByteTimeoutSeconds`,
 `idleTimeoutSeconds`, and `totalTimeoutSeconds`. Defaults are empty URL/model,
 path `audio/speech` and format `mp3` for TTS; path `audio/transcriptions` and
@@ -931,7 +994,7 @@ editor changes affect chat requests.
 | models | Manual entries and explicit discovery results merged by exact ID; models are not inferred from their names; configured order is preserved |
 | modelListPath | `data` by default, or `$` for a provider returning a bare array |
 | model capabilities | Legacy/advisory `chat`, `vision`, `imageGeneration` metadata; saved and discovered values do not filter selection or block request serialization; the receiving provider decides support |
-| request parameters | Optional temperature (0–2), top_p (0–1), output limit and its name (`max_tokens` or `max_completion_tokens`, never both), seed integer, stop strings (up to 4), and extra JSON object <=64 KiB, depth <=8 |
+| request parameters | Temperature (0–2, default 1), top_p (0–1), output limit and its name (`max_tokens` or `max_completion_tokens`, never both), seed integer, stop strings (up to 4), and extra JSON object <=64 KiB, depth <=8 |
 | systemPrompt | Provider settings text; chat override replaces it; combined with the global instruction; empty components omitted |
 | defaultChatProviderID / defaultImageProviderID | One saved UUID per type; Local Qwen and Z-Image Turbo are initial defaults; new chats inherit valid previous choices before defaults; selecting another replaces only that type |
 | defaultTTSProviderID / defaultSTTProviderID | Independent saved UUID defaults into `audioProviders[]`; each must reference a profile of the matching kind; an unset default resolves to the first profile of that kind, and no matching profile keeps its action unavailable |
@@ -942,11 +1005,17 @@ editor changes affect chat requests.
 | image settings | Selected image profile and optional model; default size as `WIDTHxHEIGHT` or Provider default; positive width/height increment (invalid/empty UI input becomes 1); maximum resolution as `WIDTHxHEIGHT`; each requested/default dimension is at least 64, a multiple of the increment and no greater than its configured maximum; responseFormat wire `b64_json`/`url`/omit; app dimensions 64–4096 per axis and native SD at most 2048 per axis; increment 1–256; image extra JSON with the same size/depth bounds |
 | audio settings | One `audioProviders[]` collection with `kind` `tts` or `stt`; separate default IDs; each profile has base URL, operation path, auth, headers, deadlines and model; TTS adds optional voice, speed (0.25–4) and provider-supported response format; STT adds optional language |
 
-Advanced parameter fields may be unset/omitted so models that reject temperature,
-size or response_format work. Values such as `reasoning_effort` can be supplied
-through extra JSON; they are not arbitrarily interpreted by the app. Validate
-JSON types before sending. Provider-specific parameter validation errors remain
-visible. There is no claim that every setting is supported by every model.
+Advanced parameter fields retain explicit omission support for incompatible
+models. The selected thinking level is applied after provider/model extra JSON:
+`reasoningEffort` writes `reasoning_effort` (`off` becomes `none`);
+`reasoningEffortWithSwitch` sends the native effort plus template enable=true,
+or sends template enable=false with no effort for off. `chatTemplate`
+writes `chat_template_kwargs.enable_thinking`; `enableThinking` writes the
+top-level boolean. Clear conflicting app-supported thinking keys while preserving
+unrelated template kwargs. Unavailable thinking support leaves raw JSON alone;
+supported controls always send their displayed concrete choice. Apply
+model omission lists last. Validate types before sending; server errors remain
+visible. No universal model/server support is claimed.
 
 Parameter precedence: provider typed defaults -> model typed overrides -> extra
 JSON -> explicit per-request UI values. A model's omitted-parameter list removes
@@ -1022,11 +1091,12 @@ For a new chat request:
    and output limits using the conservative encoded-byte estimate in §3.2; do
    not claim an exact tokenizer count.
 
-Example (optional temperature omitted if not configured):
+Example (temperature defaults to 1 unless explicitly overridden or omitted):
 
 ```json
 {
   "model": "example-chat-model",
+  "temperature": 1,
   "stream": true,
   "n": 1,
   "messages": [
@@ -1504,12 +1574,18 @@ aggregate figures; detailed local ledgers need not be bundled or published.
 [The approval archive](development/SPEC_APPROVAL_ARCHIVE.md) preserves the former
 specification in full, including D1–D15 and every dated amendment through
 2026-11-26. It records authorization provenance, not competing current behavior.
-Any new product expansion requires user direction. This file's consolidation is
-documentation maintenance of accepted behavior, not a new approval event.
+On 2026-11-28 the user authorized speech Pause/Stop in reading and Voice Mode,
+microphone mute, a longer configurable listening delay, default-1 temperature,
+unified supported thinking levels and a persisted bottom-right picker, an icon
+help audit, additive guide screenshots and a new UAT. The user also explicitly
+excluded QwenBuilder/Hermes directives from Codex work; AGENTS.md records that
+agent applicability. The dated amendment is preserved in the approval archive.
+Any new product expansion requires user direction.
 
 ## 13. Current delivery and remaining validation
 
-The accepted application behavior is the local 0.2.4 baseline. Keep its public
+The accepted baseline remains local 0.2.4. The controls amendment is delivered
+as a separate 0.2.5 UAT candidate, with actual results recorded in its evidence. Keep its public
 release notes and handoff aligned with actual built artifact identity and checks.
 The user's acceptance permits promotion with brief focused validation; do not
 rerun an extensive acceptance campaign merely because the version label changes.
@@ -1524,3 +1600,27 @@ only their recorded scope. No GitHub publication or installer is implied by a
 local release. In the public README and notes distinguish known implementation,
 user acceptance, actual test evidence, untested platforms and OS/provider privacy
 limits.
+
+
+### 2026-11-28 UAT2 hover implementation
+
+All app-owned SwiftUI control help uses independent native tracking and one
+transient, wrapped help panel. Unchanged UI refreshes preserve its 350 ms deadline;
+mouse movement recovers help after interaction, and disabled controls still explain
+their actions. Trackers do not consume input. The panel cannot become key/main,
+ignores mouse events, stays within the screen and is not restorable. Exit, detach,
+click, scroll, key input, menu tracking and deactivation dismiss help. Gallery
+AppKit controls use the same service; existing status indicators retain their
+separate immediate hover explanations. Help text and windows remain RAM-only.
+
+On 2026-11-29 the user authorized Read Replies, immediate reading during generation,
+a visible temperature field for every model (unconfigured default 1), API-reported
+or manually editable thinking level lists, and full-row Settings disclosure clicks.
+This supersedes the prior inferred model-name capability catalogue. No private
+provider probing or universal metadata support is implied.
+
+On 2026-12-02 the user approved normal release0.2.6, refreshed public screenshots
+and marketing documentation, and global persistence of Speak thoughts. Store
+`speakThoughts` as a settings Boolean, default false for older files. The checkbox
+atomically saves before applying across chats/launches; a failure preserves the
+old value with an inline error. It never saves conversation or speech content.

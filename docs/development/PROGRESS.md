@@ -1,3 +1,107 @@
+# 2026-12-02 — README soap-bubble artwork refreshed
+
+Used the actual configured app/providers as explicitly requested: one-sentence
+soap-bubble story, then two pictures. Verified both pictures; captured the chat
+scrolled to the top with prompts/story/image beginning, plus a second-picture
+inset. Rebuilt headings/arrows around actual captures and updated README wording.
+No settings opened/edited, microphone/clipboard action, chat deletion or quit.
+Chat remains open at top. Runtime/bundle metadata, hashes and scope:
+[evidence](evidence/readme-bubble-20261202/report.md). Documentation-only change;
+normal0.2.6 release app/ZIP unchanged.
+
+---
+
+# 2026-12-02 — Normal release 0.2.6 complete
+
+Speak thoughts is globally saved across chats/launches (older files default off),
+with atomic saves and failure rollback. Release `release/0.2.6/` contains the
+normal app/ZIP/checksums. Full519/75, release build, fresh ZIP/signature/modes/CLI/
+10 hashes and native GUI/4162-row trace pass. Native PID45030 quits normally;
+checkbox round-trip leaves byte-identical0600 settings, no new files/canary hits/
+staged audio, no mic/clipboard use, owned resources cleaned. Guide opening captures
+and annotated marketing README refreshed; arrows highlight sound, pictures and
+RAM-only chats with an OS/provider boundary. All diagnostic failures retained.
+[Evidence](evidence/release-20261202/report.md).
+
+No private settings touched, no remote publication/notarization. User authorized
+normal release; historical broad privacy/UI/IME/physical mic/provider/minOS/Intel/
+quarantine gates remain unclaimed. Changes remain uncommitted; earlier work intact.
+
+---
+
+# 2026-11-29 — Read Replies and model options UAT complete
+
+Direct Codex follow-up in **0.2.6-uat.20261129.1**, under
+`release/0.2.6-uat.20261129.1/`. Read Replies voices current/future LLM answers
+without starting the microphone, honoring Speak thoughts and existing controls.
+Every model exposes temperature (unconfigured default1); thinking uses explicit
+API metadata or editable manual native-name lists, with no model-name catalogue.
+Settings disclosure text/full rows expand. Two new guide screenshots; all9 earlier
+PNGs unchanged.
+
+Full518 tests/75 isolated runs, focused35/4, release build/package, fresh-extract
+signature/modes/CLI/10 payload hashes/CRC pass (exit0). Exact packaged native
+GUI/trace pass: PID15179, normal Quit, Read Replies/Pause/Stop/menu/hover/model
+editing/Cancel,4182 attributed rows, unchanged0600 synthetic settings, zero new
+files/canary hits/staged audio; owned home/mock/trace cleaned. Earlier harness
+failures and final scope are documented in
+[evidence](evidence/read-replies-20261129/report.md). No private settings touched.
+
+No implementation tasks remain. Physical microphone/real-provider enforcement,
+legacy native STT selection repeat and historical full privacy/UI/IME/macOS14/
+Intel/quarantine/notarization gates are not newly claimed. Local ad-hoc UAT,
+uncommitted changes, no remote publication; prior unrelated history-cleanup choice
+remains pending.
+
+---
+
+# 2026-11-28 — Native levels and reliable hover UAT2 complete
+
+Direct Codex follow-up in **0.2.5-uat.20261128.2**, under
+`release/0.2.5-uat.20261128.2/`. Label-free concrete native levels (Qwen3.8
+ off/low/medium/xhigh, defaultxhigh), legacy Off/On preservation, reliable
+nonactivating hover tracking and a contiguous single-stop Voice Mode group are
+implemented. Guide additions preserve every earlier PNG.
+
+Final full513 tests/75 isolated runs, focused55/6, external-AX synthetic production
+voice layout1/1, release builds/package and fresh CRC/10 hashes/signatures/modes/
+CLI pass. Exact packaged native PID2715 verifies actual visible bubbles repeatedly,
+on disabled controls and after Settings, unchanged focus, level menu, speech
+Pause/Stop, late-response rejection and normal Quit.4113 attributed trace rows;
+unchanged0600 synthetic config, zero new files/canary hits/staged audio; owned
+home/mock/trace cleaned. [Evidence and failures](evidence/control-polish-20261128/report.md).
+
+No private settings touched; no implementation tasks remain. Physical microphone/
+real-provider compliance and historical full privacy/UI/IME/macOS14/Intel/
+quarantine/notarization limits remain open. Local ad-hoc UAT, uncommitted changes,
+no remote publication. Prior history-cleanup choice remains pending and unrelated.
+
+---
+
+# 2026-11-28 — Speech and thinking controls UAT complete
+
+Direct Codex follow-up in **0.2.5-uat.20261128.1**, under
+`release/0.2.5-uat.20261128.1/`. Reading/Voice Mode Pause/Resume/Stop, independent
+microphone Mute, STT silence0.5–10/default2, temperature default1/model overrides,
+unified configured thinking formats/levels and saved bottom-right defaults are
+implemented. Icon help audited; two additive guide screenshots preserve old images.
+
+Final full507 tests/74 isolated runs, persistence19/3, release build/package,
+fresh-extract CRC/10 hashes/signatures/modes/CLI and exact native GUI/trace pass.
+Native PID187,4051 attributed rows, normal Quit; unchanged synthetic0600 settings,
+zero new files/canary hits/audio files; temporary home/mock/trace cleaned.
+[Evidence and preserved failures](evidence/voice-thinking-20261128/report.md).
+No private settings touched, no implementation tasks or owned processes remain.
+
+User UAT remains: try physical microphone Mute/Unmute and silence delays, listen
+to Pause/Resume, and verify real-provider thinking support. Exact steps and
+historical full privacy/UI/IME/macOS14/Intel/quarantine/notarization limits are in
+the report. No real-provider compliance or full privacy claim. Working changes
+are uncommitted; no remote publication. Prior history-cleanup choice remains
+pending and unrelated.
+
+---
+
 # 2026-11-26 — Consolidated specification and full user guide
 
 Documentation follow-up for accepted local0.2.4 complete: README installation is

@@ -5,6 +5,22 @@ import Testing
 @testable import ForgetfulChat
 
 struct ModelDiscoveryTests {
+    /// Uses explicit metadata with arbitrary native names, normalizes none to Off, and rejects invalid declarations.
+    @Test func reportedThinkingMetadata() async throws {
+        let (client, _) = makeClient(body: #"{"data":[{"id":"native","reasoning_effort_levels":["none","deliberate"],"default_reasoning_effort":"deliberate"},{"id":"declared","thinking":{"format":"chatTemplate","levels":["off","on"],"defaultLevel":"on"}},{"id":"Qwen3.8-27B"},{"id":"invalid","reasoning_effort_levels":["high"],"thinking_format":"invented"},{"id":"duplicate","reasoning_effort_levels":["low","low"]}]}"#)
+        var provider = ProviderConfig(baseURL: "https://models.example.test/v1")
+        provider.models = [ModelEntry(id: "native", isManual: true)]
+        provider.modelOverrides["native"] = ModelOverride(thinking: ThinkingSettings(format: .reasoningEffort, levels: [.off, .high], level: .high))
+        let result = try await client.discover(provider: provider)
+        #expect(result.models[0].isManual)
+        #expect(result.models[0].reportedThinking?.levels.map(\.rawValue) == ["off", "deliberate"])
+        #expect(result.models[0].reportedThinking?.effectiveLevel?.rawValue == "deliberate")
+        #expect(result.models[1].reportedThinking?.format == .chatTemplate)
+        #expect(result.models.dropFirst(2).allSatisfy { $0.reportedThinking == nil })
+        provider.models = result.models
+        #expect(provider.thinkingSettings(modelID: "native").effectiveLevel == .high)
+    }
+
     /// Parses the default list envelope, keeps selection, and sends the configured bounded GET.
     @Test func testDefaultEnvelopeAndRequestContract() async throws {
         let body = #"{"object":"list","data":[{"id":"chat-alpha","object":"model","capabilities":{"chat":"supported","vision":false,"image_generation":true}}],"metadata":"ignored"}"#

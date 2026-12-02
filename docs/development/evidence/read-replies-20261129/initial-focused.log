@@ -1,0 +1,207 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[1 / 1]
+[8 / 20] ForgetfulChat
+[13 / 25] ForgetfulChat
+[27 / 39] ForgetfulChat
+[35 / 49] ForgetfulChat
+[35 / 49] ForgetfulChatConfig-product
+[37 / 51] ForgetfulChatApp-product
+[59 / 93] ForgetfulChat
+[62 / 93] ForgetfulChatApp
+[66 / 93] ForgetfulChatApp
+[71 / 93] ForgetfulChatApp
+[76 / 93] ForgetfulChatApp
+[84 / 93] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[91 / 104] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[91 / 104] ForgetfulChatApp-product
+[91 / 104] ForgetfulChatApp
+[91 / 104] ForgetfulChatApp-product<PROJECT>/Sources/ForgetfulChatApp/App.swift:557:90: warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 555 |                 // Dictate can finish into the composer between replies. Never interrupt its capture or any active reader.
+ 556 |                 if audioController.canStartWorkflow,
+ 557 |                    let message = current.messages.first(where: { $0.isSpeakableReply && !readRepliesSeen.contains($0.id) && ($0.state == .sending || $0.state == .completed) }) {
+     |                                                                                          `- warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 558 |                     readRepliesSeen.insert(message.id)
+ 559 |                     speakAnswer(chatID: chatID, messageID: message.id)
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:644:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+642 |         if let message {
+643 |             actions.contextText = message.answerText
+644 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+645 |             if message.role == .assistant {
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:646:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+644 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+645 |             if message.role == .assistant {
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+647 |             } else {
+648 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:648:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+647 |             } else {
+648 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+649 |             }
+650 |             actions.onDelete = {
+<PROJECT>/Sources/ForgetfulChatApp/App.swift:557:90: warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 555 |                 // Dictate can finish into the composer between replies. Never interrupt its capture or any active reader.
+ 556 |                 if audioController.canStartWorkflow,
+ 557 |                    let message = current.messages.first(where: { $0.isSpeakableReply && !readRepliesSeen.contains($0.id) && ($0.state == .sending || $0.state == .completed) }) {
+     |                                                                                          `- warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 558 |                     readRepliesSeen.insert(message.id)
+ 559 |                     speakAnswer(chatID: chatID, messageID: message.id)
+[91 / 104] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:644:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+642 |         if let message {
+643 |             actions.contextText = message.answerText
+644 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+645 |             if message.role == .assistant {
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:646:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+644 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+645 |             if message.role == .assistant {
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+647 |             } else {
+648 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:648:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+646 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+647 |             } else {
+648 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+649 |             }
+650 |             actions.onDelete = {
+[91 / 104] ForgetfulChatApp-product
+[93 / 104] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[95 / 104] ForgetfulChatApp-product
+[101 / 106] ForgetfulChatTests-product
+[126 / 131] ForgetfulChatTests-product
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[128 / 131] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[130 / 134] ForgetfulChatTests-product
+Build complete! (12,12 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ThinkingControlsTests started.
+◇ Suite LiveSpeakTests started.
+◇ Suite ModelDiscoveryTests started.
+◇ Test lookaheadFallsBackWhenPlaybackOwnsBudget() started.
+◇ Test pickerPersistenceAndCapturedRequests() started.
+◇ Test silenceDelayMigrationAndSampleBoundaries() started.
+◇ Test pickerSaveRaceAndFailure() started.
+◇ Test adaptersOverrideConflictsAndPreserveTemplateFields() started.
+◇ Test temperatureDefaultAndOverrides() started.
+◇ Test capabilityResolutionAndInvalidChoices() started.
+◇ Test speakFollowsReplyAndSurvivesSettings() started.
+◇ Test boundedCursorPreservesUnicodeAndSourceOrder() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+◇ Test stopWhileWaitingDiscardsLateSpeechOnly() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test testNonJSONBody() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test testEmptyDataList() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.001 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.001 seconds.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.001 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.001 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.001 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.001 seconds.
+✔ Test testNonJSONBody() passed after 0.001 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.002 seconds.
+✔ Test testEmptyDataList() passed after 0.002 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.002 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.002 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.002 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.002 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.002 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.002 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.002 seconds.
+✘ Test capabilityResolutionAndInvalidChoices() recorded an issue at ThinkingControlsTests.swift:65:9: Expectation failed: value.thinkingSettings(modelID: "Qwen3.8-27B").levels == [.off, .low, .medium, .xhigh]
+↳ value.thinkingSettings(modelID: "Qwen3.8-27B").levels == [.off, .low, .medium, .xhigh] → false
+↳   value.thinkingSettings(modelID: "Qwen3.8-27B").levels → []
+↳   [.off, .low, .medium, .xhigh] → [ForgetfulChat.ThinkingLevel(rawValue: "off"), ForgetfulChat.ThinkingLevel(rawValue: "low"), ForgetfulChat.ThinkingLevel(rawValue: "medium"), ForgetfulChat.ThinkingLevel(rawValue: "xhigh")]
+✘ Test capabilityResolutionAndInvalidChoices() recorded an issue at ThinkingControlsTests.swift:67:9: Expectation failed: value.thinkingSettings(modelID: "gpt-5.1").levels.contains(.off)
+↳ value.thinkingSettings(modelID: "gpt-5.1").levels.contains(.off) → false
+↳   value.thinkingSettings(modelID: "gpt-5.1").levels → []
+↳   .off → ThinkingLevel(rawValue: "off")
+↳     rawValue → "off"
+✔ Test pickerPersistenceAndCapturedRequests() passed after 0.027 seconds.
+✔ Test silenceDelayMigrationAndSampleBoundaries() passed after 0.027 seconds.
+✔ Test temperatureDefaultAndOverrides() passed after 0.027 seconds.
+✔ Test adaptersOverrideConflictsAndPreserveTemplateFields() passed after 0.027 seconds.
+✘ Test capabilityResolutionAndInvalidChoices() failed after 0.027 seconds with 2 issues.
+↳ /// Unknown models offer no guessed capability; a model declaration overrides the provider and rejects unavailable defaults.
+✔ Test boundedCursorPreservesUnicodeAndSourceOrder() passed after 0.027 seconds.
+✔ Test stopWhileWaitingDiscardsLateSpeechOnly() passed after 0.071 seconds.
+✔ Test lookaheadFallsBackWhenPlaybackOwnsBudget() passed after 0.162 seconds.
+✔ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() passed after 0.162 seconds.
+✔ Test speakFollowsReplyAndSurvivesSettings() passed after 0.263 seconds.
+✔ Suite LiveSpeakTests passed after 0.263 seconds.
+✘ Test pickerSaveRaceAndFailure() recorded an issue at ThinkingControlsTests.swift:118:13: Expectation failed: await gate.waiting
+↳ await gate.waiting → <not evaluated>
+✘ Test pickerSaveRaceAndFailure() recorded an issue at ThinkingControlsTests.swift:104:6: Caught error: .invalidDraft(["Choose a supported thinking level."])
+✘ Test pickerSaveRaceAndFailure() failed after 1.422 seconds with 2 issues.
+↳ /// Settings can open during a held picker save; unrelated draft edits survive and failed saves retain the old default.
+✘ Suite ThinkingControlsTests failed after 1.422 seconds with 4 issues.
+✘ Test run with 26 tests in 3 suites failed after 1.422 seconds with 4 issues.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

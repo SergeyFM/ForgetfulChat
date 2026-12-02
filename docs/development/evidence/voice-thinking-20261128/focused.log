@@ -1,0 +1,163 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[5 / 29] ForgetfulChat
+[30 / 54] ForgetfulChat
+<PROJECT>/Sources/ForgetfulChat/State/SettingsStore.swift:384:58: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+382 |         let previousThinking = saving.providers[index].modelOverrides[modelID]?.thinking
+383 |         var thinking = saving.providers[index].thinkingSettings(modelID: modelID)
+384 |         guard thinking.format != .unsupported, level.map { thinking.levels.contains($0) } ?? true else {
+    |                                                          `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+385 |             throw SettingsStoreError.invalidDraft(["Choose a supported thinking level."])
+386 |         }
+[37 / 61] ForgetfulChat
+[39 / 63] ForgetfulChatApp-product
+[62 / 101] ForgetfulChatConfig-product
+[69 / 101] ForgetfulChatApp-product
+[73 / 101] ForgetfulChatApp-product
+[81 / 101]
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[88 / 103] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[88 / 103] ForgetfulChatApp-product
+[88 / 103] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:633:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+631 |         if let message {
+632 |             actions.contextText = message.answerText
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:635:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:637:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+638 |             }
+639 |             actions.onDelete = {
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:633:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+631 |         if let message {
+632 |             actions.contextText = message.answerText
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:635:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:637:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+638 |             }
+639 |             actions.onDelete = {
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[90 / 103] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[92 / 105] ForgetfulChatApp-product
+[98 / 109] ForgetfulChatTests-product
+[123 / 134] ForgetfulChatTests-product
+error: SwiftCompile normal arm64 <PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift failed with a nonzero exit code. Command line:     cd <HOME>/Documents
+    builtin-SwiftPerFileCompile ThinkingControlsTests.swift
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:23:24: error: missing arguments for parameters 'id', 'manuallyNamed', 'messages', 'draft' in call
+ 21 |         var settings = AppSettings.initial
+ 22 |         settings.providers = [provider]
+ 23 |         var chat = Chat(title: "Synthetic")
+    |                        `- error: missing arguments for parameters 'id', 'manuallyNamed', 'messages', 'draft' in call
+ 24 |         chat.providerID = provider.id
+ 25 |         chat.modelID = provider.selectedModelID
+
+ForgetfulChat.Chat.init:2:10: note: 'init(id:title:manuallyNamed:providerID:modelID:imageProviderID:systemOverride:messages:draft:)' declared here
+1 | struct Chat {
+2 | internal init(id: UUID, title: String, manuallyNamed: Bool, providerID: UUID? = nil, modelID: String? = nil, imageProviderID: UUID? = nil, systemOverride: String? = nil, messages: [ForgetfulChat.Message], draft: ForgetfulChat.ComposerState)}
+  |          `- note: 'init(id:title:manuallyNamed:providerID:modelID:imageProviderID:systemOverride:messages:draft:)' declared here
+3 | 
+
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:86:26: error: 'InMemoryConfigRepository' is inaccessible due to 'private' protection level
+ 84 |         var settings = AppSettings.initial
+ 85 |         settings.providers = [value]
+ 86 |         let repository = InMemoryConfigRepository(loadResult: .loaded(settings))
+    |                          `- error: 'InMemoryConfigRepository' is inaccessible due to 'private' protection level
+ 87 |         let store = SettingsStore(repository: repository)
+ 88 |         store.loadFromRepository()
+
+<PROJECT>/Tests/ForgetfulChatTests/SettingsStoreTests.swift:207:21: note: 'InMemoryConfigRepository' declared here
+205 | 
+206 | /// In-memory Sendable repository fake that records saves and can inject an atomic-save failure.
+207 | private final class InMemoryConfigRepository: ConfigRepository, @unchecked Sendable {
+    |                     `- note: 'InMemoryConfigRepository' declared here
+208 |     private let lock = NSLock()
+209 |     private var result: ConfigLoadState
+
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:91:97: error: cannot infer contextual base in reference to member 'off'
+ 89 |         let captured = try body(store.committed.providers[0])
+ 90 |         try await store.persistThinkingLevel(.off, providerID: value.id, modelID: "Qwen3.8-27B")
+ 91 |         #expect(store.committed.providers[0].thinkingSettings(modelID: "Qwen3.8-27B").level == .off)
+    |                                                                                                 `- error: cannot infer contextual base in reference to member 'off'
+ 92 |         #expect(captured["chat_template_kwargs"] == .object(["enable_thinking": .bool(true)]))
+ 93 |         let reloaded = SettingsStore(repository: repository)
+
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:92:54: error: reference to member 'object' cannot be resolved without a contextual type
+ 90 |         try await store.persistThinkingLevel(.off, providerID: value.id, modelID: "Qwen3.8-27B")
+ 91 |         #expect(store.committed.providers[0].thinkingSettings(modelID: "Qwen3.8-27B").level == .off)
+ 92 |         #expect(captured["chat_template_kwargs"] == .object(["enable_thinking": .bool(true)]))
+    |                                                      `- error: reference to member 'object' cannot be resolved without a contextual type
+ 93 |         let reloaded = SettingsStore(repository: repository)
+ 94 |         reloaded.loadFromRepository()
+
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:97:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 95 |         #expect(reloaded.committed == store.committed)
+ 96 |         store.beginDraft()
+ 97 |         await #expect(throws: (any Error).self) { try await store.persistThinkingLevel(.on, providerID: value.id, modelID: "Qwen3.8-27B") }
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 98 |         store.cancelDraft()
+ 99 |         await #expect(throws: (any Error).self) { try await store.persistThinkingLevel(.high, providerID: value.id, modelID: "Qwen3.8-27B") }
+
+<PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift:99:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 97 |         await #expect(throws: (any Error).self) { try await store.persistThinkingLevel(.on, providerID: value.id, modelID: "Qwen3.8-27B") }
+ 98 |         store.cancelDraft()
+ 99 |         await #expect(throws: (any Error).self) { try await store.persistThinkingLevel(.high, providerID: value.id, modelID: "Qwen3.8-27B") }
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+100 |         #expect(repository.saveCount == 1)
+101 |     }
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -c <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/test_entry_point.swift <PROJECT>/Tests/ForgetfulChatTests/AdversarialTransportSocketTests.swift <PROJECT>/Tests/ForgetfulChatTests/AppShellTests.swift <PROJECT>/Tests/ForgetfulChatTests/ApplicationMaintenanceTests.swift <PROJECT>/Tests/ForgetfulChatTests/AttachmentProcessorTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioControllerTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioImageMemoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioProviderTests.swift <PROJECT>/Tests/ForgetfulChatTests/AudioSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ChatExportTests.swift <PROJECT>/Tests/ForgetfulChatTests/ChatsStoreTests.swift <PROJECT>/Tests/ForgetfulChatTests/CombinedImageRequestTests.swift <PROJECT>/Tests/ForgetfulChatTests/CompactImagePresentationTests.swift <PROJECT>/Tests/ForgetfulChatTests/ComposerLayoutSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConcurrentDropBudgetTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConfigModelsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConfigRepositoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/ContextualImageBatchTests.swift <PROJECT>/Tests/ForgetfulChatTests/ConversationalImageUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/EphemeralTransportTests.swift <PROJECT>/Tests/ForgetfulChatTests/FileDropFollowupTests.swift <PROJECT>/Tests/ForgetfulChatTests/FollowupControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/HTTPProviderPolicyTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageActionSettingsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageBatchMemoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageDecodingTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageGalleryNavigationTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageResultContractTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageScenePlanTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageSeedUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageStoreWiringTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImageToolStreamTests.swift <PROJECT>/Tests/ForgetfulChatTests/ImplicitImageFollowupTests.swift <PROJECT>/Tests/ForgetfulChatTests/JsonHelpersTests.swift <PROJECT>/Tests/ForgetfulChatTests/LiveSpeakTests.swift <PROJECT>/Tests/ForgetfulChatTests/LocalProviderCompatibilityTests.swift <PROJECT>/Tests/ForgetfulChatTests/LocalUATProviderTests.swift <PROJECT>/Tests/ForgetfulChatTests/MarkdownTests.swift <PROJECT>/Tests/ForgetfulChatTests/MemoryBudgetTests.swift <PROJECT>/Tests/ForgetfulChatTests/MessageBlockActionTests.swift <PROJECT>/Tests/ForgetfulChatTests/ModelDiscoveryTests.swift <PROJECT>/Tests/ForgetfulChatTests/OutputControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/PrivacyScenarioTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderControlUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderDefaultsPromptTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderSettingsUATTests.swift <PROJECT>/Tests/ForgetfulChatTests/ProviderStartupIntegrationTests.swift <PROJECT>/Tests/ForgetfulChatTests/RealTransportHangTests.swift <PROJECT>/Tests/ForgetfulChatTests/RepeatImageAndDeleteTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestBuilderTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestCoordinatorTests.swift <PROJECT>/Tests/ForgetfulChatTests/RequestedControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/RetainedMemoryTests.swift <PROJECT>/Tests/ForgetfulChatTests/SceneBatchIntegrationTests.swift <PROJECT>/Tests/ForgetfulChatTests/SelectedTextActionTests.swift <PROJECT>/Tests/ForgetfulChatTests/SettingsApiTests.swift <PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift <PROJECT>/Tests/ForgetfulChatTests/SettingsStoreTests.swift <PROJECT>/Tests/ForgetfulChatTests/SseParserTests.swift <PROJECT>/Tests/ForgetfulChatTests/StatusAndSessionSettingsTests.swift -primary-file <PROJECT>/Tests/ForgetfulChatTests/SubmissionQueueTests.swift -primary-file <PROJECT>/Tests/ForgetfulChatTests/Support/ScriptedTransport.swift -primary-file <PROJECT>/Tests/ForgetfulChatTests/ThinkingControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/ThoughtExtractorTests.swift <PROJECT>/Tests/ForgetfulChatTests/TokenBudgetControlsTests.swift <PROJECT>/Tests/ForgetfulChatTests/TranscriptStreamingTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATChatBehaviorTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATDefaultsTests.swift <PROJECT>/Tests/ForgetfulChatTests/UATSettingsPresentationTests.swift <PROJECT>/Tests/ForgetfulChatTests/UniversalImageActionTests.swift -supplementary-output-file-map <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/supplementaryOutputs-21 -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -I <PROJECT>/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F <PROJECT>/.build/out/Products/Debug/PackageFrameworks -F <PROJECT>/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path <PROJECT>/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file <PROJECT>/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc <HOME>/Documents -enable-anonymous-context-mangled-names -file-compilation-dir <HOME>/Documents -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc <PROJECT>/.build/out/SDKStatCaches.noindex/macosx26.5-25F70-1aa54e4a50e311dbd51de5aafe7eca3d742078817fd907cefe959747f00b8bba.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I<PROJECT>/.build/out/Products/Debug/include -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources-normal/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources/arm64 -Xcc -I<PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ForgetfulChatTests -package-name forgetfulchat -const-gather-protocols-file <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/SubmissionQueueTests.o -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ScriptedTransport.o -o <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ThinkingControlsTests.o -debug-module-path <PROJECT>/.build/out/Intermediates.noindex/ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ForgetfulChatTests.swiftmodule -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/SubmissionQueueTests.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ScriptedTransport.o -index-unit-output-path /ForgetfulChat.build/Debug/ForgetfulChatTests-p.build/Objects-normal/arm64/ThinkingControlsTests.o -index-store-path <PROJECT>/.build/out -index-system-modules
+error: Build failed
+error: fatalError

@@ -81,6 +81,7 @@ public struct RequestBuilder: RequestBuilding {
         }
 
         var parameters = try resolvedParameters(provider: provider, override: override)
+        try provider.thinkingSettings(modelID: modelID).apply(to: &parameters)
         for name in override?.omittedParameterNames ?? [] { parameters.removeValue(forKey: name) }
         if parameters["max_tokens"] != nil && parameters["max_completion_tokens"] != nil {
             throw RequestBuildError.conflictingOutputLimits
@@ -296,7 +297,7 @@ public struct RequestBuilder: RequestBuilding {
     /// Resolves typed defaults, model overrides and decoded extra JSON in precedence order.
     private func resolvedParameters(provider: ProviderConfig, override: ModelOverride?) throws -> [String: JSONValue] {
         var values: [String: JSONValue] = [:]
-        if let temperature = provider.parameters.temperature { values["temperature"] = .number(temperature) }
+        values["temperature"] = .number(provider.parameters.temperature ?? 1)
         if let topP = provider.parameters.topP { values["top_p"] = .number(topP) }
         var outputName = provider.parameters.outputLimitName
         var outputValue = provider.parameters.outputLimitValue

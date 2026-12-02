@@ -1,0 +1,10 @@
+{
+  "method": "pattern audit; manual review remains necessary",
+  "working_files": 2107,
+  "summary": {
+    "review:credential-assignment-review": 14,
+    "review:url-userinfo": 1,
+    "review:email-review": 1,
+    "review:personal-home-path": 1
+  }
+}

@@ -135,6 +135,7 @@ final class ImagePreviewController: NSObject, NSWindowDelegate {
             guard let self, let index = self.selection?.index, self.images.indices.contains(index) else { return }
             self.onSave?(self.images[index])
         }
+        ReliableHelp.install(on: imageView, text: "Close enlarged image (Escape)")
         imageView.setAccessibilityRole(.button)
         imageView.setAccessibilityLabel("Close enlarged image")
         container.addSubview(imageView)
@@ -142,11 +143,11 @@ final class ImagePreviewController: NSObject, NSWindowDelegate {
         let previous = NSButton(title: "‹ Previous", target: self, action: #selector(showPreviousImage(_:)))
         previous.bezelStyle = .rounded
         previous.setAccessibilityLabel("Previous image")
-        previous.toolTip = "Previous image (Left Arrow)"
+        ReliableHelp.install(on: previous, text: "Previous image (Left Arrow)")
         let next = NSButton(title: "Next ›", target: self, action: #selector(showNextImage(_:)))
         next.bezelStyle = .rounded
         next.setAccessibilityLabel("Next image")
-        next.toolTip = "Next image (Right Arrow)"
+        ReliableHelp.install(on: next, text: "Next image (Right Arrow)")
         let position = NSTextField(labelWithString: "")
         position.textColor = .white
         position.drawsBackground = true

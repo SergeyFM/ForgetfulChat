@@ -57,7 +57,7 @@
     },
     {
       "id": "composer",
-      "label": "Composer: Dictate/Voice Mode and voices; reply Pause/Resume/Stop; icon help; one encoded speech chunk ahead; RAM only",
+      "label": "Dictate, Read Replies (no microphone), Voice Mode; Speak thoughts; adjacent pause, mute and single stop",
       "x": 530,
       "y": 700
     },

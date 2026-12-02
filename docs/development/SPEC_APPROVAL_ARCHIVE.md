@@ -1690,3 +1690,45 @@ privacy/Git cleanup. Promote accepted behavior as local `0.2.4` without extensiv
 acceptance reruns. Historical full privacy, minimum-OS, Intel, microphone and
 quarantine gates are not asserted passed. No remote upload requested. Earlier
 approvals and canonical requirement definitions remain intact.
+
+
+## 2026-11-28 — User-authorized speech and provider controls
+
+The user requested Pause/Stop for reading and Voice Mode, a Voice Mode mute
+button, longer configurable listening before generation, provider/model temperature
+(default 1), unified thinking levels including Off where supported, a bottom-right
+thinking dropdown whose selection becomes the saved default, complete icon-button
+help, a new UAT and updated documentation. Existing user-guide screenshots must
+remain; add a new item and screenshot of the changed area.
+
+The user then explicitly instructed Codex to ignore QwenBuilder and first amend
+project documentation so that QwenBuilder directives do not apply to work requested
+of Codex. AGENTS.md and RESUME.md were updated and documentation validation passed.
+The user subsequently instructed: “now do the tasks”. This authorizes direct Codex
+implementation and local UAT preparation. No remote publication is implied.
+
+
+## 2026-11-28 — User-authorized UAT control polish
+
+After testing UAT1, the user requested removal of the visible Thinking label,
+concrete model-native dropdown levels including Off, repair of missing/intermittent
+hover bubbles, removal of the second Voice Mode stop and placement of Voice Mode's
+buttons next to its own button. This authorizes the native-level/default mapping,
+shared reliable hover tracking and contiguous single-stop layout. Preserve prior
+UAT artifacts and existing guide screenshots; deliver an updated local UAT.
+
+## 2026-11-29 — Read Replies and explicit model capabilities
+
+User authorized a separate LLM-answer-only speech mode beside Dictate/Voice Mode,
+starting the current reply when enabled during generation and honoring Speak
+thoughts. Every model needs a temperature field, default 1. Thinking choices must
+come from the model API where available or a manually editable add/remove list;
+no unsupported catalogue. Settings disclosure text must open its section. This
+supersedes the previous model-name heuristics while preserving the dated audit.
+Requested UAT/documentation workflow remains in scope.
+
+## 2026-12-02 — Normal release and shared Speak thoughts
+
+User requests Speak thoughts saved across chats/app launches, normal release,
+updated public docs/screenshots and an advertisement-style README screenshot
+with arrows emphasizing sound, pictures and in-memory chats.

@@ -1,7 +1,8 @@
 # ForgetfulChat user guide
 
-This guide covers ForgetfulChat 0.2.4. Screenshots use synthetic demonstration
-content and provider settings.
+This guide covers ForgetfulChat 0.2.6 including speech and model options described
+below. Existing screenshots are retained; new screenshots use synthetic
+demonstration content and provider settings.
 
 ForgetfulChat keeps conversations in memory. **Save anything you want to keep
 before closing the main window or quitting.** There is no saved chat history,
@@ -17,7 +18,7 @@ preferences are saved separately.
 
 ### Install the application
 
-1. Extract `ForgetfulChat-0.2.4-arm64.zip`.
+1. Extract `ForgetfulChat-0.2.6-arm64.zip`.
 2. Move `ForgetfulChat.app` to Applications.
 3. Open the app. The packaged build is for Apple silicon and targets macOS 14+.
 
@@ -49,7 +50,7 @@ shared chats, repositories and logs. An export contains credentials.
 
 ### Configure providers manually
 
-![Provider settings with synthetic configuration](img/settings.png)
+![Current model settings with synthetic configuration](img/release-model-options.png)
 
 Open **Settings** using the sidebar, **ForgetfulChat → Settings** in the macOS
 menu bar, or **Command+,**. Under **Providers**, choose **Add LLM Provider**,
@@ -91,7 +92,7 @@ provider explicitly before sending again.
 
 ## Chat
 
-![Chat with synthetic demonstration content](img/chat.png)
+![Current chat controls with synthetic demonstration content](img/release-chat.png)
 
 ### Start a conversation
 
@@ -315,11 +316,12 @@ The following routes all use the chat's selected TTS provider:
 | Passage from an answer, thought, code block or user message | Select exact text, right-click, then **Speak** | Only the selection |
 | Thought region | Right-click the thought with no selection, then **Speak** | That thought, regardless of the Speak thoughts checkbox |
 | User request | Right-click its text without selection, then **Speak** | The owning request's text |
+| Replies while typing or dictating manually | Turn on **Read Replies** | Current generating answer and future LLM replies, honoring Speak thoughts; no microphone started |
 | Automatic spoken conversation | Start **Voice Mode** | Answers for admitted voice turns, in source order |
 
 The composer does not offer Speak. It has no transcript speech owner. There is no
 app-menu Speak command or dedicated speech keyboard shortcut; use the answer
-button or the text context menu.
+button, Read Replies, or the text context menu.
 
 ### Speak an answer or selection
 
@@ -331,20 +333,21 @@ continues it. During explicit speech, one bounded next chunk may be synthesized
 while the current chunk plays. These buffers remain subject to memory limits.
 
 To hear only a passage, select it, right-click and choose **Speak**. Explicit
-Speak on a thought reads that thought. **Speak thoughts** is a per-chat session
+Speak on a thought reads that thought. **Speak thoughts** is a saved global
 option, initially off, that controls thought inclusion during whole-answer speech;
 it does not block an explicit thought selection.
 
-You can open Settings while speech plays. **Stop Audio** remains available there.
+You can open Settings while speech plays. **Pause/Resume Speech** and **Stop Audio**
+remain available there.
 Changed audio settings apply to future workflows.
 
 ### Stop controls: choose the right scope
 
 | Control | Where it appears | Effect |
 |---|---|---|
-| Pause Speech / Resume Speech | Under the answer currently owning explicit speech | Pauses/resumes that speech without cancelling generation |
-| Stop Speech | Under the answer currently owning explicit speech | Ends the speech workflow |
-| Stop Audio | Composer audio row while that chat has audio work; also Settings' audio status | Cancels capture, synthesis and playback for that audio workflow |
+| Pause Speech / Resume Speech | Chat audio row, Settings and the reply currently being read, including Voice Mode | Pauses/resumes that speech without cancelling generation |
+| Stop Speech | Under the reply currently being read, including Voice Mode | Ends the speech workflow |
+| Stop Audio | Composer while reading/dictating; Settings audio status; Voice Mode uses its own single stop | Cancels capture, synthesis and playback for that audio workflow |
 | Stop Voice Mode | The waveform button while Voice Mode is active | Ends Voice Mode |
 | Stop | Beside Send while generation is active | Stops the selected chat's active generation and audio; admitted queue entries remain |
 | Escape in the chat | Keyboard, outside input-method marked-text composition | Stops chat generation and audio; in the viewer, Escape closes the viewer |
@@ -370,8 +373,10 @@ available.
 ### Use Voice Mode
 
 Select chat, STT and TTS providers, then click **Voice Mode**. Speak an utterance
-and pause. Voice Mode detects the end after roughly 0.9 seconds of quiet following
-detected speech, then transcribes and submits it automatically. You can also click
+and pause. Voice Mode detects the end after the STT profile's silence delay
+(default **2 seconds**) following detected speech, then transcribes and submits
+it automatically. Set **Voice Mode silence delay** in the STT provider settings
+to **0.5–10 seconds** if you need more time to think or speak. You can also click
 **Finish Utterance** (waveform-with-microphone) to finish explicitly without
 waiting for silence. Noise and microphone levels affect silence detection; a
 capture also has hard duration and size limits.
@@ -381,13 +386,106 @@ bounded chunks. The mode can capture a subsequent utterance while the model
 generates. When answer speech becomes ready, a detected partial utterance is
 finished and admitted before playback; a silent capture is skipped. The microphone
 pauses during playback to avoid feedback, then recording resumes while Voice Mode
-stays active. Dictate uses explicit Finish Dictate instead of silence-based
+stays active and its microphone is unmuted. **Mute Microphone** discards the
+current capture or pending recognition and stops listening until **Unmute**;
+already submitted requests and spoken replies continue. **Pause Speech** pauses
+the spoken reply separately. Dictate uses explicit Finish Dictate instead of silence-based
 endpointing.
 
 **Stop Audio** ends recording, synthesis and playback. Already admitted chat
 requests continue unless you also stop chat generation. Audio is processed in
 bounded RAM and is never staged to a recording file by the app. Your STT/TTS
 providers receive the audio or text required for their requests.
+
+### Speech controls and saved thinking level
+
+![Chat speech controls and the bottom-right Thinking picker](img/voice-thinking-controls.png)
+
+The bottom audio row now has **Pause/Resume Speech** and **Stop Audio** while
+reading, including selected passages and Voice Mode. The illustration shows
+reading paused, so the triangle resumes it and the square stops it. The reply's
+own controls remain available, and Settings also keeps speech controls accessible.
+During Voice Mode, its own button is the single stop in the bottom group, followed
+by **Mute/Unmute**, **Finish Utterance** and **Pause/Resume**, then the voice picker.
+Hover over an icon for its explanation, including when it is disabled.
+
+A label-free **thinking-level dropdown** appears at the bottom right when the
+selected model has supported thinking choices. Choose **Off**, an effort level, or **On** for models with a
+binary switch. The choice becomes the saved default for that **provider and
+model**, including future chats and restarts. Existing requests keep their
+captured settings. It shows the configured concrete native level rather than Default. Close Settings before
+changing this chat picker; a save failure appears inline and keeps the previous
+default.
+
+In the LLM provider settings, every model row shows **Temperature (default 1)**.
+Existing explicit provider/model temperatures remain effective; clearing the model
+field resets it to **1**. Open **Model Parameters & Thinking** by clicking its text
+or anywhere on the heading row. Thinking options come from reported API metadata
+or your manual list; see the new editor below. This controls generation separately
+from thought display and Speak thoughts.
+
+In the STT provider, increase **Voice Mode silence delay** to listen longer before
+submitting. The default is now **2 seconds**, including older saved profiles.
+**Finish Utterance** still submits sooner; the recording hard limit is unchanged.
+
+![The new silence-delay field in STT provider settings](img/voice-settings-controls.png)
+
+### Compact controls and hover help
+
+![Current chat controls with the label-free native-level dropdown](img/control-polish-controls.png)
+
+The level selector now displays only the actual level name. There is no Thinking
+label or generic Default entry. The illustrated list was configured for this
+synthetic provider; current versions use API-reported or manually entered levels. Your saved choice still becomes the
+default for that provider/model, and the app sends the value it displays.
+
+![Voice Mode button group demonstrated with synthetic input](img/voice-mode-group.png)
+
+Voice Mode has one bottom-row stop: its own button changes to the square stop
+icon. **Mute**, **Finish Utterance** and **Pause/Resume** follow immediately,
+before the voice selector. Hover bubbles now use tracking that remains stable
+across UI refreshes and also explains disabled buttons. They appear after a short
+hover without taking focus or blocking clicks. Earlier screenshots are retained
+as illustrations of their respective versions.
+
+### Read Replies and editable model options
+
+![Read Replies active with speech paused](img/read-replies-controls.png)
+
+**Read Replies** is the speaker-in-a-circle button beside Dictate and Voice Mode.
+Turn it on to hear only LLM replies while you type your questions, or use **Dictate**
+to put a question into the composer and then **Send**. It does not start the
+microphone. Enabling it during generation reads that answer from its beginning,
+then follows the new text. **Speak thoughts** controls whether thought text is
+included. Future replies are read automatically; completed history is not replayed.
+Use Pause/Resume as usual. Stop Audio, pressing Read Replies again, or leaving the
+chat turns the mode off. Opening Settings keeps it running.
+
+![Per-model temperature and editable thinking list](img/read-replies-model-options.png)
+
+Each model has a visible temperature field. Click **Model Parameters & Thinking**
+on its text to expand the options. The source line identifies the last model API
+discovery, a manual list, or inherited provider settings. **Discover Models** uses
+API metadata only when the server supplies it; many APIs, including the current
+oMLX model-list schema, do not report thinking levels. In that case enter the list
+manually: choose the API format, **Add Level**, edit each native name, and remove
+items with the minus buttons. Include **off** when the actual model/server supports
+it. Select a default, then **Save**. **Cancel** discards edits. The bottom-right
+chat dropdown offers only that list and saves your selected level for the model.
+
+Earlier screenshots remain in place as illustrations of their respective versions.
+
+### Release 0.2.6: one speech preference everywhere
+
+![Current release chat controls](img/release-chat.png)
+
+**Speak thoughts** is now saved across chats and app launches. Turn it on once to
+include thought text in whole-answer reading, Read Replies and Voice Mode; turn
+it off to hear answers only. A failed settings save keeps the earlier choice and
+shows an error. The checkbox is unavailable while a Settings draft is open.
+Only this Boolean is saved—your conversation and speech audio remain in memory.
+
+![Current model options](img/release-model-options.png)
 
 ## Save and export results
 
@@ -487,7 +585,8 @@ are session overrides, not edits to the provider list.
 | Token / secret and Show/Hide | Enter a credential; LLM Show reveals it locally and Hide masks it again |
 | Add Header / Remove | Add or remove provider-specific HTTP headers; mark sensitive values Sensitive so they stay masked |
 | First byte / Idle / Total timeouts | Bound response startup, silence during transfer and overall operation duration; use seconds |
-| Temperature / Top P / Seed | Optional sampling parameters; blank uses the provider default |
+| Temperature / Top P / Seed | Temperature defaults to 1 (also when blank); Top P and Seed stay optional; per-model temperature can inherit or override |
+| Thinking API format / Add Level / Default thinking level | Edit the model’s API/manual supported names and saved default; see the controls above |
 | Stop sequences | Up to four sequences, one per line |
 | Extra JSON parameters | Provider-specific object fields; use only parameters supported by your endpoint |
 | Provider system prompt | Provider-specific instruction, combined with the global instruction |

@@ -50,6 +50,7 @@ private struct CompactThoughtDisclosureStyle: DisclosureGroupStyle {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .reliableHelp(configuration.isExpanded ? "Collapse thoughts" : "Expand thoughts")
             .accessibilityLabel("Thought")
             .accessibilityValue(configuration.isExpanded ? "Expanded" : "Collapsed")
             if configuration.isExpanded { configuration.content.padding(.leading, 14) }
@@ -81,7 +82,7 @@ struct MessageBubble: View {
     var onShowImage: ((Int, ImagePart) -> Void)? = nil
     /// Starts whole-answer speech through the owning-message callback after an explicit user action.
     let onSpeakBlock: (String) -> Void
-    /// Displays message-scoped pause/resume and stop while explicit speech owns this reply.
+    /// Displays message-scoped pause/resume and stop while reading or Voice Mode owns this reply.
     var isSpeechActive = false
     var isSpeechPaused = false
     var onPauseSpeech: () -> Void = {}
@@ -110,12 +111,12 @@ struct MessageBubble: View {
                         if message.state == .queued {
                             Text("Queued").font(.caption).foregroundStyle(.secondary)
                             Button(action: onCancelQueued) { Image(systemName: "trash") }.buttonStyle(.borderless).font(.caption)
-                                .help("Delete Queued Prompt")
+                                .reliableHelp("Delete Queued Prompt")
                                 .accessibilityLabel("Delete queued prompt")
                                 .accessibilityIdentifier(deleteMessageAccessibilityIdentifier(message.id))
                         } else {
                             Button { textActions.onDelete?() } label: { Image(systemName: "trash") }
-                                .help("Delete Message")
+                                .reliableHelp("Delete Message")
                                 .buttonStyle(.link).font(.caption)
                                 .accessibilityLabel("Delete message")
                                 .accessibilityIdentifier(deleteMessageAccessibilityIdentifier(message.id))
@@ -182,41 +183,41 @@ struct MessageBubble: View {
                     }
                     HStack(spacing: 12) {
                         Button { textActions.copy(answer) } label: { Image(systemName: "doc.on.doc") }
-                            .help("Copy reply").accessibilityLabel("Copy reply").disabled(answer.isEmpty)
+                            .reliableHelp("Copy reply").accessibilityLabel("Copy reply").disabled(answer.isEmpty)
                         Button { onSpeakBlock(answer) } label: { Image(systemName: "speaker.wave.2") }
-                            .help("Speak answer").accessibilityLabel("Speak answer")
+                            .reliableHelp("Speak answer").accessibilityLabel("Speak answer")
                             .accessibilityIdentifier(answerSpeakerAccessibilityIdentifier(message.id))
                             .disabled(transcriptAnswerForDisplay(answer).isEmpty && message.thoughtText.isEmpty)
                         if isSpeechActive {
                             Button(action: onPauseSpeech) { Image(systemName: isSpeechPaused ? "play.fill" : "pause.fill") }
-                                .help(isSpeechPaused ? "Resume Speech" : "Pause Speech")
+                                .reliableHelp(isSpeechPaused ? "Resume Speech" : "Pause Speech")
                                 .accessibilityLabel(isSpeechPaused ? "Resume Speech" : "Pause Speech")
                                 .accessibilityIdentifier("audio-pause-message-\(message.id.uuidString)")
                             Button(action: onStopSpeech) { Image(systemName: "stop.fill") }
-                                .help("Stop Speech").accessibilityLabel("Stop Speech")
+                                .reliableHelp("Stop Speech").accessibilityLabel("Stop Speech")
                                 .accessibilityIdentifier("audio-stop-message-\(message.id.uuidString)")
                         }
                         Button(action: onRegenerate) { Image(systemName: "arrow.clockwise") }
-                            .help("Regenerate reply").accessibilityLabel("Regenerate reply")
+                            .reliableHelp("Regenerate reply").accessibilityLabel("Regenerate reply")
                             .disabled(isBusy || message.requestSnapshot == nil)
                         Button { onGenerateImage(answer) } label: { Image(systemName: "photo.badge.plus") }
-                            .help("Generate Image").accessibilityLabel("Generate image from this reply")
+                            .reliableHelp("Generate Image").accessibilityLabel("Generate image from this reply")
                             .disabled(!canGenerateImage || answer.isEmpty)
                         Button { textActions.onDelete?() } label: { Image(systemName: "trash") }
-                                .help("Delete Message")
+                                .reliableHelp("Delete Message")
                             .accessibilityLabel("Delete message")
                             .accessibilityIdentifier(deleteMessageAccessibilityIdentifier(message.id))
                         if isLatestAssistant, !isBusy {
                             if message.error?.isRetryable == true {
                                 Button("Retry", action: onRetry)
-                                    .help("Retry Request")
+                                    .reliableHelp("Retry Request")
                                     .accessibilityLabel("Retry request; this may incur a charge")
                             }
                             if message.error != nil {
-                                Button("Use Current Settings", action: onRegenerateWithCurrentSettings).help("Retry with Current Settings")
+                                Button("Use Current Settings", action: onRegenerateWithCurrentSettings).reliableHelp("Retry with Current Settings")
                             }
                             if message.error != nil, message.error?.isRetryable != true {
-                                Button("Review Settings", action: onReviewSettings).help("Review Settings")
+                                Button("Review Settings", action: onReviewSettings).reliableHelp("Review Settings")
                             }
                         }
                     }
@@ -532,7 +533,7 @@ private struct CodeFenceView: View {
                 Spacer()
                 if let saveCode = actions.saveCode {
                     Button { saveCode(source, language) } label: { Label("Save", systemImage: "square.and.arrow.down") }
-                        .buttonStyle(.borderless).help("Save code block")
+                        .buttonStyle(.borderless).reliableHelp("Save code block")
                 }
                 Button(action: copyCode) {
                     Label("Copy", systemImage: "doc.on.doc")
@@ -540,7 +541,7 @@ private struct CodeFenceView: View {
                 .labelStyle(.titleAndIcon)
                 .buttonStyle(.borderless)
                 .accessibilityLabel("Copy code")
-                .help("Copy code block")
+                .reliableHelp("Copy code block")
             }
             ScrollView(.horizontal) {
                 SelectedTextView(text: source, font: nativeFont, actions: actions)
@@ -578,6 +579,7 @@ private struct GeneratedImageView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .reliableHelp("Open enlarged image")
                 .accessibilityLabel("Generated image")
                 .accessibilityHint("Open enlarged image")
             } else {

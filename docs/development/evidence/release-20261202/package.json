@@ -1,0 +1,10 @@
+{
+  "version": "0.2.6",
+  "archive_sha256": "d8a8b072a645041572da3cd649ba73dc8d6be6e6318fcfa9e4636a9e23352159",
+  "zip_crc": true,
+  "payload_hashes": 10,
+  "fresh_signature": true,
+  "executable_modes": "0755",
+  "fresh_bytes_match_staged": true,
+  "cli_help_template_validate_exit": 0
+}

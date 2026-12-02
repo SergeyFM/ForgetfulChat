@@ -1,0 +1,14 @@
+{
+  "docs": 0,
+  "diff_whitespace": 0,
+  "full_tests_exit": 0,
+  "focused_rerun_exit": 0,
+  "release_build_exit": 0,
+  "package_exit": 0,
+  "fresh_extract_exit": 0,
+  "native_trace_exit": 0,
+  "public_audit_exit": 0,
+  "prior_images_unchanged": true,
+  "new_images_visually_reviewed": true,
+  "owned_success_app_terminated": true
+}

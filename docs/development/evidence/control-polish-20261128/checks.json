@@ -1,0 +1,106 @@
+[
+  {
+    "command": "focused initial: prior binary-level expectation",
+    "artifact": "focused-initial.log",
+    "exit": 1
+  },
+  {
+    "command": "focused models/audio/streaming/discovery/layout,55/6",
+    "artifact": "focused.log",
+    "exit": 0
+  },
+  {
+    "command": "first direct hosted accessibility probe",
+    "artifact": "layout-focused.log",
+    "exit": 1
+  },
+  {
+    "command": "direct hosting diagnostic",
+    "artifact": "layout-diagnostic.log",
+    "exit": 1
+  },
+  {
+    "command": "async inspection inside native loop; owned helper terminated after confirmed non-reentry",
+    "artifact": "layout-runloop.log",
+    "exit": 1
+  },
+  {
+    "command": "native timer/direct accessibility probe",
+    "artifact": "layout-native-timer.log",
+    "exit": 1
+  },
+  {
+    "command": "external native AX rendered Voice Mode layout,1/1",
+    "artifact": "layout-external-ax.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/build.sh -c release",
+    "artifact": "release-build.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/build.sh -c release,final production source",
+    "artifact": "release-final-build.log",
+    "exit": 0
+  },
+  {
+    "command": "native harness preflight",
+    "artifact": "gui-preflight.json",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/package_release.py --version 0.2.5-uat.20261128.2 --skip-build",
+    "artifact": "package.log",
+    "exit": 0
+  },
+  {
+    "command": "fresh-extract integrity/signature/modes/CLI",
+    "artifact": "package.json",
+    "exit": 0
+  },
+  {
+    "command": "native UI trace: post-Settings missing target",
+    "artifact": "native-trace.log",
+    "exit": 1
+  },
+  {
+    "command": "native UI trace: chat child identifier absent",
+    "artifact": "native-trace-retry.log",
+    "exit": 1
+  },
+  {
+    "command": "native UI trace: waited for child identifier",
+    "artifact": "native-trace-final.log",
+    "exit": 1
+  },
+  {
+    "command": "native UI trace: semantic Open chat action selector",
+    "artifact": "native-trace-navigation.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/test-core.sh,513 tests/75 isolated runs",
+    "artifact": "full-tests.log",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/check_docs.py after final evidence/requirements",
+    "artifact": "docs-final.log",
+    "exit": 0
+  },
+  {
+    "command": "git diff --check",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/audit_public.py --scope working",
+    "artifact": "public-audit.json",
+    "exit": 0
+  },
+  {
+    "command": "review reported pattern matches against HEAD",
+    "artifact": "public-audit-review.json",
+    "exit": 0
+  }
+]

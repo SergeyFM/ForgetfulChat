@@ -23,6 +23,8 @@ enum AudioControllerStatus: Sendable, Equatable {
     case recordingDictation(UUID)
     /// Voice Mode is recording an utterance for the supplied chat.
     case recordingVoiceMode(UUID)
+    /// Voice Mode remains active with its microphone explicitly muted.
+    case mutedVoiceMode(UUID)
     /// A captured utterance is being transcribed.
     case transcribing(UUID, AudioCaptureIntent)
     /// Voice Mode is waiting for its newly submitted chat answer.
@@ -38,7 +40,7 @@ enum AudioControllerStatus: Sendable, Equatable {
     var chatID: UUID? {
         switch self {
         case .idle: return nil
-        case .requestingMicrophone(let id, _), .recordingDictation(let id), .recordingVoiceMode(let id),
+        case .requestingMicrophone(let id, _), .recordingDictation(let id), .recordingVoiceMode(let id), .mutedVoiceMode(let id),
              .transcribing(let id, _), .waitingForAssistant(let id, _), .synthesizing(let id, _),
              .speaking(let id, _): return id
         case .failed(let id, _): return id
@@ -406,10 +408,18 @@ protocol AudioCaptureManaging: AnyObject {
         intent: AudioCaptureIntent,
         onStarted: @escaping @MainActor () -> Void
     ) async throws -> AudioCapturedAudio
+    /// Configures the next Voice Mode capture; active buffers retain their original delay.
+    func setVoiceSilenceSeconds(_ seconds: Double)
     /// Completes the current utterance and returns its captured samples.
     func finish()
     /// Cancels capture and releases its buffer without returning audio.
     func cancel()
+}
+
+/// Test capture seams may ignore native endpoint timing unless a test inspects it explicitly.
+extension AudioCaptureManaging {
+    /// Keeps existing synthetic capture implementations independent of native audio timing.
+    func setVoiceSilenceSeconds(_ seconds: Double) {}
 }
 
 /// One completed capture buffer, where silence is represented without fabricating a WAV for STT.
@@ -516,9 +526,12 @@ final class AudioController: ObservableObject {
     private let budget: MemoryBudget
     @Published private var selections: [UUID: ChatSelection] = [:]
     /// Session-only chats whose automatic Voice Mode and whole-answer playback includes thought text.
-    @Published private var thoughtVoicingByChat: [UUID: Bool] = [:]
-    /// Explicit transcript speech can pause across synthesis, source waits and chunk transitions.
+    @Published private var savedThoughtVoicing = false
+    /// Reading and Voice Mode speech can pause across synthesis, source waits and chunk transitions.
     @Published private(set) var isSpeechPaused = false
+    /// Microphone mute is local to the active Voice Mode session and discards interrupted capture.
+    @Published private(set) var isVoiceMuted = false
+    private var voiceMuteRevision: UInt64 = 0
     private var operationTask: Task<Void, Never>?
     private var generation: UUID?
     private var voiceModeGeneration: UUID?
@@ -599,14 +612,14 @@ final class AudioController: ObservableObject {
         } else { selections[chatID] = selection }
     }
 
-    /// Reports the session-only thought-voicing preference, which defaults to answer-only.
+    /// Reports the shared thought-voicing preference, initially answer-only.
     func voiceModeThoughtVoicingEnabled(chatID: UUID) -> Bool {
-        thoughtVoicingByChat[chatID] ?? false
+        savedThoughtVoicing
     }
 
     /// Changes automatic thought voicing and removes queued thought chunks when the option is turned off.
     func setVoiceModeThoughtVoicingEnabled(_ enabled: Bool, chatID: UUID) {
-        thoughtVoicingByChat[chatID] = enabled ? true : nil
+        savedThoughtVoicing = enabled
         guard let mailbox = voiceEventMailbox else { return }
         Task { await mailbox.setThoughtVoicing(enabled, chatID: chatID) }
     }
@@ -654,16 +667,50 @@ final class AudioController: ObservableObject {
         return status != .idle
     }
 
-    /// Identifies the exact message owning explicit speech controls, including synthesis and source waiting.
+    /// Identifies the exact message owning reading or Voice Mode speech, including synthesis and source waiting.
     func isSpeakingMessage(chatID: UUID, messageID: UUID) -> Bool {
-        generation != nil && voiceModeGeneration == nil && status.chatID == chatID && activeMessageID == messageID
+        generation != nil && status.chatID == chatID && activeMessageID == messageID
     }
 
-    /// Toggles explicit reply playback without canceling synthesis or losing the current chunk position.
-    func toggleSpeechPause(chatID: UUID, messageID: UUID) {
-        guard isSpeakingMessage(chatID: chatID, messageID: messageID) else { return }
+    /// Reports whether speech can be paused, including Voice Mode source waits and synthesis.
+    func canPauseSpeech(chatID: UUID) -> Bool {
+        guard generation != nil, status.chatID == chatID else { return false }
+        if isVoiceModeActive(chatID: chatID) { return true }
+        switch status {
+        case .speaking, .synthesizing, .waitingForAssistant: return true
+        default: return false
+        }
+    }
+
+    /// Toggles the active chat's speech without losing decoder position or stopping chat generation.
+    func toggleSpeechPause(chatID: UUID) {
+        guard canPauseSpeech(chatID: chatID) else { return }
         isSpeechPaused.toggle()
         if isSpeechPaused { playback.pause() } else { playback.resume() }
+    }
+
+    /// Routes message-local controls only to the speech operation currently owning that reply.
+    func toggleSpeechPause(chatID: UUID, messageID: UUID) {
+        guard isSpeakingMessage(chatID: chatID, messageID: messageID) else { return }
+        toggleSpeechPause(chatID: chatID)
+    }
+
+    /// Mutes microphone input, cancels/discards the in-progress utterance and leaves admitted chat turns and speech intact.
+    func toggleVoiceMute(chatID: UUID) {
+        guard isVoiceModeActive(chatID: chatID) else { return }
+        isVoiceMuted.toggle()
+        if isVoiceMuted {
+            let (revision, overflow) = voiceMuteRevision.addingReportingOverflow(1)
+            precondition(!overflow, "Voice mute revision exhausted")
+            voiceMuteRevision = revision
+            voiceCaptureTask?.cancel()
+            capture.cancel()
+            switch status {
+            case .recordingVoiceMode, .requestingMicrophone, .transcribing:
+                status = .mutedVoiceMode(chatID)
+            default: break
+            }
+        }
     }
 
     /// Keeps newly prepared audio from starting while explicit speech is paused; Stop cancels this bounded polling wait.
@@ -903,7 +950,6 @@ final class AudioController: ObservableObject {
     /// Removes audio selections when their chat is deleted and optionally ends the full session.
     func removeChatSelection(chatID: UUID) {
         selections.removeValue(forKey: chatID)
-        thoughtVoicingByChat.removeValue(forKey: chatID)
         stop(chatID: chatID)
     }
 
@@ -911,7 +957,7 @@ final class AudioController: ObservableObject {
     func endSession() {
         stopCurrent()
         selections.removeAll()
-        thoughtVoicingByChat.removeAll()
+        savedThoughtVoicing = false
     }
 
     /// Starts a fresh generation after canceling any previous audio task and clearing its presentation state.
@@ -946,6 +992,7 @@ final class AudioController: ObservableObject {
             // Never install a fresh recorder after cancellation already cleared its predecessor.
             try Task.checkCancellation()
             guard isCurrent(token) else { throw CancellationError() }
+            capture.setVoiceSilenceSeconds(provider.voiceSilenceSeconds)
             let captured = try await capture.record(intent: intent) { [weak self] in
                 guard let self, isCurrent(token),
                       captureID.map({ self.voiceCaptureID == $0 }) ?? true else { return }
@@ -959,7 +1006,7 @@ final class AudioController: ObservableObject {
             }
             try Task.checkCancellation()
             guard isCurrent(token) else { throw CancellationError() }
-            guard captured.speechDetected, var wav = captured.wav else {
+            guard !(intent == .voiceMode && isVoiceMuted), captured.speechDetected, var wav = captured.wav else {
                 await budget.release(reservation)
                 reservationReleased = true
                 return nil
@@ -1057,12 +1104,27 @@ final class AudioController: ObservableObject {
         provider: AudioProviderConfig,
         events: AudioVoiceEventMailbox
     ) -> Task<String?, any Error> {
-        status = .requestingMicrophone(chatID, .voiceMode)
-        let task = Task { [weak self] in
+        let revision = voiceMuteRevision
+        let task = Task<String?, any Error> { [weak self] in
             guard let self else { throw CancellationError() }
-            return try await captureAndTranscribe(
-                generation: token, chatID: chatID, intent: .voiceMode, provider: provider, captureID: id
-            )
+            do {
+                while isVoiceMuted {
+                    try Task.checkCancellation()
+                    guard isCurrent(token) else { throw CancellationError() }
+                    try await Task.sleep(for: .milliseconds(50))
+                }
+                try Task.checkCancellation()
+                guard isCurrent(token) else { throw CancellationError() }
+                status = .requestingMicrophone(chatID, .voiceMode)
+                let transcript = try await captureAndTranscribe(
+                    generation: token, chatID: chatID, intent: .voiceMode, provider: provider, captureID: id
+                )
+                return revision == voiceMuteRevision ? transcript : nil
+            } catch {
+                // Mute cancellation is a discarded utterance, while Stop and real failures stay terminal.
+                if isCurrent(token), revision != voiceMuteRevision { return nil }
+                throw error
+            }
         }
         Task {
             let result = await task.result
@@ -1412,6 +1474,7 @@ final class AudioController: ObservableObject {
     private func invalidateCurrent() {
         generation = nil
         isSpeechPaused = false
+        isVoiceMuted = false
         voiceModeGeneration = nil
         activeMessageID = nil
         operationTask?.cancel()
@@ -1429,6 +1492,7 @@ final class AudioController: ObservableObject {
         guard isCurrent(token) else { return }
         generation = nil
         isSpeechPaused = false
+        isVoiceMuted = false
         voiceModeGeneration = nil
         activeMessageID = nil
         operationTask = nil
@@ -1441,6 +1505,7 @@ final class AudioController: ObservableObject {
         guard isCurrent(token) else { return }
         generation = nil
         isSpeechPaused = false
+        isVoiceMuted = false
         voiceModeGeneration = nil
         activeMessageID = nil
         operationTask = nil
@@ -1455,6 +1520,7 @@ final class AudioController: ObservableObject {
         guard isCurrent(token) else { return }
         generation = nil
         isSpeechPaused = false
+        isVoiceMuted = false
         voiceModeGeneration = nil
         activeMessageID = nil
         operationTask = nil
@@ -1566,6 +1632,12 @@ final class NativeAudioCaptureService: AudioCaptureManaging {
     }
 
     private var active: ActiveCapture?
+    private var voiceSilenceSeconds: Double = 2
+
+    /// Applies a validated delay to the next capture, leaving any active buffer unchanged.
+    func setVoiceSilenceSeconds(_ seconds: Double) {
+        voiceSilenceSeconds = seconds.isFinite && (0.5...10).contains(seconds) ? seconds : 2
+    }
     private let authorization: any MicrophoneAuthorizationManaging
     private var permissionRequestID: UUID?
     private var permissionContinuation: CheckedContinuation<Void, any Error>?
@@ -1698,7 +1770,7 @@ final class NativeAudioCaptureService: AudioCaptureManaging {
         guard format.commonFormat == .pcmFormatFloat32, !format.isInterleaved else {
             throw AudioCaptureFailure.unsupportedFormat
         }
-        let samples = AudioCaptureBuffer(sampleRate: sampleRate, channels: channels, maximumDuration: 120)
+        let samples = AudioCaptureBuffer(sampleRate: sampleRate, channels: channels, maximumDuration: 120, silenceSeconds: voiceSilenceSeconds)
         let capture = ActiveCapture(id: id, engine: engine, samples: samples, continuation: continuation)
         active = capture
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self, weak samples] buffer, _ in
@@ -1743,6 +1815,7 @@ final class AudioCaptureBuffer: @unchecked Sendable {
     private var frameCount = 0
     private var speechDetected = false
     private var quietFrameCount = 0
+    private let silenceSeconds: Double
 
     /// Reads the voice-level detector result after the real-time tap has been removed.
     var hasDetectedSpeech: Bool {
@@ -1752,9 +1825,10 @@ final class AudioCaptureBuffer: @unchecked Sendable {
     }
 
     /// Allocates a fixed PCM16 mono buffer for at most the requested recording duration.
-    init(sampleRate: Double, channels: Int, maximumDuration: Double) {
+    init(sampleRate: Double, channels: Int, maximumDuration: Double, silenceSeconds: Double = 2) {
         self.sampleRate = sampleRate
         self.channels = channels
+        self.silenceSeconds = silenceSeconds.isFinite && (0.5...10).contains(silenceSeconds) ? silenceSeconds : 2
         maximumFrames = Int((sampleRate * maximumDuration).rounded(.down))
         samples = .allocate(capacity: maximumFrames)
     }
@@ -1795,7 +1869,7 @@ final class AudioCaptureBuffer: @unchecked Sendable {
             let (next, overflow) = quietFrameCount.addingReportingOverflow(accepted)
             quietFrameCount = overflow ? Int.max : next
         }
-        let silenceEnded = endpointSilence && speechDetected && Double(quietFrameCount) >= sampleRate * 0.9
+        let silenceEnded = endpointSilence && speechDetected && Double(quietFrameCount) >= sampleRate * silenceSeconds
         return silenceEnded || frameCount >= maximumFrames || accepted < frames
     }
 

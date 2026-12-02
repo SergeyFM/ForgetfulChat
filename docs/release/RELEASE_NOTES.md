@@ -1,3 +1,52 @@
+# 0.2.6 — 2026-12-02
+
+- Speak thoughts now persists across chats and launches; old settings default off.
+- Includes Read Replies, Voice Mode, microphone mute, speech Pause/Resume/Stop,
+  longer listening delay and per-model temperature/thinking controls from UAT.
+- Updated public guide, fresh screenshots and annotated README feature artwork.
+
+Native Apple silicon/macOS14+ target, ad-hoc signed. No notarization or remote
+publication performed. Scoped checks and remaining platform/privacy limits are
+recorded in `docs/development/evidence/release-20261202/report.md`.
+
+# 0.2.6-uat.20261129.1 — Read Replies and editable model options
+
+- Read Replies voices LLM answers while you type or Dictate; enabling during generation reads the current answer and respects Speak thoughts.
+- Every model exposes Temperature directly, default 1 for unconfigured values.
+- Thinking levels use optional API metadata or editable manual add/remove lists with native names and supported off; model-name guesses removed.
+- Settings disclosure rows open when their text or row is clicked.
+- Existing hover help and adjacent single-stop Voice Mode controls retained.
+
+Local arm64/macOS14+ target, ad-hoc UAT; actual validation and limits are recorded
+in the read-replies evidence. No remote publication or notarization.
+
+# 0.2.5-uat.20261128.2 — Native levels and reliable hover help
+
+- Hide the Thinking label and show the concrete selected native level, with no generic Default entry.
+- Qwen3.8 uses off/low/medium/xhigh, default xhigh; Off disables thinking through its template switch.
+- Preserve native names such as xhigh and retain each model's supported choices and saved defaults.
+- Refresh-stable hover tracking and visible help for app controls, including disabled icons, without stealing focus or clicks.
+- One Voice Mode stop, with Mute, Finish Utterance and Pause/Resume beside it before the voice picker.
+
+Local arm64, macOS14+ target, ad-hoc UAT. Actual checks and remaining physical
+microphone/provider/platform/privacy limits are recorded in the development evidence.
+No remote publication or notarization.
+
+# 0.2.5-uat.20261128.1 — Speech and thinking controls
+
+- Chat and Settings Pause/Resume/Stop for reading and Voice Mode; reply controls follow Voice Mode playback too.
+- Separate Voice Mode microphone Mute/Unmute; muted input is discarded while admitted replies continue.
+- STT silence delay 0.5–10 seconds, default 2 seconds, replacing 0.9 seconds.
+- Provider/model temperature controls, default 1, with inherited model overrides.
+- Shared thinking settings with supported effort or Off/On choices and provider wire adapters.
+- Bottom-right thinking picker saves the choice as the provider/model default.
+- Missing icon help restored; guide adds a new screenshot while preserving existing images.
+
+Local Apple silicon UAT, macOS 14+ target, ad-hoc signed and not notarized.
+Actual checks and remaining limits are in the development evidence; historical
+full privacy/UI/IME, physical microphone/real-provider listening, minimum OS,
+Intel and quarantine gates are not newly claimed. Nothing is uploaded.
+
 # 0.2.4 — Accepted release, 2026-11-26
 
 Promotes the user-tested and accepted `0.2.4-uat.20261125.1` behavior to

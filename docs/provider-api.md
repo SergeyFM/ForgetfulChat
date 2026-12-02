@@ -23,3 +23,31 @@ its list API takes no synthesis body. ForgetfulChat permits a configurable relat
 path and common bounded JSON list envelopes, preserving manual selection if the
 provider does not implement it. This is a protocol reference, not live-provider
 compatibility evidence.
+
+
+Thinking adapters use the documented Chat Completions `reasoning_effort` field
+([OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning))
+or a provider-supported `enable_thinking` boolean, including nested
+`chat_template_kwargs`
+([vLLM reasoning outputs](https://docs.vllm.ai/en/stable/features/reasoning_outputs/),
+[oMLX request schema](https://github.com/jundot/omlx/blob/main/omlx/api/openai_models.py)).
+Off is not interchangeable across these APIs; the app uses `none` for effort
+and `false` for switches. `reasoningEffortWithSwitch` sends the native effort
+plus template enable=true, or template enable=false without effort for off.
+These adapters serialize a declared contract; a server may reject or ignore it.
+
+Discover Models reads optional per-model extensions:
+- `thinking`: an object with explicit supported `format`, `levels`, and optional
+  `defaultLevel` (the persisted ThinkingSettings schema).
+- Or `reasoning_effort_levels`: native string array (`none` normalizes to `off`),
+  optional `default_reasoning_effort`, and optional `thinking_format` (defaults to
+  `reasoningEffort`). Unknown formats, malformed/duplicate names or invalid defaults
+  are ignored, retaining the model without claimed thinking capabilities.
+
+These are optional extensions, not standard OpenAI model-list fields. The
+[oMLX model-list schema](https://github.com/jundot/omlx/blob/main/omlx/api/openai_models.py)
+does not expose such a list. When metadata is absent, configure the exact supported
+names/wire format manually; the app does not infer them from model names. Manual
+model/provider declarations override API metadata. Discovery refreshes metadata
+without changing those declarations. The editor permits add/remove/rename,
+including off when the actual server supports disabling thinking.

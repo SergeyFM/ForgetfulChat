@@ -210,7 +210,7 @@ struct SettingsView: View {
                 .disabled(isSaving)
             HStack {
                 Button("Clear Settings", action: clearSettings)
-                    .help("Clear Settings")
+                    .reliableHelp("Clear Settings")
                     .accessibilityIdentifier("settings-clear")
                     .disabled(isSaving || shell.settingsStore.recoveryProblem != nil)
                 Button("Import Settings…", action: importSettings)
@@ -234,6 +234,7 @@ struct SettingsView: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding(14)
+        .disclosureGroupStyle(WholeRowDisclosureStyle())
         .onAppear {
             shell.settingsStore.beginDraft()
             selectFirstProviderIfNeeded()
@@ -428,11 +429,11 @@ struct SettingsView: View {
                     NamedSettingsTextField("Image model ID", text: imageBinding(\.modelID, fallback: ""))
                         .disabled(selectedImageProvider?.apiFormat == .stableDiffusion)
                     NamedSettingsTextField("Default image resolution", text: imageDefaultSizeBinding(), prompt: "Provider default")
-                        .help("Enter WIDTHxHEIGHT, or leave blank or enter 0 for Provider default")
+                        .reliableHelp("Enter WIDTHxHEIGHT, or leave blank or enter 0 for Provider default")
                     NamedSettingsTextField("Width and height increment (px)", text: imageResolutionStepBinding())
-                        .help("Requested dimensions must be multiples of this value; blank or invalid values use 1")
+                        .reliableHelp("Requested dimensions must be multiples of this value; blank or invalid values use 1")
                     NamedSettingsTextField("Maximum resolution", text: imageBinding(\.maximumResolution, fallback: "3840x2160"))
-                        .help("Maximum request size as WIDTHxHEIGHT, for example 1024x768")
+                        .reliableHelp("Maximum request size as WIDTHxHEIGHT, for example 1024x768")
                     Picker("Response format", selection: imageBinding(\.responseFormat, fallback: .b64json)) {
                             Text("b64_json").tag(ImageResponseFormat.b64json)
                             Text("URL").tag(ImageResponseFormat.url)
@@ -525,7 +526,7 @@ struct SettingsView: View {
         ))
         .toggleStyle(.checkbox)
         .disabled(isDefault || providerID == nil)
-        .help("Default image provider")
+        .reliableHelp("Default image provider")
         .accessibilityIdentifier("image-provider-default")
     }
 
@@ -602,9 +603,9 @@ struct SettingsView: View {
                             shell.settingsStore.updateDraft { $0.promptHistoryEnabled = enabled }
                             shell.refresh()
                         }))
-                        .help("Use Up/Down for prompt history")
+                        .reliableHelp("Use Up/Down for prompt history")
                     Toggle("Hide thoughts by default", isOn: appearanceBinding(\.hideThoughtsByDefault))
-                        .help("Collapse thought sections by default")
+                        .reliableHelp("Collapse thought sections by default")
                     Text("Preview — readable chat text and code")
                         .font(appearanceFont(appearance.messageFont, size: appearance.messageFontSize))
                         .padding(10).frame(maxWidth: .infinity, alignment: .leading)
@@ -807,9 +808,9 @@ struct SettingsView: View {
     private func providerRowActions(_ selection: SettingsProviderSelection, name: String) -> some View {
         HStack(spacing: 8) {
             Button { renamingProvider = selection; providerNameDraft = name } label: { Image(systemName: "pencil") }
-                .help("Rename provider").accessibilityLabel("Rename provider: \(name)")
+                .reliableHelp("Rename provider").accessibilityLabel("Rename provider: \(name)")
             Button { requestProviderDeletion(selection) } label: { Image(systemName: "trash") }
-                .help("Delete provider").accessibilityLabel("Delete provider: \(name)")
+                .reliableHelp("Delete provider").accessibilityLabel("Delete provider: \(name)")
         }.buttonStyle(.borderless).font(.caption)
     }
 
@@ -1119,7 +1120,7 @@ struct ProviderEditorRow: View {
                                     .accessibilityIdentifier("provider-system-prompt")
                             }
                             HStack {
-                                NamedSettingsTextField("Temperature (blank = provider default)", text: providerOptionalDoubleBinding(\.parameters.temperature, key: "temperature"))
+                                NamedSettingsTextField("Temperature (blank = 1)", text: providerOptionalDoubleBinding(\.parameters.temperature, key: "temperature"))
                                 NamedSettingsTextField("Top P (blank = provider default)", text: providerOptionalDoubleBinding(\.parameters.topP, key: "top-p"))
                             }
                             NamedSettingsTextField("Seed (blank = provider default)", text: providerOptionalIntBinding(\.parameters.seed, key: "seed"))
@@ -1258,7 +1259,7 @@ struct ProviderEditorRow: View {
         ))
         .toggleStyle(.checkbox)
         .disabled(isDefault)
-        .help("Default chat provider")
+        .reliableHelp("Default chat provider")
         .accessibilityIdentifier("chat-provider-default")
     }
 
@@ -1335,7 +1336,7 @@ struct ProviderEditorRow: View {
             }
             Toggle("Sensitive", isOn: headerBinding(header.id, keyPath: \.sensitive, fallback: true)).labelsHidden()
             Button { removeHeader(header.id) } label: { Image(systemName: "xmark.circle.fill") }
-                .buttonStyle(.plain).accessibilityLabel("Remove header")
+                .buttonStyle(.plain).reliableHelp("Remove header").accessibilityLabel("Remove header")
         }
     }
 
@@ -1372,6 +1373,10 @@ struct ProviderEditorRow: View {
                     guard let providerIndex = settings.providers.firstIndex(where: { $0.id == providerID }),
                           let modelIndex = settings.providers[providerIndex].models.firstIndex(where: { $0.id == model.id }) else { return }
                     if value != model.id {
+                        settings.providers[providerIndex].models[modelIndex].reportedThinking = nil
+                        if settings.providers[providerIndex].modelOverrides[value] == nil {
+                            settings.providers[providerIndex].modelOverrides[value] = settings.providers[providerIndex].modelOverrides.removeValue(forKey: model.id)
+                        }
                         settings.providers[providerIndex].models[modelIndex].reportedContextWindow = nil
                         settings.providers[providerIndex].models[modelIndex].reportedMaxOutputTokens = nil
                     }
@@ -1390,11 +1395,17 @@ struct ProviderEditorRow: View {
             HStack {
                 NamedSettingsTextField("Model ID", text: modelIDBinding(model))
                 Button { removeModel(model.id) } label: { Image(systemName: "xmark.circle.fill") }
-                    .buttonStyle(.plain).accessibilityLabel("Remove model")
+                    .buttonStyle(.plain).reliableHelp("Remove model").accessibilityLabel("Remove model")
             }
             Text("Reported context: " + limitLabel(model.reportedContextWindow) +
                  " · Maximum output: " + limitLabel(model.reportedMaxOutputTokens))
                 .font(.caption).foregroundStyle(.secondary)
+            NamedSettingsTextField("Temperature (default 1)", text: modelTemperatureBinding(model))
+                .accessibilityIdentifier("model-temperature-\(model.id)")
+            DisclosureGroup("Model Parameters & Thinking") {
+                ThinkingSettingsEditor(value: modelThinkingBinding(model), modelID: model.id, inherits: true,
+                    reported: model.reportedThinking, inherited: shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.parameters.thinking)
+            }
             DisclosureGroup("Model Token Overrides") {
                 NamedSettingsTextField("Context window override (blank = inherit)", text: modelOptionalIntBinding(model, path: \.contextWindowTokens, key: "context"))
                 NamedSettingsTextField("Generation token limit override (blank = inherit)", text: modelOptionalIntBinding(model, path: \.outputLimitValue, key: "output"))
@@ -1404,6 +1415,37 @@ struct ProviderEditorRow: View {
                 }
             }
         }
+    }
+
+    /// Changes only the selected model's thinking declaration in the Settings draft.
+    private func modelThinkingBinding(_ model: ModelEntry) -> Binding<ThinkingSettings?> {
+        Binding(get: { shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.modelOverrides[model.id]?.thinking }, set: { thinking in
+            shell.settingsStore.updateDraft { settings in
+                guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+                var override = settings.providers[index].modelOverrides[model.id] ?? .empty
+                override.thinking = thinking
+                settings.providers[index].modelOverrides[model.id] = override
+            }
+            shell.refresh()
+        })
+    }
+
+    /// Keeps invalid model temperature text visible; blank resets to 1.
+    private func modelTemperatureBinding(_ model: ModelEntry) -> Binding<String> {
+        let key = "model-" + model.id + "-temperature"
+        return Binding(get: {
+            numericDrafts[key] ?? shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.modelOverrides[model.id]?.temperature.map(String.init(describing:)) ?? shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.parameters.temperature.map(String.init(describing:)) ?? "1"
+        }, set: { text in
+            numericDrafts[key] = text
+            shell.settingsStore.updateDraft { settings in
+                guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+                var override = settings.providers[index].modelOverrides[model.id] ?? .empty
+                let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                override.temperature = trimmed.isEmpty ? 1 : Double(trimmed) ?? .nan
+                settings.providers[index].modelOverrides[model.id] = override
+            }
+            shell.refresh()
+        })
     }
 
     /// Edits a model-specific limit while retaining unfinished text and every unrelated model override.
@@ -1563,6 +1605,16 @@ private struct SettingsAudioActivity: View {
             HStack {
                 Text(statusLabel).font(.caption).foregroundStyle(.secondary)
                     .accessibilityIdentifier("settings-audio-status")
+                if controller.canPauseSpeech(chatID: chatID) {
+                    Button(controller.isSpeechPaused ? "Resume Speech" : "Pause Speech") { controller.toggleSpeechPause(chatID: chatID) }
+                        .reliableHelp(controller.isSpeechPaused ? "Resume Speech" : "Pause Speech")
+                        .accessibilityIdentifier("settings-pause-audio")
+                }
+                if controller.isVoiceModeActive(chatID: chatID) {
+                    Button(controller.isVoiceMuted ? "Unmute Microphone" : "Mute Microphone") { controller.toggleVoiceMute(chatID: chatID) }
+                        .reliableHelp(controller.isVoiceMuted ? "Unmute Microphone" : "Mute Microphone")
+                        .accessibilityIdentifier("settings-mute-audio")
+                }
                 Button("Stop Audio") { onStop(chatID) }
                     .accessibilityIdentifier("settings-stop-audio")
             }
@@ -1571,9 +1623,11 @@ private struct SettingsAudioActivity: View {
 
     /// Makes microphone activity explicit even though its owning chat is not currently displayed.
     private var statusLabel: String {
-        if controller.isSpeechPaused { return "Speech paused" }
+        if controller.isSpeechPaused { return controller.isVoiceMuted ? "Speech paused · Microphone muted" : "Speech paused" }
+        if controller.isVoiceMuted { return "Microphone muted" }
         return switch controller.status {
         case .recordingDictation, .recordingVoiceMode: "Microphone active"
+        case .mutedVoiceMode: "Microphone muted"
         case .requestingMicrophone: "Microphone permission"
         case .transcribing: "Transcribing"
         case .speaking: "Speaking"

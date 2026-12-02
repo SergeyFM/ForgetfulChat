@@ -1,0 +1,15 @@
+scripts/render-readme-feature.swift:57:5: error: call to main actor-isolated global function 'render()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 4 | 
+ 5 | /// Renders the real capture with vector typography, arrows and explicit privacy boundaries.
+ 6 | @MainActor func render() throws {
+   |                 `- note: calls to global function 'render()' from outside of its actor context are implicitly asynchronous
+ 7 |     let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+ 8 |     guard let capture = NSImage(contentsOf: root.appendingPathComponent("img/release-chat.png")) else { fatalError("Capture missing") }
+   :
+55 |     try png.write(to: root.appendingPathComponent("img/readme-features.png"))
+56 | }
+57 | try render()
+   |     `- error: call to main actor-isolated global function 'render()' in a synchronous nonisolated context [#ActorIsolatedCall]
+58 | 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>

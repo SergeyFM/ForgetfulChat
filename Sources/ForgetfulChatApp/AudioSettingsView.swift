@@ -13,6 +13,7 @@ struct AudioProviderEditor: View {
     @State private var timeoutInputs: [String: String] = [:]
     @State private var speedInput: String?
     @State private var sentenceInput: String?
+    @State private var silenceInput: String?
     @State private var discoveryTask: Task<Void, Never>?
     @State private var discoveryGeneration = UUID()
     @State private var isDiscovering = false
@@ -50,8 +51,12 @@ struct AudioProviderEditor: View {
                     if provider.kind == .tts {
                         ttsFields
                     } else {
+                        AudioSettingsTextField("Voice Mode silence delay (seconds, 0.5–10)", text: silenceBinding())
+                            .accessibilityIdentifier("audio-silence-delay")
+                        Text("After you finish speaking, wait this long before sending. Default: 2 seconds. Finish Utterance sends sooner; the 120-second recording limit still applies.")
+                            .font(.caption).foregroundStyle(.secondary)
                         AudioSettingsTextField("Language (optional)", text: optionalAudioBinding(\.language))
-                            .help("Leave blank to let the transcription provider detect the language.")
+                            .reliableHelp("Leave blank to let the transcription provider detect the language.")
                     }
 
                     authenticationFields
@@ -91,7 +96,7 @@ struct AudioProviderEditor: View {
         GroupBox("Speech options") {
             VStack(alignment: .leading, spacing: 8) {
                 AudioSettingsTextField("Voice (optional)", text: optionalAudioBinding(\.voice), prompt: "Provider default")
-                    .help("Leave blank to use the provider's default voice.")
+                    .reliableHelp("Leave blank to use the provider's default voice.")
                 if let current = provider {
                     Picker("Discovered voice", selection: audioBinding(\.voice, fallback: nil)) {
                         Text("Provider default").tag(Optional<String>.none)
@@ -259,6 +264,17 @@ struct AudioProviderEditor: View {
         })
     }
 
+    /// Retains unfinished input and lets shared validation reject invalid listening delays on Save.
+    private func silenceBinding() -> Binding<String> {
+        Binding(get: { silenceInput ?? String(provider?.voiceSilenceSeconds ?? 2) }, set: { text in
+            silenceInput = text
+            guard var current = provider else { return }
+            current.voiceSilenceSeconds = Double(text.trimmingCharacters(in: .whitespacesAndNewlines)) ?? .nan
+            shell.settingsStore.updateAudioProvider(current)
+            shell.refresh()
+        })
+    }
+
     /// Keeps invalid speech-rate text visible and marks the profile invalid until a finite number is entered.
     private func speedBinding() -> Binding<String> {
         Binding(
@@ -383,10 +399,10 @@ private struct AudioCustomHeaderRow: View {
             Toggle("Sensitive", isOn: sensitivityBinding())
                 .labelsHidden()
                 .disabled(isSensitiveName)
-                .help("Mask this header value in the editor.")
+                .reliableHelp("Mask this header value in the editor.")
             Button(action: onRemove) { Image(systemName: "xmark.circle.fill") }
                 .buttonStyle(.borderless)
-                .help("Remove header")
+                .reliableHelp("Remove header")
                 .accessibilityLabel("Remove header")
         }
     }

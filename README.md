@@ -2,7 +2,7 @@
 
 <img src="img/ForgetfulChat.png" alt="ForgetfulChat icon" width="112">
 
-**A self-contained macOS chat interface that does not save your conversations unless you ask it to.**
+**Talk it through. Picture the idea. Leave no automatic chat history.**
 
 Chat, generate images, and use speech with providers you choose. Conversations,
 drafts, attachments, generated images and audio stay in RAM. There is no automatic
@@ -10,9 +10,20 @@ chat history or session recovery. Export a conversation or save an individual
 result when you want to keep it; close the main window or quit to forget the session.
 Provider settings and interface preferences persist.
 
-![ForgetfulChat conversation with synthetic demonstration content](img/chat.png)
+![ForgetfulChat: speech, image generation and in-memory chats, annotated on a real app capture](img/readme-features.png)
+
+**Sound on.** Hear replies, dictate a question, or talk in Voice Mode.
+**Ideas into pictures.** Connect an image provider and generate from your chat.
+**A fresh start when you quit.** Chats live in memory; save or export only what you choose.
 
 [User guide](USER_GUIDE.md) · [Agent configuration](docs/configuration.md) · [Release notes](docs/release/RELEASE_NOTES.md)
+
+Release **0.2.6** includes Read Replies, Voice Mode, speech Pause/Resume/Stop,
+editable per-model options, and **Speak thoughts saved across chats and launches**.
+The README example is a soap-bubble story and two pictures generated in the app
+using configured providers. [See the unannotated chat capture](img/readme-bubble-chat.png).
+Other guide screenshots use synthetic fixtures. See the
+[release checks and platform limits](docs/development/evidence/release-20261202/report.md).
 
 ## What it does
 
@@ -23,7 +34,10 @@ Provider settings and interface preferences persist.
   use Generate Image on a reply, or ask for pictures based on a story. Browse
   results in the image viewer and save only the images you choose.
 - **Talk and listen.** Dictate into the composer, use Voice Mode, or speak an
-  answer or selected text. Reply speech supports Pause, Resume and Stop.
+  answer or selected text. Reading and Voice Mode support Pause, Resume and Stop;
+  microphone Mute and a configurable silence delay control listening.
+- **Set model behavior.** Provider/model temperature defaults to 1; supported
+  thinking choices share a saved bottom-right picker.
 - **Keep control of the session.** Queue requests, stop generation, regenerate
   a reply, delete messages, and export the retained chat as one offline HTML file.
 
@@ -147,7 +161,7 @@ sh scripts/test-core.sh --filter AppShellTests
 python3 scripts/check_docs.py
 
 # Choose an unused version; existing release directories are preserved.
-python3 scripts/package_release.py --version 0.2.4
+python3 scripts/package_release.py --version 0.2.6
 ```
 
 Packaging creates the host-architecture app, a metadata-clean ZIP and checksum

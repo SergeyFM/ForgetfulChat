@@ -1,0 +1,111 @@
+[
+  {
+    "command": "sh scripts/build.sh -c release",
+    "artifact": "baseline-build.log",
+    "exit": 0
+  },
+  {
+    "command": "initial focused (old silence-boundary expectation)",
+    "artifact": "initial-focused.log",
+    "exit": 1
+  },
+  {
+    "command": "focused with new tests (fixture initialization errors)",
+    "artifact": "focused.log",
+    "exit": 1
+  },
+  {
+    "command": "focused retry (ComposerState initializer error)",
+    "artifact": "focused-retry.log",
+    "exit": 1
+  },
+  {
+    "command": "focused after fixture correction (mute race regression)",
+    "artifact": "focused-final.log",
+    "exit": 1
+  },
+  {
+    "command": "focused after mute correction, 42 tests / 5 suites",
+    "artifact": "focused-fixed.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/test-core.sh, 505 tests / 74 runs before final persistence additions",
+    "artifact": "full-tests.log",
+    "exit": 0
+  },
+  {
+    "command": "persistence, layout and Settings, 19 tests / 3 suites",
+    "artifact": "persistence-final.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/build.sh -c release",
+    "artifact": "release-build.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/build.sh -c release, final comments and sources",
+    "artifact": "release-final-build.log",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/package_release.py --version 0.2.5-uat.20261128.1 --skip-build",
+    "artifact": "package.log",
+    "exit": 0
+  },
+  {
+    "command": "sh scripts/test-core.sh, final 507 tests / 74 isolated runs",
+    "artifact": "final-full-tests.log",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/voice-thinking-smoke.py --preflight-only",
+    "artifact": "gui-preflight.json",
+    "exit": 0
+  },
+  {
+    "command": "native packaged GUI and process trace (selector failure)",
+    "artifact": "native-trace.log",
+    "exit": 1
+  },
+  {
+    "command": "native packaged GUI and process trace after driver selector correction",
+    "artifact": "native-trace-retry.log",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/check_docs.py (final docs and requirements)",
+    "artifact": "docs-final.log",
+    "exit": 0
+  },
+  {
+    "command": "fresh ZIP extraction, CRC/manifest/signatures/modes/CLI template validation",
+    "artifact": "package.json",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/audit_public.py --scope working",
+    "artifact": "public-audit.json",
+    "exit": 0
+  },
+  {
+    "command": "initial publication pattern baseline comparison",
+    "exit": 1,
+    "outcome": "review-severity URL fixture lookup used the wrong pattern dictionary; comparison corrected with combined categories"
+  },
+  {
+    "command": "baseline comparison of all reported publication pattern matches",
+    "artifact": "public-audit-review.json",
+    "exit": 0
+  },
+  {
+    "command": "python3 scripts/check_docs.py after final README and guide updates",
+    "artifact": "docs-complete.log",
+    "exit": 0
+  },
+  {
+    "command": "git diff --check",
+    "exit": 0
+  }
+]

@@ -3,13 +3,13 @@
   "nodes": [
     {
       "id": "ui",
-      "label": "Native UI: live whole-reply Speak waits for output; selections exact; Settings keeps audio active and stoppable",
+      "label": "SwiftUI/AppShellModel: chat and Settings; Dictate, Read Replies without microphone, Voice Mode; shared audio controls",
       "x": 40,
       "y": 40
     },
     {
       "id": "coord",
-      "label": "RequestCoordinator: FIFO; AudioController: sentence speech, bounded queue, mic/playback",
+      "label": "RequestCoordinator: immutable FIFO snapshots; AudioController: bounded speech, Pause/Stop, independent microphone Mute and silence delay",
       "x": 530,
       "y": 40
     },

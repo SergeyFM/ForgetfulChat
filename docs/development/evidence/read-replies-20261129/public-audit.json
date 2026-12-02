@@ -1,0 +1,148 @@
+{
+  "method": "pattern audit; manual review remains necessary",
+  "findings": [
+    {
+      "scope": "working-tree",
+      "path": "Sources/ForgetfulChatApp/SettingsViews.swift",
+      "identity": "5e44daeec82d5771650131fd38798fa03a7be9c8c34c23efa5f5f073891586dd",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ApplicationMaintenanceTests.swift",
+      "identity": "66aa8b8e50f89afd8fa9564af10a36cce0a4e137f4cfa43373bae659e3fabb42",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/AudioProviderTests.swift",
+      "identity": "f0a85bc2905deef63a9308c0143c53958255dcee21e22ab2b5989ba3913473a0",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 2
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "identity": "8230a3e718d9852dba7d8a1dbd6c5181a3f9ca9e021347ac85d33a4ca77158ce",
+      "category": "url-userinfo",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "identity": "8230a3e718d9852dba7d8a1dbd6c5181a3f9ca9e021347ac85d33a4ca77158ce",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 4
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ConfigModelsTests.swift",
+      "identity": "8230a3e718d9852dba7d8a1dbd6c5181a3f9ca9e021347ac85d33a4ca77158ce",
+      "category": "email-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/FollowupControlsTests.swift",
+      "identity": "fa450f92dc4f31b214b0afff2bd4e1c989f6d3c932bfabc271577113e13275bc",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/LocalProviderCompatibilityTests.swift",
+      "identity": "f890c7ff55650d34d17bb3bc8645d0a17624431b2b7c51abe726537d33cfe701",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ProviderDefaultsPromptTests.swift",
+      "identity": "4a06be4599d561482a438c2889bf23aedfbc9ada114ef12fcc434e5a9bffd5fd",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/ProviderSettingsUATTests.swift",
+      "identity": "cbbd7289c5669ba499fba1de411b33938503462af80d31b29faf8ce0160375ab",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/RequestCoordinatorTests.swift",
+      "identity": "3afc1fe72b86551e7726eb5b3a1b4b7bc934455fd38882b9dbfe96b8562c70bd",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/SettingsFollowupTests.swift",
+      "identity": "2873c88f10692be3136ca43460e14982f13974a6028b1c9ada52ce0d982e40d7",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/UATDefaultsTests.swift",
+      "identity": "0246913331fd1735ade404e8d31291ab1b35a0840cd59d46947bb04c6a413d22",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 2
+    },
+    {
+      "scope": "working-tree",
+      "path": "Tests/ForgetfulChatTests/UATSettingsPresentationTests.swift",
+      "identity": "1402dc6d0deabe7f5771057638b1ea485ba5a1d1ac23fb7ad083f98e1488e753",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "docs/development/evidence/provider-startup-20261114/focused-initial.log",
+      "identity": "f8f7558c2b153e4362f4c513fc6537f02ea356c92e8adb53314fe93ae435d449",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    },
+    {
+      "scope": "working-tree",
+      "path": "scripts/audio-trace.py",
+      "identity": "0082b45487eb2c081ba855e7abb3baa5b5c8b3deed062741f1282603f22d48c8",
+      "category": "personal-home-path",
+      "severity": "review",
+      "matches": 2
+    },
+    {
+      "scope": "working-tree",
+      "path": "scripts/configuration-smoke.py",
+      "identity": "e56a936e1e049d1d1d5607b87507f5bf05cbd5e9958e787b2e6c9bb38e8f845a",
+      "category": "credential-assignment-review",
+      "severity": "review",
+      "matches": 1
+    }
+  ],
+  "working_files": 2074,
+  "summary": {
+    "review:credential-assignment-review": 14,
+    "review:url-userinfo": 1,
+    "review:email-review": 1,
+    "review:personal-home-path": 1
+  }
+}

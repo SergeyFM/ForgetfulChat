@@ -1,0 +1,55 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_tree_sha256": "68a10b960816c6f0d5a7e1c56135c76bbefd0823c562cdbbc6aa8b0272025dcf",
+    "bundle_version": "0.2.5",
+    "executable_sha256": "8cd0273a5df84feee5e9ec4e52a5e37885c0f069532d7e0d6ee0cb5281efae52",
+    "short_version": "0.2.5"
+  },
+  "child": {
+    "bundle_argument_was_absolute": true,
+    "command": "python3 scripts/voice-thinking-smoke.py --bundle <absolute bundle path>",
+    "executable_hash_matches": true,
+    "normal_quit_observed": false,
+    "result": {
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_version": "0.2.5",
+      "evidence": "docs/development/evidence/voice-thinking-20261128/gui/run-20261128T165521Z-98713/run.json",
+      "executable_sha256": "8cd0273a5df84feee5e9ec4e52a5e37885c0f069532d7e0d6ee0cb5281efae52",
+      "failure_stage": "driver-settings-silence-delay-default",
+      "status": "failed"
+    },
+    "returncode": 1,
+    "run_record": {
+      "failure_stage": "driver-settings-silence-delay-default",
+      "smoke_status": "failed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "duration_seconds": 74.38,
+  "host": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "os_version": "26.7.1"
+  },
+  "outcome": "audio_smoke_failed",
+  "schema": "audio-trace-v1",
+  "scope_note": "Process-attributed filesystem trace only; not a full privacy matrix or proof of OS/provider erasure.",
+  "setup_failure_stage": null,
+  "started_utc": "2026-11-28T16:54:43.484623+00:00",
+  "trace": {
+    "app_attributed_rows": 4634,
+    "artifact": "fs_usage.txt",
+    "method": "fs_usage",
+    "process_filter": "ForgetfulChatApp",
+    "raw_trace_retained": false,
+    "started_before_audio_smoke": true,
+    "status": "observed",
+    "summary_artifact": "trace-summary.json",
+    "trace_process_stopped": true,
+    "tracer_returncode": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "apps": [
+    {
+      "pid": 45341,
+      "bundle_name": "ForgetfulChat.app",
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "version": "0.2.6",
+      "executable_sha256": "67193588b2c60691c88ae7d291a5e68ac6ce5350998753a0a57c9a7d9c2a9ee8"
+    }
+  ],
+  "actual_user_settings_authorized": true,
+  "settings_opened_or_edited": false,
+  "generated_images_verified": 2,
+  "chat_left_open_scrolled_to_top": true,
+  "prompts": [
+    "Write a one-sentence story about a soap bubble that disappears.",
+    "Generate 2 pictures based on this story."
+  ],
+  "files": {
+    "img/readme-bubble-chat.png": "44859b22848c789cf02078e59c776594ef7cba6a2e7aece58551e70114bc6fe2",
+    "img/readme-bubble-second.png": "3bfabe8f23e022af42e41e83b4d60d45ae4f74e69975e471bdf5fe11b994d0a3",
+    "img/readme-features.png": "b35dda5fe44ce13650884dcc6a1f8681f70b28e23cbb28aa01c1723dde0f98ab"
+  }
+}

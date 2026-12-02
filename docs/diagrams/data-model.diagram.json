@@ -9,13 +9,13 @@
     },
     {
       "id": "provider",
-      "label": "Provider profiles: endpoint/auth/model; TTS voice, discovered choices/path, speed, format, sentence grouping",
+      "label": "ProviderConfig/ModelEntry: API thinking metadata, manual native lists/defaults, temperature and reported token limits",
       "x": 40,
       "y": 40
     },
     {
       "id": "prefs",
-      "label": "Saved prefs: imageBatchLimit 1–99, completion sound threshold, appearance, history, memory and confirmations",
+      "label": "Saved prefs: Speak thoughts across chats/launches; image batch limit, sound, appearance, history, memory and confirmations",
       "x": 1020,
       "y": 40
     },

@@ -1,0 +1,55 @@
+{
+  "bundle": {
+    "bundle_argument_was_absolute": true,
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_name": "ForgetfulChat.app",
+    "bundle_tree_sha256": "6982f28f41f5a70cf3e7fac389a39929a29a4ee50b4b53fbbdef599285640bcd",
+    "bundle_version": "0.2.6",
+    "executable_sha256": "b285b44ab321f5337f1915047b457aaf2f2997495f0b8b141899d3983d0a7981",
+    "short_version": "0.2.6"
+  },
+  "child": {
+    "bundle_argument_was_absolute": true,
+    "command": "python3 scripts/release-20261202-smoke.py --bundle <absolute bundle path>",
+    "executable_hash_matches": true,
+    "normal_quit_observed": false,
+    "result": {
+      "bundle_id": "fm.sergey.ForgetfulChat",
+      "bundle_version": "0.2.6",
+      "evidence": "docs/development/evidence/release-20261202/gui/run-20261202T061108Z-44868/run.json",
+      "executable_sha256": "b285b44ab321f5337f1915047b457aaf2f2997495f0b8b141899d3983d0a7981",
+      "failure_stage": "temporary-home-privacy",
+      "status": "failed"
+    },
+    "returncode": 1,
+    "run_record": {
+      "failure_stage": "temporary-home-privacy",
+      "smoke_status": "failed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "duration_seconds": 83.62,
+  "host": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "os_version": "26.7.1"
+  },
+  "outcome": "audio_smoke_failed",
+  "schema": "audio-trace-v1",
+  "scope_note": "Process-attributed filesystem trace only; not a full privacy matrix or proof of OS/provider erasure.",
+  "setup_failure_stage": null,
+  "started_utc": "2026-12-02T06:10:30.791780+00:00",
+  "trace": {
+    "app_attributed_rows": 4289,
+    "artifact": "fs_usage.txt",
+    "method": "fs_usage",
+    "process_filter": "ForgetfulChatApp",
+    "raw_trace_retained": false,
+    "started_before_audio_smoke": true,
+    "status": "observed",
+    "summary_artifact": "trace-summary.json",
+    "trace_process_stopped": true,
+    "tracer_returncode": 0
+  }
+}

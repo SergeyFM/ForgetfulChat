@@ -1,0 +1,367 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[5 / 28] ForgetfulChat
+[30 / 53] ForgetfulChat
+<PROJECT>/Sources/ForgetfulChat/State/SettingsStore.swift:384:58: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+382 |         let previousThinking = saving.providers[index].modelOverrides[modelID]?.thinking
+383 |         var thinking = saving.providers[index].thinkingSettings(modelID: modelID)
+384 |         guard thinking.format != .unsupported, level.map { thinking.levels.contains($0) } ?? true else {
+    |                                                          `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+385 |             throw SettingsStoreError.invalidDraft(["Choose a supported thinking level."])
+386 |         }
+[37 / 61] ForgetfulChat
+[37 / 61] ForgetfulChatConfig-product
+[39 / 63] ForgetfulChatApp-product
+[62 / 103] ForgetfulChatConfig-product
+[67 / 103] ForgetfulChatApp
+[72 / 103] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:94:169: warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 92 |             return event
+ 93 |         }
+ 94 |         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.dismiss() })
+    |                                                                                                                                                                         `- warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+    :
+133 | 
+134 |     /// Cancels delayed work and clears transient UI without retaining the description or target.
+135 |     func dismiss() {
+    |          `- note: calls to instance method 'dismiss()' from outside of its actor context are implicitly asynchronous
+136 |         pending?.cancel()
+137 |         pending = nil
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:96:19: warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 84 |     private var inputMonitor: Any?
+ 85 |     private var observers: [NSObjectProtocol] = []
+ 86 |     private var menuIsTracking = false
+    |                 `- note: mutation of this property is only permitted within the actor
+ 87 | 
+ 88 |     /// Dismisses on input, app deactivation and menu tracking without consuming those events.
+    :
+ 94 |         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.dismiss() })
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+    |                   `- warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 97 |             self?.dismiss()
+ 98 |         })
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:97:19: warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+ 97 |             self?.dismiss()
+    |                   `- warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 98 |         })
+ 99 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in self?.menuIsTracking = false })
+    :
+133 | 
+134 |     /// Cancels delayed work and clears transient UI without retaining the description or target.
+135 |     func dismiss() {
+    |          `- note: calls to instance method 'dismiss()' from outside of its actor context are implicitly asynchronous
+136 |         pending?.cancel()
+137 |         pending = nil
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:99:161: warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 84 |     private var inputMonitor: Any?
+ 85 |     private var observers: [NSObjectProtocol] = []
+ 86 |     private var menuIsTracking = false
+    |                 `- note: mutation of this property is only permitted within the actor
+ 87 | 
+ 88 |     /// Dismisses on input, app deactivation and menu tracking without consuming those events.
+    :
+ 97 |             self?.dismiss()
+ 98 |         })
+ 99 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in self?.menuIsTracking = false })
+    |                                                                                                                                                                 `- warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+100 |     }
+101 | 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[86 / 107] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[90 / 105] ForgetfulChat-product
+[90 / 105] ForgetfulChatApp-product
+[90 / 105] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:94:169: warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 92 |             return event
+ 93 |         }
+ 94 |         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.dismiss() })
+    |                                                                                                                                                                         `- warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+    :
+133 | 
+134 |     /// Cancels delayed work and clears transient UI without retaining the description or target.
+135 |     func dismiss() {
+    |          `- note: calls to instance method 'dismiss()' from outside of its actor context are implicitly asynchronous
+136 |         pending?.cancel()
+137 |         pending = nil
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:96:19: warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 84 |     private var inputMonitor: Any?
+ 85 |     private var observers: [NSObjectProtocol] = []
+ 86 |     private var menuIsTracking = false
+    |                 `- note: mutation of this property is only permitted within the actor
+ 87 | 
+ 88 |     /// Dismisses on input, app deactivation and menu tracking without consuming those events.
+    :
+ 94 |         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.dismiss() })
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+    |                   `- warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 97 |             self?.dismiss()
+ 98 |         })
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:97:19: warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 95 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+ 96 |             self?.menuIsTracking = true
+ 97 |             self?.dismiss()
+    |                   `- warning: call to main actor-isolated instance method 'dismiss()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 98 |         })
+ 99 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in self?.menuIsTracking = false })
+    :
+133 | 
+134 |     /// Cancels delayed work and clears transient UI without retaining the description or target.
+135 |     func dismiss() {
+    |          `- note: calls to instance method 'dismiss()' from outside of its actor context are implicitly asynchronous
+136 |         pending?.cancel()
+137 |         pending = nil
+
+<PROJECT>/Sources/ForgetfulChatApp/ReliableHelp.swift:99:161: warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+ 84 |     private var inputMonitor: Any?
+ 85 |     private var observers: [NSObjectProtocol] = []
+ 86 |     private var menuIsTracking = false
+    |                 `- note: mutation of this property is only permitted within the actor
+ 87 | 
+ 88 |     /// Dismisses on input, app deactivation and menu tracking without consuming those events.
+    :
+ 97 |             self?.dismiss()
+ 98 |         })
+ 99 |         observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in self?.menuIsTracking = false })
+    |                                                                                                                                                                 `- warning: main actor-isolated property 'menuIsTracking' can not be mutated from a Sendable closure
+100 |     }
+101 | 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[90 / 105] ForgetfulChatConfig-product
+[90 / 105] ForgetfulChatApp-product
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:634:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+632 |         if let message {
+633 |             actions.contextText = message.answerText
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:636:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:638:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+639 |             }
+640 |             actions.onDelete = {
+[90 / 105] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:634:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+632 |         if let message {
+633 |             actions.contextText = message.answerText
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:636:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+635 |             if message.role == .assistant {
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:638:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+637 |             } else {
+638 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+639 |             }
+640 |             actions.onDelete = {
+[90 / 105] ForgetfulChatApp-product
+[92 / 107] ForgetfulChatApp
+<PROJECT>/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[94 / 107] ForgetfulChatApp-product<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[100 / 111] ForgetfulChatTests-product
+[125 / 136] ForgetfulChatTests-product
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[130 / 136] ForgetfulChatTests-product
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[132 / 136] ForgetfulChatTests-product
+Build complete! (10,89 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite NativeThinkingLevelsTests started.
+◇ Suite ModelDiscoveryTests started.
+◇ Suite AudioControllerTests started.
+◇ Suite ThinkingControlsTests started.
+◇ Suite LiveSpeakTests started.
+◇ Suite ComposerLayoutSettingsTests started.
+◇ Test testEmptyDataList() started.
+◇ Test testStopChatStopsAudioWithoutChatRequest() started.
+◇ Test testThoughtVoicingOptionAndExplicitSelection() started.
+◇ Test modelSpecificChoicesAndExplicitDefaults() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test testLongManualSpeechUsesBoundedOrderedChunks() started.
+◇ Test testNativePCMDownmixClampAndWAVBytes() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test testNonJSONBody() started.
+◇ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() started.
+◇ Test immediateMuteAndUnmuteRemainActive() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+◇ Test testPermissionDenialDoesNotCallProvider() started.
+◇ Test previousQwenBinarySettingsUpgradeWithoutLosingOff() started.
+◇ Test testEmptyRecognitionDoesNotSendVoiceTurn() started.
+◇ Test testVoiceModeDoesNotRecordDuringPlayback() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() started.
+◇ Test temperatureDefaultAndOverrides() started.
+◇ Test testFailedAssistantTurnDoesNotStartSpeech() started.
+◇ Test chatVoiceSelectionIsScopedAndValidated() started.
+◇ Test boundedCursorPreservesUnicodeAndSourceOrder() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test voiceMuteAndPauseHaveIndependentLifecycles() started.
+◇ Test adaptersOverrideConflictsAndPreserveTemplateFields() started.
+◇ Test omittedThinkingControlsAreNotMisrepresented() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test legacySettingsDecodeAndValidateNewPreferences() started.
+◇ Test testIncrementalSpeechKeepsRemainderAndParagraphs() started.
+◇ Test muteDuringTranscriptionDiscardsPendingTurn() started.
+◇ Test existingRawChoicesAndSavedLevelAgree() started.
+◇ Test draftEditsRemainAvailableDuringLayoutSave() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test speakFollowsReplyAndSurvivesSettings() started.
+◇ Test qwen38LevelsAndActualDefault() started.
+◇ Test lookaheadFallsBackWhenPlaybackOwnsBudget() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test dividerSaveDoesNotCommitUnrelatedDraft() started.
+◇ Test stagedDividerDoesNotWrite() started.
+◇ Test pickerPersistenceAndCapturedRequests() started.
+◇ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() started.
+◇ Test stopWhileWaitingDiscardsLateSpeechOnly() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+◇ Test testDictateAppendsToLatestComposerDraft() started.
+◇ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() started.
+◇ Test pickerSaveRaceAndFailure() started.
+◇ Test testNativeCaptureSilenceEndpointAndDurationLimit() started.
+◇ Test silenceDelayMigrationAndSampleBoundaries() started.
+◇ Test dividerSaveSerializesAfterExplicitSettingsCommit() started.
+◇ Test visibleInputHeightRemainsBoundedByWindow() started.
+◇ Test capabilityResolutionAndInvalidChoices() started.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.001 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.001 seconds.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.001 seconds.
+✔ Test modelSpecificChoicesAndExplicitDefaults() passed after 0.001 seconds.
+✔ Test testNonJSONBody() passed after 0.002 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.002 seconds.
+✔ Test testEmptyDataList() passed after 0.002 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.002 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.002 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.002 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.002 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.002 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.002 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.002 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.002 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.002 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.003 seconds.
+✔ Test testIncrementalSpeechKeepsRemainderAndParagraphs() passed after 0.005 seconds.
+✔ Test omittedThinkingControlsAreNotMisrepresented() passed after 0.005 seconds.
+✔ Test previousQwenBinarySettingsUpgradeWithoutLosingOff() passed after 0.006 seconds.
+✔ Test qwen38LevelsAndActualDefault() passed after 0.006 seconds.
+✔ Test existingRawChoicesAndSavedLevelAgree() passed after 0.006 seconds.
+✔ Suite NativeThinkingLevelsTests passed after 0.007 seconds.
+✔ Test stagedDividerDoesNotWrite() passed after 0.009 seconds.
+✔ Test temperatureDefaultAndOverrides() passed after 0.039 seconds.
+✔ Test testNativePCMDownmixClampAndWAVBytes() passed after 0.039 seconds.
+✔ Test adaptersOverrideConflictsAndPreserveTemplateFields() passed after 0.039 seconds.
+✔ Test boundedCursorPreservesUnicodeAndSourceOrder() passed after 0.039 seconds.
+✔ Test chatVoiceSelectionIsScopedAndValidated() passed after 0.039 seconds.
+✔ Test legacySettingsDecodeAndValidateNewPreferences() passed after 0.039 seconds.
+✔ Test pickerPersistenceAndCapturedRequests() passed after 0.039 seconds.
+✔ Test dividerSaveDoesNotCommitUnrelatedDraft() passed after 0.039 seconds.
+✔ Test testNativeCaptureSilenceEndpointAndDurationLimit() passed after 0.039 seconds.
+✔ Test visibleInputHeightRemainsBoundedByWindow() passed after 0.038 seconds.
+✔ Test capabilityResolutionAndInvalidChoices() passed after 0.038 seconds.
+✔ Test silenceDelayMigrationAndSampleBoundaries() passed after 0.039 seconds.
+✔ Test testPermissionDenialDoesNotCallProvider() passed after 0.039 seconds.
+✔ Test draftEditsRemainAvailableDuringLayoutSave() passed after 0.040 seconds.
+✔ Test dividerSaveSerializesAfterExplicitSettingsCommit() passed after 0.040 seconds.
+✔ Suite ComposerLayoutSettingsTests passed after 0.041 seconds.
+✔ Test testDictateAppendsToLatestComposerDraft() passed after 0.045 seconds.
+✔ Test testStopChatStopsAudioWithoutChatRequest() passed after 0.046 seconds.
+✔ Test testStopDuringSynthesisCancelsRequestAndReleasesBudget() passed after 0.046 seconds.
+✔ Test pickerSaveRaceAndFailure() passed after 0.046 seconds.
+✔ Test testHeldPermissionCancellationAndRestartIgnoresLateCallback() passed after 0.046 seconds.
+✔ Suite ThinkingControlsTests passed after 0.047 seconds.
+✔ Test testLongManualSpeechUsesBoundedOrderedChunks() passed after 0.051 seconds.
+✔ Test testEmptyRecognitionDoesNotSendVoiceTurn() passed after 0.051 seconds.
+✔ Test testFailedAssistantTurnDoesNotStartSpeech() passed after 0.051 seconds.
+✔ Test testVoiceModeDoesNotRecordDuringPlayback() passed after 0.059 seconds.
+✔ Test testStaleCaptureCompletionCannotAffectReplacementGeneration() passed after 0.058 seconds.
+✔ Test testThoughtVoicingOptionAndExplicitSelection() passed after 0.059 seconds.
+✔ Test stopWhileWaitingDiscardsLateSpeechOnly() passed after 0.088 seconds.
+✔ Test muteDuringTranscriptionDiscardsPendingTurn() passed after 0.121 seconds.
+✔ Test immediateMuteAndUnmuteRemainActive() passed after 0.133 seconds.
+✔ Test voiceMuteAndPauseHaveIndependentLifecycles() passed after 0.170 seconds.
+✔ Suite AudioControllerTests passed after 0.170 seconds.
+✔ Test lookaheadFallsBackWhenPlaybackOwnsBudget() passed after 0.173 seconds.
+✔ Test lookaheadOverlapsPlaybackAndPauseRetainsPosition() passed after 0.173 seconds.
+✔ Test speakFollowsReplyAndSurvivesSettings() passed after 0.281 seconds.
+✔ Suite LiveSpeakTests passed after 0.282 seconds.
+✔ Test run with 55 tests in 6 suites passed after 0.282 seconds.

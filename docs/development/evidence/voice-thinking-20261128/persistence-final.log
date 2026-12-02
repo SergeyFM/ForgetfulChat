@@ -1,0 +1,159 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 12] ForgetfulChat
+<PROJECT>/Sources/ForgetfulChat/State/SettingsStore.swift:384:58: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+382 |         let previousThinking = saving.providers[index].modelOverrides[modelID]?.thinking
+383 |         var thinking = saving.providers[index].thinkingSettings(modelID: modelID)
+384 |         guard thinking.format != .unsupported, level.map { thinking.levels.contains($0) } ?? true else {
+    |                                                          `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+385 |             throw SettingsStoreError.invalidDraft(["Choose a supported thinking level."])
+386 |         }
+[4 / 14] ForgetfulChat
+<PROJECT>/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[14 / 24] ForgetfulChat-product
+[14 / 24] ForgetfulChatConfig-product
+[17 / 25] ForgetfulChatApp-product
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[23 / 31] ForgetfulChatConfig-product
+[24 / 32] ForgetfulChatApp
+[32 / 43] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:633:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+631 |         if let message {
+632 |             actions.contextText = message.answerText
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:635:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:637:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+638 |             }
+639 |             actions.onDelete = {
+[32 / 43] ForgetfulChatApp-product
+[32 / 43] ForgetfulChatApp
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:311:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+309 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+310 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+311 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+312 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+313 |             isSpeechPaused: audioController.isSpeechPaused,
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:633:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+631 |         if let message {
+632 |             actions.contextText = message.answerText
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:635:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+633 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+634 |             if message.role == .assistant {
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+<PROJECT>/Sources/ForgetfulChatApp/ChatDetailView.swift:637:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+635 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+636 |             } else {
+637 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+638 |             }
+639 |             actions.onDelete = {
+[32 / 43] ForgetfulChatApp-product
+[34 / 45] ForgetfulChatApp-product<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[38 / 47] ForgetfulChatApp
+[40 / 45] ForgetfulChatTests-product
+[61 / 66] ForgetfulChatTests-product
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+<PROJECT>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<PROJECT>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[68 / 72] ForgetfulChatTests-product
+Build complete! (7,02 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ComposerLayoutSettingsTests started.
+◇ Suite ThinkingControlsTests started.
+◇ Suite SettingsStoreTests started.
+◇ Test pickerPersistenceAndCapturedRequests() started.
+◇ Test dividerSaveSerializesAfterExplicitSettingsCommit() started.
+◇ Test temperatureDefaultAndOverrides() started.
+◇ Test pickerSaveRaceAndFailure() started.
+◇ Test capabilityResolutionAndInvalidChoices() started.
+◇ Test silenceDelayMigrationAndSampleBoundaries() started.
+◇ Test draftEditsRemainAvailableDuringLayoutSave() started.
+◇ Test dividerSaveDoesNotCommitUnrelatedDraft() started.
+◇ Test legacySettingsDecodeAndValidateNewPreferences() started.
+◇ Test adaptersOverrideConflictsAndPreserveTemplateFields() started.
+◇ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() started.
+◇ Test testDraftBeginCancelAndAppearancePreview() started.
+◇ Test testLoadStatesControlNetworking() started.
+◇ Test stagedDividerDoesNotWrite() started.
+◇ Test testRecoveryPreventsOrdinarySave() started.
+◇ Test visibleInputHeightRemainsBoundedByWindow() started.
+◇ Test testSaveFailureRetainsCommittedAndDraft() started.
+◇ Test testCommitBlockedByWholeDraftValidation() started.
+◇ Test clearAndImportRequireExplicitSave() started.
+✔ Test testRecoveryPreventsOrdinarySave() passed after 0.006 seconds.
+✔ Test testCommitBlockedByWholeDraftValidation() passed after 0.005 seconds.
+✔ Test stagedDividerDoesNotWrite() passed after 0.010 seconds.
+✔ Test clearAndImportRequireExplicitSave() passed after 0.010 seconds.
+✔ Test testSaveFailureRetainsCommittedAndDraft() passed after 0.010 seconds.
+✔ Test temperatureDefaultAndOverrides() passed after 0.011 seconds.
+✔ Test testLoadStatesControlNetworking() passed after 0.031 seconds.
+✔ Test capabilityResolutionAndInvalidChoices() passed after 0.031 seconds.
+✔ Test legacySettingsDecodeAndValidateNewPreferences() passed after 0.031 seconds.
+✔ Test pickerPersistenceAndCapturedRequests() passed after 0.031 seconds.
+✔ Test visibleInputHeightRemainsBoundedByWindow() passed after 0.031 seconds.
+✔ Test testDraftBeginCancelAndAppearancePreview() passed after 0.031 seconds.
+✔ Test dividerSaveDoesNotCommitUnrelatedDraft() passed after 0.031 seconds.
+✔ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() passed after 0.031 seconds.
+✔ Test silenceDelayMigrationAndSampleBoundaries() passed after 0.031 seconds.
+✔ Test adaptersOverrideConflictsAndPreserveTemplateFields() passed after 0.031 seconds.
+✔ Suite SettingsStoreTests passed after 0.031 seconds.
+✔ Test draftEditsRemainAvailableDuringLayoutSave() passed after 0.031 seconds.
+✔ Test dividerSaveSerializesAfterExplicitSettingsCommit() passed after 0.032 seconds.
+✔ Suite ComposerLayoutSettingsTests passed after 0.032 seconds.
+✔ Test pickerSaveRaceAndFailure() passed after 0.039 seconds.
+✔ Suite ThinkingControlsTests passed after 0.040 seconds.
+✔ Test run with 19 tests in 3 suites passed after 0.040 seconds.

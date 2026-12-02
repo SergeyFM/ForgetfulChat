@@ -9,7 +9,7 @@
     },
     {
       "id": "auth",
-      "label": "TTS voice discovery, numeric sentences/request and labelled speed; 1.01x = 1% faster; STT language",
+      "label": "TTS voices, sentences/request and speed; STT language and Voice Mode silence delay 0.5–10 seconds, default 2",
       "x": 40,
       "y": 220
     },
@@ -21,7 +21,7 @@
     },
     {
       "id": "params",
-      "label": "Editable prompts and context/generation limits; TTS JSON/binary; STT multipart/JSON text; validate actual audio",
+      "label": "Per-model visible temperature (default 1); API/manual editable thinking names and defaults; full-row disclosures",
       "x": 40,
       "y": 580
     },
@@ -57,7 +57,7 @@
     },
     {
       "id": "behavior",
-      "label": "Audio continues in Settings with phase/Stop; completion beep threshold, memory allowance and confirmations",
+      "label": "Audio continues in Settings with Pause/Resume/Stop and microphone Mute; completion tone, memory and confirmations",
       "x": 1020,
       "y": 220
     },

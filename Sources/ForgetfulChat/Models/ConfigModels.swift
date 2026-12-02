@@ -93,6 +93,8 @@ public struct ModelEntry: Codable, Hashable, Identifiable, Sendable {
     public var vision: Capability
     public var imageGeneration: Capability
     public var isManual: Bool                   // entered manually (never silently dropped)
+    /// Explicit thinking metadata from the last model-list API response; manual overrides live separately.
+    public var reportedThinking: ThinkingSettings?
     /// Context capacity explicitly returned by the provider's model metadata; nil means not reported.
     public var reportedContextWindow: Int?
     /// Maximum completion capacity explicitly returned by the provider; nil means not reported.
@@ -102,7 +104,7 @@ public struct ModelEntry: Codable, Hashable, Identifiable, Sendable {
     public init(id: String, name: String? = nil,
          chat: Capability = .unknown, vision: Capability = .unknown,
          imageGeneration: Capability = .unknown, isManual: Bool = false,
-         reportedContextWindow: Int? = nil, reportedMaxOutputTokens: Int? = nil) {
+         reportedContextWindow: Int? = nil, reportedMaxOutputTokens: Int? = nil, reportedThinking: ThinkingSettings? = nil) {
         self.id = id
         self.name = name ?? id
         self.chat = chat
@@ -111,6 +113,7 @@ public struct ModelEntry: Codable, Hashable, Identifiable, Sendable {
         self.isManual = isManual
         self.reportedContextWindow = reportedContextWindow
         self.reportedMaxOutputTokens = reportedMaxOutputTokens
+        self.reportedThinking = reportedThinking
     }
 }
 
@@ -138,8 +141,10 @@ public enum OutputLimitName: String, Codable, CaseIterable, Identifiable, Sendab
         }
     }
 }
-/// Typed provider parameters; nil values are omitted from requests.
+/// Typed provider parameters; blank temperature resolves to 1 and other nil values are omitted.
 public struct ProviderParams: Codable, Hashable, Sendable {
+    /// Unified provider thinking declaration; absent values use conservative automatic detection.
+    public var thinking: ThinkingSettings?
     public var temperature: Double?
     public var topP: Double?
     public var outputLimitName: OutputLimitName?
@@ -151,7 +156,7 @@ public struct ProviderParams: Codable, Hashable, Sendable {
     public var extraJSON: String
 
     /// Creates optional typed defaults and raw JSON parameters.
-    public init(temperature: Double? = nil, topP: Double? = nil,
+    public init(temperature: Double? = 1, topP: Double? = nil,
                 outputLimitName: OutputLimitName? = nil, outputLimitValue: Int? = nil,
                 seed: Int? = nil, stop: [String] = [], extraJSON: String = "", contextWindowTokens: Int? = nil) {
         self.temperature = temperature
@@ -164,12 +169,14 @@ public struct ProviderParams: Codable, Hashable, Sendable {
         self.extraJSON = extraJSON
     }
 
-    /// Empty defaults leave optional request parameters omitted.
+    /// Default parameters send temperature 1 and omit the other optional wire values.
     public static let empty = ProviderParams()
 }
 
 /// Per-model parameters and capability metadata that override provider defaults.
 public struct ModelOverride: Codable, Hashable, Sendable {
+    /// Optional complete thinking declaration overriding the provider for this model.
+    public var thinking: ThinkingSettings?
     public var temperature: Double?
     public var topP: Double?
     public var outputLimitName: OutputLimitName?
@@ -188,7 +195,7 @@ public struct ModelOverride: Codable, Hashable, Sendable {
                 outputLimitName: OutputLimitName? = nil, outputLimitValue: Int? = nil,
                 seed: Int? = nil, extraJSON: String = "", stop: [String]? = nil,
                 omittedParameterNames: [String]? = nil, thoughtProfile: ThoughtProfile? = nil,
-                capabilities: ModelCapabilities? = nil, contextWindowTokens: Int? = nil) {
+                capabilities: ModelCapabilities? = nil, contextWindowTokens: Int? = nil, thinking: ThinkingSettings? = nil) {
         self.temperature = temperature
         self.topP = topP
         self.outputLimitName = outputLimitName
@@ -200,6 +207,7 @@ public struct ModelOverride: Codable, Hashable, Sendable {
         self.omittedParameterNames = omittedParameterNames
         self.thoughtProfile = thoughtProfile
         self.capabilities = capabilities
+        self.thinking = thinking
     }
 
     /// Empty override inherits all provider-level values.
@@ -614,6 +622,8 @@ public struct AppSettings: Codable, Hashable, Sendable {
     public var imageActionInstructions: String = AppSettings.defaultImageActionInstructions
     /// Preferred composer text height in points, persisted after the user moves its divider.
     public var composerHeight: Double = 110
+    /// Saved global preference; old settings retain answer-only speech.
+    public var speakThoughts: Bool = false
     /// Enables Up/Down prompt recall instead of native vertical cursor movement.
     public var promptHistoryEnabled: Bool = true
     /// Requires a confirmation before deleting a chat or provider.
@@ -746,7 +756,7 @@ extension AppSettings {
         case defaultChatProviderID, defaultImageProviderID, globalSystemPrompt, imagePromptInstructions
         case audioProviders, defaultTTSProviderID, defaultSTTProviderID
         case completionBeepEnabled, completionBeepAfterSeconds, imageBatchLimit
-        case imageVariationInstructions, imageActionInstructions, composerHeight, promptHistoryEnabled, confirmBeforeDeleting, sessionMemoryLimitMiB, tokenCharactersPerToken
+        case imageVariationInstructions, imageActionInstructions, speakThoughts, composerHeight, promptHistoryEnabled, confirmBeforeDeleting, sessionMemoryLimitMiB, tokenCharactersPerToken
     }
 
     /// Loads the existing schema and defaults the optional additional image-profile list to empty.
@@ -774,6 +784,7 @@ extension AppSettings {
         if imageActionInstructions == Self.defaultImageActionInstructions.replacingOccurrences(of: "99", with: "16") {
             imageActionInstructions = Self.defaultImageActionInstructions
         }
+        speakThoughts = try values.decodeIfPresent(Bool.self, forKey: .speakThoughts) ?? false
         composerHeight = try values.decodeIfPresent(Double.self, forKey: .composerHeight) ?? 110
         promptHistoryEnabled = try values.decodeIfPresent(Bool.self, forKey: .promptHistoryEnabled) ?? true
         confirmBeforeDeleting = try values.decodeIfPresent(Bool.self, forKey: .confirmBeforeDeleting) ?? true
@@ -861,7 +872,10 @@ enum ConfigValidator {
         issues += parameterProblems(temperature: e.parameters.temperature, topP: e.parameters.topP,
             name: e.parameters.outputLimitName, value: e.parameters.outputLimitValue)
         if !TokenBudgetLimits.isValid(e.parameters.contextWindowTokens) { issues.append("Context window must be between 1 and \(TokenBudgetLimits.maximumTokens) tokens.") }
+        issues += e.parameters.thinking?.validationIssues ?? []
         for model in e.models {
+            issues += model.reportedThinking?.validationIssues ?? []
+            issues += e.thinkingSettings(modelID: model.id).validationIssues
             if !TokenBudgetLimits.isValid(model.reportedContextWindow) || !TokenBudgetLimits.isValid(model.reportedMaxOutputTokens) {
                 issues.append("Reported model token limits must be positive bounded integers.")
             }
@@ -870,6 +884,7 @@ enum ConfigValidator {
         if let problem = extraJSONProblem(e.parameters.extraJSON) { issues.append(problem) }
         for (id, override) in e.modelOverrides {
             if !isValidModelID(id) { issues.append("Invalid override model ID.") }
+            issues += override.thinking?.validationIssues ?? []
             issues += parameterProblems(temperature: override.temperature, topP: override.topP,
                 name: override.outputLimitName ?? e.parameters.outputLimitName,
                 value: override.outputLimitValue ?? e.parameters.outputLimitValue)
@@ -947,6 +962,7 @@ enum ConfigValidator {
             language.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) {
             issues.append("Audio language must contain 1–64 UTF-8 bytes and no control characters when set.")
         }
+        if !provider.voiceSilenceSeconds.isFinite || !(0.5...10).contains(provider.voiceSilenceSeconds) { issues.append("Voice Mode silence delay must be 0.5–10 seconds.") }
         if !(1...8).contains(provider.sentencesPerChunk) { issues.append("Sentences per speech request must be 1–8.") }
         if provider.availableVoices.count > 512 || Set(provider.availableVoices).count != provider.availableVoices.count ||
             provider.availableVoices.contains(where: { $0.isEmpty || $0.utf8.count > 128 || $0.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) }) {

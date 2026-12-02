@@ -476,3 +476,51 @@ have native help; Delete is a trash icon with accessible name. Prefetch starts t
 second bounded request during held first playback, never queues a third response
 ahead, falls back at low memory and releases all leases on Stop/normal finish.
 Source waiting/live final drain and Settings continuity retain prior guarantees.
+
+
+## 2026-11-28 controls amendment — focused checks
+
+Apply existing API-01/02/03/06, CFG-01/02/04, UI-03/06, STATE-03/06 and REL-01..04
+to the changed contracts: temperature defaults to 1 with model override/explicit
+omission; shared thinking choices serialize to the selected effort/boolean API;
+unsupported Off is absent; picker defaults survive restart and save failures retain
+committed settings; active snapshots are unchanged. Verify draft Save/Cancel,
+supported-level validation and new fields loading from older settings.
+
+Audio lifecycle checks cover reading/Voice Mode Pause/Resume/Stop, microphone
+Mute/Unmute during capture, pending transcription, playback and immediate startup;
+no muted capture is admitted and Stop releases budgets. Sample-based checks verify
+silence delays of 2 and 4 seconds and the unchanged duration cap. Native synthetic
+checks inspect visible chat/Settings controls and icon help. Physical-microphone
+and real-provider listening remain separate operator checks when prerequisites
+are absent. Preserve existing guide images and add an actual synthetic screenshot.
+
+
+UAT2 follow-up for existing API-01/03/06, CFG-01/02, UI-06 and REL cases: verify
+model-native Qwen3.8 off/low/medium/xhigh names/default and exact wire agreement,
+legacy Off preservation, no visible Thinking label or generic Default chat row,
+saved model choices and explicit wire omission behavior. Check actual visible
+help repeatedly across buttons, while paused/status timers refresh, on disabled
+controls and after returning from Settings; ensure focus/clicks remain intact.
+A production-view test with synthetic capture must find one Voice Mode stop and
+verify mute/finish/pause frames precede the voice picker. No real microphone input
+is needed for that layout assertion; physical listening remains separate UAT.
+
+### 2026-11-29 scoped Read Replies follow-up
+
+Use synthetic TTS/chat streams: enable during generation, verify existing prefix
+and future typed replies, Speak thoughts both states, no microphone/auto-send,
+Pause/Stop and navigation cleanup. Check every model's temperature field and
+wire default/override; API thinking metadata, invalid/missing fallback and manual
+custom-name persistence. Native Settings clicks must expand via heading text,
+and allow add/rename/remove without saving on Cancel. Preserve older guide PNGs.
+Record exact packaged build/OS, native actions and privacy trace in
+`docs/development/evidence/read-replies-20261129/report.md`. Historical broad gates
+remain independent.
+
+### 2026-12-02 — Saved speech preference
+
+Verify Speak thoughts true and false across chat creation and repository reload;
+older files default false. Native synthetic checkbox writes may add only the
+default-false speakThoughts setting, with no content/audio persistence. Check
+normal release0.2.6, fresh screenshots, annotated README and package integrity.

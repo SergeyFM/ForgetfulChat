@@ -1,0 +1,11 @@
+{
+  "version": "0.2.5-uat.20261128.1",
+  "archive_sha256": "fde0a449359ad2d0f5707ef31a3999adb5d07d60a7dbc128d650138d0eb43dee",
+  "zip_crc": true,
+  "payload_hashes": 10,
+  "fresh_signature": true,
+  "executable_modes": "0755",
+  "fresh_executables_match_staged": true,
+  "cli_help_exit": 0,
+  "cli_template_validate_exit": 0
+}
