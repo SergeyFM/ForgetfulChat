@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.7-uat.20261206.5",
+  "pid": 71706,
+  "bundle": "SCRATCH/ForgetfulChat.app",
+  "account": "active console",
+  "settings_home": "isolated synthetic",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "config_mode": "0o600",
+  "saved_settings_unchanged_after_theme_roundtrip_and_draft_cancel": true,
+  "user_app_left_running": true,
+  "normal_quit": true,
+  "clipboard_used": false,
+  "microphone_used": false,
+  "steps_observed": 9,
+  "z_image_guidance_sent": false,
+  "sd_steps_observed": 20,
+  "sd_guidance_observed": 6.5,
+  "gui_speech": {
+    "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+    "voice": "ryan",
+    "observed": [
+      "Preparing speech",
+      "Speaking",
+      "Speech paused",
+      "Stop to idle"
+    ]
+  },
+  "model_discovery_count": 9,
+  "voice_discovery_count": 9,
+  "actions": [
+    "Inkling story, native none level",
+    "generate image from reply via mfluxible native",
+    "enlarge image and Escape",
+    "theme light/dark roundtrip",
+    "Stable Diffusion /imagine",
+    "switch TTS model and voice",
+    "speak/pause/stop answer",
+    "Fetch Models",
+    "model gear researched native levels",
+    "native image settings support configuration in draft",
+    "model-specific voice discovery",
+    "Cancel draft",
+    "Quit"
+  ]
+}

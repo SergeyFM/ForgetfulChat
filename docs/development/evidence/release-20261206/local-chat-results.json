@@ -1,0 +1,86 @@
+[
+  {
+    "answer": "\n\n221",
+    "completed": true,
+    "model": "Qwen3.8-27B-U-MLX-8bit",
+    "seconds": 9.479962541721761,
+    "thought_characters": 139,
+    "reasoning_effort": "xhigh",
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "output_limit": 1024,
+    "wire_sha256": "c9ecea1d11be360974b05d0c775c42f1365414d6bb7e0b82f9c21820c5ece893"
+  },
+  {
+    "answer": "221",
+    "completed": true,
+    "model": "Inkling-2-Mini-U-MLX",
+    "seconds": 10.043260083533823,
+    "thought_characters": 165,
+    "reasoning_effort": "high",
+    "chat_template_kwargs": null,
+    "output_limit": 1024,
+    "wire_sha256": "55de6708247cae1a0aa741a655567ba615243fccaf605058b637bee456ab8c66"
+  },
+  {
+    "answer": "221",
+    "completed": true,
+    "model": "Inkling-2-Mini-U-MLX-mtp",
+    "seconds": 7.4567198334261775,
+    "thought_characters": 194,
+    "reasoning_effort": "high",
+    "chat_template_kwargs": null,
+    "output_limit": 1024,
+    "wire_sha256": "c66f74dae71dfd54eae1d53cf2f8f894d503a14ced3a935c627d2d4458b76aee"
+  },
+  {
+    "answer": "221",
+    "completed": true,
+    "model": "Muse-Glimmer-30B-Abliterated-MLX-q8",
+    "seconds": 28.482855124864727,
+    "thought_characters": 264,
+    "reasoning_effort": "high",
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "output_limit": 1024,
+    "wire_sha256": "420a8d8c7338e8852e3519798f6d9e74562d4b25fd50485dcccbeedee0cac778"
+  },
+  {
+    "answer": "\n\n221",
+    "completed": true,
+    "model": "Qwen3.8-27B-U-MLX-8bit-mtp",
+    "seconds": 19.541939541697502,
+    "thought_characters": 56,
+    "reasoning_effort": "xhigh",
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "output_limit": 1024,
+    "wire_sha256": "1ae384399c5f22003c52d4e196e8a2d2b4cefa435df434c18d1df53d70652e6e"
+  },
+  {
+    "answer": "221",
+    "completed": true,
+    "model": "gemma-4-31B-it-uncensored-heretic-mlx-vlm-8Bit",
+    "seconds": 24.92401458369568,
+    "thought_characters": 0,
+    "reasoning_effort": null,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "output_limit": 1024,
+    "wire_sha256": "35ef495a7709b6a7aac01d8eb9c872628ea9ff2ba2d9af77239343334db5f2cc"
+  },
+  {
+    "audio_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice-4bit",
+    "model_scoped_get": true,
+    "voices_verified": 9
+  },
+  {
+    "audio_model": "Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+    "model_scoped_get": true,
+    "voices_verified": 9
+  }
+]

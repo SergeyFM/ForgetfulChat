@@ -6,6 +6,8 @@ symlink encoding, a content manifest, and external archive checksums. It never
 archives the repository root or publishes artifacts.
 """
 import argparse
+import base64
+import json
 import hashlib
 import os
 from pathlib import Path, PurePosixPath
@@ -25,6 +27,9 @@ APP_BUNDLE_NAME = 'ForgetfulChat.app'
 CONTENT_MANIFEST_NAME = 'CONTENT_SHA256SUMS'
 ZIP_STAGE_FILE_ALLOWLIST = frozenset({
     'README.md',
+    'README.html',
+    'provider-configuration-skill.md',
+    'settings.example.json',
     'LICENSE',
     'THIRD_PARTY_NOTICES.md',
     'RELEASE_NOTES.md',
@@ -207,10 +212,27 @@ def write_archive_checksums(archive_path: Path) -> str:
 def _copy_release_inputs(root: Path, stage: Path) -> None:
     """Copy the fixed public license, notices and notes; keep detailed usage local."""
     release_inputs = {
+        'README.html': root / 'README.html',
+        'provider-configuration-skill.md': root / 'docs' / 'configuration.md',
+        'settings.example.json': root / 'docs' / 'settings.example.json',
         'LICENSE': root / 'LICENSE',
         'THIRD_PARTY_NOTICES.md': root / 'docs' / 'release' / 'THIRD_PARTY_NOTICES.md',
         'RELEASE_NOTES.md': root / 'docs' / 'release' / 'RELEASE_NOTES.md',
     }
+    digest = hashlib.sha256((root / 'README.md').read_bytes()).hexdigest()
+    if ('name="readme-source-sha256" content="' + digest + '"') not in (root / 'README.html').read_text(encoding='utf-8'):
+        raise ValueError('README.html is stale; run scripts/render_readme.py with Markdown==3.7.')
+    manifest = re.search(r'<meta name="readme-inputs" content="([A-Za-z0-9+/=]+)">',
+                         (root / 'README.html').read_text(encoding='utf-8'))
+    if manifest is None:
+        raise ValueError('README.html lacks its offline input manifest.')
+    for name, expected in json.loads(base64.b64decode(manifest.group(1), validate=True)).items():
+        source = (root / name).resolve(strict=True)
+        source.relative_to(root.resolve())
+        if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+            raise ValueError('README.html has stale offline references; render it again.')
+    run([str(root / '.build' / 'release' / 'ForgetfulChatConfig'), 'validate',
+         str(root / 'docs' / 'settings.example.json')], root)
     for name, source in release_inputs.items():
         if source.is_symlink() or not source.is_file():
             raise ValueError('Required release input is missing or not a regular file: ' + str(source.relative_to(root)))
@@ -235,6 +257,12 @@ def _write_release_readme(stage: Path, version: str, architecture: str) -> None:
         'Enter your endpoint, model and authentication; services and credentials are not bundled. '
         'Clear and Import change only the draft until Save; Cancel discards changes. '
         'Settings exports include credentials and must remain private. Provider tests may incur charges.\n\n'
+        'Open README.html for the offline illustrated README. The adjacent provider-configuration-skill.md '
+        'and settings.example.json supply setup instructions and a credential-free developer example. '
+        'Fetch Models opens a searchable catalog; choose models with Add/Selected, then Save Settings. '
+        'Use each model gear for overrides and the native light/dark switch beside Settings for an immediately saved theme.\n\n'
+        'mfluxible users should select the native image API so Steps is effective; Z-Image Turbo has no adjustable guidance. '
+        'Press Return in chat image controls to save their defaults for future requests.\n\n'
         '## Use\n\n'
         'Create a chat, select a model and send a prompt. Add attachments when supported by your provider. '
         'Use Generate Image or `/imagine <prompt>`; contextual requests can generate sequential batches '
@@ -355,7 +383,8 @@ def package(
             str(bundle), str(package_dir / APP_BUNDLE_NAME),
             symlinks=True, copy_function=shutil.copy2,
         )
-        shutil.copy2(str(stage / 'RELEASE_NOTES.md'), str(package_dir / 'RELEASE_NOTES.md'))
+        for name in ZIP_STAGE_FILE_ALLOWLIST:
+            shutil.copy2(str(stage / name), str(package_dir / name))
         archive = package_dir / archive_name
         create_archive(stage, archive)
         write_archive_checksums(archive)

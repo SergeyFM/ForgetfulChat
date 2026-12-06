@@ -44,6 +44,47 @@ struct SettingsStoreTests {
         else { Issue.record("Expected saved cleared configuration") }
     }
 
+    /// Header appearance saves survive Cancel without committing provider edits, including an invalid draft.
+    @Test func headerThemeSavesOnlyAppearance() async throws {
+        var original = AppSettings.initial
+        original.providers = [provider()]
+        let repository = InMemoryConfigRepository(loadResult: .loaded(original))
+        let store = SettingsStore(repository: repository)
+        store.loadFromRepository()
+        store.beginDraft()
+        store.updateDraft { $0.providers[0].name = "Unsaved"; $0.appearance.uiSize = 99 }
+        try await store.persistColorScheme("dark")
+        #expect(store.committed.appearance.colorScheme == .dark)
+        #expect(store.committed.providers == original.providers)
+        #expect(store.committed.appearance.uiSize == original.appearance.uiSize)
+        #expect(store.draftSettings.providers[0].name == "Unsaved")
+        #expect(store.draftSettings.appearance.uiSize == 99)
+        store.cancelDraft()
+        #expect(store.appearanceValues.colorScheme == "dark")
+        let reloaded = SettingsStore(repository: repository)
+        reloaded.loadFromRepository()
+        #expect(reloaded.appearanceValues.colorScheme == "dark")
+    }
+
+    /// A failed immediate save preserves committed and preview themes and permits a later retry.
+    @Test func headerThemeFailurePreservesDraft() async throws {
+        let repository = InMemoryConfigRepository(loadResult: .loaded(.initial))
+        let store = SettingsStore(repository: repository)
+        store.loadFromRepository()
+        store.beginDraft()
+        store.updateDraft { $0.appearance.colorScheme = .light }
+        let before = store.draftSettings
+        repository.failSaves = true
+        do { try await store.persistColorScheme("dark"); Issue.record("Expected write failure") }
+        catch { }
+        #expect(store.committed == .initial)
+        #expect(store.draftSettings == before)
+        #expect(!store.isSavingSettings)
+        repository.failSaves = false
+        try await store.persistColorScheme("dark")
+        #expect(store.appearanceValues.colorScheme == "dark")
+    }
+
     /// Recognizes a repository load state without requiring its associated-value enum to be Equatable.
     private func isRecovery(_ state: ConfigLoadState, problem: ConfigProblem) -> Bool {
         if case .recovery(problem) = state { true } else { false }

@@ -1,0 +1,24 @@
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375815,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375815,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"role":"assistant"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":"The"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" user wants only the integer. Compute"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" 13*17 = 13*10"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" + 13*7 = 130"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" + 91 = 221. Need"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" answer only integer. Ensure no extra text"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":"."}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"content":"221"}}]}
+
+data: {"id":"chatcmpl-d7d9191e","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

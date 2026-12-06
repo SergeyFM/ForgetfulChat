@@ -1,0 +1,24 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 7] ForgetfulChatTests-product
+[4 / 9] ForgetfulChatTests-product
+[7 / 10] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[9 / 13] ForgetfulChatTests-product
+Build complete! (4,50 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AudioControllerTests started.
+◇ Suite LocalModelMetadataTests started.
+◇ Test chatVoiceSelectionIsScopedAndValidated() started.
+◇ Test voiceChoiceDoesNotCrossModelOrEndpointEdits() started.
+◇ Test independentCandidateOfflineWireContracts() started.
+✔ Test chatVoiceSelectionIsScopedAndValidated() passed after 0.001 seconds.
+✔ Test voiceChoiceDoesNotCrossModelOrEndpointEdits() passed after 0.001 seconds.
+✔ Test independentCandidateOfflineWireContracts() passed after 0.001 seconds.
+✔ Suite AudioControllerTests passed after 0.001 seconds.
+✔ Suite LocalModelMetadataTests passed after 0.001 seconds.
+✔ Test run with 3 tests in 2 suites passed after 0.001 seconds.

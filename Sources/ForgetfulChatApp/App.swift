@@ -380,7 +380,7 @@ public final class AppShellModel: ObservableObject {
         return ProviderConnectionTest(coordinator: requestCoordinator).previewImageProvider(provider, settings: settingsStore.draftSettings)
     }
 
-    /// Discovers models only after an explicit request and merges success into the editor draft.
+    /// Fetches a catalog after an explicit request without changing model membership; selected entries receive refreshed metadata.
     public func discoverProviderModels(providerID: UUID) async throws -> ModelDiscoveryResult {
         guard settingsStore.issues.isEmpty,
               let provider = settingsStore.draftSettings.providers.first(where: { $0.id == providerID }) else {
@@ -390,13 +390,11 @@ public final class AppShellModel: ObservableObject {
         guard settingsStore.draftSettings.providers.first(where: { $0.id == providerID }) == provider else {
             throw ModelDiscoveryError.transport("provider-edited-during-discovery")
         }
+        // Refresh metadata only for curated entries; discovery never selects new IDs or drops missing ones.
+        let metadata = Dictionary(uniqueKeysWithValues: result.models.map { ($0.id, $0) })
         settingsStore.updateDraft { settings in
-            guard let index = settings.providers.firstIndex(where: { $0.id == providerID }),
-                  settings.providers[index] == provider else { return }
-            settings.providers[index].models = result.models
-            if settings.providers[index].selectedModelID == nil {
-                settings.providers[index].selectedModelID = result.models.first?.id
-            }
+            guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+            settings.providers[index].models = provider.models.map { metadata[$0.id] ?? $0 }
         }
         refresh()
         return result
@@ -1017,17 +1015,20 @@ private struct ApplicationRoot: View {
             .scrollIndicators(.hidden)
 
             Divider()
-            Button {
-                shell.openSettings()
-            } label: {
-                Label("Settings", systemImage: "gearshape")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
+            HStack(spacing: 8) {
+                Button {
+                    shell.openSettings()
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("sidebar-settings")
+                AppearanceToggle(shell: shell)
             }
-            .buttonStyle(.plain)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .accessibilityIdentifier("sidebar-settings")
         }
         .navigationSplitViewColumnWidth(min: 190, ideal: 230)
     }

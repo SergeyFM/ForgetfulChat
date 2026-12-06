@@ -11,10 +11,10 @@ final class ImageGenerationSeed: @unchecked Sendable {
     /// Keeps seed allocation on one process-wide, lock-protected sequence.
     private init() {}
 
-    /// Supplies a fresh native-SD seed, or refreshes an explicitly configured compatible-image seed.
+    /// Supplies a fresh native image seed, or refreshes an explicitly configured compatible-image seed.
     /// Standard OpenAI image bodies without a seed never gain an unsupported wire parameter.
     func refreshing(_ body: [String: JSONValue], format: ImageAPIFormat) -> [String: JSONValue] {
-        guard format == .stableDiffusion || body["seed"] != nil else { return body }
+        guard format != .openAI || body["seed"] != nil else { return body }
         var updated = body
         updated["seed"] = .number(Double(next(excluding: body["seed"])))
         return updated

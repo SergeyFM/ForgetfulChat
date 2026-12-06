@@ -14,7 +14,7 @@ public enum LocalProviderPresets {
     /// A loopback Qwen profile; this local service accepts unauthenticated requests and no secret ships in the app.
     public static var chat: ProviderConfig {
         var value = ProviderConfig(id: chatID, name: "Local Qwen", baseURL: "http://127.0.0.1:1235/v1")
-        let model = "Qwen3.8-27B-U-MLX-8bit:no-mtp"
+        let model = "Qwen3.8-27B-U-MLX-8bit"
         value.models = [ModelEntry(id: model, name: "Qwen 3.8 27B", chat: .supported,
                                   vision: .unsupported, imageGeneration: .unsupported, isManual: true)]
         value.selectedModelID = model
@@ -39,9 +39,12 @@ public enum LocalProviderPresets {
         return value
     }
 
-    /// OpenAI-compatible loopback profile for the user's Z-Image Turbo service.
+    /// Native mfluxible loopback profile whose steps affect the user's guidance-distilled Z-Image Turbo model.
     public static var zImage: ImageProviderConfig {
-        var value = ImageProviderConfig(id: zImageID, name: "Z-Image Turbo", baseURL: "http://127.0.0.1:8420/v1")
+        var value = ImageProviderConfig(id: zImageID, name: "Z-Image Turbo", baseURL: "http://127.0.0.1:8420")
+        value.apiFormat = .mflux
+        value.imagePath = "mfluxible/v1/images/generations"
+        value.generationControls = .init(stepsKey: "steps")
         value.modelID = "z-image-turbo"
         value.sizes = ["512x512"]
         value.defaultSize = "512x512"
@@ -56,6 +59,12 @@ public enum LocalProviderPresets {
     /// Creates the first-launch UAT defaults without altering the ordinary empty schema defaults.
     public static var settings: AppSettings { addingMissing(to: .initial) }
 
+    /// Matches both saved legacy /v1 endpoints and native roots without duplicating customized image profiles.
+    private static func imageServiceRoot(_ baseURL: String) -> String {
+        let trimmed = baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return trimmed.hasSuffix("/v1") ? String(trimmed.dropLast(3)) : trimmed
+    }
+
     /// Adds missing loopback profiles and absent default references, preserving configured profiles and explicit defaults.
     public static func addingMissing(to settings: AppSettings) -> AppSettings {
         var updated = settings
@@ -68,7 +77,7 @@ public enum LocalProviderPresets {
             else { updated.additionalImageProviders.append(image) }
         }
         if !updated.allImageProviders.contains(where: { $0.id == zImageID ||
-            $0.baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == zImage.baseURL }) {
+            imageServiceRoot($0.baseURL) == zImage.baseURL }) {
             updated.additionalImageProviders.append(zImage)
         }
         if updated.defaultChatProviderID == nil {
@@ -76,7 +85,7 @@ public enum LocalProviderPresets {
         }
         if updated.defaultImageProviderID == nil {
             updated.defaultImageProviderID = updated.allImageProviders.first(where: { $0.id == zImageID ||
-                $0.baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == zImage.baseURL })?.id
+                imageServiceRoot($0.baseURL) == zImage.baseURL })?.id
                 ?? updated.resolvedDefaultImageProviderID
         }
         return updated

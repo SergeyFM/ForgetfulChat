@@ -1,0 +1,21 @@
+[
+  {
+    "bytes": 122924,
+    "decoded_seconds": 2.56,
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice-4bit",
+    "request_seconds": 2.998182125389576,
+    "voice": "serena"
+  },
+  {
+    "bytes": 103724,
+    "decoded_seconds": 2.16,
+    "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+    "request_seconds": 2.058284916449338,
+    "voice": "serena"
+  },
+  {
+    "microphone_used": false,
+    "model": "whisper-large-v3-turbo-asr-fp16",
+    "transcript": " The blue butterfly is home."
+  }
+]

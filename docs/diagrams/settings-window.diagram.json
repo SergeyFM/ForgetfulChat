@@ -3,7 +3,7 @@
   "nodes": [
     {
       "id": "general",
-      "label": "Separate LLM, Image Generation and Audio sections; shared editors; add/copy/rename/delete profiles",
+      "label": "Explicit profile selection buttons for LLM, image, TTS and STT; independent rename/delete; selected row highlighted",
       "x": 40,
       "y": 40
     },
@@ -15,19 +15,19 @@
     },
     {
       "id": "models",
-      "label": "Chat models: manual/discovery, reported limits and overrides; TTS/STT IDs and defaults stay independent",
+      "label": "Fetch/Add imports reported context/output, thinking, sampling defaults and supported names; manual overrides stay intact",
       "x": 40,
       "y": 400
     },
     {
       "id": "params",
-      "label": "Per-model visible temperature (default 1); API/manual editable thinking names and defaults; full-row disclosures",
+      "label": "Model gear: ID, temperature, thinking and token overrides; advanced provider controls expand on demand",
       "x": 40,
       "y": 580
     },
     {
       "id": "thought",
-      "label": "Thought parsing modes: auto, native, markers, both or off; native paths and marker pair (provider-wide)",
+      "label": "Editable global/provider and image instructions; user language preferred; English fallback; custom text retained",
       "x": 530,
       "y": 40
     },
@@ -39,7 +39,7 @@
     },
     {
       "id": "test",
-      "label": "Selected-profile previews + explicit tests with progress/results; image tests use fresh seeds when supported",
+      "label": "Chat Connection Test removed; Fetch is metadata only; independent image generation tests remain",
       "x": 530,
       "y": 400
     },
@@ -51,7 +51,7 @@
     },
     {
       "id": "appearance",
-      "label": "Appearance: color scheme, UI/message/code fonts and sizes; prompt history; collapse thoughts by default (off)",
+      "label": "Theme switch always beside Settings; saves immediately; system and fonts remain editable",
       "x": 1020,
       "y": 40
     },

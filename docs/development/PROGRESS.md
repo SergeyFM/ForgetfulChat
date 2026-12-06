@@ -1,3 +1,150 @@
+# 2026-12-06 — Normal0.2.8 release and publication
+
+Six real local chat models pass selected-default app-core turns; two Qwen TTS
+models and Whisper pass a RAM-only synthetic speech roundtrip. Actual Inkling,
+Z-Image Turbo and Stable Diffusion GUI results supply13 fresh screenshots.
+Native mfluxible support fixes ignored OpenAI steps; Turbo correctly hides
+guidance. Saved profiles remain unchanged, with explicit upgrade instructions.
+Full545/78, native44/5, memory/routing30/4, final preset58/4 and release build
+pass. Normal0.2.8 is the release artifact. Exact package/native checks and the
+GitHub publication state are recorded in the [report](evidence/release-20261206/report.md)
+and [publication receipt](evidence/release-20261206/publication.json). The existing
+user app and settings are untouched. Full privacy/minimumOS/Intel/quarantine and
+physical microphone gates remain separate; no new Luna rehearsal is claimed.
+
+---
+
+# 2026-12-06 — Stable divider and conditional image controls
+
+Window-space resizing removes divider feedback; native94→222→158-point drags
+match128/-64-pixel movement. Image menus show provider/model without Default.
+Guidance/Steps appear only with configured support, share request JSON, save on
+Return in chat and remain draft-backed in Settings. Invalid/model-changed fields
+are handled explicitly. Full543/78, final focused35/5 and release build pass. Local
+**0.2.7-uat.20261206.4** results and release validation are recorded in the
+[report](evidence/image-divider-20261206/report.md). No local-provider calls; setup
+skill updated without testing or an agent rehearsal, per user instruction.
+
+---
+
+# 2026-12-06 — Thinking candidate and audio identity complete
+
+Luna prepared six researched thinking declarations plus both TTS models and STT.
+Root verified isolated import/export and all28 thinking wire choices offline.
+Audio menus show profile/model and resolved defaults; empty states are explicit,
+voice overrides are model/endpoint scoped, and oMLX voice GETs can include model.
+Full offline537/77, focused18/3 and release compilation pass; manual isolated CUA
+checks confirm real audio/voice and Inkling/Qwen menus. No live result for this
+new candidate: Luna hit its usage limit, then the user prohibited local-model use.
+Final local package **0.2.7-uat.20261206.3** and precise limits: [report](evidence/thinking-audio-20261205/report.md).
+
+---
+
+# 2026-12-05 — Metadata and independent Luna setup validation complete
+
+Local **0.2.7-uat.20261205.3** is packaged. The native switch stays beside Settings
+on every route. Fetch/Add/Save/relaunch retains available API metadata without
+overwriting manual choices. Offline532/77, focused66/4, release build and fresh
+archive checks pass. Both Inkling variants and Qwen pass five production app-core
+turns; the exact packaged GUI returns221,203 and Russian Луна with separate thoughts.
+Luna independently configures a fresh isolated Mac setup and completes setup-ok
+after its audio-schema and output-budget findings improve the shipped skill.
+No guessed thinking levels, real-settings replacement, service edits or publication.
+Owned app/mock/tracer/temp homes are cleaned. No implementation work remains.
+[Final report and limitations](evidence/model-metadata-20261205/report.md).
+
+---
+
+# 2026-12-05 — Stable Settings switch, API metadata and Luna setup test
+
+Theme switch stays beside Settings on every route. Fetch/Add imports validated
+available context/output, thinking, capabilities, sampling defaults and advertised
+parameter names; missing values stay unreported and manual overrides stay intact.
+Focused66/4, full offline532/77 and release build pass. Five authorized local
+production app-core turns pass on both Inkling variants and Qwen. The configuration
+skill is being independently tested by Luna from an isolated fresh repository;
+actual outcomes and guide corrections are in the
+[report](evidence/model-metadata-20261205/report.md).
+This user authorization supersedes prior no-inference instructions for this task.
+
+---
+
+# 2026-12-05 — Provider selection and user-language prompts
+
+Reproduced the provider-list click defect on the previous UAT. Rows now use
+explicit stable-identity buttons with independent rename/delete. All three
+built-in image policies prefer user language with English fallback. Exact older
+built-ins migrate on load; custom/empty instructions remain untouched. Focused35/4
+pass; no model inference. Final evidence and package:
+[correction report](evidence/provider-language-20261205/report.md).
+
+---
+
+# 2026-12-05 — Native switch without an extra row
+
+Removed the extra theme header row. Standard native oval switch sits next to
+Export Chat; Welcome/Settings reuse the existing sidebar footer. Immediate
+persistence remains. Removed the LLM Connection Test section and its unused
+view state/actions; discovery messages remain with models. Focused44/3 pass.
+Final validation and package: [correction report](evidence/theme-correction-20261205/report.md).
+No inference calls are authorized; only synthetic fixtures are used.
+
+---
+
+# 2026-12-04 — Theme, curated model settings and offline documentation
+
+Implemented the authorized upper-right immediate theme save, compact curated
+models with gear/remove, searchable explicit Fetch membership and advanced
+provider disclosures. No local or remote model inference is permitted for this
+follow-up; synthetic discovery only. Sanitized exported settings example,
+offline HTML README and provider configuration guide are required release
+payloads. Existing packages and prior uncommitted Inkling work are preserved.
+
+Initial full core525/76, focused60/4, release build, package integrity and exact
+fresh-extracted .2 native UI checks passed within their recorded scope. Visual
+review prompted a header layout correction and independent catalog button
+accessibility. Final candidate results, commands, actual outcomes and limitations
+are maintained in [the follow-up report](evidence/settings-20261204/report.md).
+No publication or full historical privacy/platform acceptance is implied.
+
+---
+
+# 2026-12-04 — Local Inkling UAT packaged with stub-only validation
+
+User superseded the earlier no-release instruction with an explicit local UAT
+request. Created **0.2.7-uat.20261204.1** under
+`release/0.2.7-uat.20261204.1/`; normal0.2.6 remains unchanged. No runtime fix
+was justified by native reproduction; this is a regression/documentation checkpoint.
+Full offline522 tests/76 isolated runs, package build, fresh ZIP CRC/10 hashes/
+strict signature/0755 executables/bundled CLI and exact fresh-extracted native
+GUI pass. Stub-only two-turn chat confirms single221/203, separate thoughts,
+no heartbeat text/history thought replay. PID80983 quits normally;3767-row trace,
+unchanged0600 synthetic config, no extra home files/canary hits; owned resources
+cleaned. No local inference request during UAT; leave the other project's Qwen
+and server untouched. No publication/notarization or new full platform/privacy
+acceptance. [Evidence](evidence/inkling-20261204/report.md).
+
+---
+
+# 2026-12-04 — Inkling 2 Mini investigation complete
+
+Clean native Mini/MTP streams, retained high→Off/none→native0 app conversations
+and normal0.2.6 packaged Off GUI show single correct answers with separate native
+reasoning. Workaround-era duplication/analysis leakage not reproduced; no runtime
+fix justified, no model/oMLX/user-settings change. Both production app long turns
+finish in about173s despite60s idle, with no heartbeat text. Native empty-content
+prefill frames arrive about every10s. Added offline streaming/history/heartbeat
+regressions and dated provider documentation. Offline63/6 and release compilation pass; docs checker passes. No release requested; actual checks,
+fixture/provider failures, binary/PIDs, scoped traces and limitations:
+[evidence](evidence/inkling-20261204/report.md).
+
+User subsequently reserved the local LLM for another project: all live probes had
+already finished; temporary live driver removed from test target. Do not send
+further local model requests without fresh authorization. No package/publication
+or new full privacy/platform acceptance. Existing release remains unchanged.
+
+---
+
 # 2026-12-02 — GitHub release 0.2.6 published
 
 User explicitly requested publication using the ready script. Ran

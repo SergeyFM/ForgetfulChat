@@ -1,0 +1,18 @@
+{
+  "build": "0.2.7-uat.20261205.2",
+  "old_build_reproduced": "0.2.7-uat.20261205.1",
+  "mouse_click_second_image_opens_correct_editor": true,
+  "mouse_click_stt_opens_correct_editor": true,
+  "selected_row_highlight_visible": true,
+  "all_three_migrated_prompts_visible": true,
+  "english_fallback_not_mandatory": true,
+  "settings_file_unchanged_on_open_and_quit": true,
+  "config_mode": "0600",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "normal_quit": true,
+  "clipboard_changed": false,
+  "microphone_requested": false,
+  "inference_requests": 0
+}

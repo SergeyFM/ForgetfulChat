@@ -1,0 +1,82 @@
+[
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "high",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "prompt_chars" : 50,
+    "seconds" : 5.5659557916224003,
+    "thought_chars" : 127,
+    "turn" : 1
+  },
+  {
+    "answer" : "203",
+    "completed" : true,
+    "effort" : "none",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "prompt_chars" : 49,
+    "seconds" : 1.2496848753653467,
+    "thought_chars" : 207,
+    "turn" : 2
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "prompt_chars" : 50,
+    "seconds" : 1.2544107083231211,
+    "thought_chars" : 215,
+    "turn" : 3
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "prompt_chars" : 438050,
+    "seconds" : 173.52425225032493,
+    "thought_chars" : 356,
+    "turn" : 4
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "high",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "prompt_chars" : 50,
+    "seconds" : 9.3876135000027716,
+    "thought_chars" : 127,
+    "turn" : 1
+  },
+  {
+    "answer" : "203",
+    "completed" : true,
+    "effort" : "none",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "prompt_chars" : 49,
+    "seconds" : 1.4683362916111946,
+    "thought_chars" : 207,
+    "turn" : 2
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "prompt_chars" : 50,
+    "seconds" : 1.4519391669891775,
+    "thought_chars" : 215,
+    "turn" : 3
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "prompt_chars" : 438050,
+    "seconds" : 173.23068579193205,
+    "thought_chars" : 356,
+    "turn" : 4
+  }
+]

@@ -373,6 +373,28 @@ public final class SettingsStore {
         }
     }
 
+    /// Saves only the explicit header theme choice, preserving unrelated draft edits and rolling back on failure.
+    public func persistColorScheme(_ value: String) async throws {
+        guard let scheme = ColorSchemeChoice(rawValue: value) else {
+            throw SettingsStoreError.invalidDraft(["Choose light, dark or system appearance."])
+        }
+        guard !isCommitting else { throw SettingsStoreError.commitInProgress }
+        guard recoveryProblem == nil else { throw SettingsStoreError.recoveryRepairRequired }
+        var saving = committed
+        saving.appearance.colorScheme = scheme
+        isCommitting = true
+        isPersistingPreference = true
+        defer { isPersistingPreference = false; isCommitting = false }
+        try await repository.save(saving)
+        committed = saving
+        loadState = .loaded(saving)
+        if var editing = draft {
+            editing.appearance.colorScheme = scheme
+            draft = editing
+            advanceDraftRevision()
+        }
+    }
+
     /// Atomically saves the global speech preference without committing an unrelated Settings draft.
     public func persistSpeakThoughts(_ enabled: Bool) async throws {
         guard !isCommitting, draft == nil else { throw SettingsStoreError.commitInProgress }
@@ -427,6 +449,33 @@ public final class SettingsStore {
             editing.providers[draftIndex].modelOverrides[modelID] = draftOverride
             draft = editing
             advanceDraftRevision()
+        }
+    }
+
+    /// Saves an explicitly submitted chat image control as that profile's default without touching active request snapshots.
+    public func persistImageGenerationValue(_ value: Double, guidance: Bool, providerID: UUID) async throws {
+        guard !isCommitting, draft == nil else { throw SettingsStoreError.commitInProgress }
+        guard recoveryProblem == nil else { throw SettingsStoreError.recoveryRepairRequired }
+        var saving = committed
+        guard var provider = saving.imageProvider(id: providerID) else {
+            throw SettingsStoreError.invalidDraft(["Choose a configured image provider."])
+        }
+        let previous = provider
+        try provider.setGenerationValue(value, guidance: guidance)
+        if saving.imageProvider?.id == providerID { saving.imageProvider = provider }
+        else if let index = saving.additionalImageProviders.firstIndex(where: { $0.id == providerID }) {
+            saving.additionalImageProviders[index] = provider
+        }
+        let issues = ConfigValidator.validateSettings(saving)
+        guard issues.isEmpty else { throw SettingsStoreError.invalidDraft(issues) }
+        isPersistingPreference = true
+        isCommitting = true
+        defer { isPersistingPreference = false; isCommitting = false }
+        try await repository.save(saving)
+        committed = saving
+        loadState = .loaded(saving)
+        if draft?.imageProvider(id: providerID) == previous {
+            updateImageProvider(provider)
         }
     }
 

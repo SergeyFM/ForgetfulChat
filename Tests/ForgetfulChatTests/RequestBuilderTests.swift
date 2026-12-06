@@ -38,7 +38,7 @@ struct RequestBuilderTests {
             Self.message(.assistant, "", thought: "private thought"),
             Self.message(.user, "image prompt", imagePrompt: "hidden image prompt"),
             Self.message(.assistant, "image result", imagePrompt: "hidden image result"),
-            Self.message(.assistant, "completed answer")
+            Self.message(.assistant, "completed answer", thought: "completed reasoning must not be replayed")
         ]
         let snapshot = try RequestBuilder().buildChatRequest(chat: chat, provider: provider, settings: settings)
         #expect(Self.messageRoles(snapshot) == ["user", "user", "user", "assistant"])

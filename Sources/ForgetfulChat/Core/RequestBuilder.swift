@@ -223,6 +223,8 @@ public struct RequestBuilder: RequestBuilding {
                     "batch_size": .number(1), "n_iter": .number(1),
                     "send_images": .bool(true), "save_images": .bool(false),
                     "do_not_save_samples": .bool(true), "do_not_save_grid": .bool(true)]
+        } else if imageProvider.apiFormat == .mflux {
+            body = ["prompt": .string(prompt), "stream": .bool(false)]
         } else {
             body = ["model": .string(imageProvider.modelID), "prompt": .string(prompt), "n": .number(1)]
             if let responseFormat = imageProvider.responseFormat.requestValue {
@@ -230,6 +232,10 @@ public struct RequestBuilder: RequestBuilding {
             }
         }
         body.merge(try extraObject(imageProvider.extraJSON, image: true)) { _, new in new }
+        // Serialize the effective values shown by the chat, including native defaults, without guessing generic capabilities.
+        let controls = imageProvider.resolvedGenerationControls
+        if let key = controls.guidanceKey, let value = imageProvider.guidanceValue { body[key] = .number(value) }
+        if let key = controls.stepsKey, let value = imageProvider.samplingStepsValue { body[key] = .number(Double(value)) }
         try Self.applyImageResolution(resolvedSize, format: imageProvider.apiFormat, to: &body)
         // Each explicit image attempt gets a fresh seed after extra-parameter precedence is resolved.
         body = ImageGenerationSeed.shared.refreshing(body, format: imageProvider.apiFormat)
@@ -282,6 +288,9 @@ public struct RequestBuilder: RequestBuilding {
             }
             body["width"] = .number(Double(stableDiffusionDimensions.width))
             body["height"] = .number(Double(stableDiffusionDimensions.height))
+        } else if format == .mflux {
+            body["width"] = .number(Double(dimensions.width))
+            body["height"] = .number(Double(dimensions.height))
         } else {
             body["size"] = .string(dimensions.wireValue)
         }

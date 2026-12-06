@@ -1,0 +1,11 @@
+{
+  "method": "fs_usage -w -f filesys <owned test PID>",
+  "rows": 3944,
+  "startup_verified_before_app_launch": false,
+  "filter": "test PID only",
+  "preexisting_user_app_not_traced": true,
+  "owned_tracer_stopped": true,
+  "scope": "Process-attributed filesystem evidence; no claim of OS/provider erasure.",
+  "pid": 71706,
+  "startup_scope_note": "A preexisting user app remained running; only the isolated test PID was traced after launch. Startup tracing is not claimed."
+}

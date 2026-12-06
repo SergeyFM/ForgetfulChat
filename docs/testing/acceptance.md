@@ -3,11 +3,11 @@
 This matrix defines observable expected outcomes; it is not a claim that every
 case has run. Some cases have scoped implementation and UAT evidence, recorded in
 the dated sections below and the [requirement register](../requirements-and-tests.md).
-The current accepted local release is **0.2.4**, promoting user-tested
-`0.2.4-uat.20261125.1`. The [release report](../development/evidence/release-20261126/report.md)
-records its brief checks on macOS26.7.1 (25G241), arm64. Later dated reports in
-this matrix document scoped audio, scrolling, settings and image checks; older
-candidate references describe those historical runs. Full release acceptance
+Current normal delivery is **0.2.8**, authorized for publication on2026-12-06.
+The [release report](../development/evidence/release-20261206/report.md) records
+actual local chat/image/speech checks and screenshot capture on macOS26.7.1
+(25G241), arm64. Earlier dated candidate/baseline results remain historical.
+Full release acceptance
 remains separate. Each case needs its own relevant build/OS/date, command or UI
 steps, actual outcome and artifact before it counts as verified. A test count
 alone does not establish coverage. Fixtures are synthetic unless a report
@@ -524,3 +524,85 @@ Verify Speak thoughts true and false across chat creation and repository reload;
 older files default false. Native synthetic checkbox writes may add only the
 default-false speakThoughts setting, with no content/audio persistence. Check
 normal release0.2.6, fresh screenshots, annotated README and package integrity.
+
+
+## 2026-12-04 theme and model-list acceptance additions
+
+- CFG-02/UI-07: click header light/dark from Welcome, chat and Settings; verify
+  immediate 0600 persistence and restart; Cancel keeps that explicit preference
+  and discards unrelated draft edits. Inject a failed save and check rollback/error.
+- API-04/UI-06: Fetch uses GET only; curated membership and overrides stay intact.
+  Search the full catalog, add/remove selected and unselected models, open a
+  model gear, edit overrides and remove a row. Save/reopen retains membership;
+  Cancel restores it. No inference is needed to validate discovery.
+- REL-02/DOC-02/DOC-04: every new ZIP requires README.html, the standalone
+  provider configuration guide and validated settings example; verify manifest
+  bytes and offline HTML images. No private settings or credentials may be shipped.
+
+
+## 2026-12-05 appearance layout correction
+
+UI-06/UI-07/CFG-02: no additional header row; native switch beside Export Chat,
+or sharing the existing Settings footer on non-chat routes. Toggle both ways and
+verify immediate persistence and thumb state. LLM provider editor contains no
+Connection Test, synthetic preview or confirmation. Fetch/errors remain usable
+without model inference. Inspect the actual packaged native layout.
+
+
+## 2026-12-05 provider selection and language regression
+
+UI-06: click each of two chat, two image and TTS/STT provider rows. Correct
+profile-specific endpoint/model controls appear each time; switching rows never
+contacts a provider or changes a default. Rename/delete remain separate.
+CFG-01/API-04: old built-in English-only prompt/variation/action strings (16 and99)
+upgrade to user-language/English-fallback guidance; custom/empty instructions stay
+exact. IMG-01: Russian generated-image prompt passes through without translation.
+
+
+## 2026-12-05 metadata and independent setup checks
+
+UI-06/UI-07/CFG-02: switch remains in the same Settings footer on every route.
+API-03/04/CFG-01: Fetch/Add and reload retain reported limits/thinking/sampling
+metadata, modalities and parameter names, without guessing missing fields or
+replacing overrides. Nested and root limits are conservative; invalid/bool/out-of-
+range defaults and malformed parameter names remain unreported. Applying reported
+sampling is explicit; Save/Cancel retain their existing contract.
+DOC-02: a Luna subagent follows the shipped guide from a fresh isolated repository,
+researches missing thinking data, validates/imports/exports and attempts a bounded
+actual chat smoke. Distinguish metadata/config success from a completed answer;
+short output caps that exhaust reasoning do not pass inference verification.
+
+
+### 2026-12-05 — Thinking configuration and audio model identity
+
+User authorizes Luna internet research and actual thinking-level configuration
+for every local chat model, then production-app verification of that candidate.
+Chat audio choices show profile and model, including resolved defaults and missing
+configuration. Model-specific voice discovery is opt-in; voice choices follow the
+selected profile/model and cannot carry across endpoint/model edits. Several
+models use separate audio profiles. Actual results and limits are recorded in
+`docs/development/evidence/thinking-audio-20261205/report.md`.
+
+
+### 2026-12-06 — Divider and image controls follow-up
+
+User requests repair of trembling input/output divider, provider/model image labels
+without Default prefix, and conditional Guidance/Steps in chat and Settings.
+Stable window-space drag deltas replace moving-local-coordinate deltas. Explicit
+image support declarations share values with raw request JSON; unsupported controls
+are hidden, chat Return saves defaults and captured requests remain unchanged.
+The configuration skill is updated; no skill rehearsal or local-model test is
+authorized for this cycle. Actual checks/build/limitations are recorded in
+`docs/development/evidence/image-divider-20261206/report.md`.
+
+
+### 2026-12-06 — Normal0.2.8 local-provider release checks
+
+All6 configured chat models completed real app-core requests with selected thinking
+defaults. Two TTS models produced decodable WAV; Whisper transcribed synthetic
+audio without microphone capture. Native GUI exercised Inkling, mfluxible Z-Image
+and Stable Diffusion, conditional controls, saved theme, fetched metadata and
+speech pause/stop. Full545/78 and native44/5/memory30/4 checks pass; precise final
+build/signature/archive/publication results and remaining gates are in
+[the report](../development/evidence/release-20261206/report.md). Trace begins after
+launch and filters only the test PID because the user's app remains running.

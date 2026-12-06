@@ -86,6 +86,33 @@ struct FollowupControlsTests {
         #expect(early.joined() == "First sentence. Second sentence. Third sentence.")
     }
 
+    /// Older audio JSON keeps query-free voice discovery, while the opt-in survives a complete export/reload.
+    @Test func modelVoiceDiscoveryMigrationAndRoundTrip() throws {
+        var provider = AudioProviderConfig(kind: .tts)
+        var object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(provider)) as? [String: Any])
+        object.removeValue(forKey: "voicesIncludeModel")
+        let legacy = try JSONDecoder().decode(AudioProviderConfig.self,
+            from: JSONSerialization.data(withJSONObject: object))
+        #expect(!legacy.voicesIncludeModel)
+        provider.voicesIncludeModel = true
+        #expect(try JSONDecoder().decode(AudioProviderConfig.self, from: JSONEncoder().encode(provider)).voicesIncludeModel)
+    }
+
+    /// Model-specific discovery encodes the exact model as one optional query value without synthesis.
+    @Test func voiceDiscoveryCanScopeToSelectedModel() async throws {
+        var provider = AudioProviderConfig(kind: .tts)
+        provider.baseURL = "https://voices.example.invalid/v1"
+        provider.modelID = "model + /?&=日本語"
+        provider.voicesIncludeModel = true
+        let transport = ScriptedTransport(response: .init(chunks: [.init(data: Data(#"{"voices":["model-voice"]}"#.utf8))]))
+        #expect(try await AudioProviderClient(transport: transport).discoverVoices(provider: provider) == ["model-voice"])
+        let request = try #require(transport.requests.first)
+        let components = try #require(URLComponents(url: request.url, resolvingAgainstBaseURL: false))
+        #expect(components.queryItems == [URLQueryItem(name: "model", value: provider.modelID)])
+        #expect(request.body == nil)
+        #expect(request.method == "GET")
+    }
+
     /// Discovery is a GET with captured auth and no body; supported voice envelopes preserve provider order without selecting a voice.
     @Test func voicesAreExplicitBoundedAndPreserveSelectedVoice() async throws {
         var provider = AudioProviderConfig(kind: .tts)
@@ -102,6 +129,7 @@ struct FollowupControlsTests {
         #expect(request.method == "GET")
         #expect(request.body == nil)
         #expect(request.url.path == "/v1/audio/voices")
+        #expect(request.url.query == nil)
         #expect(request.headers["Authorization"] == "Bearer synthetic-secret")
         #expect(await budget.reservedBytes == 0)
         #expect(try AudioProviderClient.parseVoices(Data(#"{"data":[{"id":"F1","name":"Friendly"},{"voice_id":"M1"}]}"#.utf8)) == ["F1", "M1"])

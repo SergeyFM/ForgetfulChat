@@ -1,0 +1,51 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for production...
+[2 / 10]
+[3 / 11] ForgetfulChat
+[5 / 12] ForgetfulChat
+[8 / 10] ForgetfulChatApp-product
+PROJECT/Sources/ForgetfulChatApp/App.swift:557:90: warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 555 |                 // Dictate can finish into the composer between replies. Never interrupt its capture or any active reader.
+ 556 |                 if audioController.canStartWorkflow,
+ 557 |                    let message = current.messages.first(where: { $0.isSpeakableReply && !readRepliesSeen.contains($0.id) && ($0.state == .sending || $0.state == .completed) }) {
+     |                                                                                          `- warning: reference to property 'readRepliesSeen' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 558 |                     readRepliesSeen.insert(message.id)
+ 559 |                     speakAnswer(chatID: chatID, messageID: message.id)
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:313:34: warning: using '_' to ignore the result of a Void-returning function is redundant
+311 |             canGenerateImage: shell.chatsStore.selectedImageProvider(chatID: chatID) != nil,
+312 |             onShowImage: { partIndex, _ in openImageGallery(messageID: message.id, partIndex: partIndex) },
+313 |             onSpeakBlock: { _ in _ = shell.speakAnswer(chatID: chatID, messageID: message.id) },
+    |                                  `- warning: using '_' to ignore the result of a Void-returning function is redundant
+314 |             isSpeechActive: audioController.isSpeakingMessage(chatID: chatID, messageID: message.id),
+315 |             isSpeechPaused: audioController.isSpeechPaused,
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:646:39: warning: using '_' to ignore the result of a Void-returning function is redundant
+644 |         if let message {
+645 |             actions.contextText = message.answerText
+646 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+    |                                       `- warning: using '_' to ignore the result of a Void-returning function is redundant
+647 |             if message.role == .assistant {
+648 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:648:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+646 |             actions.speak = { text in _ = shell.speakSelectedText(text, chatID: chatID, messageID: message.id) }
+647 |             if message.role == .assistant {
+648 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+649 |             } else {
+650 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+
+PROJECT/Sources/ForgetfulChatApp/ChatDetailView.swift:650:42: warning: using '_' to ignore the result of a Void-returning function is redundant
+648 |                 actions.speakContext = { _ = shell.speakAnswer(chatID: chatID, messageID: message.id) }
+649 |             } else {
+650 |                 actions.speakContext = { _ = shell.speakSelectedText(message.answerText, chatID: chatID, messageID: message.id) }
+    |                                          `- warning: using '_' to ignore the result of a Void-returning function is redundant
+651 |             }
+652 |             actions.onDelete = {
+[10 / 11] ForgetfulChatApp-product
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[12 / 14] ForgetfulChatApp-product
+[13 / 14] ForgetfulChatApp-product
+Build complete! (32,60 sec)

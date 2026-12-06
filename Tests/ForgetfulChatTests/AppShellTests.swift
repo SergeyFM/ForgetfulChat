@@ -21,6 +21,31 @@ struct AppShellTests {
         return (AppShellModel(repository: repository, transport: transport), supportDirectory)
     }
 
+    /// Catalog discovery uses one GET and leaves the curated list, overrides and default untouched.
+    @Test func fetchingCatalogDoesNotSelectModels() async throws {
+        var provider = ProviderConfig(baseURL: "https://models.example.test/v1")
+        provider.models = [ModelEntry(id: "chosen", isManual: true)]
+        provider.selectedModelID = "chosen"
+        provider.modelOverrides["chosen"] = ModelOverride(temperature: 0.4)
+        var settings = AppSettings.initial
+        settings.providers = [provider]
+        let body = Data(#"{"data":[{"id":"chosen","max_model_len":32768},{"id":"available"}]}"#.utf8)
+        let transport = ScriptedTransport(response: .init(chunks: [.init(data: body)]))
+        let (shell, directory) = try makeShell(settings: settings, transport: transport)
+        defer { removeSupportDirectory(directory) }
+        shell.settingsStore.beginDraft()
+        let before = shell.settingsStore.draftSettings
+        let result = try await shell.discoverProviderModels(providerID: provider.id)
+        #expect(Set(result.models.map(\.id)) == ["chosen", "available"])
+        var refreshed = before
+        refreshed.providers[0].models[0].reportedContextWindow = 32768
+        #expect(shell.settingsStore.draftSettings == refreshed)
+        #expect(shell.settingsStore.committed == before)
+        #expect(transport.requests.count == 1)
+        #expect(transport.requests.first?.method == "GET")
+        #expect(transport.requests.first?.body == nil)
+    }
+
     /// Removes the per-test repository directory, including any unexpected files created by the shell.
     private func removeSupportDirectory(_ directory: URL) {
         try? FileManager.default.removeItem(at: directory)

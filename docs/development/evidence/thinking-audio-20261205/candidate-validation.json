@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-12-06",
+  "commands": [
+    "validate",
+    "isolated import",
+    "isolated export"
+  ],
+  "exits": [
+    0,
+    0,
+    0
+  ],
+  "canonical_equal": true,
+  "export_mode": "0o600",
+  "candidate_sha256": "86ffe6f617c4097bfd21a7c747a94ee50bc28bc0500b6ce47da428f0131242fb",
+  "network_calls": 0
+}

@@ -723,6 +723,13 @@ public final class RequestCoordinator: OperationEngine {
               let root = try JsonHelpers.decodeObject(data: data, maxDepth: 16) else {
             throw ImageResponseFailure.invalidEnvelope
         }
+        if snapshot.imageAPIFormat == .mflux {
+            guard root["type"] == .string("image"), case .string(let encoded)? = root["data"] else {
+                throw ImageResponseFailure.invalidEnvelope
+            }
+            do { return try JsonHelpers.base64Decode(encoded, maxBytes: Limits.perAssetMaxBytes) }
+            catch { throw ImageResponseFailure.invalidBase64 }
+        }
         if snapshot.imageAPIFormat == .stableDiffusion {
             guard case .array(let items)? = root["images"],
                   case .string(let encoded)? = items.first else { throw ImageResponseFailure.invalidEnvelope }

@@ -62,6 +62,8 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
     public var voice: String?
     /// Explicit voice-list GET path; discovery is never automatic.
     public var voicesPath: String = "audio/voices"
+    /// Adds the selected model as a query parameter for model-specific voice APIs such as oMLX.
+    public var voicesIncludeModel: Bool = false
     /// Last explicitly discovered voice identifiers, without changing the selected voice.
     public var availableVoices: [String] = []
     /// Sentences combined per TTS request; larger groups reduce network pauses (1–8).
@@ -106,7 +108,7 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
     /// Persisted profile keys; missing newer values are restored to operation defaults.
     private enum CodingKeys: String, CodingKey {
         case id, name, kind, baseURL, path, auth, customHeaders, modelID, voice, speed, language
-        case responseFormat, firstByteTimeoutSeconds, idleTimeoutSeconds, totalTimeoutSeconds, voicesPath, availableVoices, sentencesPerChunk, voiceSilenceSeconds
+        case responseFormat, firstByteTimeoutSeconds, idleTimeoutSeconds, totalTimeoutSeconds, voicesPath, voicesIncludeModel, availableVoices, sentencesPerChunk, voiceSilenceSeconds
     }
 
     /// Decodes an audio profile with backward-compatible defaults for optional tuning fields.
@@ -122,6 +124,7 @@ public struct AudioProviderConfig: Codable, Hashable, Identifiable, Sendable {
         modelID = try values.decode(String.self, forKey: .modelID)
         voice = try values.decodeIfPresent(String.self, forKey: .voice)
         voicesPath = try values.decodeIfPresent(String.self, forKey: .voicesPath) ?? "audio/voices"
+        voicesIncludeModel = try values.decodeIfPresent(Bool.self, forKey: .voicesIncludeModel) ?? false
         availableVoices = try values.decodeIfPresent([String].self, forKey: .availableVoices) ?? []
         sentencesPerChunk = try values.decodeIfPresent(Int.self, forKey: .sentencesPerChunk) ?? 2
         voiceSilenceSeconds = try values.decodeIfPresent(Double.self, forKey: .voiceSilenceSeconds) ?? 2

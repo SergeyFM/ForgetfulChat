@@ -1,0 +1,23 @@
+{
+  "build": "0.2.7-uat.20261204.3",
+  "bundle": "fresh extracted .3",
+  "header_heading_visible": true,
+  "dark_theme_restored_on_launch": true,
+  "theme_visible_in_welcome_settings_and_chat": true,
+  "search_filtered_catalog": true,
+  "saved_models": [
+    "chosen",
+    "available"
+  ],
+  "saved_model_temperature": 0.4,
+  "config_mode": "0600",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "normal_quit": true,
+  "trace_rows": 19033,
+  "trace_scope": "continuous .2 and .3 synthetic runs, including fixture failures",
+  "clipboard_changed": false,
+  "microphone_requested": false,
+  "inference_requests": 0
+}

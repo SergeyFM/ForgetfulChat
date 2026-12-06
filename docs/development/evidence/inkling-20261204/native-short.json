@@ -1,0 +1,34 @@
+[
+  {
+    "model": "Inkling-2-Mini-U-MLX",
+    "turn": 1,
+    "effort": "0",
+    "answer": "221",
+    "thought_chars": 127,
+    "events": 11
+  },
+  {
+    "model": "Inkling-2-Mini-U-MLX",
+    "turn": 2,
+    "effort": "0",
+    "answer": "203",
+    "thought_chars": 207,
+    "events": 13
+  },
+  {
+    "model": "Inkling-2-Mini-U-MLX-mtp",
+    "turn": 1,
+    "effort": "0",
+    "answer": "221",
+    "thought_chars": 127,
+    "events": 11
+  },
+  {
+    "model": "Inkling-2-Mini-U-MLX-mtp",
+    "turn": 2,
+    "effort": "0",
+    "answer": "203",
+    "thought_chars": 207,
+    "events": 12
+  }
+]

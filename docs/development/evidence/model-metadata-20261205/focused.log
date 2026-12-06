@@ -1,0 +1,166 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 16] ForgetfulChat
+[4 / 18] ForgetfulChat
+PROJECT/Package.swift: ForgetfulChat: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatConfig-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[13 / 24] ForgetfulChatConfig-product
+[16 / 27] ForgetfulChatApp-product
+[21 / 32] ForgetfulChatApp-product
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatApp-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[23 / 34] ForgetfulChatApp-product
+[27 / 36] ForgetfulChatApp
+PROJECT/Package.swift: ForgetfulChatApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[30 / 35] ForgetfulChatTests-product
+[32 / 37] ForgetfulChatTests-product
+[37 / 41] ForgetfulChatTests-productPROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (7,99 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite AppShellTests started.
+◇ Suite ModelDiscoveryTests started.
+◇ Suite TokenBudgetControlsTests started.
+◇ Suite SettingsStoreTests started.
+◇ Test discoveryDoesNotInventMissingOrInvalidCapacities() started.
+◇ Test testManualPrecedenceAndStableMerge() started.
+◇ Test outputLimitsRespectReportedCapsAndContextReservation() started.
+◇ Test manualModelRefreshesAllReportedFields() started.
+◇ Test validationAndLongStoryPresetPreserveUserChoices() started.
+◇ Test testRecoveryPreventsOrdinarySave() started.
+◇ Test testTransportFailureIsSanitized() started.
+◇ Test legacySettingsAndNewLimitsRoundTrip() started.
+◇ Test testEmptyDataList() started.
+◇ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() started.
+◇ Test headerThemeSavesOnlyAppearance() started.
+◇ Test testBodyTooLargeDoesNotReplaceExistingModels() started.
+◇ Test essentialContentOverBudgetFailsActionably() started.
+◇ Test testAllInvalidEntriesKeepExistingModels() started.
+◇ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() started.
+◇ Test testDraftBeginCancelAndAppearancePreview() started.
+◇ Test clearAndImportRequireExplicitSave() started.
+◇ Test testInvalidIDsAreSkipped() started.
+◇ Test headerThemeFailurePreservesDraft() started.
+◇ Test testInvalidListPathDoesNotStartRequest() started.
+◇ Test testDuplicateDiscoveredIDsAreFirstWins() started.
+◇ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() started.
+◇ Test testDefaultEnvelopeAndRequestContract() started.
+◇ Test testNonJSONBody() started.
+◇ Test testLoadStatesControlNetworking() started.
+◇ Test testSelectionPresenceIsReportedWithoutClearingID() started.
+◇ Test nestedMetadataAndDefaultsRoundTrip() started.
+◇ Test testHTTPFailureIsSanitized() started.
+◇ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() started.
+◇ Test testChunkBoundaryReassembly() started.
+◇ Test testSaveFailureRetainsCommittedAndDraft() started.
+◇ Test testLatestDiscoveryWinsAndMergeIsIdempotent() started.
+◇ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() started.
+◇ Test transcriptAutoFollowDecisionMatrix() started.
+◇ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() started.
+◇ Test testCommitBlockedByWholeDraftValidation() started.
+◇ Test endSessionClearsChatContentAndSelection() started.
+◇ Test composerReturnDispositionMatchesSendGateAndEditorState() started.
+◇ Test composerReturnCanQueueDuringActiveSelectedChatOperation() started.
+◇ Test modelTypeAndMalformedMetadata() started.
+◇ Test newChatWorksWithoutAConfiguredEndpoint() started.
+◇ Test testBareArrayEnvelope() started.
+◇ Test reportedThinkingMetadata() started.
+◇ Test openSettingsPublishesSettingsRoute() started.
+◇ Test modelOverrideCanChangeChatEligibility() started.
+◇ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() started.
+◇ Test openNewChatSelectsAndRoutesToFreshChat() started.
+◇ Test compositionDoesNotCreateChatOrPersistDefaults() started.
+◇ Test renameChatWithSameTitleMarksManualWithoutRefreshing() started.
+◇ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() started.
+◇ Test defaultQuitConfirmationCanBeCancelled() started.
+◇ Test missingProviderRequiresReselectionAfterProviderDeletion() started.
+◇ Test stopWithoutActiveOperationIsANoOp() started.
+◇ Test missingProviderRequiresReselectionAfterModelDeletion() started.
+◇ Test fetchingCatalogDoesNotSelectModels() started.
+◇ Test renameChatRejectsUnknownChatID() started.
+◇ Test eligibleModelsIncludeAllCapabilitiesInListOrder() started.
+◇ Test renameChatAppliesTrimmedTitleAndMarksItManual() started.
+◇ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() started.
+◇ Test welcomeMessageHasExactPrivacyText() started.
+◇ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() started.
+◇ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() started.
+◇ Test attachmentOnlyDraftCanBeSent() started.
+◇ Test fastReplyRefreshesOnFirstIdleTick() started.
+◇ Test renameChatRejectsWhitespaceAndPreservesTitle() started.
+◇ Test thoughtDisclosureDecisionMatrix() started.
+✔ Test testManualPrecedenceAndStableMerge() passed after 0.001 seconds.
+✔ Test manualModelRefreshesAllReportedFields() passed after 0.001 seconds.
+✔ Test testLatestDiscoveryWinsAndMergeIsIdempotent() passed after 0.001 seconds.
+✔ Test testInvalidListPathDoesNotStartRequest() passed after 0.001 seconds.
+✔ Test legacySettingsAndNewLimitsRoundTrip() passed after 0.002 seconds.
+✔ Test testBodyTooLargeDoesNotReplaceExistingModels() passed after 0.002 seconds.
+✔ Test testHTTPFailureIsSanitized() passed after 0.002 seconds.
+✔ Test testBareArrayEnvelope() passed after 0.002 seconds.
+✔ Test testSelectionPresenceIsReportedWithoutClearingID() passed after 0.002 seconds.
+✔ Test testEmptyDataList() passed after 0.002 seconds.
+✔ Test testAllInvalidEntriesKeepExistingModels() passed after 0.002 seconds.
+✔ Test testChunkBoundaryReassembly() passed after 0.002 seconds.
+✔ Test testDuplicateDiscoveredIDsAreFirstWins() passed after 0.002 seconds.
+✔ Test discoveryAdoptsReportedLimitsButKeepsManualCapabilities() passed after 0.002 seconds.
+✔ Test testTransportFailureIsSanitized() passed after 0.002 seconds.
+✔ Test modelTypeAndMalformedMetadata() passed after 0.002 seconds.
+✔ Test testDefaultEnvelopeAndRequestContract() passed after 0.002 seconds.
+✔ Test discoveryDoesNotInventMissingOrInvalidCapacities() passed after 0.002 seconds.
+✔ Test testNonJSONBody() passed after 0.002 seconds.
+✔ Test validationAndLongStoryPresetPreserveUserChoices() passed after 0.002 seconds.
+✔ Test reportedThinkingMetadata() passed after 0.002 seconds.
+✔ Test testInvalidIDsAreSkipped() passed after 0.002 seconds.
+✔ Test nestedMetadataAndDefaultsRoundTrip() passed after 0.004 seconds.
+✔ Suite ModelDiscoveryTests passed after 0.005 seconds.
+✔ Test essentialContentOverBudgetFailsActionably() passed after 0.005 seconds.
+✔ Test omittedOutputAndModelContextOverrideHaveEffectiveWireSemantics() passed after 0.005 seconds.
+✔ Test contextTrimsOldestCompleteExchangeWithoutMutatingChat() passed after 0.005 seconds.
+✔ Test outputLimitsRespectReportedCapsAndContextReservation() passed after 0.005 seconds.
+✔ Suite TokenBudgetControlsTests passed after 0.005 seconds.
+✔ Test testRecoveryPreventsOrdinarySave() passed after 0.006 seconds.
+✔ Test testCommitBlockedByWholeDraftValidation() passed after 0.005 seconds.
+✔ Test composerReturnCanQueueDuringActiveSelectedChatOperation() passed after 0.008 seconds.
+✔ Test headerThemeSavesOnlyAppearance() passed after 0.011 seconds.
+✔ Test clearAndImportRequireExplicitSave() passed after 0.011 seconds.
+✔ Test testSaveFailureRetainsCommittedAndDraft() passed after 0.011 seconds.
+✔ Test headerThemeFailurePreservesDraft() passed after 0.011 seconds.
+✔ Test testProviderDeletionChoicesAreExplicitOnlyWhenReferenced() passed after 0.017 seconds.
+✔ Test testDraftBeginCancelAndAppearancePreview() passed after 0.017 seconds.
+✔ Test testLoadStatesControlNetworking() passed after 0.016 seconds.
+✔ Test unsavedProviderDraftCannotEnableNetworkAndFailureIsVisible() passed after 0.016 seconds.
+✔ Test transcriptAutoFollowDecisionMatrix() passed after 0.016 seconds.
+✔ Test activityTicksRefreshOnlyDuringAndOnceAfterActivity() passed after 0.016 seconds.
+✔ Test endSessionClearsChatContentAndSelection() passed after 0.016 seconds.
+✔ Test renameChatWithSameTitleMarksManualWithoutRefreshing() passed after 0.016 seconds.
+✔ Test openSettingsPublishesSettingsRoute() passed after 0.016 seconds.
+✔ Test composerReturnDispositionMatchesSendGateAndEditorState() passed after 0.016 seconds.
+✔ Test compositionDoesNotCreateChatOrPersistDefaults() passed after 0.016 seconds.
+✔ Test newChatWorksWithoutAConfiguredEndpoint() passed after 0.016 seconds.
+✔ Test defaultQuitConfirmationCanBeCancelled() passed after 0.016 seconds.
+✔ Test missingProviderRequiresReselectionAfterProviderDeletion() passed after 0.016 seconds.
+✔ Test eligibleModelsIncludeAllCapabilitiesInListOrder() passed after 0.016 seconds.
+✔ Test modelOverrideCanChangeChatEligibility() passed after 0.016 seconds.
+✔ Test renameChatAppliesTrimmedTitleAndMarksItManual() passed after 0.016 seconds.
+✔ Test renameChatRejectsUnknownChatID() passed after 0.016 seconds.
+✔ Test attachmentDropDecisionMatrixAndNoSelectionNoOp() passed after 0.016 seconds.
+✔ Test stopWithoutActiveOperationIsANoOp() passed after 0.016 seconds.
+✔ Test thoughtDisclosureDecisionMatrix() passed after 0.016 seconds.
+✔ Test sendWithoutSelectionIsNotAcceptedAndStartsNoRequest() passed after 0.016 seconds.
+✔ Test openNewChatSelectsAndRoutesToFreshChat() passed after 0.016 seconds.
+✔ Test renameChatRejectsWhitespaceAndPreservesTitle() passed after 0.016 seconds.
+✔ Test missingProviderRequiresReselectionAfterModelDeletion() passed after 0.016 seconds.
+✔ Suite SettingsStoreTests passed after 0.017 seconds.
+✔ Test fetchingCatalogDoesNotSelectModels() passed after 0.016 seconds.
+✔ Test welcomeMessageHasExactPrivacyText() passed after 0.016 seconds.
+✔ Test attachmentDropStoresTextByBasenameAndRejectsDirectory() passed after 0.017 seconds.
+✔ Test attachmentChipRemovalFiltersOnlyTheRequestedIdentity() passed after 0.017 seconds.
+✔ Test fastReplyRefreshesOnFirstIdleTick() passed after 0.021 seconds.
+✔ Test stopChatCancelsDelayedStreamAndRetainsPartialAnswer() passed after 0.022 seconds.
+✔ Test attachmentOnlyDraftCanBeSent() passed after 0.029 seconds.
+✔ Suite AppShellTests passed after 0.030 seconds.
+✔ Test run with 66 tests in 4 suites passed after 0.030 seconds.

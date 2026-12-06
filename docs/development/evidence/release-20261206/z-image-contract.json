@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "model": "z-image-turbo",
+  "publisher": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+  "server_version": "0.9.3",
+  "reported_capabilities": {
+    "name": "z-image-turbo",
+    "default_steps": 9,
+    "supports_guidance": false,
+    "default_guidance": null
+  },
+  "native_path": "/mfluxible/v1/images/generations",
+  "compat_path": "/v1/images/generations",
+  "native_parameter_names": [
+    "prompt",
+    "width",
+    "height",
+    "steps",
+    "seed",
+    "guidance",
+    "negative_prompt",
+    "preview_every",
+    "stream",
+    "image",
+    "image_strength",
+    "mask",
+    "mask_feather",
+    "mask_composite",
+    "fractional_start"
+  ],
+  "compat_parameter_names": [
+    "prompt",
+    "model",
+    "n",
+    "size",
+    "response_format",
+    "stream",
+    "partial_images"
+  ],
+  "compat_schema_note": "Request body for the OpenAI-compatible `POST /v1/images/generations` endpoint\n(mirrors https://platform.openai.com/docs/api-reference/images/create). Only\nfields mflux can actually act on are modeled; everything else OpenAI's schema\ndefines (quality, style, background, output_format, output_compression,\nmoderation, user) is accepted and silently dropped -- pydantic ignores unknown\nfields by default, the same way an older OpenAI-compatible server would ignore a\nnewer client's extra fields.\n\n`model` and `n` exist only to be validated against, not acted on: one model runs\nper process (see server.py's module docstring), so `model` must name the model\nactually loaded (see /health) rather than silently substituting, and `n` must be\n1 since mflux generates one image per call.",
+  "schema_sha256": "666ca8db45ffded167f056a56277763cc0f9ece336514d8c421b7199232d043e"
+}

@@ -1,0 +1,10 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+{"event":"FAIL","stage":"thinking-level-missing"}
+
+Traceback (most recent call last):
+  File "PROJECT/scripts/audio-selection-smoke.py", line 185, in <module>
+    main()
+    ~~~~^^
+  File "PROJECT/scripts/audio-selection-smoke.py", line 167, in main
+    raise AssertionError('Audio selection native check failed: ' + phase)
+AssertionError: Audio selection native check failed: configured

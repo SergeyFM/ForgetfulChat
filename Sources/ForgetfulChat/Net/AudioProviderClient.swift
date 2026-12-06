@@ -73,7 +73,15 @@ public struct AudioProviderClient: Sendable {
         }
         do {
             try Task.checkCancellation()
-            let url = try resolveOperation(base: resolveBase(provider.baseURL), relative: provider.voicesPath)
+            var url = try resolveOperation(base: resolveBase(provider.baseURL), relative: provider.voicesPath)
+            if provider.voicesIncludeModel {
+                guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+                    throw AudioProviderError.invalidConfiguration
+                }
+                components.queryItems = [URLQueryItem(name: "model", value: provider.modelID)]
+                guard let scopedURL = components.url else { throw AudioProviderError.invalidConfiguration }
+                url = scopedURL
+            }
             let headers = try mergedRequestHeaders(auth: provider.auth, custom: provider.customHeaders,
                 contentType: "application/json", accept: "application/json")
             let handle = transport.start(StreamRequest(url: url, method: "GET", headers: headers, body: nil,

@@ -1,0 +1,14 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Traceback (most recent call last):
+  File "PROJECT/scripts/audio-selection-smoke.py", line 196, in <module>
+    main()
+    ~~~~^^
+  File "PROJECT/scripts/audio-selection-smoke.py", line 139, in main
+    driver = harness.compile_driver(work)
+  File "PROJECT/scripts/audio-smoke.py", line 451, in compile_driver
+    module_cache.mkdir(mode=0o700)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/var/folders/qs/vsfw63g13h12cx26l8hbjhpc0000gn/T/forgetfulchat-audio-selection-gh831iw4/swift-modules'

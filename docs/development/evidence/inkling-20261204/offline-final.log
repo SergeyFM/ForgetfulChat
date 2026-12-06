@@ -1,0 +1,170 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[1 / 1]
+[4 / 17] ForgetfulChatTests-product
+[6 / 17] ForgetfulChatTests-product
+[31 / 42] ForgetfulChatTests-product
+<project>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+<project>/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[36 / 42] ForgetfulChatTests-product
+[38 / 42] ForgetfulChatTests-product<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+Build complete! (7,96 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestCoordinatorTests started.
+◇ Suite EphemeralTransportTests started.
+◇ Suite InklingStreamingTests started.
+◇ Suite TranscriptStreamingTests started.
+◇ Suite ThoughtExtractorTests started.
+◇ Suite RequestBuilderTests started.
+◇ Test testStreamingThoughtSplitAndDoneSynthesis() started.
+◇ Test testTotalTimeout() started.
+◇ Test testCancelIsIdempotent() started.
+◇ Test testBodyTooLarge() started.
+◇ Test testEventOrderAndResponseHeaders() started.
+◇ Test testGetRedirectBudgetAndCrossOriginRejection() started.
+◇ Test nativeReasoningDoesNotDuplicateNumericAnswers() started.
+◇ Test testIdleTimeout() started.
+◇ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() started.
+◇ Test testAssetCancellationBeforeStart() started.
+◇ Test testAssetGetHasNoCredentialsOrReferer() started.
+◇ Test testFirstByteTimeout() started.
+◇ Test fencedCodeCommitsAtItsMatchingClose() started.
+◇ Test testPostRedirectRejected() started.
+◇ Test partialInlineMarkdownDoesNotAlternateBlockKinds() started.
+◇ Test completedBlocksRemainStableAsTailGrows() started.
+◇ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() started.
+◇ Test answerActionsUseStableMessageIdentifiers() started.
+◇ Test testNonSuccessBodyIsCappedAt64KiB() started.
+◇ Test testAutoMarkerSourceIgnoresLaterNativeFields() started.
+◇ Test testStableDiffusionResolutionOverrideAndProviderDefault() started.
+◇ Test testVisionMetadataDoesNotBlockImages() started.
+◇ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() started.
+◇ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+◇ Test testBothOutputLimitsFail() started.
+◇ Test testPlainTextStreamsWithoutNewline() started.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+◇ Test testThoughtNeverLeaksIntoAnswer() started.
+◇ Test testAssetByteCap() started.
+◇ Test testRepeatedPairsOrphanCloseAndNestedOpener() started.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+◇ Test longPrefillHeartbeatsRemainInvisibleAndRespectTotal() started.
+◇ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() started.
+◇ Test testOrdinaryTildeIsNotInlineCode() started.
+◇ Test testInactivityBackstopRespectsLongerFirstByteDeadline() started.
+◇ Test testStringAndImageArrayContent() started.
+◇ Test testLongLineDoesNotWaitForNewline() started.
+◇ Test testOnlyMatchingBlankFenceLineClosesCode() started.
+◇ Test testImageRequestBodyAndAccept() started.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+◇ Test testBothNativeOnlyMarkersOnlyAndOff() started.
+◇ Test testImageResolutionOverrideAndProviderDefault() started.
+◇ Test testInlineCodeAndFencesRemainLiteral() started.
+◇ Test testEncodedRequestBodyLimit() started.
+◇ Test testUnclosedThoughtAndOpeningPrefixAtEOF() started.
+◇ Test testBinaryBlockAndOversizedNote() started.
+✔ Test testFirstByteTimeout() passed after 0.006 seconds.
+✔ Test answerActionsUseStableMessageIdentifiers() passed after 0.006 seconds.
+✔ Test testIdleTimeout() passed after 0.006 seconds.
+✔ Test partialInlineMarkdownDoesNotAlternateBlockKinds() passed after 0.006 seconds.
+✔ Test terminalAnswerFlushesTailAndOnlyTrimsDisplayWhitespace() passed after 0.006 seconds.
+✔ Test testPlainTextStreamsWithoutNewline() passed after 0.006 seconds.
+✔ Test testNativeWinsSameDeltaAndDedupRemainsAtFinish() passed after 0.006 seconds.
+✔ Test completedBlocksRemainStableAsTailGrows() passed after 0.006 seconds.
+✔ Test testAutoMarkerSourceIgnoresLaterNativeFields() passed after 0.006 seconds.
+✔ Test fencedCodeCommitsAtItsMatchingClose() passed after 0.006 seconds.
+✔ Test testNativeAliasPriorityAndAnswerDoesNotSelectSource() passed after 0.006 seconds.
+✔ Test testBothOutputLimitsFail() passed after 0.006 seconds.
+✔ Test testLiteralCustomMarkersAndOrderedOverlappingPairs() passed after 0.006 seconds.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.006 seconds.
+✔ Test testOrdinaryTildeIsNotInlineCode() passed after 0.006 seconds.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.006 seconds.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.006 seconds.
+✔ Test testStreamTimeoutConfigurationUsesIdleAndTotalLimits() passed after 0.006 seconds.
+✔ Test testVisionMetadataDoesNotBlockImages() passed after 0.006 seconds.
+✔ Test testInactivityBackstopRespectsLongerFirstByteDeadline() passed after 0.006 seconds.
+✔ Test testStableDiffusionResolutionOverrideAndProviderDefault() passed after 0.006 seconds.
+✔ Test testImageRequestBodyAndAccept() passed after 0.006 seconds.
+✔ Test testBothNativeOnlyMarkersOnlyAndOff() passed after 0.006 seconds.
+✔ Test testStringAndImageArrayContent() passed after 0.006 seconds.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.006 seconds.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.006 seconds.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.006 seconds.
+✔ Test nativeReasoningDoesNotDuplicateNumericAnswers() passed after 0.006 seconds.
+✔ Test testImageResolutionOverrideAndProviderDefault() passed after 0.006 seconds.
+✔ Suite TranscriptStreamingTests passed after 0.007 seconds.
+✔ Test testAssetCancellationBeforeStart() passed after 0.007 seconds.
+✔ Test testUnclosedThoughtAndOpeningPrefixAtEOF() passed after 0.009 seconds.
+✔ Test testThoughtNeverLeaksIntoAnswer() passed after 0.010 seconds.
+✔ Test longPrefillHeartbeatsRemainInvisibleAndRespectTotal() passed after 0.010 seconds.
+✔ Suite InklingStreamingTests passed after 0.011 seconds.
+✔ Test testNonSuccessBodyIsCappedAt64KiB() passed after 0.011 seconds.
+✔ Test testAssetByteCap() passed after 0.011 seconds.
+✔ Test testBodyTooLarge() passed after 0.011 seconds.
+✔ Test testPostRedirectRejected() passed after 0.011 seconds.
+✔ Test testAssetGetHasNoCredentialsOrReferer() passed after 0.011 seconds.
+✔ Test testEventOrderAndResponseHeaders() passed after 0.011 seconds.
+✔ Test testGetRedirectBudgetAndCrossOriginRejection() passed after 0.012 seconds.
+✔ Test testRepeatedPairsOrphanCloseAndNestedOpener() passed after 0.013 seconds.
+✔ Test testStreamingThoughtSplitAndDoneSynthesis() passed after 0.019 seconds.
+◇ Test testPrefillHeartbeatsDoNotCreateTranscriptContent() started.
+✔ Test testOnlyMatchingBlankFenceLineClosesCode() passed after 0.020 seconds.
+✔ Test testInlineCodeAndFencesRemainLiteral() passed after 0.023 seconds.
+✔ Test testPrefillHeartbeatsDoNotCreateTranscriptContent() passed after 0.012 seconds.
+◇ Test testFinishReasonAllowsEOFWithoutDone() started.
+✔ Test testFinishReasonAllowsEOFWithoutDone() passed after 0.012 seconds.
+◇ Test testEOFWithoutTerminalFailsAndRetainsPartial() started.
+✔ Test testEOFWithoutTerminalFailsAndRetainsPartial() passed after 0.012 seconds.
+◇ Test testCancellationBeforeAdmissionReleasesBudgetExactlyOnce() started.
+✔ Test testCancellationBeforeAdmissionReleasesBudgetExactlyOnce() passed after 0.010 seconds.
+◇ Test testCancellationDuringStreamingHasOneStoppedTerminal() started.
+✔ Test testCancellationDuringStreamingHasOneStoppedTerminal() passed after 0.025 seconds.
+◇ Test testToolCallDeltaFailsActionably() started.
+✔ Test testToolCallDeltaFailsActionably() passed after 0.012 seconds.
+◇ Test testOversizedAnswerRetainsBoundedPartialText() started.
+✔ Test testEncodedRequestBodyLimit() passed after 0.185 seconds.
+✔ Suite RequestBuilderTests passed after 0.187 seconds.
+✔ Test testLongLineDoesNotWaitForNewline() passed after 0.258 seconds.
+✔ Suite ThoughtExtractorTests passed after 0.259 seconds.
+✔ Test testTotalTimeout() passed after 0.535 seconds.
+✔ Test testCancelIsIdempotent() passed after 0.535 seconds.
+✔ Suite EphemeralTransportTests passed after 0.536 seconds.
+✔ Test testOversizedAnswerRetainsBoundedPartialText() passed after 20.538 seconds.
+◇ Test testImageBase64ResultAndWireCap() started.
+✔ Test testImageBase64ResultAndWireCap() passed after 0.014 seconds.
+◇ Test testImageResponseCapIsEnforced() started.
+✔ Test testImageResponseCapIsEnforced() passed after 0.016 seconds.
+◇ Test testImageURLFetchUsesUnauthenticatedAssetTransfer() started.
+✔ Test testImageURLFetchUsesUnauthenticatedAssetTransfer() passed after 0.012 seconds.
+◇ Test testImageURLPerAssetCapIsEnforced() started.
+✔ Test testImageURLPerAssetCapIsEnforced() passed after 0.013 seconds.
+◇ Test testImageURLWithoutAssetTransferFailsStably() started.
+✔ Test testImageURLWithoutAssetTransferFailsStably() passed after 0.010 seconds.
+◇ Test testImageURLRejectsInsecureDowngrade() started.
+✔ Test testImageURLRejectsInsecureDowngrade() passed after 0.012 seconds.
+◇ Test testErrorMappingIsStableAndHTTPTextIsRedacted() started.
+✔ Test testErrorMappingIsStableAndHTTPTextIsRedacted() passed after 0.025 seconds.
+◇ Test testReserveFailureIsImmediateAndDoesNotStartTransport() started.
+✔ Test testReserveFailureIsImmediateAndDoesNotStartTransport() passed after 0.013 seconds.
+✔ Suite RequestCoordinatorTests passed after 20.764 seconds.
+✔ Test run with 63 tests in 6 suites passed after 20.764 seconds.

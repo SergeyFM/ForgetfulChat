@@ -1732,3 +1732,65 @@ Requested UAT/documentation workflow remains in scope.
 User requests Speak thoughts saved across chats/app launches, normal release,
 updated public docs/screenshots and an advertisement-style README screenshot
 with arrows emphasizing sound, pictures and in-memory chats.
+
+
+## 2026-12-05 follow-up authorization record
+
+User rejects the dedicated theme row, requests a standard oval sliding-thumb
+switch in the existing window header or beside Export Chat, and removes
+Connection Test from provider settings. The current correction is specified in
+SPEC's dated December 5 amendment. The earlier baseline remains unchanged above.
+
+
+## 2026-12-05 provider selection and prompt-language authorization
+
+User reports provider rows cannot open their settings and requests the defect
+fixed. User also directs all English-enforcing system instructions to follow the
+user's language, retaining English as a fallback rather than a requirement.
+The current SPEC's dated correction records implementation scope; the historical
+baseline and approval definitions above remain preserved.
+
+
+## 2026-12-05 stable theme, model metadata and skill-test authorization
+
+User directs the switch to remain beside Settings at all times, asks verification
+and import of available model settings, and reauthorizes local-model testing,
+especially Inkling. User additionally requests a setup skill usable by a less
+capable agent, documented thinking-level research when discovery is insufficient,
+and a Luna subagent test configuring this Mac from zero. The rehearsal is isolated
+and preserves the real settings; prior approval definitions remain above.
+
+
+### 2026-12-05 — Thinking configuration and audio model identity
+
+User authorizes Luna internet research and actual thinking-level configuration
+for every local chat model, then production-app verification of that candidate.
+Chat audio choices show profile and model, including resolved defaults and missing
+configuration. Model-specific voice discovery is opt-in; voice choices follow the
+selected profile/model and cannot carry across endpoint/model edits. Several
+models use separate audio profiles. Actual results and limits are recorded in
+`docs/development/evidence/thinking-audio-20261205/report.md`.
+
+
+### 2026-12-06 — Divider and image controls follow-up
+
+User requests repair of trembling input/output divider, provider/model image labels
+without Default prefix, and conditional Guidance/Steps in chat and Settings.
+Stable window-space drag deltas replace moving-local-coordinate deltas. Explicit
+image support declarations share values with raw request JSON; unsupported controls
+are hidden, chat Return saves defaults and captured requests remain unchanged.
+The configuration skill is updated; no skill rehearsal or local-model test is
+authorized for this cycle. Actual checks/build/limitations are recorded in
+`docs/development/evidence/image-divider-20261206/report.md`.
+
+
+### 2026-12-06 — Normal release and GitHub publication authorization
+
+User requests explanation of Z-Image guidance, local-model testing, new real
+screenshots, all documentation updates, a normal release and GitHub publication.
+User confirms using the same existing upload script and GUI release-file workflow.
+Live schema review exposes ignored OpenAI steps; adding explicit mfluxible native
+compatibility makes the existing Steps control effective. Saved profiles remain
+unchanged, with explicit upgrade guidance. Actual results and publication receipt
+are in docs/development/evidence/release-20261206. Approved baseline definitions
+and dated corrections above remain preserved.

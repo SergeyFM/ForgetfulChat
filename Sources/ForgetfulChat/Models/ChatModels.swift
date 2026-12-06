@@ -384,7 +384,7 @@ public struct RequestSnapshot: Sendable {
         values.removeValue(forKey: "height")
         if let resolvedSize = requestedSize ?? imageResolutionPolicy.defaultSize,
            let dimensions = ImageDimensions(resolvedSize) {
-            if imageAPIFormat == .stableDiffusion {
+            if imageAPIFormat != .openAI {
                 values["width"] = .number(Double(dimensions.width))
                 values["height"] = .number(Double(dimensions.height))
             } else {

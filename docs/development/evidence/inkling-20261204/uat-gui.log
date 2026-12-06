@@ -1,0 +1,24 @@
+Settings valid.
+PASS GUI input permissions
+Launched synthetic GUI PID 80983
+WAIT app window
+WAIT composer
+WAIT composer readback
+FILL_OK
+WAIT enabled Send
+PRESS_OK title=Send
+WAIT text 221
+WAIT_TEXT_OK text=221
+WAIT app window
+AX_DUMP path=<probe>/synthetic-uat-model-gui-turn1.txt nodes=62
+WAIT app window
+WAIT composer
+WAIT composer readback
+FILL_OK
+WAIT enabled Send
+PRESS_OK title=Send
+WAIT text 203
+WAIT_TEXT_OK text=203
+WAIT app window
+AX_DUMP path=<probe>/synthetic-uat-model-gui-turn2.txt nodes=75
+{"stub_only": true, "model": "synthetic-uat-model", "pid": "80983", "bundle": "fresh-extracted UAT 0.2.7-uat.20261204.1", "binary_sha256": "7e69b7c4595dd8d353703a154ebc92d4a6852f203eda2fad6ae095909b4ac2ea", "turns": [{"turn": 1, "expected_visible": "221"}, {"turn": 2, "expected_visible": "203"}], "settings_unchanged": true, "trace_rows": 3767, "trace_stopped": true}

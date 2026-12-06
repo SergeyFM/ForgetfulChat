@@ -1,0 +1,56 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 7] ForgetfulChatTests-product
+[4 / 9] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[9 / 13] ForgetfulChatTests-product
+Build complete! (3,67 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite FollowupControlsTests started.
+◇ Suite NativeThinkingLevelsTests started.
+◇ Suite LocalModelMetadataTests started.
+◇ Test rawChoicesAndManualOverrides() started.
+◇ Test completionToneHasExpectedDuration() started.
+◇ Test settingsBoundsAndLegacyDefaults() started.
+◇ Test voicesAreExplicitBoundedAndPreserveSelectedVoice() started.
+◇ Test legacyBinarySettingsRemainManual() started.
+◇ Test groupedSpeechPreservesTextAndEarlyFirstSentence() started.
+◇ Test customNamesRoundTripAndValidation() started.
+◇ Test configuredLimitOverridesStalePolicyAndIsCaptured() started.
+◇ Test independentCandidateOfflineWireContracts() started.
+◇ Test modelVoiceDiscoveryMigrationAndRoundTrip() started.
+◇ Test tenDifferentImagesHaveOneCompletionDuration() started.
+◇ Test omittedThinkingControlsAreNotMisrepresented() started.
+◇ Test voiceDiscoveryCanScopeToSelectedModel() started.
+◇ Test noModelNameHeuristics() started.
+◇ Test reportedLevelsAndActualDefault() started.
+◇ Test nativeNoneIsPreservedBeforeLegacyOffAlias() started.
+✔ Test noModelNameHeuristics() passed after 0.001 seconds.
+✔ Test groupedSpeechPreservesTextAndEarlyFirstSentence() passed after 0.001 seconds.
+✔ Test omittedThinkingControlsAreNotMisrepresented() passed after 0.005 seconds.
+✔ Test customNamesRoundTripAndValidation() passed after 0.005 seconds.
+✔ Test rawChoicesAndManualOverrides() passed after 0.005 seconds.
+✔ Test legacyBinarySettingsRemainManual() passed after 0.005 seconds.
+✔ Test nativeNoneIsPreservedBeforeLegacyOffAlias() passed after 0.005 seconds.
+✔ Test reportedLevelsAndActualDefault() passed after 0.006 seconds.
+✔ Suite NativeThinkingLevelsTests passed after 0.006 seconds.
+LUNA_OFFLINE_WIRE_CHOICES 28
+✔ Test voiceDiscoveryCanScopeToSelectedModel() passed after 0.028 seconds.
+✔ Test tenDifferentImagesHaveOneCompletionDuration() passed after 0.028 seconds.
+✔ Test configuredLimitOverridesStalePolicyAndIsCaptured() passed after 0.028 seconds.
+✔ Test independentCandidateOfflineWireContracts() passed after 0.028 seconds.
+✔ Test settingsBoundsAndLegacyDefaults() passed after 0.028 seconds.
+✔ Test modelVoiceDiscoveryMigrationAndRoundTrip() passed after 0.028 seconds.
+✔ Test completionToneHasExpectedDuration() passed after 0.028 seconds.
+◇ Test independentlyConfiguredThinkingSettings() started.
+✔ Test voicesAreExplicitBoundedAndPreserveSelectedVoice() passed after 0.029 seconds.
+✔ Suite FollowupControlsTests passed after 0.029 seconds.
+✔ Test independentlyConfiguredThinkingSettings() passed after 0.001 seconds.
+◇ Test authorizedLocalModels() started.
+✔ Test authorizedLocalModels() passed after 0.001 seconds.
+✔ Suite LocalModelMetadataTests passed after 0.029 seconds.
+✔ Test run with 18 tests in 3 suites passed after 0.029 seconds.

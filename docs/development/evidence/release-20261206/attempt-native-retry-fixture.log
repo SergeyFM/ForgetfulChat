@@ -1,0 +1,150 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 14]
+[2 / 7] ForgetfulChatTests-product
+[27 / 32] ForgetfulChatTests-product
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[32 / 35] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[34 / 38] ForgetfulChatTests-product
+Build complete! (5,94 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RequestCoordinatorTests started.
+◇ Suite ImageSeedUATTests started.
+◇ Suite RequestBuilderTests started.
+◇ Suite ImageGenerationControlsTests started.
+◇ Suite LocalUATProviderTests started.
+◇ Test testParameterPrecedenceStopAndOmission() started.
+◇ Test openAISeedIsOnlySentWhenConfigured() started.
+◇ Test testImageResolutionOverrideAndProviderDefault() started.
+◇ Test testStringAndImageArrayContent() started.
+◇ Test testStableDiffusionResolutionOverrideAndProviderDefault() started.
+◇ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() started.
+◇ Test testBothOutputLimitsFail() started.
+◇ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() started.
+◇ Test stableDiffusionRequestsReceiveDistinctSeeds() started.
+◇ Test testEncodedRequestBodyLimit() started.
+◇ Test invalidValuesAndUnsupportedKeysAreRejected() started.
+◇ Test testSystemOverrideAndProviderDefault() started.
+◇ Test explicitSupportAndRawValuesShareOneSource() started.
+◇ Test testTextAttachmentFenceAndTruncationNote() started.
+◇ Test nativeDefaultsAndLegacyDecoding() started.
+◇ Test testBinaryBlockAndOversizedNote() started.
+◇ Test testImageRequestBodyAndAccept() started.
+◇ Test testVisionMetadataDoesNotBlockImages() started.
+◇ Test zImagePresetAndDefault() started.
+◇ Test testFixedModelStreamAndChoiceCount() started.
+◇ Test testAddingPresetsPreservesExistingConfiguration() started.
+◇ Test testNativeImageEnvelopeIsDelivered() started.
+◇ Test customZImageEndpointIsReusedAsDefault() started.
+◇ Test testPresetsAreValidAndCredentialFree() started.
+◇ Test testNativeParametersRejectPersistenceAndOversizedImages() started.
+◇ Test mfluxControlsAreBoundedAndCaptured() started.
+◇ Test testLegacyImageSettingsDefaultToOpenAI() started.
+◇ Test testStreamingThoughtSplitAndDoneSynthesis() started.
+◇ Test testNativeRequestAndReplayKeepProtocol() started.
+✔ Test customZImageEndpointIsReusedAsDefault() passed after 0.001 seconds.
+✔ Test testAddingPresetsPreservesExistingConfiguration() passed after 0.002 seconds.
+✔ Test testLegacyImageSettingsDefaultToOpenAI() passed after 0.002 seconds.
+✔ Test testPresetsAreValidAndCredentialFree() passed after 0.003 seconds.
+✔ Test testBothOutputLimitsFail() passed after 0.003 seconds.
+✔ Test invalidValuesAndUnsupportedKeysAreRejected() passed after 0.003 seconds.
+✔ Test testNativeParametersRejectPersistenceAndOversizedImages() passed after 0.003 seconds.
+✔ Test testTextAttachmentFenceAndTruncationNote() passed after 0.006 seconds.
+✔ Test testNativeRequestAndReplayKeepProtocol() passed after 0.005 seconds.
+✔ Test testStringAndImageArrayContent() passed after 0.006 seconds.
+✔ Test testBinaryBlockAndOversizedNote() passed after 0.006 seconds.
+✔ Test testParameterPrecedenceStopAndOmission() passed after 0.006 seconds.
+✔ Test testContextFilteringKeepsUsersAndOnlyCompletedAnswers() passed after 0.006 seconds.
+✔ Test testImageRequestBodyAndAccept() passed after 0.006 seconds.
+✔ Test testFixedModelStreamAndChoiceCount() passed after 0.006 seconds.
+✔ Test testStableDiffusionResolutionOverrideAndProviderDefault() passed after 0.006 seconds.
+✔ Test testVisionMetadataDoesNotBlockImages() passed after 0.006 seconds.
+✔ Test testImageResolutionOverrideAndProviderDefault() passed after 0.006 seconds.
+✔ Test mfluxControlsAreBoundedAndCaptured() passed after 0.006 seconds.
+✔ Test testSystemOverrideAndProviderDefault() passed after 0.006 seconds.
+✘ Test zImagePresetAndDefault() recorded an issue at LocalUATProviderTests.swift:37:9: Expectation failed: request.reissued().body["seed"] != request.body["seed"]
+↳ request.reissued().body["seed"] != request.body["seed"] → false
+↳   request.reissued().body["seed"] → .number(2014527978.0)
+↳     some → .number(2014527978.0)
+↳       number → 2014527978.0
+↳   request.body["seed"] → .number(2014527978.0)
+↳     some → .number(2014527978.0)
+↳       number → 2014527978.0
+✔ Test nativeDefaultsAndLegacyDecoding() passed after 0.006 seconds.
+✘ Test zImagePresetAndDefault() failed after 0.006 seconds with 1 issue.
+↳ /// The requested image profile uses the loopback model, size and step count and is the fresh-settings default.
+✔ Test explicitSupportAndRawValuesShareOneSource() passed after 0.007 seconds.
+✔ Suite ImageGenerationControlsTests passed after 0.007 seconds.
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Bad colorspace name NSNamedColorSpace
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unrecognized colorspace number -2
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unknown number of components for colorspace model -1
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Bad colorspace name NSNamedColorSpace
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unrecognized colorspace number -2
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unknown number of components for colorspace model -1
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Bad colorspace name NSNamedColorSpace
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unrecognized colorspace number -2
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unknown number of components for colorspace model -1
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Bad colorspace name NSNamedColorSpace
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unrecognized colorspace number -2
+2026-12-06 11:08:17.070 swiftpm-testing-helper[71458:44595115] Unknown number of components for colorspace model -1
+✔ Test stableDiffusionRequestsReceiveDistinctSeeds() passed after 0.061 seconds.
+✔ Test openAISeedIsOnlySentWhenConfigured() passed after 0.061 seconds.
+✔ Test imagePromptAttributionAndExplicitReplaysRemainBoundToOriginalRequest() passed after 0.061 seconds.
+✔ Suite ImageSeedUATTests passed after 0.062 seconds.
+✔ Test testStreamingThoughtSplitAndDoneSynthesis() passed after 0.078 seconds.
+◇ Test testPrefillHeartbeatsDoNotCreateTranscriptContent() started.
+✔ Test testPrefillHeartbeatsDoNotCreateTranscriptContent() passed after 0.015 seconds.
+✔ Test testNativeImageEnvelopeIsDelivered() passed after 0.094 seconds.
+◇ Test testFinishReasonAllowsEOFWithoutDone() started.
+✘ Suite LocalUATProviderTests failed after 0.094 seconds with 1 issue.
+✔ Test testFinishReasonAllowsEOFWithoutDone() passed after 0.015 seconds.
+◇ Test testEOFWithoutTerminalFailsAndRetainsPartial() started.
+✔ Test testEOFWithoutTerminalFailsAndRetainsPartial() passed after 0.015 seconds.
+◇ Test testCancellationBeforeAdmissionReleasesBudgetExactlyOnce() started.
+✔ Test testCancellationBeforeAdmissionReleasesBudgetExactlyOnce() passed after 0.015 seconds.
+◇ Test testCancellationDuringStreamingHasOneStoppedTerminal() started.
+✔ Test testCancellationDuringStreamingHasOneStoppedTerminal() passed after 0.029 seconds.
+◇ Test testToolCallDeltaFailsActionably() started.
+✔ Test testEncodedRequestBodyLimit() passed after 0.184 seconds.
+✔ Suite RequestBuilderTests passed after 0.184 seconds.
+✔ Test testToolCallDeltaFailsActionably() passed after 0.015 seconds.
+◇ Test testOversizedAnswerRetainsBoundedPartialText() started.
+✔ Test testOversizedAnswerRetainsBoundedPartialText() passed after 20.262 seconds.
+◇ Test testImageBase64ResultAndWireCap() started.
+✔ Test testImageBase64ResultAndWireCap() passed after 0.014 seconds.
+◇ Test testImageResponseCapIsEnforced() started.
+✔ Test testImageResponseCapIsEnforced() passed after 0.019 seconds.
+◇ Test testImageURLFetchUsesUnauthenticatedAssetTransfer() started.
+✔ Test testImageURLFetchUsesUnauthenticatedAssetTransfer() passed after 0.014 seconds.
+◇ Test testImageURLPerAssetCapIsEnforced() started.
+✔ Test testImageURLPerAssetCapIsEnforced() passed after 0.016 seconds.
+◇ Test testImageURLWithoutAssetTransferFailsStably() started.
+✔ Test testImageURLWithoutAssetTransferFailsStably() passed after 0.015 seconds.
+◇ Test testImageURLRejectsInsecureDowngrade() started.
+✔ Test testImageURLRejectsInsecureDowngrade() passed after 0.011 seconds.
+◇ Test testErrorMappingIsStableAndHTTPTextIsRedacted() started.
+✔ Test testErrorMappingIsStableAndHTTPTextIsRedacted() passed after 0.030 seconds.
+◇ Test testReserveFailureIsImmediateAndDoesNotStartTransport() started.
+✔ Test testReserveFailureIsImmediateAndDoesNotStartTransport() passed after 0.015 seconds.
+✔ Suite RequestCoordinatorTests passed after 20.585 seconds.
+✘ Test run with 44 tests in 5 suites failed after 20.586 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ForgetfulChatTests (Swift Testing)

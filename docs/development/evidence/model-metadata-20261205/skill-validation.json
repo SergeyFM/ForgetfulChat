@@ -1,0 +1,6 @@
+{
+  "entrypoint": "shipped provider-configuration-skill.md copied as provider-configuration/SKILL.md",
+  "exit": 0,
+  "result": "Skill is valid!",
+  "dependency": "PyYAML6.0.4 in temporary authoring-only storage; not bundled"
+}

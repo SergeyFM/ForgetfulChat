@@ -1,0 +1,10 @@
+{
+  "version": "0.2.7-uat.20261204.1",
+  "archive_sha256": "60ba1fccc70de968a05d4c8cee603d7b77dc3569f55a17b7c60817a953b27278",
+  "manifest_payloads_verified": 10,
+  "crc": true,
+  "fresh_signature": true,
+  "executable_modes": true,
+  "bundled_cli_template_validate": true,
+  "live_inference": false
+}

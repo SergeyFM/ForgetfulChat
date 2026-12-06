@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.7-uat.20261206.4",
+  "zip_sha256": "aa3d3e12c2621fc9a70660cdd6d4cd3caa40898c4cd59160f106eeacc52c26eb",
+  "crc": "pass",
+  "payload_hashes_verified": 13,
+  "allowlist": "pass",
+  "fresh_extracted_signature": "pass",
+  "executable_modes": "pass",
+  "example_cli_validate_exit": 0,
+  "shipped_html_skill_example_equal_source": true,
+  "skill_test_or_rehearsal": "not run, per user request",
+  "provider_requests": 0
+}

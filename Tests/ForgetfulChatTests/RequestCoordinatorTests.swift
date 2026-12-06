@@ -49,6 +49,24 @@ struct RequestCoordinatorTests {
         #expect(await budget.reservedBytes == 0)
     }
 
+    /// Prefill role/empty/comment and declared keepalive frames never enter either transcript channel.
+    @Test func testPrefillHeartbeatsDoNotCreateTranscriptContent() async throws {
+        let wire = ": heartbeat\n\n" +
+            "data: {\"model\":\"keepalive\",\"choices\":[]}\n\n" +
+            "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}\n\n" +
+            "data: {\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Compute.\"}}]}\n\n" +
+            (try Self.contentEvent("221")) + "data: [DONE]\n\n"
+        let chunks = ScriptedTransport.chunks(Data(wire.utf8), splitAt: [1, 17, 83, 150])
+        let coordinator = RequestCoordinator(transport: ScriptedTransport(response: CoordinatorScriptedResponse(chunks: chunks)), assetTransfer: nil)
+        let observer = RecordingOperationObserver()
+        coordinator.start(handle: Self.handle(), observer: observer)
+        #expect(await Self.waitForTerminal(observer))
+        #expect(observer.answerText == "221")
+        #expect(observer.thoughtText == "Compute.")
+        #expect(observer.beginCount == 1)
+        #expect(observer.outcomes.count == 1)
+    }
+
     /// Accepts EOF after a finish_reason and reports [DONE]-less normal completion.
     @Test func testFinishReasonAllowsEOFWithoutDone() async throws {
         let event = Self.chatEvent(delta: #""#, finish: "stop")

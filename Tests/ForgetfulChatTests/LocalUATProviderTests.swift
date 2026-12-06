@@ -10,9 +10,9 @@ struct LocalUATProviderTests {
     @Test func zImagePresetAndDefault() throws {
         let provider = LocalProviderPresets.zImage
         #expect(provider.name == "Z-Image Turbo")
-        #expect(provider.baseURL == "http://127.0.0.1:8420/v1")
-        #expect(provider.imagePath == "images/generations")
-        #expect(provider.apiFormat == .openAI)
+        #expect(provider.baseURL == "http://127.0.0.1:8420")
+        #expect(provider.imagePath == "mfluxible/v1/images/generations")
+        #expect(provider.apiFormat == .mflux)
         #expect(provider.modelID == "z-image-turbo")
         #expect(provider.sizes == ["512x512"])
         #expect(provider.defaultSize == "512x512")
@@ -25,11 +25,15 @@ struct LocalUATProviderTests {
         #expect(settings.resolvedDefaultImageProviderID == provider.id)
         let request = try RequestBuilder().buildImageRequest(chatID: UUID(), prompt: "A red circle on white", size: nil,
                                                              imageProvider: provider, settings: settings)
-        #expect(request.operationPath == "images/generations")
-        #expect(request.body["model"] == .string("z-image-turbo"))
-        #expect(request.body["size"] == .string("512x512"))
+        #expect(request.operationPath == "mfluxible/v1/images/generations")
+        #expect(request.body["model"] == nil)
+        #expect(request.body["width"] == .number(512) && request.body["height"] == .number(512))
         #expect(request.body["steps"] == .number(9))
-        #expect(request.body["response_format"] == .string("b64_json"))
+        #expect(request.body["response_format"] == nil)
+        #expect(request.body["guidance"] == nil)
+        #expect(request.body["stream"] == .bool(false))
+        #expect(request.reissued().imageAPIFormat == .mflux)
+        #expect(request.reissued().body["steps"] == .number(9))
         #expect(request.reissued().body == request.body)
         #expect(LocalProviderPresets.addingMissing(to: settings) == settings)
     }
@@ -48,6 +52,12 @@ struct LocalUATProviderTests {
         #expect(matches == [customized])
         #expect(updated.defaultImageProviderID == customized.id)
         #expect(updated.resolvedDefaultImageProviderID == customized.id)
+        customized.baseURL += "/v1/"
+        customized.apiFormat = .openAI
+        settings.additionalImageProviders = [customized]
+        let legacy = LocalProviderPresets.addingMissing(to: settings)
+        #expect(legacy.additionalImageProviders == [customized])
+        #expect(legacy.defaultImageProviderID == customized.id)
     }
 
     /// Bundled defaults are valid, contain the requested local services and never include credentials.
@@ -55,7 +65,7 @@ struct LocalUATProviderTests {
         let settings = LocalProviderPresets.settings
         #expect(ConfigValidator.validateSettings(settings).isEmpty)
         #expect(settings.providers.count == 1)
-        #expect(settings.providers.first?.selectedModelID == "Qwen3.8-27B-U-MLX-8bit:no-mtp")
+        #expect(settings.providers.first?.selectedModelID == "Qwen3.8-27B-U-MLX-8bit")
         #expect(settings.providers.first?.auth.secret == "")
         #expect(settings.imageProvider?.auth.secret == "")
         #expect(settings.imageProvider?.apiFormat == .stableDiffusion)
@@ -132,6 +142,31 @@ struct LocalUATProviderTests {
         #expect(StableDiffusionParameters.dimensions("512x513") == nil)
     }
 
+    /// Native mfluxible captures steps, bounded dimensions and stream=false while rejecting unsupported payload fields.
+    @Test func mfluxControlsAreBoundedAndCaptured() throws {
+        var provider = LocalProviderPresets.zImage
+        var settings = AppSettings.initial
+        settings.imageProvider = provider
+        let snapshot = try RequestBuilder().buildImageRequest(chatID: UUID(), prompt: "synthetic", size: "768x512",
+            imageProvider: provider, settings: settings)
+        #expect(snapshot.body["width"] == .number(768))
+        #expect(snapshot.withImageResolution("512x768")?.body["height"] == .number(768))
+        #expect(snapshot.withImageResolution("512x768")?.body["size"] == nil)
+        #expect(snapshot.body["guidance"] == nil)
+        #expect(snapshot.withImageResolution("513x512") == nil)
+        provider.resolutionStep = 1
+        provider.defaultSize = "513x512"
+        #expect(!ConfigValidator.validateImageProvider(provider).isEmpty)
+        provider.defaultSize = "512x512"
+        for invalid in [#"{"stream":true}"#, #"{"steps":201}"#, #"{"steps":1.5}"#, #"{"guidance":"invalid"}"#, #"{"image":"private-file"}"#] {
+            provider.extraJSON = invalid
+            #expect(!ConfigValidator.validateImageProvider(provider).isEmpty)
+        }
+        provider.extraJSON = #"{"steps":12}"#
+        #expect(snapshot.body["steps"] == .number(9))
+        #expect(ConfigValidator.validateImageProvider(provider).isEmpty)
+    }
+
     /// The coordinator decodes only the first native image through the same bounded in-memory image validator.
     @Test @MainActor func testNativeImageEnvelopeIsDelivered() async throws {
         let bitmap = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 2, pixelsHigh: 2,
@@ -139,27 +174,33 @@ struct LocalUATProviderTests {
             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
         for y in 0..<2 { for x in 0..<2 { bitmap.setColor(.systemGreen, atX: x, y: y) } }
         let image = try #require(bitmap.representation(using: .png, properties: [:]))
-        let body = try JSONSerialization.data(withJSONObject: ["images": [image.base64EncodedString(), "ignored"]])
-        let transport = ScriptedTransport(response: CoordinatorScriptedResponse(chunks: [CoordinatorScriptedChunk(data: body)]))
-        let settings = LocalProviderPresets.settings
-        let snapshot = try RequestBuilder().buildImageRequest(chatID: UUID(), prompt: "synthetic", size: nil,
-            imageProvider: try #require(settings.imageProvider), settings: settings)
-        let handle = OperationHandle(opToken: snapshot.opToken, generation: 0, chatID: snapshot.chatID,
-            kind: .image, snapshotID: snapshot.id, targetMessageID: UUID(), snapshot: snapshot)
-        let observer = NativeImageObserver()
-        let coordinator = RequestCoordinator(transport: transport, assetTransfer: nil)
-        coordinator.start(handle: handle, observer: observer)
-        for _ in 0..<500 {
-            if !observer.outcomes.isEmpty { break }
-            try await Task.sleep(for: .milliseconds(10))
+        for format in [ImageAPIFormat.stableDiffusion, .mflux] {
+            let envelope: [String: Any] = format == .mflux
+                ? ["type": "image", "data": image.base64EncodedString(), "mime_type": "image/png"]
+                : ["images": [image.base64EncodedString(), "ignored"]]
+            let body = try JSONSerialization.data(withJSONObject: envelope)
+            let transport = ScriptedTransport(response: CoordinatorScriptedResponse(chunks: [CoordinatorScriptedChunk(data: body)]))
+            var settings = LocalProviderPresets.settings
+            if format == .mflux { settings.imageProvider = LocalProviderPresets.zImage }
+            let snapshot = try RequestBuilder().buildImageRequest(chatID: UUID(), prompt: "synthetic", size: nil,
+                imageProvider: try #require(settings.imageProvider), settings: settings)
+            let handle = OperationHandle(opToken: snapshot.opToken, generation: 0, chatID: snapshot.chatID,
+                kind: .image, snapshotID: snapshot.id, targetMessageID: UUID(), snapshot: snapshot)
+            let observer = NativeImageObserver()
+            let coordinator = RequestCoordinator(transport: transport, assetTransfer: nil)
+            coordinator.start(handle: handle, observer: observer)
+            for _ in 0..<500 {
+                if !observer.outcomes.isEmpty { break }
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            guard case .completedImage(let bytes) = try #require(observer.outcomes.first) else {
+                Issue.record("Expected bounded native image bytes")
+                return
+            }
+            #expect(bytes == image)
+            #expect(observer.outcomes.count == 1)
+            #expect(transport.requests.first?.maxBodyBytes == Limits.imageResponseMaxBytes)
         }
-        guard case .completedImage(let bytes) = try #require(observer.outcomes.first) else {
-            Issue.record("Expected bounded native image bytes")
-            return
-        }
-        #expect(bytes == image)
-        #expect(observer.outcomes.count == 1)
-        #expect(transport.requests.first?.maxBodyBytes == Limits.imageResponseMaxBytes)
     }
 }
 

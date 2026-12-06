@@ -1,0 +1,31 @@
+{
+  "build": "0.2.7-uat.20261204.3",
+  "launch": {
+    "bundle_id": "fm.sergey.ForgetfulChat",
+    "bundle_path_matches": true,
+    "event": "LAUNCH",
+    "pid": 87812
+  },
+  "ui": {
+    "cancel_pressed": true,
+    "catalog_add_remove": true,
+    "event": "PROVIDER_SETTINGS_UI",
+    "model_remove_icon": true,
+    "model_settings_opened": true,
+    "theme_saved_independently": true,
+    "theme_visible_in_welcome_and_settings": true
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    }
+  ],
+  "theme_on_disk": "dark",
+  "provider_settings_unchanged": true,
+  "config_mode": "0600",
+  "normal_quit": true,
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ]
+}

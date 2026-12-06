@@ -1,0 +1,26 @@
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"role":"assistant"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":"The"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" user asks for 7 times 29, answer only integer"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":". Need compute: 29*7 ="}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" 203 (30*7"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":"=210-7=203)."}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" Need final only integer. Ensure no extra text. This is"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375824,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" straightforward math, no safety issue"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375825,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":". Final only integer."}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375825,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"content":"203"}}]}
+
+data: {"id":"chatcmpl-84a112f2","object":"chat.completion.chunk","created":1796375825,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

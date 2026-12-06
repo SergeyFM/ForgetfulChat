@@ -1,0 +1,12 @@
+{
+  "case": "Inkling-2-Mini-U-MLX-long",
+  "prompt_chars": 408071,
+  "seconds": 156.47,
+  "first_body": 4.4036267921328545,
+  "first_text": 154.7710655000992,
+  "max_gap": 10.015801707748324,
+  "answer": "221",
+  "thought_chars": 191,
+  "declared_keepalive_frames": 0,
+  "empty_content_frames": 16
+}

@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "build": "0.2.7-uat.20261205.3",
+  "source": [
+    "Sources/ForgetfulChatApp/App.swift",
+    "Sources/ForgetfulChatApp/ChatDetailView.swift",
+    "Sources/ForgetfulChatApp/SettingsViews.swift",
+    "Sources/ForgetfulChat/Core/ModelDiscovery.swift",
+    "Sources/ForgetfulChat/Models/ConfigModels.swift"
+  ],
+  "tests": [
+    "Tests/ForgetfulChatTests/ModelDiscoveryTests.swift",
+    "Tests/ForgetfulChatTests/LocalModelMetadataTests.swift",
+    "scripts/provider-settings-smoke.py"
+  ],
+  "skill": "docs/configuration.md",
+  "checks": {
+    "focused_tests": 66,
+    "focused_suites": 4,
+    "full_offline_tests": 532,
+    "isolated_runs": 77,
+    "live_core_models": 3,
+    "live_core_turns": 5,
+    "gui_inkling_turns": 3,
+    "build_exit": 0,
+    "package_exit": 0,
+    "native_exit": 0,
+    "skill_validation_exit": 0,
+    "docs_exit": 0,
+    "trace_rows": 9909
+  },
+  "independent_worker": "gpt-6-luna, fresh isolated setup and completed Inkling retest after guide improvements",
+  "evidence": "docs/development/evidence/model-metadata-20261205/report.md",
+  "remaining": "User UAT and pre-existing full platform/privacy gates. Real user settings and services were not changed. All owned app/mock/trace processes and temporary homes cleaned. Prior uncommitted changes preserved."
+}

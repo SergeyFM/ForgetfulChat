@@ -1,0 +1,17 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 1]
+[2 / 7] ForgetfulChatTests-product
+[5 / 10] ForgetfulChatTests-product
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<project>/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[12 / 16] ForgetfulChatTests-product
+Build complete! (3,64 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite InklingInvestigationProbeTests started.
+◇ Test liveMultiTurn() started.
+✔ Test liveMultiTurn() passed after 367.139 seconds.
+✔ Suite InklingInvestigationProbeTests passed after 367.140 seconds.
+✔ Test run with 1 test in 1 suite passed after 367.140 seconds.

@@ -1,0 +1,5 @@
+{
+  "entrypoint": "final shipped provider-configuration-skill.md as SKILL.md",
+  "exit": 0,
+  "result": "Skill is valid!"
+}

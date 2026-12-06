@@ -1,0 +1,12 @@
+{
+  "build": "0.2.7-uat.20261205.2",
+  "zip_crc": "pass",
+  "payload_hashes": 13,
+  "fresh_extract_hashes": "pass",
+  "strict_signature": "pass",
+  "executable_modes": "0755",
+  "required_offline_documents": "pass",
+  "example_validation_and_language_policy": "pass",
+  "offline_readme_inputs": "pass",
+  "archive_sha256": "3ce64cb6df5b0920b66bd453e40c69014c2cc20aeaff9f575d6a07aa1997be52"
+}

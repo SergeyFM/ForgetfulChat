@@ -1,3 +1,94 @@
+# 0.2.8 — 2026-12-06
+
+- Saved native light/dark switch always beside Settings, without an extra header row.
+- Curated model list with gear/remove; Fetch shows the complete selected/unselected catalog and retains available metadata.
+- Provider rows open their editors reliably; built-in prompts follow the user's language with English fallback.
+- Chat menus identify provider and model; audio voices follow the selected model and endpoint.
+- Conditional Guidance/Steps in chat and Settings; Return saves chat defaults for future requests.
+- Stable input/output divider with no moving-coordinate feedback.
+- Native mfluxible image API, making Z-Image steps effective rather than silently ignored by its OpenAI route. Turbo guidance stays hidden.
+- Offline illustrated HTML README, portable provider-configuration skill and sanitized settings example in every release ZIP.
+- New screenshots from actual local Inkling, Z-Image Turbo and Stable Diffusion runs.
+
+## Existing Z-Image profiles
+
+Saved profiles are preserved. For mfluxible0.9.3, select **mfluxible native**, use
+the server root (without /v1), and path `mfluxible/v1/images/generations`. Re-enable
+Steps with9 for the checked Turbo model. Omit guidance: health reports no support
+and the native API rejects it. The separate OpenAI route ignores steps. Research
+other model/server versions rather than assuming these values are universal.
+
+## Distribution and validation
+
+Apple silicon (arm64), macOS14+ target. Ad-hoc signed; not notarized. The checked
+host is macOS26.7.1(25G241). Full545 offline tests/78 isolated runs pass, with
+focused native/memory checks, actual6-model chat and2-model TTS/Whisper checks,
+real native GUI/image generation, and fresh screenshots. Exact package integrity,
+publication state and limits are in the
+[release report](../development/evidence/release-20261206/report.md). Physical
+microphone, minimumOS runtime, Intel, quarantine and broad privacy acceptance
+remain separate. App-controlled conversation/audio storage is RAM-only; settings,
+explicit saves, macOS and provider-side retention have their own boundaries.
+
+---
+
+# 2026-12-05 — Stable theme location and imported model metadata
+
+The switch stays beside Settings on every screen. Fetch/Add displays and retains
+available context/output limits, explicit thinking metadata, capabilities,
+supported parameter names and temperature/Top P defaults. Sampling defaults are
+applied only by an explicit action; existing preferences remain intact.
+
+The setup skill includes complete speech schemas, research steps when thinking
+levels are missing, roundtrip validation and reasoning-aware smoke tests. An
+independent Luna setup rehearsal and actual local Inkling/Qwen checks are recorded
+in the [validation report](../development/evidence/model-metadata-20261205/report.md).
+
+# 2026-12-05 — Clickable provider profiles and user-language instructions
+
+Fixed provider names that did not open their editor. All chat/image/TTS/STT rows
+now select explicitly, with separate rename/delete controls and a visible
+selection highlight. Built-in image instructions follow the user's language or
+requested language; English is a fallback. Exact older defaults migrate on load,
+while custom and empty prompts remain unchanged. No translation/detection call.
+
+Local UAT validation: [correction report](../development/evidence/provider-language-20261205/report.md).
+
+# 2026-12-05 — Native light/dark switch and simpler provider settings
+
+Removed the added theme header row. A standard sliding-thumb switch sits beside
+Export Chat and shares the existing Settings footer outside chats. Theme changes
+still save immediately. Removed LLM Connection Test and its request preview;
+Fetch Models remains explicit metadata discovery without inference.
+
+Local UAT validation and limits: [correction report](../development/evidence/theme-correction-20261205/report.md).
+
+# 2026-12-04 — Theme, curated models and offline setup documents
+
+Next local UAT adds an always-visible upper-right light/dark button that saves
+immediately, independent of pending Settings edits. Provider settings show compact
+selected-model rows with gear/remove icons. Fetch Models opens a searchable
+Add/Selected catalog without inference or replacing the curated list. Advanced
+settings remain available in expandable sections. Save/Cancel still governs
+provider/model changes.
+
+New release archives require README.html with offline images/references,
+provider-configuration-skill.md and a validated credential-free settings example.
+Existing release artifacts are preserved. No server inference is used for this
+follow-up; validation scope and remaining platform/privacy gates are recorded in
+[the follow-up report](../development/evidence/settings-20261204/report.md).
+
+# 0.2.7-uat.20261204.1 — Inkling streaming verification
+
+- Local UAT checkpoint for the Inkling 2 Mini investigation; app runtime behavior is unchanged.
+- Added regression coverage for native reasoning separation, numeric streaming, history exclusion and prefill keepalives.
+- Earlier live observations found that Off/none and native effort0 still return reasoning; clean streams did not reproduce duplicated answers or analysis leakage.
+- This UAT package is validated with offline tests and synthetic stub providers only. No local inference service is contacted during UAT validation.
+
+Local arm64/macOS14+ target, ad-hoc signed UAT; no normal release publication or
+notarization. Actual checks and existing privacy/platform limits are recorded in
+`docs/development/evidence/inkling-20261204/report.md`.
+
 # 0.2.6 — 2026-12-02
 
 - Speak thoughts now persists across chats and launches; old settings default off.
@@ -537,3 +628,26 @@ maintenance session is unavailable and is not estimated.
 Credits: SergeyFM; development assistance by Codex and QwenBuilder/Hermes.
 Codex and GPT-6.1 Sol prepared the specification. MIT license and dependency notices
 are included in the ZIP. See VALIDATION.md beside the archive for checked results.
+
+
+### 2026-12-05 — Thinking configuration and audio model identity
+
+User authorizes Luna internet research and actual thinking-level configuration
+for every local chat model, then production-app verification of that candidate.
+Chat audio choices show profile and model, including resolved defaults and missing
+configuration. Model-specific voice discovery is opt-in; voice choices follow the
+selected profile/model and cannot carry across endpoint/model edits. Several
+models use separate audio profiles. Actual results and limits are recorded in
+`docs/development/evidence/thinking-audio-20261205/report.md`.
+
+
+### 2026-12-06 — Divider and image controls follow-up
+
+User requests repair of trembling input/output divider, provider/model image labels
+without Default prefix, and conditional Guidance/Steps in chat and Settings.
+Stable window-space drag deltas replace moving-local-coordinate deltas. Explicit
+image support declarations share values with raw request JSON; unsupported controls
+are hidden, chat Return saves defaults and captured requests remain unchanged.
+The configuration skill is updated; no skill rehearsal or local-model test is
+authorized for this cycle. Actual checks/build/limitations are recorded in
+`docs/development/evidence/image-divider-20261206/report.md`.

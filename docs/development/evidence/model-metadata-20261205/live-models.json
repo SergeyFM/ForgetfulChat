@@ -1,0 +1,52 @@
+[
+  {
+    "answer": "221",
+    "completed": true,
+    "context_window": 262144,
+    "expected": "221",
+    "model": "Inkling-2-Mini-U-MLX",
+    "seconds": 7.851380291394889,
+    "thinking_levels_reported": false,
+    "thought_characters": 127
+  },
+  {
+    "answer": "203",
+    "completed": true,
+    "context_window": 262144,
+    "expected": "203",
+    "model": "Inkling-2-Mini-U-MLX",
+    "seconds": 1.278844750020653,
+    "thinking_levels_reported": false,
+    "thought_characters": 196
+  },
+  {
+    "answer": "221",
+    "completed": true,
+    "context_window": 262144,
+    "expected": "221",
+    "model": "Inkling-2-Mini-U-MLX-mtp",
+    "seconds": 5.962543833535165,
+    "thinking_levels_reported": false,
+    "thought_characters": 127
+  },
+  {
+    "answer": "203",
+    "completed": true,
+    "context_window": 262144,
+    "expected": "203",
+    "model": "Inkling-2-Mini-U-MLX-mtp",
+    "seconds": 1.3857331252656877,
+    "thinking_levels_reported": false,
+    "thought_characters": 196
+  },
+  {
+    "answer": "\n\n221",
+    "completed": true,
+    "context_window": 131072,
+    "expected": "221",
+    "model": "Qwen3.8-27B-U-MLX-8bit",
+    "seconds": 16.19554300000891,
+    "thinking_levels_reported": false,
+    "thought_characters": 117
+  }
+]

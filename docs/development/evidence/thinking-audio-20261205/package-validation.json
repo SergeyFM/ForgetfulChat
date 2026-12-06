@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.7-uat.20261206.3",
+  "zip_sha256": "0988749a020ffbf97af93a514f8af7521ae2c3fa0d9779a554755d8c506c692b",
+  "crc": "pass",
+  "payload_hashes_verified": 13,
+  "fresh_extracted_signature": "pass",
+  "executable_modes": "pass",
+  "example_cli_validate_exit": 0,
+  "allowlist": "pass",
+  "shipped_skill_equals_source": true,
+  "html_equals_source": true,
+  "gui_checked_scratch_unsigned_macho_and_guide_equal": true,
+  "comparison_note": "Embedded signatures differ with Info.plist build label; signatures removed only from temporary comparison copies.",
+  "local_model_calls": 0
+}

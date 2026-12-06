@@ -1,4 +1,5 @@
 // ComposerLayoutSettingsTests.swift — divider persistence, draft isolation and explicit visible variation instructions.
+import AppKit
 import Foundation
 import Testing
 @testable import ForgetfulChat
@@ -7,6 +8,56 @@ import Testing
 /// Checks settings-only layout writes without filesystem access, GUI actions or provider traffic.
 @MainActor
 struct ComposerLayoutSettingsTests {
+    /// Reflow moves the divider under a stationary window-space pointer without feeding that movement back into the next drag delta.
+    @Test func dragUsesStableWindowCoordinatesAcrossReflow() throws {
+        var changes: [Double] = []
+        var commits: [Double] = []
+        let divider = NativeComposerDividerView(preferredHeight: 110, availableHeight: 900,
+            onHeightChange: { changes.append($0) }, onCommit: { commits.append($0) })
+        /// Creates synthetic mouse events without moving the real pointer or opening a window.
+        func event(_ type: NSEvent.EventType, y: Double) throws -> NSEvent {
+            try #require(NSEvent.mouseEvent(with: type, location: NSPoint(x: 10, y: y),
+                modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil,
+                eventNumber: 0, clickCount: 1, pressure: 1))
+        }
+        divider.mouseDown(with: try event(.leftMouseDown, y: 300))
+        divider.mouseDragged(with: try event(.leftMouseDragged, y: 320))
+        #expect(changes == [130])
+        divider.frame.origin.y += 20
+        divider.update(preferredHeight: 130, availableHeight: 900,
+            onHeightChange: { changes.append($0) }, onCommit: { commits.append($0) })
+        divider.mouseDragged(with: try event(.leftMouseDragged, y: 320))
+        divider.mouseDragged(with: try event(.leftMouseDragged, y: 335))
+        divider.mouseDragged(with: try event(.leftMouseDragged, y: 305))
+        divider.mouseUp(with: try event(.leftMouseUp, y: 305))
+        #expect(changes == [130, 130, 145, 115])
+        #expect(commits == [115])
+    }
+
+    /// Chat image submissions save only the selected profile, preserve unrelated parameters and leave committed state untouched on failure.
+    @Test func imageDefaultsPersistAtomicallyAndRespectDraftIsolation() async throws {
+        let repository = ComposerLayoutRepository()
+        let store = SettingsStore(repository: repository)
+        store.loadFromRepository()
+        let before = store.current
+        try await store.persistImageGenerationValue(4.5, guidance: true, providerID: LocalProviderPresets.imageID)
+        #expect(store.current.imageProvider?.guidanceValue == 4.5)
+        #expect(store.current.additionalImageProviders == before.additionalImageProviders)
+        #expect(await repository.log.saved.count == 1)
+        store.beginDraft()
+        await #expect(throws: SettingsStoreError.self) {
+            try await store.persistImageGenerationValue(20, guidance: false, providerID: LocalProviderPresets.imageID)
+        }
+        store.cancelDraft()
+        let failing = SettingsStore(repository: ComposerLayoutRepository(failWrites: true))
+        failing.loadFromRepository()
+        let initial = failing.current
+        await #expect(throws: ComposerLayoutFixtureError.self) {
+            try await failing.persistImageGenerationValue(4, guidance: true, providerID: LocalProviderPresets.imageID)
+        }
+        #expect(failing.current == initial)
+    }
+
     /// Existing settings load defaults for both additions and round-trip future layout/instruction edits.
     @Test func legacySettingsDecodeAndValidateNewPreferences() throws {
         let initial = LocalProviderPresets.settings

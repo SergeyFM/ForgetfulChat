@@ -1,0 +1,37 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[1 / 22]
+[2 / 13] ForgetfulChatTests-product
+[27 / 38] ForgetfulChatTests-product
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:104:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+102 |         let item = try #require(menu.items.first { $0.title == "Speak" })
+103 |         #expect(item.isEnabled)
+104 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+105 |         #expect(spoken == ["Synthetic thoughts"])
+106 |         #expect(wholeAnswerCount == 0)
+
+PROJECT/Tests/ForgetfulChatTests/SettingsFollowupTests.swift:108:39: warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+106 |         #expect(wholeAnswerCount == 0)
+107 |         view.setSelectedRange(NSRange(location: 10, length: 8))
+108 |         _ = view.perform(try #require(item.action), with: item)
+    |                                       `- warning: '#require(_:_:)' is redundant because 'item.action' never equals 'nil' (from macro 'require')
+109 |         #expect(spoken == ["Synthetic thoughts", "thoughts"])
+110 |         #expect(wholeAnswerCount == 0)
+[27 / 39] ForgetfulChatTests-product
+[28 / 39] ForgetfulChatTests-product
+[33 / 39] ForgetfulChatTests-product
+[34 / 40] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[36 / 40] ForgetfulChatTests-product
+Build complete! (4,96 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalModelMetadataTests started.
+◇ Test authorizedLocalModels() started.
+LOCAL_MODEL_RESULTS [{"answer":"221","completed":true,"context_window":262144,"expected":"221","model":"Inkling-2-Mini-U-MLX","seconds":7.8513802913948894,"thinking_levels_reported":false,"thought_characters":127},{"answer":"203","completed":true,"context_window":262144,"expected":"203","model":"Inkling-2-Mini-U-MLX","seconds":1.278844750020653,"thinking_levels_reported":false,"thought_characters":196},{"answer":"221","completed":true,"context_window":262144,"expected":"221","model":"Inkling-2-Mini-U-MLX-mtp","seconds":5.9625438335351646,"thinking_levels_reported":false,"thought_characters":127},{"answer":"203","completed":true,"context_window":262144,"expected":"203","model":"Inkling-2-Mini-U-MLX-mtp","seconds":1.3857331252656877,"thinking_levels_reported":false,"thought_characters":196},{"answer":"\n\n221","completed":true,"context_window":131072,"expected":"221","model":"Qwen3.8-27B-U-MLX-8bit","seconds":16.195543000008911,"thinking_levels_reported":false,"thought_characters":117}]
+✔ Test authorizedLocalModels() passed after 32.701 seconds.
+✔ Suite LocalModelMetadataTests passed after 32.701 seconds.
+✔ Test run with 1 test in 1 suite passed after 32.701 seconds.

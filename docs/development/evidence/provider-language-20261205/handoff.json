@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "build": "0.2.7-uat.20261205.2",
+  "source": [
+    "Sources/ForgetfulChatApp/SettingsViews.swift",
+    "Sources/ForgetfulChat/Models/ConfigModels.swift"
+  ],
+  "tests": [
+    "Tests/ForgetfulChatTests/ImageActionSettingsTests.swift",
+    "Tests/ForgetfulChatTests/UniversalImageActionTests.swift",
+    "scripts/provider-settings-smoke.py"
+  ],
+  "checks": {
+    "focused_tests": 35,
+    "focused_suites": 4,
+    "full_tests": 528,
+    "full_isolated_runs": 76,
+    "build_exit": 0,
+    "package_exit": 0,
+    "native_exit": 0,
+    "docs_exit": 0,
+    "trace_startup_verified_before_app": true,
+    "trace_rows": 3156
+  },
+  "evidence": "docs/development/evidence/provider-language-20261205/report.md",
+  "remaining": "User UAT and pre-existing full platform/privacy gates. No implementation work or owned processes remain. Prior uncommitted changes preserved."
+}

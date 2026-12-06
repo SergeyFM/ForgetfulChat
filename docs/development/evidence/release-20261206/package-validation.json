@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.8",
+  "zip_sha256": "9c794845746e67c39da629bd29f7fc2f0b15ca094a4b9a7494cf91830e71e38b",
+  "crc": "pass",
+  "payload_hashes_verified": 13,
+  "allowlist": "pass",
+  "fresh_extracted_signature": "pass",
+  "executable_modes": "pass",
+  "example_validate_exit": 0,
+  "offline_html_links": "bundled setup files or embedded anchors; supporting references explicit online",
+  "shipped_docs_equal_source": true,
+  "extracted_bundle": "SCRATCH/ForgetfulChat.app"
+}

@@ -1,0 +1,28 @@
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375816,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"role":"assistant"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":"The"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" user asks for 7 times 29"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":", answer only integer. Need compute:"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" 29*7 = 203 ("}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":"30*7=210-7="}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":"203). Need final only integer."}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375817,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" Ensure no extra text. This is straightforward"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375818,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" math, no safety issue. Final only"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375818,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"reasoning_content":" integer."}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375818,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{"content":"203"}}]}
+
+data: {"id":"chatcmpl-3d428cd1","object":"chat.completion.chunk","created":1796375818,"model":"Inkling-2-Mini-U-MLX","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

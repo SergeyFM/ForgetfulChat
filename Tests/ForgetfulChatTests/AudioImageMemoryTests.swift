@@ -84,7 +84,7 @@ struct AudioImageMemoryTests {
             try await waitUntil { playback.isPlaying }
             #expect(audio.status.failureMessage == nil)
             let png = try image()
-            let response = try JSONSerialization.data(withJSONObject: ["data": [["b64_json": png.base64EncodedString()]]])
+            let response = try JSONSerialization.data(withJSONObject: ["type": "image", "data": png.base64EncodedString()])
             transport.finish(ending: "images/generations", body: response)
             try await waitUntil { observer.outcome != nil }
             guard case .completedImage? = observer.outcome else {

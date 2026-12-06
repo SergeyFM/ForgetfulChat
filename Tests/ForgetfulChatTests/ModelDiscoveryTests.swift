@@ -5,6 +5,47 @@ import Testing
 @testable import ForgetfulChat
 
 struct ModelDiscoveryTests {
+    /// Imports documented nested limits, modalities and sampling metadata without treating defaults as token capacities.
+    @Test func nestedMetadataAndDefaultsRoundTrip() async throws {
+        let (client, _) = makeClient(body: #"{"data":[{"id":"rich","max_model_len":524288,"context_length":262144,"architecture":{"input_modalities":["text","image"],"output_modalities":["text"]},"top_provider":{"context_length":131072,"max_completion_tokens":8192},"supported_parameters":["temperature","top_p","reasoning","temperature"],"default_parameters":{"temperature":0.7,"top_p":0.9,"max_tokens":256}}]}"#)
+        var provider = ProviderConfig()
+        let result = try await client.discover(provider: provider)
+        let model = try #require(result.models.first)
+        #expect(model.reportedContextWindow == 131072)
+        #expect(model.reportedMaxOutputTokens == 8192)
+        #expect(model.reportedTemperature == 0.7 && model.reportedTopP == 0.9)
+        #expect(model.vision == .supported && model.imageGeneration == .unsupported)
+        #expect(model.supportedParameters == ["temperature", "top_p", "reasoning"])
+        #expect(model.reportedThinking == nil)
+        provider.models = [model]
+        provider.modelOverrides[model.id] = ModelOverride(temperature: 0.4)
+        var settings = AppSettings.initial
+        settings.providers = [provider]
+        #expect(try SettingsTransfer.decode(SettingsTransfer.encode(settings)) == settings)
+        #expect(provider.modelOverrides[model.id]?.temperature == 0.4)
+    }
+
+    /// Model types explicitly distinguish text/vision/audio; invalid numeric metadata and parameter names stay unreported.
+    @Test func modelTypeAndMalformedMetadata() async throws {
+        let (client, _) = makeClient(body: #"{"data":[{"id":"vision-model","model_type":"vlm","max_model_len":262144},{"id":"speech","model_type":"audio_tts"},{"id":"bad","default_parameters":{"temperature":true,"top_p":9},"supported_parameters":["bad\nname"]}]}"#)
+        let models = try await client.discover(provider: ProviderConfig()).models
+        #expect(models[0].chat == .supported && models[0].vision == .supported)
+        #expect(models[0].reportedContextWindow == 262144)
+        #expect(models[1].chat == .unsupported)
+        #expect(models[2].reportedTemperature == nil && models[2].reportedTopP == nil && models[2].supportedParameters == nil)
+    }
+
+    /// Refresh keeps curated manual identity and metadata while preserving independent user overrides.
+    @Test func manualModelRefreshesAllReportedFields() {
+        let old = ModelEntry(id: "manual", name: "Custom", isManual: true)
+        let fresh = ModelEntry(id: "manual", reportedContextWindow: 32768, reportedTemperature: 0.8,
+                               reportedTopP: 0.95, supportedParameters: ["top_p"])
+        let merged = ModelDiscovery.merge(existing: [old], discovered: [fresh], selectedModelID: "manual")
+        #expect(merged[0].name == "Custom" && merged[0].isManual)
+        #expect(merged[0].reportedTemperature == 0.8 && merged[0].reportedTopP == 0.95)
+        #expect(merged[0].supportedParameters == ["top_p"])
+    }
+
     /// Uses explicit metadata with arbitrary native names, normalizes none to Off, and rejects invalid declarations.
     @Test func reportedThinkingMetadata() async throws {
         let (client, _) = makeClient(body: #"{"data":[{"id":"native","reasoning_effort_levels":["none","deliberate"],"default_reasoning_effort":"deliberate"},{"id":"declared","thinking":{"format":"chatTemplate","levels":["off","on"],"defaultLevel":"on"}},{"id":"Qwen3.8-27B"},{"id":"invalid","reasoning_effort_levels":["high"],"thinking_format":"invented"},{"id":"duplicate","reasoning_effort_levels":["low","low"]}]}"#)

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.8",
+  "pid": 75907,
+  "bundle": "FRESH_ZIP_EXTRACT/ForgetfulChat.app",
+  "normal_quit": true,
+  "actions": [
+    "empty Welcome after prior Quit",
+    "New Chat",
+    "native mfluxible steps9 shown without guidance",
+    "provider/model labels",
+    "light/dark saved roundtrip",
+    "Quit"
+  ],
+  "provider_requests": 0,
+  "settings_values_unchanged": true,
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "config_mode": "0600"
+}

@@ -1,0 +1,24 @@
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375822,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375822,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"role":"assistant"}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375822,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":"The"}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" user wants only the integer."}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" Compute 13*17 = 13*10"}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" + 13*7 ="}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" 130 + 91 ="}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" 221. Need answer only integer. Ensure no"}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"reasoning_content":" extra text."}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{"content":"221"}}]}
+
+data: {"id":"chatcmpl-e8947c68","object":"chat.completion.chunk","created":1796375823,"model":"Inkling-2-Mini-U-MLX-mtp","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

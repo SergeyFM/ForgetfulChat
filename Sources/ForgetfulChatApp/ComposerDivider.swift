@@ -73,7 +73,7 @@ private struct ComposerDividerSurface: NSViewRepresentable {
 }
 
 /// Draws a neutral separator and applies bounded input-height changes from native mouse events.
-private final class NativeComposerDividerView: NSView {
+final class NativeComposerDividerView: NSView {
     private var preferredHeight: Double
     private var availableHeight: Double
     private var onHeightChange: (Double) -> Void
@@ -127,15 +127,16 @@ private final class NativeComposerDividerView: NSView {
     /// Captures the clamped height and pointer location when a resize begins.
     override func mouseDown(with event: NSEvent) {
         dragStartHeight = composerHeightForViewport(preferredHeight, availableHeight: availableHeight)
-        dragStartY = convert(event.locationInWindow, from: nil).y
+        dragStartY = event.locationInWindow.y
     }
 
     /// Adjusts the input height by the pointer movement and reapplies viewport bounds.
     override func mouseDragged(with event: NSEvent) {
         guard let dragStartHeight, let dragStartY else { return }
-        let currentY = convert(event.locationInWindow, from: nil).y
+        // The divider moves during layout; window coordinates keep that movement out of the pointer delta.
+        let currentY = event.locationInWindow.y
         let nextHeight = composerHeightForViewport(
-            dragStartHeight - Double(currentY - dragStartY),
+            dragStartHeight + Double(currentY - dragStartY),
             availableHeight: availableHeight)
         preferredHeight = nextHeight
         onHeightChange(nextHeight)

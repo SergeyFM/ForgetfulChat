@@ -1,8 +1,8 @@
 # ForgetfulChat user guide
 
-This guide covers ForgetfulChat 0.2.6 including speech and model options described
-below. Existing screenshots are retained; new screenshots use synthetic
-demonstration content and provider settings.
+This guide covers ForgetfulChat **0.2.8**. Current screenshots come from the app
+using local Inkling, Z-Image Turbo, Stable Diffusion and configured speech models
+with synthetic demonstration content. Historical test evidence remains dated.
 
 ForgetfulChat keeps conversations in memory. **Save anything you want to keep
 before closing the main window or quitting.** There is no saved chat history,
@@ -18,7 +18,7 @@ preferences are saved separately.
 
 ### Install the application
 
-1. Extract `ForgetfulChat-0.2.6-arm64.zip`.
+1. Extract `ForgetfulChat-0.2.8-arm64.zip`.
 2. Move `ForgetfulChat.app` to Applications.
 3. Open the app. The packaged build is for Apple silicon and targets macOS 14+.
 
@@ -50,7 +50,7 @@ shared chats, repositories and logs. An export contains credentials.
 
 ### Configure providers manually
 
-![Current model settings with synthetic configuration](img/release-model-options.png)
+![Current provider and model settings](img/release-model-options.jpg)
 
 Open **Settings** using the sidebar, **ForgetfulChat → Settings** in the macOS
 menu bar, or **Command+,**. Under **Providers**, choose **Add LLM Provider**,
@@ -67,7 +67,7 @@ supported configurations; the app does not include those services or models. Sta
 and configure the corresponding servers separately. Existing saved settings load
 exactly as saved, without recreating deleted profiles.
 
-**Discover Models**, connection checks and generation tests run only when you
+**Fetch Models** and image generation tests run only when you
 request them. Tests use synthetic input and may incur provider charges. Discovery
 metadata is advisory: the server ultimately decides which requests a model
 supports. Saving settings does not contact a provider.
@@ -92,7 +92,7 @@ provider explicitly before sending again.
 
 ## Chat
 
-![Current chat controls with synthetic demonstration content](img/release-chat.png)
+![A real local Inkling response in the current app](img/release-chat.jpg)
 
 ### Start a conversation
 
@@ -215,6 +215,8 @@ file, request and decode limits.
 Configure an image provider and select it in the chat header. The app supports
 OpenAI-compatible image endpoints and a native Stable Diffusion adapter.
 
+![A real Z-Image Turbo result from the local Inkling story](img/release-images.jpg)
+
 ### Generate from a prompt
 
 Send an explicit command such as:
@@ -270,6 +272,8 @@ explicit pixel pair such as `1024x1024` in an image request can override the
 default for that batch. Shape words alone do not set pixel dimensions. Use
 **Provider default** when the server should choose.
 
+![The generated image in the native viewer](img/release-gallery.jpg)
+
 ### View, navigate and save images
 
 The transcript image is a clickable preview. Click it to open the fit-to-screen
@@ -286,14 +290,17 @@ with Copy/Save; SVG is not executed or previewed.
 
 ## Dictation and speech
 
-![Speech configuration with a synthetic provider](img/audio.png)
+![Current local speech provider settings](img/release-audio-settings.jpg)
 
 ### Configure audio
 
 Add a **TTS** profile for reading and an **STT** profile for transcription in
 Settings. Enter the service endpoint, model and authentication. TTS also supports
 voice, response format, speed and sentences per request; STT can specify language.
-Select the relevant providers in the chat.
+The chat's Speech and Dictation menus show **profile — model**, including the
+resolved saved default. To offer several models from one service, make a profile
+for each model with **Make a Copy**. Empty menus explain that no audio providers
+or models are configured.
 
 Speech speed is a multiplier: **1.0** is normal and **1.01** is 1% faster.
 Sentences per request ranges from 1 to 8. Provider-generated pauses inside a chunk
@@ -304,6 +311,10 @@ voice entry remains available if the service has no voice-list endpoint. After
 saving a discovered list, the chat's Voice picker can override the voice for
 future speech in that session. **Default** keeps the saved provider voice;
 changing the picker does not interrupt current speech or edit saved Settings.
+The voice list follows the selected speech profile and model. Editing a model or
+endpoint in Settings clears its previous voice/list; discover again. For oMLX,
+enable **Include model in voice discovery (oMLX)** before **Discover Voices**.
+An empty voice list explicitly shows the provider-default fallback.
 
 ### Every way to start speech
 
@@ -397,95 +408,43 @@ requests continue unless you also stop chat generation. Audio is processed in
 bounded RAM and is never staged to a recording file by the app. Your STT/TTS
 providers receive the audio or text required for their requests.
 
-### Speech controls and saved thinking level
+![Actual local speech playback paused](img/release-speech.jpg)
 
-![Chat speech controls and the bottom-right Thinking picker](img/voice-thinking-controls.png)
+### Speech controls and saved thinking levels
 
-The bottom audio row now has **Pause/Resume Speech** and **Stop Audio** while
-reading, including selected passages and Voice Mode. The illustration shows
-reading paused, so the triangle resumes it and the square stops it. The reply's
-own controls remain available, and Settings also keeps speech controls accessible.
-During Voice Mode, its own button is the single stop in the bottom group, followed
-by **Mute/Unmute**, **Finish Utterance** and **Pause/Resume**, then the voice picker.
-Hover over an icon for its explanation, including when it is disabled.
+The bottom row offers Dictate, Read Replies and Voice Mode, plus the selected
+speech model's voice list. Pause/Resume and Stop appear while reading, including
+selected passages. During Voice Mode, its own button is the single bottom stop,
+followed by Mute/Unmute, Finish Utterance and Pause/Resume, before the voice picker.
+Settings keeps active speech controls accessible. Hover help explains icons even
+when they are disabled and does not take focus.
 
-A label-free **thinking-level dropdown** appears at the bottom right when the
-selected model has supported thinking choices. Choose **Off**, an effort level, or **On** for models with a
-binary switch. The choice becomes the saved default for that **provider and
-model**, including future chats and restarts. Existing requests keep their
-captured settings. It shows the configured concrete native level rather than Default. Close Settings before
-changing this chat picker; a save failure appears inline and keeps the previous
-default.
+**Speak thoughts** is saved across chats and launches. Enable it for whole-answer
+reading, Read Replies and Voice Mode; disable it for answers only. A failed save
+keeps the previous value. The checkbox is unavailable during a Settings draft.
+Only this Boolean is saved; conversations and speech remain in memory.
 
-In the LLM provider settings, every model row shows **Temperature (default 1)**.
-Existing explicit provider/model temperatures remain effective; clearing the model
-field resets it to **1**. Open **Model Parameters & Thinking** by clicking its text
-or anywhere on the heading row. Thinking options come from reported API metadata
-or your manual list; see the new editor below. This controls generation separately
-from thought display and Speak thoughts.
+**Read Replies** reads new LLM answers without starting the microphone. Enable it
+during generation to read from the beginning and follow new text. It does not
+replay completed history. Pause/Resume remains available. Stop Audio, pressing
+Read Replies again, or leaving the chat turns it off; opening Settings retains it.
 
-In the STT provider, increase **Voice Mode silence delay** to listen longer before
-submitting. The default is now **2 seconds**, including older saved profiles.
-**Finish Utterance** still submits sooner; the recording hard limit is unchanged.
+The bottom-right thinking picker displays the exact native choice from API
+metadata or a researched manual declaration. Selecting a level saves this
+provider/model's default for future chats and restarts. Captured requests retain
+their original values. Close Settings before changing it here. A native `none`
+level can mean minimum reasoning rather than disabling it; use only the declared
+options and the serving API's documented wire mapping.
 
-![The new silence-delay field in STT provider settings](img/voice-settings-controls.png)
+In Settings, click a curated model's gear for temperature, Top P, context/output
+limits and thinking. Temperature defaults to1; blank model values inherit the
+provider. **Add Level** and remove controls edit the manual native list, with
+Save/Cancel semantics. No universal model-name-based thinking list is assumed.
+See the [configuration skill](docs/configuration.md) when metadata is missing.
 
-### Compact controls and hover help
-
-![Current chat controls with the label-free native-level dropdown](img/control-polish-controls.png)
-
-The level selector now displays only the actual level name. There is no Thinking
-label or generic Default entry. The illustrated list was configured for this
-synthetic provider; current versions use API-reported or manually entered levels. Your saved choice still becomes the
-default for that provider/model, and the app sends the value it displays.
-
-![Voice Mode button group demonstrated with synthetic input](img/voice-mode-group.png)
-
-Voice Mode has one bottom-row stop: its own button changes to the square stop
-icon. **Mute**, **Finish Utterance** and **Pause/Resume** follow immediately,
-before the voice selector. Hover bubbles now use tracking that remains stable
-across UI refreshes and also explains disabled buttons. They appear after a short
-hover without taking focus or blocking clicks. Earlier screenshots are retained
-as illustrations of their respective versions.
-
-### Read Replies and editable model options
-
-![Read Replies active with speech paused](img/read-replies-controls.png)
-
-**Read Replies** is the speaker-in-a-circle button beside Dictate and Voice Mode.
-Turn it on to hear only LLM replies while you type your questions, or use **Dictate**
-to put a question into the composer and then **Send**. It does not start the
-microphone. Enabling it during generation reads that answer from its beginning,
-then follows the new text. **Speak thoughts** controls whether thought text is
-included. Future replies are read automatically; completed history is not replayed.
-Use Pause/Resume as usual. Stop Audio, pressing Read Replies again, or leaving the
-chat turns the mode off. Opening Settings keeps it running.
-
-![Per-model temperature and editable thinking list](img/read-replies-model-options.png)
-
-Each model has a visible temperature field. Click **Model Parameters & Thinking**
-on its text to expand the options. The source line identifies the last model API
-discovery, a manual list, or inherited provider settings. **Discover Models** uses
-API metadata only when the server supplies it; many APIs, including the current
-oMLX model-list schema, do not report thinking levels. In that case enter the list
-manually: choose the API format, **Add Level**, edit each native name, and remove
-items with the minus buttons. Include **off** when the actual model/server supports
-it. Select a default, then **Save**. **Cancel** discards edits. The bottom-right
-chat dropdown offers only that list and saves your selected level for the model.
-
-Earlier screenshots remain in place as illustrations of their respective versions.
-
-### Release 0.2.6: one speech preference everywhere
-
-![Current release chat controls](img/release-chat.png)
-
-**Speak thoughts** is now saved across chats and app launches. Turn it on once to
-include thought text in whole-answer reading, Read Replies and Voice Mode; turn
-it off to hear answers only. A failed settings save keeps the earlier choice and
-shows an error. The checkbox is unavailable while a Settings draft is open.
-Only this Boolean is saved—your conversation and speech audio remain in memory.
-
-![Current model options](img/release-model-options.png)
+STT **Voice Mode silence delay** defaults to2 seconds; increase it to wait longer
+before submission. Finish Utterance submits sooner; the recording hard cap stays
+in force. STT language may remain empty for automatic provider detection.
 
 ## Save and export results
 
@@ -543,6 +502,8 @@ not the app's entire physical memory footprint. Lowering it does not silently
 delete content; further growth can be refused until it fits. Large image batches
 may reach a cap even when their count is within the configured limit.
 
+![The saved sidebar theme switch in dark appearance](img/release-dark.jpg)
+
 ## Provider and settings reference
 
 Use the section picker at the top of Settings to switch between **Providers**,
@@ -561,19 +522,23 @@ Settings Save and may request confirmation. Provider detail panes also have
 **Delete Provider** or **Remove Image Provider**; **Make a Copy** duplicates the
 selected configuration so you can adapt a second profile.
 
-For LLMs, **Add Manual Model** creates an editable model entry. Type the exact
-server-side **Model ID** and choose it under **Selected chat model**. Remove an
-entry with its small **Remove model** x button. **Discover Models** instead
-requests a list from the configured models path. Choose **Model list response**
-according to the server's list envelope. Discovery does not select an unrelated
-service or prove that generation will succeed.
+For LLMs, **Add Manual Model** creates an exact editable model entry. The curated
+list shows each selected model with gear and remove icons. **Fetch Models** opens
+a searchable full catalog showing selected and unselected models; Add/Remove
+changes only the draft until Save. Fetch reads metadata, not model inference.
+Available context/output capacities, explicit thinking declarations and sampling
+defaults are retained. The model gear can apply reported sampling defaults
+explicitly; missing information stays unreported. Discovery does not prove that
+generation succeeds, and it preserves manual overrides.
 
 **Default for new chats** selects the default LLM provider; **Default for image
 generation** does the same for images. Audio has **Default TTS provider** and
 **Default STT provider** pickers. Choosing **First configured profile** leaves the
 default unset and uses the first available profile of that kind. In a chat, the
-STT/TTS **Use Default** choices resolve to these saved defaults. Chat selections
-are session overrides, not edits to the provider list.
+STT/TTS menus display the resolved **provider — model**, without a Default prefix.
+Selecting another profile is a session override, not a provider-list edit. Each
+audio model has its own profile/voice list; duplicate a profile to configure
+another model at the same service.
 
 ### Connection, request and model controls
 
@@ -606,8 +571,8 @@ promise of reliable performance at that size.
 
 ### Image provider controls
 
-Choose **Image API** to match OpenAI-compatible images or the native Stable
-Diffusion adapter. Set **Image operation path**, **Image model ID**, **Default
+Choose **Image API** to match OpenAI-compatible images, Stable Diffusion WebUI,
+or **mfluxible native**. Set **Image operation path**, **Image model ID**, **Default
 image resolution**, **Width and height increment (px)**, **Maximum resolution**,
 **Response format**, authentication, headers, timeouts and additional JSON as
 needed by the service. Default resolution accepts `WIDTHxHEIGHT`; blank or `0`
@@ -615,11 +580,28 @@ lets the provider choose. Valid explicit dimensions must satisfy the configured
 increment and maximum. Response-format selection must match what the server
 returns; no local server or model is installed by choosing a profile.
 
+For mfluxible, use the server root without `/v1` and operation path
+`mfluxible/v1/images/generations`. The native adapter sends nonstreaming JSON
+with explicit width/height in multiples of16 and actual steps. Native bounds
+are1–200 steps. Other dimensions are rejected locally rather than rounded. The
+separate OpenAI-compatible route ignores steps on the checked0.9.3 server.
+Existing saved profiles are not rewritten; choose the native API and re-enable
+Steps with the verified value when upgrading an existing Z-Image profile.
+
+**Z-Image Turbo intentionally has no Guidance field.** Its checked health metadata
+reports supports_guidance:false and default_steps9. The native API rejects a
+guidance field for this distilled model. Other models may support guidance;
+verify the exact server/model before enabling it in Generation controls. Do not
+infer API support just because another model exposes the same parameter name.
+
+![Current native image profile](img/release-image-settings.jpg)
+
+![Only the verified Steps control is enabled for Turbo](img/release-image-controls.jpg)
+
 ### Preview and test a provider
 
-The LLM editor's **Preview Test Request** displays a redacted synthetic request.
-**Test Connection** asks confirmation; **Send Test Request** then sends it. The
-image editor offers **Preview Test Request** and **Generate Test Image**; confirm
+The LLM editor has no Connection Test section. **Fetch Models** reads metadata
+without generating a response. The image editor offers **Preview Test Request** and **Generate Test Image**; confirm
 Generate Test Image to dispatch it. Test images are discarded after the test.
 These are generation requests and can incur a charge. They use the selected
 settings draft, not conversation text, and do not commit it. Cancel the
@@ -627,7 +609,9 @@ confirmation dialog to send nothing.
 
 TTS voice discovery is separate: choose **Voice discovery path** and **Discover
 Voices**, then deliberately choose a result under **Discovered voice** and Save.
-Discovery itself preserves the selected voice. TTS supports MP3, WAV, AAC and FLAC
+Enable **Include model in voice discovery (oMLX)** when the API requires it.
+Discovery fetches that exact model's list and preserves the selected voice.
+Changing a model/endpoint clears stale voices. TTS supports MP3, WAV, AAC and FLAC
 response formats and speed from 0.25× to 4×. STT **Language (optional)** may be
 left blank for provider detection. Audio profiles have their own authentication,
 custom headers and deadlines.
@@ -769,3 +753,61 @@ when reporting a problem.
 
 [README](README.md) · [Configuration reference](docs/configuration.md) ·
 [Provider contract](docs/provider-api.md) · [Release notes](docs/release/RELEASE_NOTES.md)
+
+
+### Immediate light/dark switch
+
+The standard oval switch beside Settings in the sidebar slides between light
+(left) and dark (right). Sun/moon icons identify the two appearances. It stays
+in the same Settings row while viewing Welcome, a chat or Settings. There is no
+additional header row. The choice saves immediately; Cancel discards other
+Settings edits while retaining this explicit save. System appearance remains
+available under Appearance & Behavior.
+
+
+### Provider selection and prompt language
+
+Click the provider name or description in Settings to open that exact profile.
+The selected row is highlighted; rename/delete icons have independent actions.
+This works within each category and across chat, image, TTS and STT providers.
+Selecting a row does not change the default provider or contact it.
+
+Built-in image instructions use your current language unless you ask for another
+language. English is a fallback when no language can be determined. Exact older
+built-in English-only instructions upgrade when loaded; Save persists the change.
+Custom instructions and intentionally empty global/provider prompts remain yours
+to edit. The app does not translate or make a separate language-detection request.
+
+
+### Metadata imported by Fetch and Add
+
+The catalog shows reported context/output capacities and thinking levels before
+you add a model. Adding retains its metadata; Settings Save persists it.
+The model gear shows explicit thinking declarations, advertised parameter names
+and capability flags. Reported temperature and Top P defaults remain informational
+until you click Use Reported Sampling Defaults. This changes only the reported
+values in that model's draft override; Save/Cancel still apply. Top P can also be
+edited per model, with blank inheriting the provider. Fetch never changes your
+existing manual generation preferences. Renaming a model clears old API metadata.
+
+Not reported means the API omitted or supplied invalid metadata, not that every
+thinking level is supported. A parameter named reasoning is not a level list.
+For the checked local oMLX list, Inkling reports262144 context tokens, but no
+thinking levels or maximum output. Use the configuration skill's research steps
+for missing declarations; do not infer them from the model name. Reported context
+is a metadata capacity, not a measured safe runtime allocation.
+
+### Image guidance and sampling steps
+
+The chat image menu shows **provider — model**, without a Default prefix. Supported
+**Guidance** and **Steps** fields sit beside it. Press Return after a numeric edit
+to save that image profile's default for future requests. Current image requests
+keep their captured values. Unsupported fields are hidden.
+
+In Settings, select the image profile and open **Generation controls**. Enable only
+wire parameters documented for the exact model/API and set the desired values.
+Native Stable Diffusion uses cfg_scale and steps; mfluxible native uses steps and
+model-dependent guidance; generic image APIs start with
+no assumed support. Values share Additional JSON parameters. Changing the model,
+endpoint or API clears old control declarations/values; configure the replacement.
+The input/output separator now follows window-space mouse movement as it resizes.

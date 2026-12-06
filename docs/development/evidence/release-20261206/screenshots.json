@@ -1,0 +1,132 @@
+[
+  {
+    "file": "img/release-chat.jpg",
+    "sha256": "0aaeb9ceae5da67f8c4e5ea97acc08aebb00c8a9b9f411cb036b80471ecf68e4",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-story-images.jpg",
+    "sha256": "f32e54e42edf93862aaa9e28f50988cb12591084b4310505387f59edb590d038",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-images.jpg",
+    "sha256": "f32e54e42edf93862aaa9e28f50988cb12591084b4310505387f59edb590d038",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-dark.jpg",
+    "sha256": "97814e8c2888e520be9af3f143548aa752d16901d16da827e9e50c7989536be5",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-gallery.jpg",
+    "sha256": "1d90043703a6d960f01c7581140bb14667ef389a93ee1ca663fb87aad2022209",
+    "pixels": [
+      1845,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-sd.jpg",
+    "sha256": "06d6d30565aa192bc2dc1420d019520e1c02cad985c138573a1ba6265a2e6646",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-speech.jpg",
+    "sha256": "9437e0aa5d8338e04d00d941f40aca6bf50ddeefb3da2f7a66d0d3b40fc259f0",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/settings.jpg",
+    "sha256": "222b8a4714cb74b673b353bb4cbd6a10995c83dbce141e8926225fa3b35f0435",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-model-catalog.jpg",
+    "sha256": "902fa60352ea4716c3bf4e0d246b701168e5a536e603f0badebbb1102548db27",
+    "pixels": [
+      580,
+      520
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-model-options.jpg",
+    "sha256": "449343bf44fcb019de249838f79da23f8a5ebc488f2c5e292014e11a7719b521",
+    "pixels": [
+      560,
+      520
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-image-settings.jpg",
+    "sha256": "6d37c0a73703c0a3f5db1dc947522bb25be80001aba80563d5ae7d30de076845",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-image-controls.jpg",
+    "sha256": "1e5d09256b5979428622352d21d25f9fd6f9cd6f176f3532a0d58603a2b5c4cc",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  },
+  {
+    "file": "img/release-audio-settings.jpg",
+    "sha256": "d585e6f17e49e58bcc74352412293fecdb5e1331b7815f2ef3d0e6fe9b4a5b1f",
+    "pixels": [
+      1085,
+      1050
+    ],
+    "format": "JPEG",
+    "source": "original native CUA capture; no content compositing"
+  }
+]

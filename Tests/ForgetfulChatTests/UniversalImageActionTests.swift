@@ -7,6 +7,24 @@ import Testing
 /// Checks the shared semantic execution contract with deterministic provider completions.
 @MainActor
 struct UniversalImageActionTests {
+    /// User-language guidance reaches the production planning request and non-English image prompts pass through unchanged.
+    @Test func userLanguagePlanningDoesNotForceEnglish() throws {
+        let engine = UniversalActionEngine()
+        let store = makeStore(engine)
+        let id = store.newChat()
+        store.updateDraft(chatID: id) { $0.text = "Нарисуй рыжего кота в саду" }
+        #expect(store.send(chatID: id) == .started)
+        let request = try #require(engine.starts.last)
+        let payload = String(decoding: try RequestBuilder().encode(request.snapshot.body), as: UTF8.self)
+        #expect(payload.contains(AppSettings.defaultLanguageInstructions))
+        #expect(!payload.contains("concise English prompts"))
+        #expect(!payload.contains("complete English image-generation prompts"))
+        store.didReceiveImageToolCall(handle: request, arguments: #"{"mode":"same_scene","images":[{"prompt":"Рыжий кот в саду"}]}"#)
+        store.didFinish(handle: request, outcome: .completed(finishReason: "tool_calls"))
+        #expect(engine.starts.last?.kind == .image)
+        #expect(engine.starts.last?.snapshot.body["prompt"] == .string("Рыжий кот в саду"))
+    }
+
     /// Exact reported wording uses the ordinary tool-enabled request and preserves the completed story as context.
     @Test func reportedStoryRequestUsesToolsAndContext() throws {
         let engine = UniversalActionEngine()
@@ -143,7 +161,8 @@ struct UniversalImageActionTests {
         defaultStore.didFinish(handle: defaultPlan, outcome: .completed(finishReason: "tool_calls"))
         let defaultImage = try #require(defaultEngine.starts.last)
         #expect(defaultImage.kind == .image)
-        #expect(defaultImage.snapshot.body["size"] == .string("512x512"))
+        #expect(defaultImage.snapshot.body["width"] == .number(512))
+        #expect(defaultImage.snapshot.body["height"] == .number(512))
 
         let customEngine = UniversalActionEngine()
         let customStore = makeStore(customEngine)
@@ -156,7 +175,8 @@ struct UniversalImageActionTests {
         customStore.didFinish(handle: customPlan, outcome: .completed(finishReason: "tool_calls"))
         let customImage = try #require(customEngine.starts.last)
         #expect(customImage.kind == .image)
-        #expect(customImage.snapshot.body["size"] == .string("1024x512"))
+        #expect(customImage.snapshot.body["width"] == .number(1024))
+        #expect(customImage.snapshot.body["height"] == .number(512))
     }
 
     /// Applies only one exact dimension pair from the latest user request and uses it even when the LLM changes or omits size.

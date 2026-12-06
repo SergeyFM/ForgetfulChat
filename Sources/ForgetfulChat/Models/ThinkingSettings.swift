@@ -108,7 +108,9 @@ public struct ThinkingSettings: Codable, Hashable, Sendable {
         if format == .chatTemplate, case .bool(true)? = template["enable_thinking"] { return .on }
         if format == .reasoningEffort || format == .reasoningEffortWithSwitch {
             if case .string(let raw)? = parameters["reasoning_effort"] ?? template["reasoning_effort"] {
-                let candidate = raw == "none" ? ThinkingLevel.off : ThinkingLevel(rawValue: raw)
+                // Preserve an explicitly declared native "none" before considering the legacy Off alias.
+                let native = ThinkingLevel(rawValue: raw)
+                let candidate = levels.contains(native) ? native : (raw == "none" ? ThinkingLevel.off : native)
                 if levels.contains(candidate) { return candidate }
             }
         }

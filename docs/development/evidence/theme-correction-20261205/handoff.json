@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "build": "0.2.7-uat.20261205.1",
+  "checks": {
+    "focused_tests": 44,
+    "focused_suites": 3,
+    "full_tests": 525,
+    "full_isolated_runs": 76,
+    "build_exit": 0,
+    "package_exit": 0,
+    "native_ui_exit": 0,
+    "docs_exit": 0
+  },
+  "changed_source": [
+    "Sources/ForgetfulChatApp/AppearanceToggle.swift",
+    "Sources/ForgetfulChatApp/App.swift",
+    "Sources/ForgetfulChatApp/ChatDetailView.swift",
+    "Sources/ForgetfulChatApp/SettingsViews.swift"
+  ],
+  "supporting_scripts": [
+    "scripts/provider-settings-smoke.py",
+    "scripts/package_release.py"
+  ],
+  "evidence": "docs/development/evidence/theme-correction-20261205/report.md",
+  "remaining": "User UAT and pre-existing full platform/privacy gates; no implementation work remains. Prior uncommitted changes preserved."
+}

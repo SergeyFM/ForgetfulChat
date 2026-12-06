@@ -10,7 +10,7 @@ chat history or session recovery. Export a conversation or save an individual
 result when you want to keep it; close the main window or quit to forget the session.
 Provider settings and interface preferences persist.
 
-![ForgetfulChat: speech, image generation and in-memory chats, annotated on a real app capture](img/readme-features.png)
+![ForgetfulChat 0.2.8: local Inkling and Z-Image Turbo in the app](img/release-story-images.jpg)
 
 **Sound on.** Hear replies, dictate a question, or talk in Voice Mode.
 **Ideas into pictures.** Connect an image provider and generate from your chat.
@@ -18,12 +18,49 @@ Provider settings and interface preferences persist.
 
 [User guide](USER_GUIDE.md) · [Agent configuration](docs/configuration.md) · [Release notes](docs/release/RELEASE_NOTES.md)
 
-Release **0.2.6** includes Read Replies, Voice Mode, speech Pause/Resume/Stop,
-editable per-model options, and **Speak thoughts saved across chats and launches**.
-The README example is a soap-bubble story and two pictures generated in the app
-using configured providers. [See the unannotated chat capture](img/readme-bubble-chat.png).
-Other guide screenshots use synthetic fixtures. See the
-[release checks and platform limits](docs/development/evidence/release-20261202/report.md).
+Release **0.2.8** adds a saved light/dark switch, curated model catalogs and
+metadata, explicit provider/model labels, model-specific voices, conditional
+Guidance/Steps controls, and a stable input/output divider. All release archives
+include an offline HTML README, a portable configuration skill and a sanitized
+settings example.
+
+The screenshots show real local-model output with synthetic demonstration
+prompts: Inkling's woodland story and pictures from Z-Image Turbo and Stable
+Diffusion. Six chat models, two TTS models and Whisper were checked through the
+app's production components. See [the release report and limits](docs/development/evidence/release-20261206/report.md).
+
+## Interface and setup updates
+
+The native light/dark switch stays beside Settings in the sidebar on every
+screen; it never moves and adds no header row.
+The choice saves immediately, including while editing Settings; Cancel still
+discards other edits. System appearance remains available in Appearance & Behavior.
+
+Settings → Providers shows your selected models as compact rows. Use the gear
+for model temperature, thinking and token overrides, or the trash icon to remove
+one. **Fetch Models** opens a searchable catalog with Selected/Add controls;
+it reads model metadata only and never runs inference. Add Manual Model remains
+available. Model-list edits apply with Settings Save; Cancel discards them.
+Advanced transport, provider defaults, thought parsing and token limits remain
+available in expandable sections. The LLM Connection Test section has been removed.
+
+Provider names are explicit selection buttons: click any chat, image, TTS or STT
+profile to open its settings. Rename/delete icons remain separate. Built-in image
+instructions follow your language (or the language you request); English is only
+a fallback. Earlier unmodified built-in instructions upgrade automatically.
+
+Fetch also carries available API metadata into added models: context/output
+limits, explicit thinking levels, capabilities and supported parameter names.
+Reported temperature/Top P defaults can be applied deliberately from the model
+gear. Missing fields say Not reported; discovery preserves your overrides.
+The configuration skill includes thinking research, complete audio examples,
+roundtrip checks and a reasoning-aware setup smoke test.
+
+Each new release ZIP includes an offline **README.html** with embedded images,
+**provider-configuration-skill.md**, and **settings.example.json**. The
+[developer example](docs/settings.example.json) is a sanitized export of saved settings; replace its endpoints and model IDs before use.
+Personal exports include secrets and must stay private. The
+[configuration guide](docs/configuration.md) explains the complete schema and CLI.
 
 ## What it does
 
@@ -43,6 +80,16 @@ Other guide screenshots use synthetic fixtures. See the
 
 No model weights, inference server, subscription or API credentials are bundled.
 You supply compatible services; provider requests and explicit tests may incur charges.
+
+### Z-Image Turbo: steps without guidance
+
+That is intentional: Turbo is guidance-distilled, and the checked server reports
+no guidance support. Use **mfluxible native** for the Steps control to take effect;
+mfluxible's OpenAI-compatible endpoint ignores that extension. New presets use
+the native endpoint with9 steps. Existing profiles remain unchanged: select
+mfluxible native, verify the root/path and enable Steps in Settings when upgrading.
+See the [setup guide](docs/configuration.md) and
+[server API](https://github.com/wesbiggs/mfluxible/blob/main/docs/api.md).
 
 ## Install
 
@@ -83,7 +130,7 @@ kind, enter its endpoint, model and authentication, then **Save**. Fresh install
 include credential-free local presets; the corresponding services must already
 be running. Existing saved configurations load as saved.
 
-![Provider settings using synthetic configuration](img/settings.png)
+![Current provider settings](img/settings.jpg)
 
 Chat, image generation, text-to-speech (TTS) and speech-to-text (STT) use separate
 profiles. Settings edits remain a draft until Save; Cancel discards them.
@@ -106,7 +153,7 @@ the configured limit of 99 images.
 an answer. It can follow an answer that is still streaming. Configure STT to use
 Dictate or Voice Mode; microphone access is requested when capture starts.
 
-![Speech settings using a synthetic provider](img/audio.png)
+![Current local speech settings](img/release-audio-settings.jpg)
 
 **Keep a result:** use Export Chat for one offline HTML file, right-click an image
 to Save Image, or use Save on code and file cards. The [user guide](USER_GUIDE.md)
@@ -161,7 +208,7 @@ sh scripts/test-core.sh --filter AppShellTests
 python3 scripts/check_docs.py
 
 # Choose an unused version; existing release directories are preserved.
-python3 scripts/package_release.py --version 0.2.6
+python3 scripts/package_release.py --version 0.2.8
 ```
 
 Packaging creates the host-architecture app, a metadata-clean ZIP and checksum
@@ -207,3 +254,16 @@ and future release packages.
 Copyright © 2026 **SergeyFM**. Distributed under the [MIT license](LICENSE).
 See [third-party notices](docs/release/THIRD_PARTY_NOTICES.md) for assistance and
 asset credits.
+
+Audio choices show the profile and exact model, including saved defaults. Each
+audio model has its own profile and voice list; empty menus explain missing
+configuration. oMLX voice discovery can include the model explicitly. See the
+[configuration guide](docs/configuration.md) for researched thinking controls and
+a complete settings example.
+
+Image choices show **provider — model**. Supported Guidance/Steps controls appear
+beside the choice and in Settings; press Return in chat to save defaults for
+future requests. Unsupported controls stay hidden. The input/output divider uses
+a stable mouse baseline while resizing. The provider-configuration skill includes
+image parameter support and exact wire-key setup; this update was not rehearsed
+with an agent or a local model.

@@ -20,8 +20,8 @@
 <tspan x="58" dy="21">providers; prompts, appearance and</tspan>
 <tspan x="58" dy="21">behavior</tspan>
 </text></g>
-<g data-node="header"><title>Chat title | Clear/Export | LLM/image | STT/TTS and thought-voicing toggle</title><rect x="530" y="40" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="69" fill="white" font-family="sans-serif" font-size="15">
-<tspan x="548" dy="0">Chat title | Clear/Export | LLM/image |</tspan><tspan x="548" dy="21">STT/TTS and thought-voicing toggle</tspan></text></g>
+<g data-node="header"><title>Chat title, Clear/Export; provider/model menus; supported image Guidance/Steps; theme beside Settings</title><rect x="530" y="40" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="69" fill="white" font-family="sans-serif" font-size="15">
+<tspan x="548" dy="0">Chat title, Clear/Export; provider/model</tspan><tspan x="548" dy="21">menus; supported image Guidance/Steps; theme</tspan><tspan x="548" dy="21">beside Settings</tspan></text></g>
 <g data-node="thought"><title>Thought — grey and compact; answer edge newlines hidden; exact text retained</title><rect x="530" y="205" width="370" height="86" rx="12" fill="#123d4a" /><text x="548" y="234" fill="white" font-family="sans-serif" font-size="15">
 <tspan x="548" dy="0">Thought — grey and compact; answer edge</tspan>
 <tspan x="548" dy="21">newlines hidden; exact text retained</tspan>

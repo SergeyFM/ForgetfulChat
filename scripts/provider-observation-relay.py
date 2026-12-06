@@ -17,9 +17,12 @@ def returned_png_dimensions(body):
     """Read PNG dimensions from a bounded image API response without retaining image bytes."""
     try:
         payload = json.loads(body)
-        entries = payload.get('images') or payload.get('data') or []
-        encoded = next((item.get('b64_json') or item.get('image') if isinstance(item, dict)
-                        else item for item in entries if isinstance(item, (dict, str))), None)
+        if payload.get('type') == 'image' and isinstance(payload.get('data'), str):
+            encoded = payload['data']
+        else:
+            entries = payload.get('images') or payload.get('data') or []
+            encoded = next((item.get('b64_json') or item.get('image') if isinstance(item, dict)
+                            else item for item in entries if isinstance(item, (dict, str))), None)
         if not isinstance(encoded, str):
             return None
         png = base64.b64decode(encoded, validate=False)
@@ -77,6 +80,7 @@ class ObservationHandler(BaseHTTPRequestHandler):
             '/v1/chat/completions': (1235, 'chat'),
             '/sdapi/v1/txt2img': (1237, 'image'),
             '/v1/images/generations': (8420, 'image'),
+            '/mfluxible/v1/images/generations': (8420, 'image'),
         }.get(self.path)
         try:
             length = int(self.headers.get('Content-Length', '0'))
@@ -100,7 +104,8 @@ class ObservationHandler(BaseHTTPRequestHandler):
             prompt = payload.get('prompt', '')
             event.update(prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(), seed=payload.get('seed'),
                          width=payload.get('width'), height=payload.get('height'), size=payload.get('size'),
-                         steps=payload.get('steps'))
+                         steps=payload.get('steps'), guidance=payload.get('guidance', payload.get('cfg_scale')),
+                         stream=payload.get('stream'), api_path=self.path)
         else:
             messages = payload.get('messages', [])
             event.update(model=payload.get('model'), message_count=len(messages),

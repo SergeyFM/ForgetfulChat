@@ -107,11 +107,13 @@ struct AudioProviderEditor: View {
                     }.accessibilityIdentifier("audio-voice-picker")
                 }
                 AudioSettingsTextField("Voice discovery path", text: audioBinding(\.voicesPath, fallback: "audio/voices"))
+                Toggle("Include model in voice discovery (oMLX)", isOn: audioBinding(\.voicesIncludeModel, fallback: false))
+                    .accessibilityIdentifier("audio-voices-include-model")
                 Button(isDiscovering ? "Discovering…" : "Discover Voices", action: discoverVoices)
                     .disabled(isDiscovering || shell.settingsStore.recoveryProblem != nil || !(provider?.validationIssues.isEmpty ?? false))
                     .accessibilityIdentifier("audio-discover-voices")
                 if let discoveryStatus { Text(discoveryStatus).font(.caption).foregroundStyle(.secondary) }
-                Text("Explicit GET only. Providers without a voice-list endpoint can use the manual voice field. Discovery keeps your current voice selected.")
+                Text("Explicit GET only. Providers without a voice-list endpoint can use the manual voice field. Discovery keeps your current voice selected. Changing the model or endpoint clears old voices; discover again for the new model.")
                     .font(.caption).foregroundStyle(.secondary)
                 AudioSettingsTextField("Sentences per speech request (1–8)", text: sentenceBinding())
                     .accessibilityIdentifier("audio-sentences-per-chunk")
@@ -232,7 +234,13 @@ struct AudioProviderEditor: View {
             get: { provider?[keyPath: keyPath] ?? fallback },
             set: { value in
                 guard var current = provider else { return }
+                let previous = current
                 current[keyPath: keyPath] = value
+                // Voice identifiers belong to one model at one endpoint; rediscovery is explicit.
+                if current.modelID != previous.modelID || current.baseURL != previous.baseURL {
+                    current.availableVoices = []
+                    current.voice = nil
+                }
                 shell.settingsStore.updateAudioProvider(current)
                 shell.refresh()
             }

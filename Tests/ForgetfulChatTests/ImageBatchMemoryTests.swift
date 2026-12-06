@@ -42,7 +42,7 @@ struct ImageBatchMemoryTests {
     /// A provider may return more pixels than requested without violating the available decode reservation.
     @Test func providerDimensionsCanExceedRequestedSize() async throws {
         let bytes = try png(width: 128)
-        let response = try JSONSerialization.data(withJSONObject: ["data": [["b64_json": bytes.base64EncodedString()]]])
+        let response = try JSONSerialization.data(withJSONObject: ["type": "image", "data": bytes.base64EncodedString()])
         let transport = ScriptedTransport(response: .init(chunks: [.init(data: response)]))
         let budget = MemoryBudget()
         let engine = RequestCoordinator(transport: transport, assetTransfer: nil, budget: budget)

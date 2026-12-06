@@ -1,0 +1,50 @@
+[
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "high",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "thought_chars" : 127,
+    "turn" : 1
+  },
+  {
+    "answer" : "203",
+    "completed" : true,
+    "effort" : "none",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "thought_chars" : 207,
+    "turn" : 2
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX",
+    "thought_chars" : 215,
+    "turn" : 3
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "high",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "thought_chars" : 127,
+    "turn" : 1
+  },
+  {
+    "answer" : "203",
+    "completed" : true,
+    "effort" : "none",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "thought_chars" : 207,
+    "turn" : 2
+  },
+  {
+    "answer" : "221",
+    "completed" : true,
+    "effort" : "0",
+    "model" : "Inkling-2-Mini-U-MLX-mtp",
+    "thought_chars" : 215,
+    "turn" : 3
+  }
+]

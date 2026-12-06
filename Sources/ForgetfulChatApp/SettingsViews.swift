@@ -282,57 +282,28 @@ struct SettingsView: View {
     private func sectionContent(settings: AppSettings) -> some View {
         if section == "Providers" {
             HStack(alignment: .top, spacing: 10) {
-                List(selection: $selectedProvider) {
+                List {
                     Section("LLM Providers") {
                         ForEach(settings.providers) { provider in
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(provider.name.isEmpty ? "Unnamed provider" : provider.name)
-                                    .lineLimit(2)
-                                Text("OpenAI-compatible chat").font(.caption).foregroundStyle(.secondary)
-                                if provider.id == settings.resolvedDefaultChatProviderID {
-                                    Text("Default for new chats").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.trailing, 44)
-                            .overlay(alignment: .trailing) { providerRowActions(.chat(provider.id), name: provider.name) }
-                            .tag(SettingsProviderSelection.chat(provider.id))
-                            .accessibilityIdentifier("settings-provider-\(provider.id)")
+                            providerSelectionRow(.chat(provider.id), name: provider.name.isEmpty ? "Unnamed provider" : provider.name,
+                                subtitle: "OpenAI-compatible chat", defaultLabel: provider.id == settings.resolvedDefaultChatProviderID ? "Default for new chats" : nil,
+                                identifier: "settings-provider-\(provider.id)")
                         }
                     }
                     Section("Image Generation Providers") {
                         ForEach(settings.allImageProviders) { provider in
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(provider.name.isEmpty ? "Image provider" : provider.name).lineLimit(2)
-                                Text(provider.apiFormat == .stableDiffusion ? "Stable Diffusion image generation" : "Image generation")
-                                    .font(.caption).foregroundStyle(.secondary)
-                                if provider.id == settings.resolvedDefaultImageProviderID {
-                                    Text("Default for image generation").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.trailing, 44)
-                            .overlay(alignment: .trailing) { providerRowActions(.image(provider.id), name: provider.name) }
-                            .tag(SettingsProviderSelection.image(provider.id))
-                            .accessibilityIdentifier("settings-image-provider-\(provider.id)")
+                            providerSelectionRow(.image(provider.id), name: provider.name.isEmpty ? "Image provider" : provider.name,
+                                subtitle: provider.apiFormat == .stableDiffusion ? "Stable Diffusion image generation" : "Image generation",
+                                defaultLabel: provider.id == settings.resolvedDefaultImageProviderID ? "Default for image generation" : nil,
+                                identifier: "settings-image-provider-\(provider.id)")
                         }
                     }
                     Section("Audio Providers") {
                         ForEach(settings.audioProviders) { provider in
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(provider.name.isEmpty ? "Audio provider" : provider.name).lineLimit(2)
-                                Text(provider.kind == .tts ? "Text to speech" : "Speech to text")
-                                    .font(.caption).foregroundStyle(.secondary)
-                                if isEffectiveDefault(provider, settings: settings) {
-                                    Text(provider.kind == .tts ? "Default for speech" : "Default for transcription")
-                                        .font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.trailing, 44)
-                            .overlay(alignment: .trailing) { providerRowActions(.audio(provider.id), name: provider.name) }
-                            .tag(SettingsProviderSelection.audio(provider.id))
-                            .accessibilityIdentifier("settings-audio-provider-\(provider.id)")
+                            providerSelectionRow(.audio(provider.id), name: provider.name.isEmpty ? "Audio provider" : provider.name,
+                                subtitle: provider.kind == .tts ? "Text to speech" : "Speech to text",
+                                defaultLabel: isEffectiveDefault(provider, settings: settings) ? (provider.kind == .tts ? "Default for speech" : "Default for transcription") : nil,
+                                identifier: "settings-audio-provider-\(provider.id)")
                         }
                     }
                 }
@@ -374,6 +345,31 @@ struct SettingsView: View {
         } else {
             ScrollView { appearanceSettings.padding(.vertical, 4) }
         }
+    }
+
+    /// Selects the detail editor explicitly; adjacent rename/delete buttons never intercept the row's click target.
+    private func providerSelectionRow(_ selection: SettingsProviderSelection, name: String, subtitle: String,
+                                      defaultLabel: String?, identifier: String) -> some View {
+        HStack(spacing: 8) {
+            Button {
+                selectedProvider = selection
+            } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(name).lineLimit(2)
+                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                    if let defaultLabel { Text(defaultLabel).font(.caption.weight(.medium)).foregroundStyle(.secondary) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open provider settings: " + name)
+            .accessibilityIdentifier(identifier)
+            providerRowActions(selection, name: name)
+        }
+        .padding(6)
+        .background(selectedProvider == selection ? Color.accentColor.opacity(0.16) : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 6))
     }
 
     /// Repairs a removed or absent selection without changing the provider draft.
@@ -424,6 +420,7 @@ struct SettingsView: View {
                     Picker("Image API", selection: imageAPIFormatBinding()) {
                         Text("OpenAI-compatible images").tag(ImageAPIFormat.openAI)
                         Text("Stable Diffusion WebUI").tag(ImageAPIFormat.stableDiffusion)
+                        Text("mfluxible native").tag(ImageAPIFormat.mflux)
                     }
                     NamedSettingsTextField("Image operation path", text: imageBinding(\.imagePath, fallback: "images/generations"))
                     NamedSettingsTextField("Image model ID", text: imageBinding(\.modelID, fallback: ""))
@@ -439,7 +436,7 @@ struct SettingsView: View {
                             Text("URL").tag(ImageResponseFormat.url)
                             Text("Omit").tag(ImageResponseFormat.omit)
                         }
-                        .disabled(selectedImageProvider?.apiFormat == .stableDiffusion)
+                        .disabled(selectedImageProvider?.apiFormat != .openAI)
                     Picker("Authentication", selection: imageBinding(\.auth.mode, fallback: .none)) {
                         Text("None").tag(AuthMode.none)
                         Text("Bearer token").tag(AuthMode.bearer)
@@ -475,6 +472,13 @@ struct SettingsView: View {
                             NamedSettingsTextField("Idle (seconds)", text: imageIntegerBinding(\.idleTimeoutSeconds))
                             NamedSettingsTextField("Total (seconds)", text: imageIntegerBinding(\.totalTimeoutSeconds))
                         }
+                    }
+                    if let image = selectedImageProvider {
+                        ImageGenerationSettingsEditor(provider: Binding(
+                            get: { selectedImageProvider ?? image },
+                            set: { updated in shell.settingsStore.updateImageProvider(updated); shell.refresh() }
+                        ))
+                        .id(image.id)
                     }
                     NamedSettingsTextField("Additional JSON parameters", text: imageBinding(\.extraJSON, fallback: ""), axis: .vertical)
                         .lineLimit(2...5)
@@ -533,7 +537,7 @@ struct SettingsView: View {
     /// Makes every app-provided system instruction visible and editable without sending a request.
     private var systemPromptSettings: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("These prompts are combined with the provider system prompt, or its chat override. Changes apply to future requests after Save.")
+            Text("These prompts are combined with the provider system prompt, or its chat override. Built-in guidance follows your language, with English as a fallback. Changes apply to future requests after Save.")
                 .font(.callout).foregroundStyle(.secondary)
             systemPromptEditor("Global system prompt", text: settingsPromptBinding(\.globalSystemPrompt),
                                explanation: "Added to every LLM request. Leave empty to add no global instruction.",
@@ -683,8 +687,22 @@ struct SettingsView: View {
             set: { format in
                 guard var provider = selectedImageProvider else { return }
                 let previousFormat = provider.apiFormat
+                if previousFormat != format {
+                    do {
+                        try provider.setGenerationKey(nil, guidance: true)
+                        try provider.setGenerationKey(nil, guidance: false)
+                    } catch { saveError = "Fix image Additional JSON parameters before changing the API." }
+                    provider.generationControls = format == .stableDiffusion ? nil : ImageGenerationControls()
+                }
                 provider.apiFormat = format
-                provider.imagePath = format == .stableDiffusion ? "sdapi/v1/txt2img" : "images/generations"
+                switch format {
+                case .stableDiffusion: provider.imagePath = "sdapi/v1/txt2img"
+                case .mflux:
+                    provider.imagePath = "mfluxible/v1/images/generations"
+                    if provider.resolutionStep == 1 { provider.resolutionStep = 16 }
+                    if provider.baseURL.hasSuffix("/v1") { provider.baseURL = String(provider.baseURL.dropLast(3)) }
+                case .openAI: provider.imagePath = "images/generations"
+                }
                 if format == .stableDiffusion, previousFormat != .stableDiffusion {
                     if provider.resolutionStep == 1 { provider.resolutionStep = 8 }
                     let maximumParts = provider.maximumResolution.split(separator: "x", omittingEmptySubsequences: false)
@@ -724,7 +742,17 @@ struct SettingsView: View {
             get: { selectedImageProvider?[keyPath: keyPath] ?? fallback },
             set: { value in
                 guard var provider = selectedImageProvider else { return }
+                let previousModel = provider.modelID
+                let previousEndpoint = provider.baseURL
                 provider[keyPath: keyPath] = value
+                if provider.modelID != previousModel || provider.baseURL != previousEndpoint {
+                    // A support declaration belongs to one exact model. Malformed raw JSON remains visible and blocks Save.
+                    do {
+                        try provider.setGenerationKey(nil, guidance: true)
+                        try provider.setGenerationKey(nil, guidance: false)
+                    } catch { saveError = "Fix image Additional JSON parameters before saving the changed model." }
+                    provider.generationControls = ImageGenerationControls()
+                }
                 shell.settingsStore.updateImageProvider(provider)
                 shell.refresh()
             }
@@ -1010,21 +1038,20 @@ struct SettingsView: View {
 
 }
 
-/// Reusable provider editor with explicit model discovery and a confirmed billable connection test.
+/// Edits provider configuration and curated models with explicit metadata discovery.
 @MainActor
 struct ProviderEditorRow: View {
     @ObservedObject var shell: AppShellModel
     let providerID: UUID
     let onDelete: () -> Void
+    @State private var catalog: [ModelEntry] = []
+    @State private var showsCatalog = false
+    @State private var modelSearch = ""
+    @State private var editingModelID: String?
     @State private var revealsToken = false
     @State private var showsLimitHelp = false
     @State private var isDiscovering = false
-    @State private var isTesting = false
-    @State private var showTestConfirmation = false
-    @State private var testPreview: ProviderConnectionPreview?
     @State private var statusMessage: String?
-    @State private var testTask: Task<Void, Never>?
-    @State private var testGeneration = UUID()
     @State private var numericDrafts: [String: String] = [:]
 
     /// Edits only the SettingsStore draft; secret values stay masked unless explicitly revealed.
@@ -1034,33 +1061,7 @@ struct ProviderEditorRow: View {
             GroupBox(provider.name.isEmpty ? "Provider" : provider.name) {
                 VStack(alignment: .leading, spacing: 12) {
                     defaultProviderToggle
-                    connectionTestControls(provider: provider)
-                    tokenControls(provider: provider)
-                    GroupBox("General & Transport") {
-                        VStack(alignment: .leading, spacing: 8) {
-                            NamedSettingsTextField("Display name", text: providerBinding(\.name, fallback: ""))
-                            NamedSettingsTextField("Base URL", text: providerBinding(\.baseURL, fallback: "")).textContentType(.URL)
-                            NamedSettingsTextField("Chat operation path", text: providerBinding(\.paths.chat, fallback: "chat/completions"))
-                            NamedSettingsTextField("Models operation path", text: providerBinding(\.paths.models, fallback: "models"))
-                            Picker("Image actions", selection: providerBinding(\.imageActionMode, fallback: .nativeTools)) {
-                                Text("Native tool calling").tag(ImageActionMode.nativeTools)
-                                Text("Structured JSON").tag(ImageActionMode.structured)
-                                Text("Disabled").tag(ImageActionMode.disabled)
-                            }
-                            .accessibilityIdentifier("provider-image-action-mode")
-                            Text("Use Structured JSON if the chat provider does not support native tools. Image actions use the selected image provider.")
-                                .font(.caption).foregroundStyle(.secondary)
-                            Picker("Model list response", selection: providerBinding(\.modelListPath, fallback: "data")) {
-                                Text("data envelope").tag("data")
-                                Text("bare array ($)").tag("$")
-                            }
-                            HStack {
-                                NamedSettingsTextField("First byte (seconds)", text: providerIntBinding(\.firstByteTimeoutSeconds))
-                                NamedSettingsTextField("Idle (seconds)", text: providerIntBinding(\.idleTimeoutSeconds))
-                                NamedSettingsTextField("Total (seconds)", text: providerIntBinding(\.chatTotalTimeoutSeconds))
-                            }
-                        }
-                    }
+                    NamedSettingsTextField("Base URL", text: providerBinding(\.baseURL, fallback: "")).textContentType(.URL)
                     GroupBox("Authentication & Headers") {
                         VStack(alignment: .leading, spacing: 8) {
                             Picker("Authentication", selection: providerBinding(\.auth.mode, fallback: .none)) {
@@ -1092,23 +1093,63 @@ struct ProviderEditorRow: View {
                     GroupBox("Models & Capabilities") {
                         VStack(alignment: .leading, spacing: 8) {
                             if provider.models.isEmpty { Text("No model IDs configured.").foregroundStyle(.secondary) }
-                            ForEach(provider.models) { model in modelEditor(model) }
+                            ForEach(provider.models) { model in
+                                HStack {
+                                    Text(model.name).lineLimit(1)
+                                    if model.name != model.id { Text(model.id).font(.caption).foregroundStyle(.secondary) }
+                                    Spacer()
+                                    Button { editingModelID = model.id } label: { Image(systemName: "gearshape") }
+                                        .reliableHelp("Settings for " + model.id).accessibilityLabel("Settings for " + model.id)
+                                    Button { removeModel(model.id) } label: { Image(systemName: "trash") }
+                                        .reliableHelp("Remove " + model.id).accessibilityLabel("Remove " + model.id)
+                                }.padding(.vertical, 4)
+                                Divider()
+                            }
                             Picker("Selected chat model", selection: providerBinding(\.selectedModelID, fallback: nil)) {
                                 Text("Choose model").tag(Optional<String>.none)
                                 ForEach(provider.models) { model in Text(model.id).tag(Optional(model.id)) }
                             }
                             HStack {
-                                Button(isDiscovering ? "Discovering…" : "Discover Models") { discoverModels() }
+                                Button(isDiscovering ? "Fetching…" : "Fetch Models") { discoverModels() }
                                     .disabled(isDiscovering || shell.settingsStore.recoveryProblem != nil || !shell.settingsStore.issues.isEmpty)
                                 Button("Add Manual Model") { addManualModel() }
                                 Spacer()
                                 Button("Delete Provider", role: .destructive, action: onDelete)
                             }
-                            Text("Model discovery uses GET and is never automatic. Test Connection sends an explicit, possibly billable synthetic request.")
+                            if let statusMessage {
+                                Text(statusMessage).font(.callout).textSelection(.enabled)
+                                    .accessibilityIdentifier("provider-discovery-status")
+                            }
+                            Text("Fetch Models reads metadata with GET; it never runs inference. Save never contacts the provider.")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    GroupBox("Request Parameters & Thought Parsing") {
+                    DisclosureGroup("Advanced Transport") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            NamedSettingsTextField("Display name", text: providerBinding(\.name, fallback: ""))
+                            NamedSettingsTextField("Chat operation path", text: providerBinding(\.paths.chat, fallback: "chat/completions"))
+                            NamedSettingsTextField("Models operation path", text: providerBinding(\.paths.models, fallback: "models"))
+                            Picker("Image actions", selection: providerBinding(\.imageActionMode, fallback: .nativeTools)) {
+                                Text("Native tool calling").tag(ImageActionMode.nativeTools)
+                                Text("Structured JSON").tag(ImageActionMode.structured)
+                                Text("Disabled").tag(ImageActionMode.disabled)
+                            }
+                            .accessibilityIdentifier("provider-image-action-mode")
+                            Text("Use Structured JSON if the chat provider does not support native tools. Image actions use the selected image provider.")
+                                .font(.caption).foregroundStyle(.secondary)
+                            Picker("Model list response", selection: providerBinding(\.modelListPath, fallback: "data")) {
+                                Text("data envelope").tag("data")
+                                Text("bare array ($)").tag("$")
+                            }
+                            HStack {
+                                NamedSettingsTextField("First byte (seconds)", text: providerIntBinding(\.firstByteTimeoutSeconds))
+                                NamedSettingsTextField("Idle (seconds)", text: providerIntBinding(\.idleTimeoutSeconds))
+                                NamedSettingsTextField("Total (seconds)", text: providerIntBinding(\.chatTotalTimeoutSeconds))
+                            }
+                        }
+                    }
+                    DisclosureGroup("Context & Generation Limits") { tokenControls(provider: provider) }
+                    DisclosureGroup("Provider Defaults & Thought Parsing") {
                         VStack(alignment: .leading, spacing: 8) {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Provider system prompt").font(.caption).foregroundStyle(.secondary)
@@ -1139,15 +1180,22 @@ struct ProviderEditorRow: View {
                 }
                 .textFieldStyle(.roundedBorder)
             }
+            .sheet(isPresented: $showsCatalog) { modelCatalog }
+            .sheet(isPresented: Binding(get: { editingModelID != nil }, set: { if !$0 { editingModelID = nil } })) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Model Settings").font(.title2)
+                    ScrollView {
+                        if let model = shell.settingsStore.draftSettings.providers.first(where: { $0.id == providerID })?.models.first(where: { $0.id == editingModelID }) {
+                            modelEditor(model)
+                        }
+                    }
+                    HStack { Spacer(); Button("Done") { editingModelID = nil } }
+                }.padding(20).frame(width: 560, height: 520)
+            }
             .onChange(of: provider) { _, _ in
-                testGeneration = UUID()
-                testTask?.cancel()
-                isTesting = false
-                testPreview = nil
                 statusMessage = nil
             }
             .onChange(of: providerID) { _, _ in numericDrafts.removeAll() }
-            .onDisappear { testTask?.cancel() }
         }
     }
 
@@ -1263,44 +1311,6 @@ struct ProviderEditorRow: View {
         .accessibilityIdentifier("chat-provider-default")
     }
 
-    /// Displays connection actions before the form so preview, progress and result remain easy to find.
-    private func connectionTestControls(provider: ProviderConfig) -> some View {
-        GroupBox("Connection Test") {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Button("Preview Test Request") { prepareConnectionPreview(provider: provider) }
-                    Button(isTesting ? "Testing…" : "Test Connection") {
-                        prepareConnectionPreview(provider: provider)
-                        if testPreview != nil { showTestConfirmation = true }
-                    }
-                }
-                .disabled(isTesting || shell.settingsStore.recoveryProblem != nil)
-                .confirmationDialog("Send a test request?", isPresented: $showTestConfirmation, titleVisibility: .visible) {
-                    Button("Send Test Request") { testConnection() }
-                    Button("Cancel", role: .cancel) {}
-                } message: {
-                    Text("This sends the synthetic request shown below to the selected model. The request may incur a charge and does not use chat history.")
-                }
-                if let statusMessage {
-                    Text(statusMessage).font(.callout).textSelection(.enabled)
-                        .accessibilityIdentifier("provider-test-status")
-                }
-                if let testPreview { ProviderTestPreviewView(preview: testPreview, identifier: "provider-test-request-preview") }
-                Text("Test Connection sends a synthetic request and may incur a charge. Save never contacts the provider.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    /// Builds the selected draft profile's preview and always reports a visible outcome.
-    private func prepareConnectionPreview(provider: ProviderConfig) {
-        let issues = ProviderConnectionTest.validationIssues(provider: provider, settings: shell.settingsStore.draftSettings)
-        testPreview = issues.isEmpty ? shell.providerConnectionPreview(providerID: provider.id) : nil
-        statusMessage = testPreview != nil ? "Preview ready — no request was sent."
-            : (issues.isEmpty ? "The selected provider could not build a test request. Review its endpoint and parameters." : issues.joined(separator: "\n"))
-    }
-
     /// Binds any provider field to the in-memory SettingsStore draft.
     private func providerBinding<Value>(_ keyPath: WritableKeyPath<ProviderConfig, Value>, fallback: Value) -> Binding<Value> {
         Binding(
@@ -1374,6 +1384,9 @@ struct ProviderEditorRow: View {
                           let modelIndex = settings.providers[providerIndex].models.firstIndex(where: { $0.id == model.id }) else { return }
                     if value != model.id {
                         settings.providers[providerIndex].models[modelIndex].reportedThinking = nil
+                        settings.providers[providerIndex].models[modelIndex].reportedTemperature = nil
+                        settings.providers[providerIndex].models[modelIndex].reportedTopP = nil
+                        settings.providers[providerIndex].models[modelIndex].supportedParameters = nil
                         if settings.providers[providerIndex].modelOverrides[value] == nil {
                             settings.providers[providerIndex].modelOverrides[value] = settings.providers[providerIndex].modelOverrides.removeValue(forKey: model.id)
                         }
@@ -1383,6 +1396,7 @@ struct ProviderEditorRow: View {
                     settings.providers[providerIndex].models[modelIndex].id = value
                     settings.providers[providerIndex].models[modelIndex].name = value
                     if settings.providers[providerIndex].selectedModelID == model.id { settings.providers[providerIndex].selectedModelID = value.isEmpty ? nil : value }
+                    editingModelID = value
                 }
                 shell.refresh()
             }
@@ -1400,8 +1414,18 @@ struct ProviderEditorRow: View {
             Text("Reported context: " + limitLabel(model.reportedContextWindow) +
                  " · Maximum output: " + limitLabel(model.reportedMaxOutputTokens))
                 .font(.caption).foregroundStyle(.secondary)
+            Text(modelMetadataSummary(model)).font(.caption).foregroundStyle(.secondary)
+                .accessibilityIdentifier("model-reported-metadata")
+            if model.reportedTemperature != nil || model.reportedTopP != nil {
+                Text("Reported defaults: temperature " + (model.reportedTemperature.map { String($0) } ?? "Not reported") +
+                     " · Top P " + (model.reportedTopP.map { String($0) } ?? "Not reported"))
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("Use Reported Sampling Defaults") { applyReportedDefaults(model) }
+                    .reliableHelp("Replace this model's temperature and Top P overrides with the available reported defaults. Save Settings to apply.")
+            }
             NamedSettingsTextField("Temperature (default 1)", text: modelTemperatureBinding(model))
                 .accessibilityIdentifier("model-temperature-\(model.id)")
+            NamedSettingsTextField("Top P (blank = inherit)", text: modelTopPBinding(model))
             DisclosureGroup("Model Parameters & Thinking") {
                 ThinkingSettingsEditor(value: modelThinkingBinding(model), modelID: model.id, inherits: true,
                     reported: model.reportedThinking, inherited: shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.parameters.thinking)
@@ -1415,6 +1439,46 @@ struct ProviderEditorRow: View {
                 }
             }
         }
+    }
+
+    /// Distinguishes API-reported capabilities and parameter names from user settings and unreported thinking levels.
+    private func modelMetadataSummary(_ model: ModelEntry) -> String {
+        let levels = model.reportedThinking?.levels.map(\.rawValue).joined(separator: ", ") ?? "Not reported"
+        let names = model.supportedParameters.map { $0.isEmpty ? "Empty list reported" : $0.joined(separator: ", ") } ?? "Not reported"
+        return "Reported thinking levels: " + levels + "\nSupported parameters: " + names +
+            "\nChat: " + model.chat.rawValue + " · Vision: " + model.vision.rawValue + " · Image generation: " + model.imageGeneration.rawValue
+    }
+
+    /// Applies only explicitly reported sampling values after the user's click; other overrides stay intact.
+    private func applyReportedDefaults(_ model: ModelEntry) {
+        shell.settingsStore.updateDraft { settings in
+            guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+            var override = settings.providers[index].modelOverrides[model.id] ?? .empty
+            if let value = model.reportedTemperature { override.temperature = value }
+            if let value = model.reportedTopP { override.topP = value }
+            settings.providers[index].modelOverrides[model.id] = override
+        }
+        numericDrafts.removeValue(forKey: "model-" + model.id + "-temperature")
+        numericDrafts.removeValue(forKey: "model-" + model.id + "-top-p")
+        shell.refresh()
+    }
+
+    /// Keeps partial Top P edits visible and lets blank values inherit the provider preference.
+    private func modelTopPBinding(_ model: ModelEntry) -> Binding<String> {
+        let key = "model-" + model.id + "-top-p"
+        return Binding(get: {
+            numericDrafts[key] ?? shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.modelOverrides[model.id]?.topP.map { String($0) } ?? ""
+        }, set: { text in
+            numericDrafts[key] = text
+            shell.settingsStore.updateDraft { settings in
+                guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+                var override = settings.providers[index].modelOverrides[model.id] ?? .empty
+                let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                override.topP = value.isEmpty ? nil : Double(value) ?? .nan
+                settings.providers[index].modelOverrides[model.id] = override
+            }
+            shell.refresh()
+        })
     }
 
     /// Changes only the selected model's thinking declaration in the Settings draft.
@@ -1489,6 +1553,7 @@ struct ProviderEditorRow: View {
             guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
             settings.providers[index].models.append(ModelEntry(id: "", chat: .supported, isManual: true))
         }
+        editingModelID = ""
         shell.refresh()
     }
 
@@ -1499,6 +1564,7 @@ struct ProviderEditorRow: View {
             settings.providers[index].models.removeAll { $0.id == id }
             if settings.providers[index].selectedModelID == id { settings.providers[index].selectedModelID = nil }
         }
+        if editingModelID == id { editingModelID = nil }
         shell.refresh()
     }
 
@@ -1550,14 +1616,57 @@ struct ProviderEditorRow: View {
         )
     }
 
-    /// Runs explicit discovery and adopts models only after a successful bounded response.
+    /// Shows the fetched catalog with independent membership controls; changes remain in the Settings draft.
+    private var modelCatalog: some View {
+        let selected = shell.settingsStore.draftSettings.providers.first { $0.id == providerID }?.models ?? []
+        let all = catalog + selected.filter { entry in !catalog.contains { $0.id == entry.id } }
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Choose Models").font(.title2)
+            Text("Add models to your list or remove them. Save Settings to apply.").foregroundStyle(.secondary)
+            TextField("Search models", text: $modelSearch).textFieldStyle(.roundedBorder)
+            List(all.filter { modelSearch.isEmpty || $0.id.localizedCaseInsensitiveContains(modelSearch) || $0.name.localizedCaseInsensitiveContains(modelSearch) }) { model in
+                let included = selected.contains { $0.id == model.id }
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(model.name)
+                        if model.name != model.id { Text(model.id).font(.caption).foregroundStyle(.secondary) }
+                        Text("Context: " + limitLabel(model.reportedContextWindow) + " · Output: " + limitLabel(model.reportedMaxOutputTokens))
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text("Thinking levels: " + (model.reportedThinking?.levels.map(\.rawValue).joined(separator: ", ") ?? "Not reported"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button {
+                        if included { removeModel(model.id) }
+                        else {
+                            shell.settingsStore.updateDraft { settings in
+                                guard let index = settings.providers.firstIndex(where: { $0.id == providerID }),
+                                      !settings.providers[index].models.contains(where: { $0.id == model.id }) else { return }
+                                settings.providers[index].models.append(model)
+                                if settings.providers[index].selectedModelID == nil { settings.providers[index].selectedModelID = model.id }
+                            }
+                            shell.refresh()
+                        }
+                    } label: { Label(included ? "Selected" : "Add", systemImage: included ? "checkmark.circle.fill" : "plus.circle") }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel((included ? "Remove " : "Add ") + model.id)
+                }
+            }
+            HStack { Text("\(selected.count) selected").foregroundStyle(.secondary); Spacer(); Button("Done") { showsCatalog = false } }
+        }.padding(20).frame(width: 580, height: 520)
+    }
+
+    /// Fetches the bounded catalog only on request; opening it never selects every returned model.
     private func discoverModels() {
         isDiscovering = true
         statusMessage = "Discovering models…"
         Task {
             do {
                 let result = try await shell.discoverProviderModels(providerID: providerID)
-                statusMessage = result.selectedModelPresent ? "Models updated; selected model is available." : "Models updated; choose an available model."
+                catalog = result.models
+                modelSearch = ""
+                showsCatalog = true
+                statusMessage = "Model list fetched. Choose which models to keep."
             } catch {
                 statusMessage = error.localizedDescription
             }
@@ -1566,31 +1675,7 @@ struct ProviderEditorRow: View {
         }
     }
 
-    /// Sends the confirmed captured profile without adding response content to a conversation.
-    private func testConnection() {
-        guard !isTesting,
-              let provider = shell.settingsStore.draftSettings.providers.first(where: { $0.id == providerID }) else { return }
-        let settings = shell.settingsStore.draftSettings
-        let issues = ProviderConnectionTest.validationIssues(provider: provider, settings: settings)
-        guard issues.isEmpty else { statusMessage = issues.joined(separator: "\n"); return }
-        let generation = UUID()
-        testGeneration = generation
-        isTesting = true
-        statusMessage = "Testing connection…"
-        testTask = Task {
-            let tester = ProviderConnectionTest(coordinator: shell.requestCoordinator)
-            let result = await tester.run(provider: provider, settings: settings)
-            guard generation == testGeneration else { return }
-            switch result {
-            case .succeeded: statusMessage = "Connection test succeeded: the model completed the synthetic request."
-            case .failed(let message): statusMessage = "Connection test failed: " + message
-            case .cancelled: statusMessage = "Connection test canceled."
-            }
-            isTesting = false
-            testTask = nil
-            shell.refresh()
-        }
-    }
+
 }
 
 /// Keeps ongoing audio visible and stoppable while the settings editor is open.

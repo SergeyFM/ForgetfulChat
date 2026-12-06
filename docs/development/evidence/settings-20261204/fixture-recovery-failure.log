@@ -1,0 +1,11 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+{"event":"FAIL","stage":"missing-Switch to Light Appearance"}
+
+{"controls": [{"id": "", "role": "AXButton", "title": ""}, {"id": "", "role": "AXButton", "title": ""}, {"id": "", "role": "AXButton", "title": ""}, {"id": "appearance-toggle", "role": "AXButton", "title": "Switch to Dark Appearance"}, {"id": "sidebar-settings", "role": "AXButton", "title": "Settings"}, {"id": "", "role": "AXButton", "title": "New Chat"}, {"id": "sidebar-new-chat", "role": "AXButton", "title": "New Chat"}], "event": "DIAGNOSE"}
+Traceback (most recent call last):
+  File "PROJECT/scripts/provider-settings-smoke.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "PROJECT/scripts/provider-settings-smoke.py", line 135, in main
+    raise AssertionError('Native settings driver failed')
+AssertionError: Native settings driver failed

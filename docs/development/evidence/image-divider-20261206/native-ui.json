@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-06",
+  "build": "0.2.7-uat.20261206.4",
+  "bundle": "SCRATCH_EXTRACT/ForgetfulChat.app",
+  "account_is_console": true,
+  "operator": "Codex CUA",
+  "actions": [
+    "New Chat",
+    "Guidance3.5 to4.5 + Return",
+    "select unsupported image profile; fields absent",
+    "drag divider upward128px:94 to222pt",
+    "drag divider downward64px:222 to158pt",
+    "reselect configured profile; Guidance4.5 retained",
+    "Steps9 to12 + Return",
+    "Settings image profile shows exact raw4.5/12",
+    "edit model in draft; support hidden and controlled JSON cleared",
+    "Cancel restores saved settings",
+    "normal Quit"
+  ],
+  "requests": 0,
+  "clipboard_or_microphone_used": false,
+  "settings_match_expected_only": true,
+  "config_mode": "0600",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ]
+}

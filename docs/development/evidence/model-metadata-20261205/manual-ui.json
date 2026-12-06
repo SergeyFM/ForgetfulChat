@@ -1,0 +1,26 @@
+{
+  "build": "0.2.7-uat.20261205.3",
+  "reload_pid": 25913,
+  "fixture": "isolated copy of Luna retest candidate, curated list reduced to one Qwen model before UI Fetch/Add",
+  "theme_stays_beside_settings": true,
+  "real_fetch_add_save_inkling": true,
+  "context_persisted_after_reload": 262144,
+  "thinking_levels": "Not reported",
+  "output_limit": "Not reported",
+  "api_chat_vision_capabilities": "supported",
+  "live_inkling_gui_answers": [
+    "221",
+    "203",
+    "Луна"
+  ],
+  "separate_thoughts": true,
+  "config_mode": "0600",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "no_chat_canary_in_settings": true,
+  "normal_quit": true,
+  "clipboard_changed": false,
+  "microphone_requested": false,
+  "trace_rows": 9909
+}

@@ -1,0 +1,7 @@
+{
+  "method": "fs_usage -w -f filesys ForgetfulChatApp",
+  "rows": 2603,
+  "startup_verified_before_app_launch": true,
+  "owned_tracer_stopped": true,
+  "scope": "Process-attributed filesystem evidence; no claim of OS/provider erasure."
+}

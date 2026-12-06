@@ -58,6 +58,41 @@ struct AudioControllerTests {
         #expect(controller.overrideVoice(chatID: chat, provider: first) == nil)
     }
 
+    /// Reusing a profile ID for a different model or endpoint never carries its previous session voice across.
+    @Test func voiceChoiceDoesNotCrossModelOrEndpointEdits() {
+        let controller = AudioController()
+        let chat = UUID()
+        var speech = provider(.tts)
+        speech.availableVoices = ["shared", "first-only"]
+        controller.setVoice("shared", chatID: chat, provider: speech)
+        let original = speech
+        speech.modelID = "second-model"
+        #expect(controller.overrideVoice(chatID: chat, provider: speech) == nil)
+        controller.setVoice("shared", chatID: chat, provider: speech)
+        #expect(controller.overrideVoice(chatID: chat, provider: speech) == "shared")
+        #expect(controller.overrideVoice(chatID: chat, provider: original) == nil)
+        speech.baseURL = "https://second.synthetic.invalid/v1"
+        #expect(controller.overrideVoice(chatID: chat, provider: speech) == nil)
+        var second = original
+        second.id = UUID()
+        second.modelID = "other-model-at-same-service"
+        second.availableVoices = ["second-only"]
+        second.voice = "second-only"
+        var settings = AppSettings.initial
+        settings.audioProviders = [original, second]
+        settings.defaultTTSProviderID = original.id
+        controller.setProvider(id: second.id, kind: .tts, chatID: chat, settings: settings)
+        #expect(controller.selectedProvider(kind: .tts, chatID: chat, settings: settings)?.availableVoices == ["second-only"])
+        #expect(controller.selectedProvider(kind: .tts, chatID: chat, settings: settings)?.voice == "second-only")
+        controller.setProvider(id: nil, kind: .tts, chatID: chat, settings: settings)
+        #expect(controller.selectedProvider(kind: .tts, chatID: chat, settings: settings)?.availableVoices == original.availableVoices)
+        settings.audioProviders[0].modelID = "edited-model"
+        settings.audioProviders[0].availableVoices = ["edited-only"]
+        settings.audioProviders[0].voice = "edited-only"
+        #expect(controller.selectedProvider(kind: .tts, chatID: chat, settings: settings)?.availableVoices == ["edited-only"])
+        #expect(controller.selectedProvider(kind: .tts, chatID: chat, settings: settings)?.voice == "edited-only")
+    }
+
     /// Waits for a main-actor lifecycle transition without blocking async provider work.
     private func waitUntil(
         _ condition: @MainActor () -> Bool,

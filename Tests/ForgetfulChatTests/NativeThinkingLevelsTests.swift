@@ -50,6 +50,22 @@ struct NativeThinkingLevelsTests {
         #expect(try body(value)["reasoning_effort"] == nil)
     }
 
+    /// Native none can mean minimal effort rather than Off and must survive raw-parameter resolution.
+    @Test func nativeNoneIsPreservedBeforeLegacyOffAlias() throws {
+        var value = provider()
+        let id = try #require(value.selectedModelID)
+        let nativeNone = ThinkingLevel(rawValue: "none")
+        value.models[0].reportedThinking = ThinkingSettings(format: .reasoningEffort,
+            levels: [nativeNone, .high], defaultLevel: .high)
+        value.parameters.extraJSON = #"{"reasoning_effort":"none"}"#
+        #expect(value.thinkingSettings(modelID: id).effectiveLevel == nativeNone)
+        #expect(try body(value)["reasoning_effort"] == .string("none"))
+        value.models[0].reportedThinking = ThinkingSettings(format: .reasoningEffort,
+            levels: [.off, .high], defaultLevel: .high)
+        #expect(value.thinkingSettings(modelID: id).effectiveLevel == .off)
+        #expect(try body(value)["reasoning_effort"] == .string("none"))
+    }
+
     /// Legacy explicit binary declarations remain authoritative and never gain unreported effort levels.
     @Test func legacyBinarySettingsRemainManual() throws {
         var value = provider()

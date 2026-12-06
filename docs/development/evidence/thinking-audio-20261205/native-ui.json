@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-12-06",
+  "bundle": "SCRATCH_EXTRACT/ForgetfulChat.app",
+  "build": "0.2.7-uat.20261205.4",
+  "operator": "Codex CUA active console",
+  "home": "isolated synthetic0600",
+  "checks": [
+    "provider/model labels",
+    "TTS0.6B to1.7B selection",
+    "nine saved voices; aiden selected",
+    "Inkling seven levels/high default",
+    "Qwen four levels/xhigh default",
+    "theme beside Settings",
+    "normal Quit"
+  ],
+  "provider_requests": 0,
+  "pid_retained": false
+}

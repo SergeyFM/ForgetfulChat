@@ -1,0 +1,8 @@
+{
+  "settings_unchanged": true,
+  "mode": "0600",
+  "files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "cleanup": "removed owned synthetic home"
+}

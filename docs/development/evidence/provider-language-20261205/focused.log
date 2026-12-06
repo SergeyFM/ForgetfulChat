@@ -1,0 +1,92 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Building for debugging...
+[2 / 7] ForgetfulChatTests-product
+[4 / 13]
+[5 / 13]
+[8 / 13] ForgetfulChatTests-product
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+PROJECT/Package.swift: ForgetfulChatTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[15 / 19] ForgetfulChatTests-product
+Build complete! (4,21 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite UniversalImageActionTests started.
+◇ Suite ImageActionSettingsTests started.
+◇ Suite SettingsApiTests started.
+◇ Suite ProviderSettingsUATTests started.
+◇ Test reportedStoryRequestUsesToolsAndContext() started.
+◇ Test structuredReplyAndClarificationStayTextOnly() started.
+◇ Test stopInvalidatesReceivedToolArguments() started.
+◇ Test unknownActionProtocolIsRejected() started.
+◇ Test userLanguagePlanningDoesNotForceEnglish() started.
+◇ Test languageMigrationPreservesCustomInstructions() started.
+◇ Test actionPolicyUsesUTF8ByteLimit() started.
+◇ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() started.
+◇ Test englishOnlyBuiltInsUpgradeToUserLanguage() started.
+◇ Test retryKeepsToolDestinationAndOriginalRequest() started.
+◇ Test chatImageActionUsesDefaultOrRequestedResolution() started.
+◇ Test invalidDecisionRepairsOnceThenFailsClearly() started.
+◇ Test actionProtocolAndEditedPolicyRoundTrip() started.
+◇ Test repeatPreviousPlanAcceptsResolutionOverride() started.
+◇ Test disabledModeStaysOrdinaryChat() started.
+◇ Test legacySettingsDefaultActionPolicyAndProviderProtocol() started.
+◇ Test exactPlanBoundariesAndRepeatedScene() started.
+◇ Test structuredImageDecisionStartsCapturedDestination() started.
+◇ Test regenerationRetainsActionContract() started.
+◇ Test sceneModeRejectsConflictingPromptLists() started.
+◇ Test imageActionResolutionMustComeFromCurrentUserRequest() started.
+◇ Test presetChoicesAreIndependentDraftTransactions() started.
+◇ Test testDataEnvelopeDiscovery() started.
+✔ Test unknownActionProtocolIsRejected() passed after 0.002 seconds.
+✔ Test actionPolicyUsesUTF8ByteLimit() passed after 0.002 seconds.
+✔ Test legacySettingsDefaultActionPolicyAndProviderProtocol() passed after 0.003 seconds.
+✔ Test languageMigrationPreservesCustomInstructions() passed after 0.004 seconds.
+✔ Test actionProtocolAndEditedPolicyRoundTrip() passed after 0.005 seconds.
+✔ Test englishOnlyBuiltInsUpgradeToUserLanguage() passed after 0.005 seconds.
+✔ Suite ImageActionSettingsTests passed after 0.005 seconds.
+✔ Test presetChoicesAreIndependentDraftTransactions() passed after 0.008 seconds.
+◇ Test presetChoicesPreserveConfiguredProviders() started.
+✔ Test structuredReplyAndClarificationStayTextOnly() passed after 0.011 seconds.
+✔ Test stopInvalidatesReceivedToolArguments() passed after 0.015 seconds.
+✔ Test reportedStoryRequestUsesToolsAndContext() passed after 0.018 seconds.
+✔ Test currentSettingsPlanningRegenerationRestoresOriginalUserTurn() passed after 0.018 seconds.
+✔ Test testDataEnvelopeDiscovery() passed after 0.018 seconds.
+✔ Test retryKeepsToolDestinationAndOriginalRequest() passed after 0.018 seconds.
+✔ Test userLanguagePlanningDoesNotForceEnglish() passed after 0.018 seconds.
+◇ Test testBareArrayDiscovery() started.
+✔ Test exactPlanBoundariesAndRepeatedScene() passed after 0.018 seconds.
+✔ Test sceneModeRejectsConflictingPromptLists() passed after 0.024 seconds.
+✔ Test chatImageActionUsesDefaultOrRequestedResolution() passed after 0.024 seconds.
+✔ Test invalidDecisionRepairsOnceThenFailsClearly() passed after 0.024 seconds.
+✔ Test imageActionResolutionMustComeFromCurrentUserRequest() passed after 0.024 seconds.
+✔ Test structuredImageDecisionStartsCapturedDestination() passed after 0.024 seconds.
+✔ Test regenerationRetainsActionContract() passed after 0.024 seconds.
+✔ Test disabledModeStaysOrdinaryChat() passed after 0.024 seconds.
+✔ Test repeatPreviousPlanAcceptsResolutionOverride() passed after 0.024 seconds.
+✔ Test presetChoicesPreserveConfiguredProviders() passed after 0.015 seconds.
+✔ Suite UniversalImageActionTests passed after 0.024 seconds.
+◇ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() started.
+✔ Test chatAdditionRevealsUniqueProviderWithoutInvalidBlankModel() passed after 0.001 seconds.
+◇ Test imageAdditionPreservesExistingImageProvider() started.
+✔ Test testBareArrayDiscovery() passed after 0.006 seconds.
+◇ Test testInvalidListPathIsSanitizedAndPrevalidated() started.
+✔ Test imageAdditionPreservesExistingImageProvider() passed after 0.001 seconds.
+◇ Test providerAdditionRespectsCancelAndSave() started.
+✔ Test testInvalidListPathIsSanitizedAndPrevalidated() passed after 0.001 seconds.
+◇ Test testNotJSONErrorIsSanitized() started.
+✔ Test providerAdditionRespectsCancelAndSave() passed after 0.001 seconds.
+✔ Suite ProviderSettingsUATTests passed after 0.025 seconds.
+✔ Test testNotJSONErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testEmptyListErrorIsSanitized() started.
+✔ Test testEmptyListErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testBodyTooLargeErrorIsSanitized() started.
+✔ Test testBodyTooLargeErrorIsSanitized() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterSuccess() started.
+✔ Test testCoordinatorReleasesBudgetAfterSuccess() passed after 0.001 seconds.
+◇ Test testCoordinatorReleasesBudgetAfterFailure() started.
+✔ Test testCoordinatorReleasesBudgetAfterFailure() passed after 0.001 seconds.
+◇ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() started.
+✔ Test testCoordinatorCancellationBeforeAdmissionLeavesBudgetEmpty() passed after 0.001 seconds.
+✔ Suite SettingsApiTests passed after 0.028 seconds.
+✔ Test run with 35 tests in 4 suites passed after 0.028 seconds.

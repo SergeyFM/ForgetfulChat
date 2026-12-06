@@ -112,7 +112,9 @@ public struct ModelDiscovery: Sendable {
                 isManual: false,
                 reportedContextWindow: model.reportedContextWindow,
                 reportedMaxOutputTokens: model.reportedMaxOutputTokens,
-                reportedThinking: model.reportedThinking
+                reportedThinking: model.reportedThinking,
+                reportedTemperature: model.reportedTemperature, reportedTopP: model.reportedTopP,
+                supportedParameters: model.supportedParameters
             )
             latestByID[model.id] = normalized
             discoveredOrder.append(normalized)
@@ -130,6 +132,9 @@ public struct ModelDiscovery: Sendable {
                     manual.reportedContextWindow = discovered.reportedContextWindow
                     manual.reportedMaxOutputTokens = discovered.reportedMaxOutputTokens
                     manual.reportedThinking = discovered.reportedThinking
+                    manual.reportedTemperature = discovered.reportedTemperature
+                    manual.reportedTopP = discovered.reportedTopP
+                    manual.supportedParameters = discovered.supportedParameters
                 }
                 result.append(manual)
             } else if !manualIDs.contains(old.id),
@@ -239,17 +244,31 @@ public struct ModelDiscovery: Sendable {
                   seenIDs.insert(id).inserted else { continue }
             let suppliedName = entry["name"] as? String
             let capabilities = entry["capabilities"] as? [String: Any]
+            let type = entry["model_type"] as? String
+            let architecture = entry["architecture"] as? [String: Any]
+            let inputs = architecture?["input_modalities"] as? [String]
+            let outputs = architecture?["output_modalities"] as? [String]
+            let defaults = entry["default_parameters"] as? [String: Any] ?? [:]
+            let topProvider = entry["top_provider"] as? [String: Any] ?? [:]
+            let contexts = [Self.reportedLimit(entry, names: ["max_model_len", "context_length", "context_window", "max_context_length", "max_context_window"]),
+                            Self.reportedLimit(topProvider, names: ["context_length"])].compactMap { $0 }
+            let outputLimits = [Self.reportedLimit(entry, names: ["max_output_tokens", "max_completion_tokens"]),
+                                Self.reportedLimit(topProvider, names: ["max_completion_tokens"])].compactMap { $0 }
             models.append(ModelEntry(
                 id: id,
                 name: suppliedName.flatMap { $0.isEmpty ? nil : $0 } ?? id,
-                chat: Self.capability(capabilities?["chat"]),
-                vision: Self.capability(capabilities?["vision"]),
+                chat: Self.capability(capabilities?["chat"], fallback: ["llm", "vlm"].contains(type ?? "") ? .supported : ["embedding", "reranker", "audio_tts", "audio_stt"].contains(type ?? "") ? .unsupported : .unknown),
+                vision: Self.capability(capabilities?["vision"], fallback: inputs.map { $0.contains("image") ? .supported : .unsupported } ?? (type == "vlm" ? .supported : type == "llm" ? .unsupported : .unknown)),
                 imageGeneration: Self.capability(
-                    capabilities?["imageGeneration"] ?? capabilities?["image_generation"]
+                    capabilities?["imageGeneration"] ?? capabilities?["image_generation"],
+                    fallback: outputs.map { $0.contains("image") ? .supported : .unsupported } ?? .unknown
                 ),
-                reportedContextWindow: Self.reportedLimit(entry, names: ["max_model_len", "context_length", "context_window", "max_context_length"]),
-                reportedMaxOutputTokens: Self.reportedLimit(entry, names: ["max_output_tokens", "max_completion_tokens"]),
-                reportedThinking: Self.reportedThinking(entry)
+                reportedContextWindow: contexts.min(),
+                reportedMaxOutputTokens: outputLimits.min(),
+                reportedThinking: Self.reportedThinking(entry),
+                reportedTemperature: Self.reportedProbability(defaults["temperature"], range: 0...2),
+                reportedTopP: Self.reportedProbability(defaults["top_p"], range: 0...1),
+                supportedParameters: Self.parameterNames(entry["supported_parameters"])
             ))
         }
         guard !models.isEmpty else { throw ModelDiscoveryError.emptyList }
@@ -279,26 +298,40 @@ public struct ModelDiscovery: Sendable {
         return value
     }
 
+    /// Reads finite sampling defaults without confusing booleans, nulls or provider defaults with capability limits.
+    private static func reportedProbability(_ raw: Any?, range: ClosedRange<Double>) -> Double? {
+        guard let number = raw as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID(),
+              number.doubleValue.isFinite, range.contains(number.doubleValue) else { return nil }
+        return number.doubleValue
+    }
+
+    /// Preserves a bounded unique list of advertised wire parameter names; no thinking-level list is inferred from it.
+    private static func parameterNames(_ raw: Any?) -> [String]? {
+        guard let names = raw as? [String], names.count <= 64,
+              names.allSatisfy({ !$0.isEmpty && $0.utf8.count <= 80 && $0.unicodeScalars.allSatisfy { CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_").contains($0) } }) else { return nil }
+        var seen = Set<String>()
+        return names.filter { seen.insert($0).inserted }
+    }
+
     /// Accepts only finite explicit positive integer capacities, never booleans, strings, defaults or inferred model-name values.
     private static func reportedLimit(_ entry: [String: Any], names: [String]) -> Int? {
-        for name in names {
+        names.compactMap { name -> Int? in
             guard let number = entry[name] as? NSNumber,
                   CFGetTypeID(number) != CFBooleanGetTypeID(),
-                  let value = Int(exactly: number.doubleValue), TokenBudgetLimits.isValid(value) else { continue }
+                  let value = Int(exactly: number.doubleValue), TokenBudgetLimits.isValid(value) else { return nil }
             return value
-        }
-        return nil
+        }.min()
     }
 
     /// Maps only explicit capability metadata; absent or unrecognized values remain unknown.
-    private static func capability(_ value: Any?) -> Capability {
-        guard let value else { return .unknown }
+    private static func capability(_ value: Any?, fallback: Capability = .unknown) -> Capability {
+        guard let value else { return fallback }
         if let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
             return number.boolValue ? .supported : .unsupported
         }
         if let label = value as? String, let capability = Capability(rawValue: label) {
             return capability
         }
-        return .unknown
+        return fallback
     }
 }

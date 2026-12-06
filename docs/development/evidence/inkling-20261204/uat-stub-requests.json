@@ -1,0 +1,20 @@
+[
+  {
+    "turn": 1,
+    "effort": "none",
+    "stream": true,
+    "n": 1,
+    "assistant_history": [],
+    "thought_replayed": false
+  },
+  {
+    "turn": 2,
+    "effort": "none",
+    "stream": true,
+    "n": 1,
+    "assistant_history": [
+      "221"
+    ],
+    "thought_replayed": false
+  }
+]

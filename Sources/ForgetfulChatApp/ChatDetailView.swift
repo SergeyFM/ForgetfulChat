@@ -64,7 +64,18 @@ struct ChatDetailView: View {
                     HStack(spacing: 10) {
                         providerPicker(chat: chat, settings: committedSettings)
                         modelPicker(chat: chat, models: eligibleModels)
+                    }
+                    .font(.callout)
+                    HStack(spacing: 10) {
                         imageProviderPicker(chat: chat, settings: committedSettings)
+                        if let image = shell.chatsStore.selectedImageProvider(chatID: chatID) {
+                            ChatImageGenerationControls(provider: image) { value, guidance in
+                                defer { shell.refresh() }
+                                try await shell.settingsStore.persistImageGenerationValue(value, guidance: guidance, providerID: image.id)
+                            }
+                            .id(image.id.uuidString + image.extraJSON)
+                            .disabled(shell.settingsStore.draft != nil || shell.settingsStore.isSavingSettings)
+                        }
                     }
                     .font(.callout)
                     HStack(spacing: 10) {
@@ -321,19 +332,29 @@ struct ChatDetailView: View {
         )
     }
 
-    /// Binds a session-only TTS or STT override to the saved default for this chat when unset.
+    /// Shows each audio profile with its model and resolves the saved default visibly without making a session override.
     private func audioProviderPicker(kind: AudioProviderKind, chatID: UUID, settings: AppSettings) -> some View {
         let providers = settings.audioProviders.filter { $0.kind == kind }
-        let label = kind == .tts ? "TTS provider" : "STT provider"
+        let label = kind == .tts ? "Speech" : "Dictation"
+        let resolved = audioController.selectedProvider(kind: kind, chatID: chatID, settings: settings)
+        let saved = kind == .tts ? settings.resolvedTTSProvider : settings.resolvedSTTProvider
         return Picker(label, selection: Binding<UUID?>(
-            get: { audioController.overrideProviderID(kind: kind, chatID: chatID) },
+            get: {
+                let selected = audioController.overrideProviderID(kind: kind, chatID: chatID)
+                return selected == saved?.id ? nil : selected
+            },
             set: { audioController.setProvider(id: $0, kind: kind, chatID: chatID, settings: settings) }
         )) {
-            Text("Use Default").tag(Optional<UUID>.none)
-            ForEach(providers) { provider in Text(provider.name).tag(Optional(provider.id)) }
+            Text(providers.isEmpty ? "No \(label.lowercased()) providers or models configured"
+                 : saved.map { "\($0.name) — \($0.modelID)" } ?? "Choose provider and model")
+                .tag(Optional<UUID>.none)
+            ForEach(providers.filter { $0.id != saved?.id }) { provider in
+                Text("\(provider.name) — \(provider.modelID)").tag(Optional(provider.id))
+            }
         }
-        .frame(maxWidth: 210)
-        .reliableHelp(kind == .tts ? "Speech voice provider for this chat" : "Dictation provider for this chat")
+        .frame(maxWidth: 330)
+        .disabled(providers.isEmpty)
+        .reliableHelp(resolved.map { "\($0.name) — \($0.modelID)" } ?? "No configured \(label.lowercased()) provider and model")
         .accessibilityIdentifier(kind == .tts ? "audio-tts-provider-picker" : "audio-stt-provider-picker")
     }
 
@@ -342,17 +363,25 @@ struct ChatDetailView: View {
     private func chatVoicePicker(chatID: UUID) -> some View {
         let settings = shell.settingsStore.committed
         if let id = audioController.selectedProviderID(kind: .tts, chatID: chatID, settings: settings),
-           let provider = settings.audioProviders.first(where: { $0.id == id && $0.kind == .tts }),
-           !provider.availableVoices.isEmpty {
+           let provider = settings.audioProviders.first(where: { $0.id == id && $0.kind == .tts }) {
             Picker("Voice", selection: Binding<String?>(
                 get: { audioController.overrideVoice(chatID: chatID, provider: provider) },
                 set: { audioController.setVoice($0, chatID: chatID, provider: provider) }
             )) {
-                Text(provider.voice.map { "Default (\($0))" } ?? "Provider Default").tag(Optional<String>.none)
+                Text(provider.voice.map { "Default (\($0))" }
+                     ?? (provider.availableVoices.isEmpty ? "No voices configured · provider default" : "Provider Default"))
+                    .tag(Optional<String>.none)
                 ForEach(provider.availableVoices, id: \.self) { Text($0).tag(Optional($0)) }
             }
             .frame(maxWidth: 200)
             .reliableHelp("Speech Voice")
+            .accessibilityIdentifier("audio-chat-voice-picker")
+        } else {
+            Picker("Voice", selection: .constant("")) {
+                Text("No speech provider or model configured").tag("")
+            }
+            .disabled(true)
+            .frame(maxWidth: 240)
             .accessibilityIdentifier("audio-chat-voice-picker")
         }
     }
@@ -580,13 +609,14 @@ struct ChatDetailView: View {
                 shell.refresh()
             }
         )) {
-            Text("Choose provider").tag(Optional<UUID>.none)
+            Text(settings.providers.isEmpty ? "No chat providers configured" : "Choose provider").tag(Optional<UUID>.none)
             ForEach(settings.providers) { provider in
                 Text(provider.name).tag(Optional(provider.id))
             }
         }
         .frame(width: 190)
         .reliableHelp("Chat provider")
+        .accessibilityIdentifier("chat-provider-picker")
     }
 
     /// Binds selection to eligible models without displaying unreported capability badges.
@@ -602,7 +632,7 @@ struct ChatDetailView: View {
                 shell.refresh()
             }
         )) {
-            Text("Choose model").tag("")
+            Text(models.isEmpty ? "No chat models configured" : "Choose model").tag("")
             ForEach(models) { model in
                 Text(model.name)
                 .tag(model.id)
@@ -611,19 +641,25 @@ struct ChatDetailView: View {
         .frame(width: 180)
         .disabled(models.isEmpty)
         .reliableHelp("Chat model")
+        .accessibilityIdentifier("chat-model-picker")
     }
 
     /// Uses the selected image profile independently of the language-model picker.
     private func imageProviderPicker(chat: Chat, settings: AppSettings) -> some View {
         Picker("Image provider", selection: Binding<UUID?>(
-            get: { chat.imageProviderID ?? settings.allImageProviders.first?.id },
+            get: { chat.imageProviderID ?? settings.resolvedDefaultImageProviderID },
             set: { id in shell.chatsStore.setImageProvider(chatID: chatID, providerID: id); shell.refresh() }
         )) {
             if settings.allImageProviders.isEmpty { Text("Configure image provider").tag(Optional<UUID>.none) }
-            ForEach(settings.allImageProviders) { provider in Text(provider.name).tag(Optional(provider.id)) }
+            ForEach(settings.allImageProviders) { provider in
+                Text("\(provider.name) — \(provider.modelID.isEmpty ? "Loaded checkpoint" : provider.modelID)").tag(Optional(provider.id))
+            }
         }
-        .frame(maxWidth: 210)
-        .reliableHelp("Image provider")
+        .frame(maxWidth: 330)
+        .reliableHelp(shell.chatsStore.selectedImageProvider(chatID: chatID).map {
+            "\($0.name) — \($0.modelID.isEmpty ? "Loaded checkpoint" : $0.modelID)"
+        } ?? "No image provider or model configured")
+        .accessibilityIdentifier("chat-image-provider-picker")
     }
 
     /// Deletes this chat and opens a fresh automatically named conversation.

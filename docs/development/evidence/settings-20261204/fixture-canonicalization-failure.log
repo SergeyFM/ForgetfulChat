@@ -1,0 +1,9 @@
+Using MacOSX26.5.sdk: selected MacOSX27.0.sdk needs a SwiftUI macro plugin absent from CLT.
+Traceback (most recent call last):
+  File "PROJECT/scripts/provider-settings-smoke.py", line 163, in <module>
+    main()
+    ~~~~^^
+  File "PROJECT/scripts/provider-settings-smoke.py", line 140, in main
+    assert saved['providers'] == settings['providers']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

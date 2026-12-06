@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "date": "2026-12-04",
+  "candidate": "0.2.7-uat.20261204.3",
+  "implementation": [
+    "Sources/ForgetfulChat/State/SettingsStore.swift",
+    "Sources/ForgetfulChatApp/AppearanceToggle.swift",
+    "Sources/ForgetfulChatApp/App.swift",
+    "Sources/ForgetfulChatApp/SettingsViews.swift"
+  ],
+  "tests": [
+    "Tests/ForgetfulChatTests/SettingsStoreTests.swift",
+    "Tests/ForgetfulChatTests/AppShellTests.swift"
+  ],
+  "scripts": [
+    "scripts/package_release.py",
+    "scripts/render_readme.py",
+    "scripts/provider-settings-smoke.py"
+  ],
+  "documentation": [
+    "README.md",
+    "README.html",
+    "docs/settings.example.json",
+    "docs/configuration.md",
+    "docs/SPEC.md",
+    "docs/testing/acceptance.md",
+    "docs/diagrams/main-window.diagram.json",
+    "docs/diagrams/main-window.svg",
+    "docs/diagrams/settings-window.diagram.json",
+    "docs/diagrams/settings-window.svg",
+    "docs/release/RELEASE_NOTES.md",
+    "docs/requirements.json",
+    "docs/requirements-and-tests.md",
+    "docs/development/PROGRESS.md",
+    "docs/development/RESUME.md"
+  ],
+  "checks": {
+    "full_core": {
+      "exit": 0,
+      "tests": 525,
+      "isolated_runs": 76
+    },
+    "focused": {
+      "exit": 0,
+      "tests": 60,
+      "suites": 4
+    },
+    "release_build_exit": 0,
+    "packaging_exit": 0,
+    "native_ui_exit": 0,
+    "docs_exit": 0,
+    "package_validation": "passed"
+  },
+  "evidence": "docs/development/evidence/settings-20261204/report.md",
+  "remaining": "User UAT; historical full privacy/platform gates remain open. No implementation work or owned processes remain.",
+  "preserved_prior_work": "Inkling tests, provider observations and existing documentation evidence were not reverted."
+}

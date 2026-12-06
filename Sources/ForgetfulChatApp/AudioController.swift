@@ -517,7 +517,14 @@ final class AudioController: ObservableObject {
         /// Session-only STT override, falling back to Settings only when absent.
         var sttProviderID: UUID?
         /// Voice overrides remain local to each provider and chat until the session ends.
-        var voices: [UUID: String] = [:]
+        var voices: [UUID: VoiceChoice] = [:]
+    }
+
+    /// Captures the model and endpoint owning a session voice so profile edits cannot reuse another model's choice.
+    private struct VoiceChoice {
+        let modelID: String
+        let baseURL: String
+        let voice: String
     }
 
     private let client: any AudioProviderServing
@@ -596,9 +603,10 @@ final class AudioController: ObservableObject {
 
     /// Returns a valid chat voice choice, ignoring stale voices removed from the saved discovery list.
     func overrideVoice(chatID: UUID, provider: AudioProviderConfig) -> String? {
-        guard provider.kind == .tts, let voice = selections[chatID]?.voices[provider.id],
-              provider.availableVoices.contains(voice) else { return nil }
-        return voice
+        guard provider.kind == .tts, let choice = selections[chatID]?.voices[provider.id],
+              choice.modelID == provider.modelID, choice.baseURL == provider.baseURL,
+              provider.availableVoices.contains(choice.voice) else { return nil }
+        return choice.voice
     }
 
     /// Selects a discovered voice for future speech in this chat without editing Settings or active audio snapshots.
@@ -606,7 +614,7 @@ final class AudioController: ObservableObject {
         guard provider.kind == .tts else { return }
         if let voice, !provider.availableVoices.contains(voice) { return }
         var selection = selections[chatID] ?? ChatSelection()
-        selection.voices[provider.id] = voice
+        selection.voices[provider.id] = voice.map { VoiceChoice(modelID: provider.modelID, baseURL: provider.baseURL, voice: $0) }
         if selection.ttsProviderID == nil && selection.sttProviderID == nil && selection.voices.isEmpty {
             selections.removeValue(forKey: chatID)
         } else { selections[chatID] = selection }

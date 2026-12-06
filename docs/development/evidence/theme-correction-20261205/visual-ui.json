@@ -1,0 +1,20 @@
+{
+  "build": "0.2.7-uat.20261205.1",
+  "native_switch_shape_visually_confirmed": true,
+  "dark_on_then_light_off": true,
+  "no_extra_header_row": true,
+  "chat_switch_adjacent_to_export": true,
+  "nonchat_switch_shares_settings_footer": true,
+  "connection_test_absent": true,
+  "final_theme_on_disk": "light",
+  "other_settings_unchanged": true,
+  "config_mode": "0600",
+  "home_files": [
+    "Library/Application Support/ForgetfulChat/config.json"
+  ],
+  "normal_quit": true,
+  "trace_rows": 6734,
+  "clipboard_changed": false,
+  "microphone_requested": false,
+  "inference_requests": 0
+}

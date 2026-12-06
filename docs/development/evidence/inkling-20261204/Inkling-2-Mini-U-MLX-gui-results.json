@@ -1,0 +1,19 @@
+{
+  "model": "Inkling-2-Mini-U-MLX",
+  "pid": "68483",
+  "bundle": "release/0.2.6/ForgetfulChat.app",
+  "binary_sha256": "b285b44ab321f5337f1915047b457aaf2f2997495f0b8b141899d3983d0a7981",
+  "turns": [
+    {
+      "turn": 1,
+      "expected_visible": "221"
+    },
+    {
+      "turn": 2,
+      "expected_visible": "203"
+    }
+  ],
+  "settings_unchanged": true,
+  "trace_rows": 3057,
+  "trace_stopped": true
+}

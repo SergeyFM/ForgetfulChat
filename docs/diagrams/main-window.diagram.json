@@ -33,7 +33,7 @@
     },
     {
       "id": "header",
-      "label": "Chat title | Clear/Export | LLM/image | STT/TTS and thought-voicing toggle",
+      "label": "Chat title, Clear/Export; provider/model menus; supported image Guidance/Steps; theme beside Settings",
       "x": 530,
       "y": 40
     },
