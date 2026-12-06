@@ -1,5 +1,59 @@
 {
-  "status": "prepared; not yet published",
+  "status": "published and verified",
+  "verified_at": "2026-12-06T14:12:11.845480+00:00",
   "repository": "https://github.com/SergeyFM/ForgetfulChat",
-  "planned_tag": "0.2.8"
+  "tag": "0.2.8",
+  "release_url": "https://github.com/SergeyFM/ForgetfulChat/releases/tag/0.2.8",
+  "release_id": 471241258,
+  "published_at": "2026-12-06T14:11:51Z",
+  "source_commit": "8ee351717a2658b4de861d9de6b132d18d44f208",
+  "source_upload_exit": 0,
+  "release_upload_method": "GitHub GUI; five assets",
+  "draft": false,
+  "prerelease": false,
+  "latest": true,
+  "tag_matches_source_commit": true,
+  "all_asset_digests_match_local": true,
+  "assets": [
+    {
+      "id": 841188845,
+      "name": "ForgetfulChat-0.2.8-arm64.zip",
+      "size": 6441738,
+      "digest": "sha256:9c794845746e67c39da629bd29f7fc2f0b15ca094a4b9a7494cf91830e71e38b",
+      "browser_download_url": "https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.8/ForgetfulChat-0.2.8-arm64.zip",
+      "state": "uploaded"
+    },
+    {
+      "id": 841188990,
+      "name": "provider-configuration-skill.md",
+      "size": 24339,
+      "digest": "sha256:665bf9f8f3dff33ec3962415b770e4b20efe45a873def59fbe7aeda947c3901c",
+      "browser_download_url": "https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.8/provider-configuration-skill.md",
+      "state": "uploaded"
+    },
+    {
+      "id": 841189031,
+      "name": "README.html",
+      "size": 4468235,
+      "digest": "sha256:b1e1c635284aa070de87a132661384d47ea9d4d8147fde732ba242f29e399546",
+      "browser_download_url": "https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.8/README.html",
+      "state": "uploaded"
+    },
+    {
+      "id": 841189169,
+      "name": "settings.example.json",
+      "size": 12280,
+      "digest": "sha256:779783bbc0a2d61c5aa5b2fda14990bbfdf1129dec94465c4dcadf397eae60c3",
+      "browser_download_url": "https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.8/settings.example.json",
+      "state": "uploaded"
+    },
+    {
+      "id": 841189201,
+      "name": "SHA256SUMS",
+      "size": 96,
+      "digest": "sha256:3af6540b33917dc23c28a2eac3b3b9b8f2fbbb4be7dcabd58209b36d91e23a27",
+      "browser_download_url": "https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.8/SHA256SUMS",
+      "state": "uploaded"
+    }
+  ]
 }

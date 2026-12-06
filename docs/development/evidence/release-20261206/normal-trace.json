@@ -1,9 +1,10 @@
 {
-  "method": "fs_usage -w -f filesys ForgetfulChatApp",
+  "method": "fs_usage -w -f filesys <owned normal-release PID>",
   "rows": 1276,
   "startup_verified_before_app_launch": false,
   "filter": "test PID only",
   "preexisting_user_app_not_traced": true,
   "owned_tracer_stopped": true,
-  "scope": "Process-attributed filesystem evidence; no claim of OS/provider erasure."
+  "scope": "Process-attributed filesystem evidence; no claim of OS/provider erasure.",
+  "pid": 75907
 }
