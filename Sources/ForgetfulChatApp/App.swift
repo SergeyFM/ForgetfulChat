@@ -230,14 +230,27 @@ public final class AppShellModel: ObservableObject {
     /// Removes a chat and routes to a fresh automatically named empty chat.
     @discardableResult
     func clearChatAndStartNew(_ id: UUID) -> UUID {
+        let previous = chatsStore.chats.first { $0.id == id }
         deleteChat(id)
         let replacement = newChat()
+        if let previous {
+            chatsStore.setSelection(chatID: replacement, providerID: previous.providerID, modelID: previous.modelID)
+            chatsStore.setImageProvider(chatID: replacement, providerID: previous.imageProviderID)
+            refresh()
+        }
         route = .chat(replacement)
         return replacement
     }
 
+    /// One-time destination consumed by the provider editor after draft creation.
+    var modelDestination: (provider: UUID, model: String)?
+
     /// Publishes the Settings destination for the app menu and in-window navigation.
-    func openSettings() {
+    func openSettings(for chat: Chat? = nil) {
+        modelDestination = nil
+        if let chat, let provider = chat.providerID, let model = chat.modelID {
+            modelDestination = (provider, model)
+        }
         route = .settings
     }
 

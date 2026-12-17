@@ -582,6 +582,36 @@ public final class ChatsStore: OperationObserver {
         let chat = chats[index]
         let draft = draftOverride ?? chat.draft
         let trimmedText = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if allowsImageCommand {
+            let question = chat.messages.last { $0.state != .queued }?.referenceQuestionSource
+            let previous = draft.attachments.isEmpty ? chat.messages.first { $0.id == question } : nil
+            var request = draft
+            if let previous {
+                request.text = previous.answerText + "\n" + trimmedText
+                request.attachments = previous.attachments
+            }
+            if request.attachments.contains(where: { $0.isReferenceImage }) {
+                switch ReferenceMatch.intent(trimmedText, answering: previous != nil) {
+                case .ordinary: break
+                case .clarify:
+                    let user = Message(id: userMessageID ?? UUID(), role: .user, parts: [.answer(request.text)],
+                                       state: .completed, isImagePreparation: true, attachments: request.attachments)
+                    let question = "Should I recreate this photo once or refine it in a loop? Reply “once” or give a count, for example “40 turns”. The selected vision model will see the original and each generated image."
+                    let reply = Message(id: assistantMessageID ?? UUID(), role: .assistant, parts: [.answer(question)],
+                                        state: .completed, isImagePreparation: true, referenceQuestionSource: user.id)
+                    insertActiveMessages([user, reply], chatIndex: index)
+                    chats[index].draft = ComposerState(text: "", attachments: [], rejections: [])
+                    guard refreshRetainedPayloadAccounting() else {
+                        chats[index] = chat
+                        return TextSubmissionReceipt(result: .localError("Insufficient memory to retain the reference."))
+                    }
+                    return TextSubmissionReceipt(result: .started)
+                case .run(let turns):
+                    return TextSubmissionReceipt(result: beginReference(chat: chat, draft: request,
+                        settings: settingsOverride ?? settingsProvider(), turns: turns, userID: userMessageID, assistantID: assistantMessageID))
+                }
+            }
+        }
         if allowsImageCommand, trimmedText.lowercased().hasPrefix("/imagine"), !isVectorSourceRequest(trimmedText) {
             let prompt = String(trimmedText.dropFirst("/imagine".count)).trimmingCharacters(in: .whitespacesAndNewlines)
             guard !prompt.isEmpty else { return TextSubmissionReceipt(result: .empty) }
@@ -600,7 +630,7 @@ public final class ChatsStore: OperationObserver {
         }
         let requestBuildReservation: Reservation
         do {
-            requestBuildReservation = try budget.reserveRequestBuildPeak()
+            requestBuildReservation = try budget.reserveRequestBuildPeak(vision: draft.attachments.contains(where: { $0.isReferenceImage }) || chat.messages.contains { !$0.isImagePreparation && !$0.photos.isEmpty })
         } catch {
             return TextSubmissionReceipt(result: .localError("There is not enough session memory to prepare this request. Remove retained content and try again."))
         }
@@ -633,9 +663,11 @@ public final class ChatsStore: OperationObserver {
         }
         var assistant = makeAssistantPlaceholder(snapshot: snapshot, id: assistantMessageID ?? UUID())
         assistant.imageActionTemplate = imageTemplate
+        assistant.originatingUserID = userMessage.id
         assistant.imageRepeatPrompt = repeatPrompt
         let previousChat = chats[index]
         userMessage.requestSnapshot = snapshot
+        VisionBudget.recordDelivery(snapshot, on: &userMessage)
         insertActiveMessages([userMessage, assistant], chatIndex: index)
         if !preserveComposer {
             chats[index].draft.text = ""
@@ -697,7 +729,7 @@ public final class ChatsStore: OperationObserver {
         let text = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty || !draft.attachments.isEmpty else { return TextSubmissionReceipt(result: .empty) }
         let reservation: Reservation
-        do { reservation = try budget.reserveRequestBuildPeak() }
+        do { reservation = try budget.reserveRequestBuildPeak(vision: draft.attachments.contains(where: { $0.isReferenceImage })) }
         catch { return TextSubmissionReceipt(result: .localError("There is not enough session memory to queue this request.")) }
         defer { budget.releaseRequestBuildPeak(reservation) }
         let id = UUID()
@@ -812,6 +844,124 @@ public final class ChatsStore: OperationObserver {
         return false
     }
 
+    /// Starts a captured vision session and consumes the photo only after both routes validate.
+    private func beginReference(chat: Chat, draft: ComposerState, settings: AppSettings, turns: Int,
+                                userID: UUID?, assistantID: UUID?) -> SendResult {
+        guard draft.attachments.count == 1, let source = draft.attachments.first, source.isReferenceImage else {
+            return .localError("Attach exactly one reference photo to start a recreation loop.")
+        }
+        guard (1...min(99, settings.imageBatchLimit)).contains(turns) else {
+            return .localError("Choose 1–\(settings.imageBatchLimit) turns or change the image batch limit in Settings.")
+        }
+        guard chatSelectionValid(chat, in: settings), let model = chat.modelID,
+              var provider = settings.providers.first(where: { $0.id == chat.providerID }) else { return .noSelection }
+        guard let image = imageProvider(for: chat, settings: settings), ConfigValidator.validateImageProvider(image).isEmpty else {
+            return .localError("Configure an image provider for photo recreation.")
+        }
+        provider.imageActionMode = .disabled
+        provider.systemPrompt = chat.systemOverride ?? provider.systemPrompt
+        let match = ReferenceMatch(source: source, instructions: draft.text, limit: turns,
+                                   provider: provider, model: model, globalPrompt: settings.globalSystemPrompt)
+        do {
+            let reservation = try budget.reserveRequestBuildPeak(vision: true)
+            defer { budget.releaseRequestBuildPeak(reservation) }
+            let template = try requestBuilding.buildImageRequest(chatID: chat.id, prompt: "Reference analysis",
+                size: image.defaultSize, imageProvider: image, settings: settings)
+            let user = Message(id: userID ?? UUID(), role: .user, parts: [.answer(draft.text)], state: .completed,
+                               isImagePreparation: true, attachments: [source])
+            try startVision(chatID: chat.id, match: match, template: template, candidate: nil,
+                            user: user, assistantID: assistantID, reservation: reservation)
+            return .started
+        } catch let error as RequestBuildError { return .localError(error.localizedDescription) }
+        catch { return .localError("Insufficient session memory for photo recreation.") }
+    }
+
+    /// Retains vision payloads only during inference, avoiding a pair of saved data URLs per turn.
+    private func startVision(chatID: UUID, match: ReferenceMatch, template: RequestSnapshot, candidate: ImagePart?,
+                             user: Message? = nil, assistantID: UUID? = nil, reservation: Reservation) throws {
+        guard let index = chats.firstIndex(where: { $0.id == chatID }) else { throw RequestBuildError.invalidSettings }
+        let snapshot = try match.request(chatID: chatID, candidate: candidate, builder: requestBuilding)
+        let previous = chats[index]
+        let label = match.round == 0 ? "Studying the reference…" : "Comparing #\(match.round) with the reference…"
+        let assistant = Message(id: assistantID ?? UUID(), role: .assistant, parts: [.answer(label)], state: .sending,
+                                isImagePreparation: true)
+        if var user {
+            user.referenceBatchID = match.id
+            VisionBudget.recordDelivery(snapshot, on: &user)
+            insertActiveMessages([user], chatIndex: index)
+            chats[index].draft = ComposerState(text: "", attachments: [], rejections: [])
+        }
+        insertActiveMessages([assistant], chatIndex: index)
+        pendingImageBatches[chatID] = PendingImageBatch(targetMessageID: assistant.id, template: template,
+            prompts: [], startedUptime: taskStartedUptime[chatID] ?? taskUptime(), match: match)
+        guard startOperation(chatID: chatID, snapshot: snapshot, targetMessageID: assistant.id, kind: .chat,
+                             releasingRequestBuildReservation: reservation) else {
+            pendingImageBatches.removeValue(forKey: chatID)
+            chats[index] = previous
+            _ = refreshRetainedPayloadAccounting()
+            throw RequestBuildError.invalidSettings
+        }
+    }
+
+    /// Alternates generation and comparison. One malformed judgment may be retried without generating a duplicate.
+    private func advanceReference(_ pending: PendingImageBatch, match initial: ReferenceMatch, handle: OperationHandle) {
+        let id = handle.chatID
+        guard let location = messageIndex(handle.targetMessageID, in: id) else { return }
+        let ci = location.chatIndex, mi = location.messageIndex
+        var match = initial
+        var failure = "Could not continue photo recreation. Check the vision model, context and session memory."
+        do {
+            let reservation = try budget.reserveRequestBuildPeak(vision: handle.kind == .image || !match.repairing)
+            defer { budget.releaseRequestBuildPeak(reservation) }
+            if handle.kind == .image {
+                guard case .image(let image)? = chats[ci].messages[mi].parts.last else { throw RequestBuildError.invalidSettings }
+                match.candidateID = handle.targetMessageID
+                try startVision(chatID: id, match: match, template: pending.template, candidate: image, reservation: reservation)
+                return
+            }
+            guard let label = match.accept() else {
+                failure = "The vision model did not return a valid review. Check image support and output limits."
+                chats[ci].messages[mi].parts = []
+                guard !match.repairing else { throw RequestBuildError.invalidSettings }
+                match.repairing = true
+                match.response = ""
+                var candidate: ImagePart?
+                if match.round > 0 {
+                    guard let message = chats[ci].messages.first(where: { $0.id == match.candidateID }),
+                          case .image(let image)? = message.parts.last else { throw RequestBuildError.invalidSettings }
+                    candidate = image
+                }
+                chats[ci].messages[mi].parts = [.answer("Retrying visual analysis…")]
+                try startVision(chatID: id, match: match, template: pending.template, candidate: candidate, reservation: reservation)
+                return
+            }
+            if let candidate = match.candidateID,
+               let index = chats[ci].messages.firstIndex(where: { $0.id == candidate }) {
+                chats[ci].messages[index].similarityScore = match.ranking.first { $0.round == match.round }?.score
+            }
+            chats[ci].messages[mi].parts = [.answer(label)]
+            guard refreshRetainedPayloadAccounting() else {
+                chats[ci].messages[mi].parts = []
+                throw RequestBuildError.invalidSettings
+            }
+            guard match.round < match.limit else { return }
+            match.round += 1
+            let snapshot = pending.template.withImagePrompt(match.prompt)
+            guard try RequestBuilder().encode(snapshot.body).count <= Limits.requestBodyMaxBytes else {
+                throw RequestBuildError.invalidSettings
+            }
+            let result = admitImage(chatID: id, snapshot: snapshot, prompt: match.prompt, preserveDraft: true,
+                                    reservation: reservation, includePromptTurn: false,
+                                    batchStartedUptime: pending.startedUptime, match: match)
+            guard result == .started else { throw RequestBuildError.invalidSettings }
+        } catch {
+            if let build = error as? RequestBuildError, case .contextBudgetExceeded = build { failure = build.localizedDescription }
+            appendRegenerationNotice(ErrorNotice(message: failure, kind: .transport("reference")), to: handle.targetMessageID, in: id)
+            requestStatistics[id]?.finish("Failed")
+            _ = refreshRetainedPayloadAccounting()
+        }
+    }
+
     /// Validates and starts image generation; it clears text only after admission, leaving attachment chips pending.
     public func generateImage(chatID: UUID, size: String?) -> SendResult {
         generateImage(chatID: chatID, size: size, settings: settingsProvider())
@@ -870,7 +1020,7 @@ public final class ChatsStore: OperationObserver {
     /// Admits a prepared image snapshot without rebuilding its captured endpoint or consuming a newer draft.
     private func admitImage(chatID: UUID, snapshot: RequestSnapshot, prompt: String, userText: String? = nil,
                             preserveDraft: Bool, reservation: Reservation, remainingPrompts: [String] = [],
-                            includePromptTurn: Bool = true, batchStartedUptime: TimeInterval? = nil) -> SendResult {
+                            includePromptTurn: Bool = true, batchStartedUptime: TimeInterval? = nil, match: ReferenceMatch? = nil) -> SendResult {
         guard let chatIndex = chats.firstIndex(where: { $0.id == chatID }) else {
             return .localError("The chat no longer exists.")
         }
@@ -879,15 +1029,20 @@ public final class ChatsStore: OperationObserver {
             id: UUID(), role: .user, parts: [.answer(userText ?? prompt)], state: .completed,
             imagePrompt: prompt, requestSnapshot: snapshot, attachments: []
         )
-        let assistant = makeAssistantPlaceholder(snapshot: snapshot, imagePrompt: prompt)
+        var assistant = makeAssistantPlaceholder(snapshot: snapshot, imagePrompt: prompt)
+        if let match {
+            assistant.referenceBatchID = match.id
+            assistant.referenceNumber = match.round
+            assistant.parts = [.answer("Image #\(match.round) of \(match.limit)")]
+        }
         let previousChat = chats[chatIndex]
         insertActiveMessages(includePromptTurn ? [userMessage, assistant] : [assistant], chatIndex: chatIndex)
         let previousTaskStart = taskStartedUptime[chatID]
         let batchStart = batchStartedUptime ?? previousTaskStart ?? taskUptime()
         taskStartedUptime[chatID] = batchStart
-        if !remainingPrompts.isEmpty {
+        if !remainingPrompts.isEmpty || match != nil {
             pendingImageBatches[chatID] = PendingImageBatch(targetMessageID: assistant.id, template: snapshot,
-                                                         prompts: remainingPrompts, startedUptime: batchStart)
+                                                         prompts: remainingPrompts, startedUptime: batchStart, match: match)
         }
         if !preserveDraft { chats[chatIndex].draft.text = "" }
         guard startOperation(
@@ -956,6 +1111,8 @@ public final class ChatsStore: OperationObserver {
         }
         let retrySnapshot = snapshot.operationKind == .image ? snapshot.reissuedForImageGeneration() : snapshot
         var assistant = makeAssistantPlaceholder(snapshot: retrySnapshot, imagePrompt: failed.imagePrompt)
+        assistant.originatingUserID = failed.originatingUserID
+        assistant.referenceNumber = failed.referenceNumber
         assistant.imageActionTemplate = failed.imageActionTemplate
         assistant.imageRepeatPrompt = failed.imageRepeatPrompt
         if let template = failed.imageActionTemplate, let mode = snapshot.providerConfiguration?.imageActionMode {
@@ -999,7 +1156,7 @@ public final class ChatsStore: OperationObserver {
         let requestBuildReservation: Reservation?
         if useCurrentSettings {
             do {
-                requestBuildReservation = try budget.reserveRequestBuildPeak()
+                requestBuildReservation = try budget.reserveRequestBuildPeak(vision: oldSnapshot.operationKind == .chat && chats[chatIndex].messages.contains { !$0.isImagePreparation && !$0.photos.isEmpty })
             } catch {
                 return .localError("There is not enough session memory to prepare this regeneration. Remove retained content and try again.")
             }
@@ -1035,10 +1192,12 @@ public final class ChatsStore: OperationObserver {
                     var requestChat = chats[chatIndex]
                     // A historical regeneration sees only its original preceding context, never later turns.
                     requestChat.messages = Array(requestChat.messages.prefix(oldIndex))
-                    // A selected historical planning turn must replay its own user request even though normal future context excludes it.
-                    if let userIndex = requestChat.messages.lastIndex(where: { $0.role == .user && $0.imagePrompt == nil }) {
-                        requestChat.messages[userIndex].isImagePreparation = false
+                    // Never substitute an older attachment when the originating question was deleted.
+                    guard let source = oldMessage.originatingUserID,
+                          let userIndex = requestChat.messages.firstIndex(where: { $0.id == source && $0.role == .user }) else {
+                        return .localError("The original question is unavailable. Send a new message instead.")
                     }
+                    requestChat.messages[userIndex].isImagePreparation = false
                     requestChat.providerID = selectedProviderID
                     requestChat.modelID = selectedModelID
                     (snapshot, currentActionTemplate, currentRepeatPrompt) = try buildChatAction(chat: requestChat, provider: provider, settings: settings)
@@ -1068,6 +1227,9 @@ public final class ChatsStore: OperationObserver {
         }
 
         var candidate = makeAssistantPlaceholder(snapshot: snapshot, imagePrompt: oldMessage.imagePrompt)
+        // Preserve the prompt display, but never give a replacement its predecessor's score.
+        candidate.originatingUserID = oldMessage.originatingUserID
+        candidate.referenceNumber = oldMessage.referenceNumber
         // Explicit original-settings replay preserves its captured image destination and action protocol.
         if let template = useCurrentSettings ? currentActionTemplate : oldMessage.imageActionTemplate,
            let mode = snapshot.providerConfiguration?.imageActionMode {
@@ -1210,6 +1372,19 @@ public final class ChatsStore: OperationObserver {
             }
             requestStatistics[handle.chatID]?.outputCharacters += count
         }
+        if isLive(handle), handle.kind == .chat, var batch = pendingImageBatches[handle.chatID],
+           var match = batch.match {
+            guard let answer, !answer.isEmpty else { return }
+            guard match.response.utf8.count + answer.utf8.count <= ImagePromptPlan.maximumAnswerBytes else {
+                failForMemoryBudget(handle)
+                return
+            }
+            match.response += answer
+            batch.match = match
+            pendingImageBatches[handle.chatID] = batch
+            guard recordStreamedPayload(thought: nil, answer: answer) else { failForMemoryBudget(handle); return }
+            return
+        }
         if isLive(handle), var pending = pendingImageRequests[handle.chatID], pending.mode == .structured,
            pending.sourceMessageID == handle.targetMessageID, let answer, !answer.isEmpty {
             let previous = pending.arguments ?? ""
@@ -1327,7 +1502,14 @@ public final class ChatsStore: OperationObserver {
             chats[location.chatIndex].messages[location.messageIndex] = failedMessage
             _ = refreshRetainedPayloadAccounting()
         }
-        if let pendingImage, pendingImage.sourceMessageID == handle.targetMessageID {
+        if let pendingBatch, let match = pendingBatch.match, pendingBatch.targetMessageID == handle.targetMessageID {
+            if chats[location.chatIndex].messages[location.messageIndex].state == .completed, message.error == nil {
+                advanceReference(pendingBatch, match: match, handle: handle)
+            } else if handle.kind == .chat {
+                chats[location.chatIndex].messages[location.messageIndex].parts.removeAll { if case .answer = $0 { return true }; return false }
+                _ = refreshRetainedPayloadAccounting()
+            }
+        } else if let pendingImage, pendingImage.sourceMessageID == handle.targetMessageID {
             finishPromptThenImage(pendingImage, handle: handle, outcome: outcome, answer: message.answerText)
         } else if let pendingBatch, pendingBatch.targetMessageID == handle.targetMessageID,
                   case .completedImage = outcome,
@@ -1454,7 +1636,7 @@ public final class ChatsStore: OperationObserver {
         if !refreshRetainedPayloadAccounting() { failForMemoryBudget(handle) }
     }
 
-    /// Reuses the exact prepared prompt for the next explicitly requested image, changing only seed and attempt identity.
+    /// Reuses the captured endpoint for the next ordinary batch prompt.
     private func continueImageBatch(_ pending: PendingImageBatch, chatID: UUID) {
         guard let prompt = pending.prompts.first else { return }
         let previousPrompt = pending.template.body["prompt"]
@@ -1558,6 +1740,13 @@ public final class ChatsStore: OperationObserver {
         }
         for pending in pendingImageBatches.values {
             guard Self.add(pending.template, to: &total) else { return nil }
+            if let match = pending.match {
+                guard Self.add(match.prompt, to: &total), Self.add(match.bestPrompt, to: &total),
+                      Self.add(match.source, to: &total), Self.add(match.instructions, to: &total),
+                      Self.add(match.response, to: &total), Self.add(match.provider, to: &total),
+                      Self.add(match.globalPrompt, to: &total), Self.add(match.model, to: &total),
+                      Self.add(Int64(match.ranking.count * 16), to: &total) else { return nil }
+            }
             for prompt in pending.prompts where !Self.add(prompt, to: &total) { return nil }
         }
         for handle in activeOperations.values {
@@ -2022,6 +2211,7 @@ private struct PendingImageBatch {
     let prompts: [String]
     /// Original planner/batch start retained even when each image has a different prompt turn.
     let startedUptime: TimeInterval
+    var match: ReferenceMatch? = nil
 }
 
 /// One user-owned FIFO submission with immutable destination settings and execution-time conversation context.

@@ -2,7 +2,7 @@
 """Build a signed app and ZIP only the approved release payloads.
 
 This module owns release staging, literal ZIP-member validation, Unix mode and
-symlink encoding, a content manifest, and external archive checksums. It never
+streamed payload verification and the archive digest. It never
 archives the repository root or publishes artifacts.
 """
 import argparse
@@ -22,17 +22,11 @@ import zipfile
 
 
 APP_BUNDLE_NAME = 'ForgetfulChat.app'
-# CONTENT_SHA256SUMS hashes every non-directory payload member as its exact
-# uncompressed ZIP member bytes, including symlink target bytes; it omits itself.
-CONTENT_MANIFEST_NAME = 'CONTENT_SHA256SUMS'
 ZIP_STAGE_FILE_ALLOWLIST = frozenset({
-    'README.md',
     'README.html',
     'provider-configuration-skill.md',
     'settings.example.json',
     'LICENSE',
-    'THIRD_PARTY_NOTICES.md',
-    'RELEASE_NOTES.md',
 })
 ZIP_STAGE_DIRECTORY_ALLOWLIST = frozenset()
 FORBIDDEN_PATH_COMPONENTS = frozenset({
@@ -106,13 +100,13 @@ def validate_stage(stage: Path) -> List[StageEntry]:
         components = relative.parts
         if any(
             part in FORBIDDEN_PATH_COMPONENTS
-            or part.startswith('._')
-            or part == '.env'
-            or part.startswith('.env.')
+            or part.startswith('.')
             for part in components
         ):
             raise ValueError('Staging contains excluded metadata or private material: ' + relative.as_posix())
         name = relative.as_posix()
+        if kind == 'symlink':
+            raise ValueError('Symlinks are not part of this release: ' + name)
         if components[0] == APP_BUNDLE_NAME:
             continue
         if name in ZIP_STAGE_FILE_ALLOWLIST and kind == 'file':
@@ -161,7 +155,7 @@ def _write_file_member(output: zipfile.ZipFile, info: zipfile.ZipInfo, source: P
 
 
 def create_archive(stage: Path, archive_path: Path) -> List[str]:
-    """Write an allowlisted ZIP with a payload manifest and return its member names."""
+    """Write an allowlisted ZIP and verify payload digests without adding manifest files and return its member names."""
     entries = validate_stage(stage)
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     content_hashes: Dict[str, str] = {}
@@ -176,16 +170,12 @@ def create_archive(stage: Path, archive_path: Path) -> List[str]:
                     output.writestr(info, b'')
                 else:
                     content_hashes[name] = _write_file_member(output, info, source, kind)
-            manifest = ''.join(
-                content_hashes[name] + '  ' + name + '\n'
-                for name in sorted(content_hashes)
-            ).encode('utf-8')
-            manifest_info = _zip_info(CONTENT_MANIFEST_NAME, 'file', 0o644)
-            with output.open(manifest_info, mode='w') as member:
-                member.write(manifest)
         with zipfile.ZipFile(archive_path, mode='r') as check:
             if check.testzip() is not None:
                 raise ValueError('ZIP CRC validation failed.')
+            for name, digest in content_hashes.items():
+                if hashlib.sha256(check.read(name)).hexdigest() != digest:
+                    raise ValueError('ZIP member mismatch: ' + name)
             return check.namelist()
     except Exception:
         if archive_created and archive_path.exists():
@@ -193,31 +183,13 @@ def create_archive(stage: Path, archive_path: Path) -> List[str]:
         raise
 
 
-def write_archive_checksums(archive_path: Path) -> str:
-    """Write the external ZIP digest and matching SHA256SUMS entry."""
-    digest = hashlib.sha256()
-    with archive_path.open('rb') as archive:
-        while True:
-            chunk = archive.read(COPY_BUFFER_BYTES)
-            if not chunk:
-                break
-            digest.update(chunk)
-    checksum = digest.hexdigest()
-    line = checksum + '  ' + archive_path.name + '\n'
-    (archive_path.parent / (archive_path.name + '.sha256')).write_text(line, encoding='utf-8')
-    (archive_path.parent / 'SHA256SUMS').write_text(line, encoding='utf-8')
-    return checksum
-
-
 def _copy_release_inputs(root: Path, stage: Path) -> None:
-    """Copy the fixed public license, notices and notes; keep detailed usage local."""
+    """Copy the offline README, license and portable setup files."""
     release_inputs = {
         'README.html': root / 'README.html',
         'provider-configuration-skill.md': root / 'docs' / 'configuration.md',
         'settings.example.json': root / 'docs' / 'settings.example.json',
         'LICENSE': root / 'LICENSE',
-        'THIRD_PARTY_NOTICES.md': root / 'docs' / 'release' / 'THIRD_PARTY_NOTICES.md',
-        'RELEASE_NOTES.md': root / 'docs' / 'release' / 'RELEASE_NOTES.md',
     }
     digest = hashlib.sha256((root / 'README.md').read_bytes()).hexdigest()
     if ('name="readme-source-sha256" content="' + digest + '"') not in (root / 'README.html').read_text(encoding='utf-8'):
@@ -237,58 +209,6 @@ def _copy_release_inputs(root: Path, stage: Path) -> None:
         if source.is_symlink() or not source.is_file():
             raise ValueError('Required release input is missing or not a regular file: ' + str(source.relative_to(root)))
         shutil.copy2(str(source), str(stage / name))
-
-
-def _write_release_readme(stage: Path, version: str, architecture: str) -> None:
-    """Create the concise release README without copying development-only repository docs."""
-    text = (
-        '# ForgetfulChat ' + version + '\n\n'
-        'A self-contained macOS chat interface with no automatic conversation storage.\n'
-        'Chats, thoughts, attachments and audio stay in memory; explicit saves and exports persist.\n'
-        'Settings persist separately. Providers and macOS have their own retention boundaries.\n\n'
-        '## Install and configure\n\n'
-        'Move ForgetfulChat.app to Applications. This build targets macOS 14+ on ' + architecture + '.\n'
-        'The app is ad-hoc signed and not notarized; platform/privacy acceptance limits remain in the release notes.\n'
-        'For a trusted download, use the macOS Privacy & Security approval workflow if required.\n\n'
-        'The simplest setup is to ask your agent to read the bundled configuration guide, inspect your services, '
-        'and use `ForgetfulChat.app/Contents/MacOS/ForgetfulChatConfig --help`. The guide is '
-        '`ForgetfulChat.app/Contents/Resources/configuration.md`. CLI import requires the GUI to be closed.\n'
-        'Alternatively open Settings and add LLM, Image, TTS and STT providers as needed. '
-        'Enter your endpoint, model and authentication; services and credentials are not bundled. '
-        'Clear and Import change only the draft until Save; Cancel discards changes. '
-        'Settings exports include credentials and must remain private. Provider tests may incur charges.\n\n'
-        'Open README.html for the offline illustrated README. The adjacent provider-configuration-skill.md '
-        'and settings.example.json supply setup instructions and a credential-free developer example. '
-        'Fetch Models opens a searchable catalog; choose models with Add/Selected, then Save Settings. '
-        'Use each model gear for overrides and the native light/dark switch beside Settings for an immediately saved theme.\n\n'
-        'mfluxible users should select the native image API so Steps is effective; Z-Image Turbo has no adjustable guidance. '
-        'Press Return in chat image controls to save their defaults for future requests.\n\n'
-        '## Use\n\n'
-        'Create a chat, select a model and send a prompt. Add attachments when supported by your provider. '
-        'Use Generate Image or `/imagine <prompt>`; contextual requests can generate sequential batches '
-        'up to the configured maximum of 99 images, subject to memory limits. '
-        'Reply Speak supports Pause/Resume/Stop. Dictate fills the composer; Voice Mode sends '
-        'recognized utterances and speaks replies. Microphone access starts only on explicit activation.\n\n'
-        'Export Chat explicitly saves offline HTML. Right-click text or an image for other explicit saves. '
-        'Closing the main window or quitting ends the in-memory session. '
-        'The source README and USER_GUIDE contain illustrated instructions.\n\n'
-        'Author: SergeyFM. MIT License. Development assistance: Hermes, Codex and GPT-6 Sol; '
-        'specification preparation: Codex and GPT-6.1 Sol.\n'
-    )
-    (stage / 'README.md').write_text(text, encoding='utf-8')
-
-
-def _write_validation_template(destination: Path) -> None:
-    """Record package-only checks while leaving candidate runtime acceptance open."""
-    text = (
-        '# Package validation\n\n'
-        'The package was generated from the current source tree for the native host architecture.\n'
-        'The app was ad-hoc signed and signature-verified; ZIP CRC was verified and SHA-256 files were generated.\n'
-        'Fresh-extract signature/LaunchServices, quarantine, privacy, minimum-OS and full acceptance\n'
-        'checks must be recorded separately before this is called a release-ready distribution.\n'
-        'No notarization or publication is performed by the packager.\n'
-    )
-    (destination / 'VALIDATION.md').write_text(text, encoding='utf-8')
 
 
 def package(
@@ -371,7 +291,6 @@ def package(
         info['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True}
         (contents / 'Info.plist').write_bytes(plistlib.dumps(info))
         _copy_release_inputs(root, stage)
-        _write_release_readme(stage, version, architecture)
         run(['codesign', '--force', '--sign', '-', '--timestamp=none', str(config_executable)], root)
         run(['codesign', '--force', '--sign', '-', '--timestamp=none', str(bundle)], root)
         run(['codesign', '--verify', '--deep', '--strict', str(bundle)], root)
@@ -379,16 +298,9 @@ def package(
         archive_name = 'ForgetfulChat-' + version + '-' + architecture + '.zip'
         package_dir = work / 'package'
         package_dir.mkdir()
-        shutil.copytree(
-            str(bundle), str(package_dir / APP_BUNDLE_NAME),
-            symlinks=True, copy_function=shutil.copy2,
-        )
-        for name in ZIP_STAGE_FILE_ALLOWLIST:
-            shutil.copy2(str(stage / name), str(package_dir / name))
         archive = package_dir / archive_name
         create_archive(stage, archive)
-        write_archive_checksums(archive)
-        _write_validation_template(package_dir)
+        print('SHA-256', hashlib.sha256(archive.read_bytes()).hexdigest())
         if destination.exists() or destination.is_symlink():
             raise ValueError('Version folder appeared during packaging; refusing to overwrite it.')
         os.rename(str(package_dir), str(destination))

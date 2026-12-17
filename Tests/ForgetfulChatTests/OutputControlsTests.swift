@@ -52,13 +52,17 @@ struct OutputControlsTests {
 
     /// Clearing removes old content and opens a different empty chat with its normal automatic name.
     @Test func clearStartsFreshChat() throws {
-        let shell = AppShellModel(repository: OutputRepository(), initialSettings: LocalProviderPresets.settings)
+        var settings = LocalProviderPresets.settings
+        settings.providers[0].models.append(ModelEntry(id: "other", isManual: true))
+        let shell = AppShellModel(repository: OutputRepository(), initialSettings: settings)
         let old = shell.newChat()
+        shell.chatsStore.setSelection(chatID: old, providerID: settings.providers[0].id, modelID: "other")
         shell.chatsStore.updateDraft(chatID: old) { $0.text = "Discard this draft" }
         let new = shell.clearChatAndStartNew(old)
         #expect(new != old)
         #expect(!shell.chatsStore.chats.contains { $0.id == old })
         let chat = try #require(shell.chatsStore.chats.first { $0.id == new })
+        #expect(chat.modelID == "other")
         #expect(chat.title.hasPrefix("Chat "))
         #expect(chat.messages.isEmpty && chat.draft.text.isEmpty)
     }

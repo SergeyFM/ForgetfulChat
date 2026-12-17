@@ -1,3 +1,87 @@
+# 0.2.9 — 2026-12-17
+
+- Star a default model, keep model selections when clearing a chat and open model settings from the chat.
+- See sent photo dimensions, compare numbered recreations and copy or export generation prompts.
+- Recall prompts from an empty composer and use End within a line.
+- Clarify uncertain counts, keep SVG and descriptions out of recreation, and prevent regeneration from substituting an earlier attachment.
+- Resize photos before base64 encoding. Restart interrupted vision analysis by reattaching the photo.
+- One ZIP contains the Apple silicon app, MIT license, offline HTML README, provider configuration skill and sanitized settings example.
+
+Targets macOS 14+. Ad-hoc signed and unnotarized. Testing on macOS 26.7.1 does not establish Intel, minimum-OS or Gatekeeper compatibility.
+
+# 0.2.9-uat.20261216.5 — Composer and image prompts
+
+Ordinary images and loop candidates show the exact generation prompt beneath
+the picture in smaller, secondary text with a thin vertical rule. Select the
+text or use **Copy generation prompt**. With history enabled, start with Up
+in an empty composer. Up and Down browse until you edit the recalled text.
+End moves to the end of the current line. Shift+End extends the selection.
+
+# 0.2.9-uat.20261216.4 — Candidate prompts
+
+Each numbered recreation shows the exact prompt sent to the image provider
+beneath its picture. Select part of the text or use **Copy generation prompt**
+to copy it all. Explicit HTML exports keep each prompt with its candidate.
+
+# 0.2.9-uat.20261216.3 — Sent photos and similarity scores
+
+Sent photos appear below your message. Click a preview to enlarge it. The
+caption shows the filename. If the photo was resized, it also shows the original
+and submitted pixel dimensions, for example `picture.png (1200x800 -> 768x512)`.
+The preview uses the sanitized in-memory copy. Explicit HTML exports include
+the caption.
+
+Each reviewed candidate keeps its numeric similarity score in this chat.
+The final reply includes the top three numbers and scores. You can ask which
+images scored highest later. The latest run's scores enter normal chat context
+without resending its photos. Context trimming and message deletion can
+remove results.
+
+# 0.2.9-uat.20261216.2 — vision-guided recreation
+
+### Recreate an attached photo
+
+Choose a chat model that can compare two photos and an image provider. Attach
+one photo and press **Send** with a request like “Recreate this image, 40 turns”
+or “Generate images in a loop as close as possible to the attached photo.
+Pay special attention to the tail. 50 turns.” For an unclear recreation
+request, answer the question in chat with “once” or a count such as “40 turns”.
+
+The selected chat provider receives the original for analysis, then the
+original and each numbered candidate for review. The image provider receives
+generated prompts. The app asks the vision model to weight your emphasized
+detail as half the score, correct the prompt and compare again. The final
+reply lists up to three highest-scoring image numbers. Scores are subjective.
+The model can miss details and later attempts can be worse.
+
+A 50-turn run uses 50 generations and 51 vision requests, plus at most one
+retry per malformed review. Provider charges and session memory limits apply.
+Use **Stop** to interrupt. The configured image batch limit caps the count
+at up to 99. Direct English recreation requests are recognized locally.
+
+# 0.2.9-uat.20261216.1 — local Apple silicon candidate
+
+## Model and image controls in the local 0.2.9 UAT
+
+In Settings → Providers, star a model and save. Its provider and model become
+the startup default. New Chat still inherits a valid current selection. Clear
+Chat keeps the chat and image model choices. The gear beside the wider model
+menu opens that model's settings.
+
+For vision chat, large uploads are resized in memory for sending. The longest
+side starts at 768 pixels and may drop to 96 to fit the context after reserving
+configured output tokens. Text, framing and visual patch counts are estimates.
+A provider can use a different tokenizer or reject an image.
+
+For **Match image**, attach exactly one picture, describe the subject in the
+composer and click **Match image** instead of Send. The selected image provider
+receives your description and subsequent color instructions. The reference
+stays in the draft and ordinary Send will include it. ForgetfulChat compares
+16×16 RGB grids locally and reports the closest attempt so far. The score
+measures color and rough layout, not semantic or facial similarity. Stop ends
+the search. It also ends on an identical grid or after five attempts, subject
+to the lower image batch limit. Each generation may incur provider charges.
+
 # 0.2.8 — 2026-12-06
 
 - Saved native light/dark switch always beside Settings, without an extra header row.

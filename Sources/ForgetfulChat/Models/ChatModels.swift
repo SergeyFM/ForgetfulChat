@@ -35,6 +35,13 @@ enum AttachmentKind: Sendable {
     case note(fileName: String, sizeBytes: Int64)
 }
 
+/// Orientation-correct pixel dimensions before or after a resize.
+struct PhotoDimensions: Equatable, Sendable {
+    let width: Int
+    let height: Int
+    var label: String { "\(width)x\(height)" }
+}
+
 /// One attachment identity and its accounted memory payload.
 public struct Attachment: Identifiable, Sendable {
     /// Stable identity used to remove this item from its draft.
@@ -42,6 +49,28 @@ public struct Attachment: Identifiable, Sendable {
     let kind: AttachmentKind
     /// Bytes this attachment contributes to the total budget.
     var reservedBytes: Int64
+
+    /// Original file dimensions and the actual image dimensions at admission.
+    var originalPixels: PhotoDimensions? = nil
+    var deliveredPixels: PhotoDimensions? = nil
+
+    /// A preview references the sanitized RAM copy, never the source file.
+    public var photoData: Data? {
+        guard case .image(_, let bytes, _) = kind else { return nil }
+        return bytes
+    }
+
+    /// Show a resize only when it changed the pixel dimensions.
+    public var photoCaption: String {
+        guard let originalPixels, let deliveredPixels, originalPixels != deliveredPixels else { return fileName }
+        return "\(fileName) (\(originalPixels.label) -> \(deliveredPixels.label))"
+    }
+
+    /// Whether this validated attachment is usable as a local visual target.
+    public var isReferenceImage: Bool {
+        if case .image = kind { return true }
+        return false
+    }
 
     /// Sanitized basename presented to the user without its source path.
     public var fileName: String {
@@ -178,12 +207,24 @@ public struct Message: Identifiable, Sendable {
     var imagePrompt: String?
     /// Internal LLM image-planning turns are visible but excluded from later story/chat context.
     var isImagePreparation = false
+    /// Exact user turn required to rebuild a chat request after edits or deletions.
+    var originatingUserID: UUID? = nil
+    /// Links a local clarification to its exact source turn until the next reply.
+    var referenceQuestionSource: UUID? = nil
     /// Attempt-level snapshot for an assistant message; never persisted.
     public internal(set) var requestSnapshot: RequestSnapshot?
     /// Image destination captured with a tool-capable chat attempt; retained only in RAM for explicit replay.
     var imageActionTemplate: RequestSnapshot? = nil
     /// Exact previous generated prompt captured for this action's explicit repeat/replay; RAM only.
     var imageRepeatPrompt: String? = nil
+    /// The batch and numbered candidate identify the image even after later loops restart numbering.
+    var referenceBatchID: UUID? = nil
+    var referenceNumber: Int? = nil
+    public internal(set) var similarityScore: Double? = nil
+
+    /// Sent photos in attachment order, excluding text, PDFs and binary files.
+    public var photos: [Attachment] { attachments.filter(\.isReferenceImage) }
+
     /// User-only RAM attachments retained for request context reuse.
     var attachments: [Attachment] = []
 
@@ -206,6 +247,13 @@ public struct Message: Identifiable, Sendable {
     public var providerBaseURL: URL? { requestSnapshot?.baseURL }
     /// Prompt captured for a generated-image user turn, when present.
     public var generatedImagePrompt: String? { imagePrompt }
+
+    /// The exact submitted prompt for an ordinary generation or numbered candidate.
+    public var candidatePrompt: String? {
+        guard role == .assistant, requestSnapshot?.operationKind == .image,
+              case .string(let prompt)? = requestSnapshot?.body["prompt"] else { return nil }
+        return prompt
+    }
     /// Eligible LLM reply for automatic speech, excluding image planning and generated-image turns.
     public var isSpeakableReply: Bool { role == .assistant && imagePrompt == nil && !isImagePreparation && requestSnapshot?.operationKind != .image }
     /// Captured request kind for controls such as retry and regeneration.
@@ -241,6 +289,20 @@ public struct Chat: Identifiable, Sendable {
     var systemOverride: String?
     public var messages: [Message]
     public var draft: ComposerState
+}
+
+extension Chat {
+    /// Show the submitted prompt once under its image. Keep distinct user instructions, queued
+    /// requests and orphaned prompt rows when their image has been deleted.
+    public var transcriptMessages: [Message] {
+        messages.indices.compactMap { index in
+            let row = messages[index]
+            if row.role == .user, row.state == .completed, let prompt = row.generatedImagePrompt,
+               row.answerText == prompt, index + 1 < messages.count,
+               messages[index + 1].candidatePrompt == prompt { return nil }
+            return row
+        }
+    }
 }
 
 // MARK: - Request snapshot (STATE-06)

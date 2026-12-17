@@ -1,11 +1,11 @@
 # ForgetfulChat — product and implementation specification
 
-Version: **0.2.8**. Updated: **2026-12-06** (Europe/Moscow).
+Version: **0.2.9**. Updated: **2026-12-17** (Europe/Moscow).
 Author: SergeyFM. License: MIT. Specification preparation assistance: Codex and
 GPT-6.1 Sol. Subsequent completion: Codex and GPT-6 Sol.
 
 This file is the standalone normative specification for recreating ForgetfulChat
-0.2.8, including the accepted0.2.4 baseline and subsequent authorized amendments. It defines behavior, screens, data, wire formats, limits,
+0.2.9, including the accepted 0.2.4 baseline and subsequent authorized amendments. It defines behavior, screens, data, wire formats, limits,
 persistence, failure handling and release expectations. Linked diagrams, code
 paths and test records are supporting material; no archived amendment is needed
 to determine current behavior. The 2026-11-28 user-authorized controls amendment below extends that baseline. “Must” and unqualified behavioral statements are
@@ -182,14 +182,19 @@ second user message. An inline “Retry” is shown only for transient/network,
 429 or 5xx errors; 400/401/403 and validation failures show corrective actions
 then allow an explicit new request. A manual retry is a new billable attempt.
 
-Regenerate is offered only for the latest assistant turn (text or generated
-image). It uses that turn's original context/provider/model/parameters and
+Regenerate is available on terminal assistant turns with retained snapshots, including historical turns. It uses that turn's original context/provider/model/parameters and
 excludes its old assistant result. It builds a candidate in RAM beside the old
 result. Success atomically replaces the old answer, thoughts, files and image;
 failure/Stop discards the candidate and keeps the old result with a failed
 attempt notice. If its provider was deleted or materially edited, show “Use
 current settings and regenerate” for explicit user selection; do not silently
 send to a different endpoint. Retry follows the same snapshot validity rule.
+
+Current-settings chat regeneration must find the original user turn by ID.
+If deleted, fail locally before constructing a new request. Preserve this
+association through retries and replacement replies. Vision judging retains
+no replay snapshot. On failure, omit Retry and Use Current Settings and
+explain how to restart with the photo.
 
 ### 3.4 Images and files
 
@@ -526,8 +531,8 @@ The composer is multiline, supports Cut/Paste and removable attachment chips,
 and shows Send, Stop and queued submissions. Its divider is draggable; the
 resulting composer height is bounded and saved on drag completion. During a
 Settings draft the same layout change waits for Save. Optional Up/Down prompt
-history is enabled by default; editing recalled text exits recall, and Down past
-the latest prompt restores the pre-recall draft. Enter sends only outside IME
+history is enabled by default. Recall starts only from empty input. Editing exits
+recall and Down past the latest prompt returns to empty input. Enter sends only outside IME
 marked-text composition; Shift+Enter inserts a newline. Home/End move within the
 composer. Esc stops the selected chat's active operation. Cmd+N creates a chat,
 Cmd+, opens Settings, and Cmd+W/Cmd+Q follow §3.6.
@@ -1534,8 +1539,11 @@ background and appears in the repository README. `scripts/build-icon.sh`
 generates standard and Retina `.icns` representations; packaging embeds the icon
 before signing.
 
-The ZIP's fixed external file allowlist is `README.md`, `LICENSE`,
-`THIRD_PARTY_NOTICES.md` and `RELEASE_NOTES.md`, plus the application bundle.
+Distribute one host-architecture ZIP with exactly five top-level entries.
+Include `ForgetfulChat.app`, `LICENSE`, `README.html`,
+`provider-configuration-skill.md` and `settings.example.json`. Embed release
+notes and third-party notices in the offline HTML. No hidden entries,
+AppleDouble files, Finder metadata, symlinks or extra manifests are allowed.
 The bundle contains `Contents/Info.plist`, executable
 `Contents/MacOS/ForgetfulChatApp`, executable
 `Contents/MacOS/ForgetfulChatConfig`, `Contents/Resources/ForgetfulChat.icns`,
@@ -1545,10 +1553,9 @@ microphone-purpose string, high-resolution support, disabled state restoration
 and configured HTTP transport permission; HTTPS trust validation remains normal.
 Strip debug source paths, sign the helper then the app, and verify strictly.
 
-`CONTENT_SHA256SUMS` in the ZIP hashes the exact uncompressed bytes of every
-non-directory payload member except itself, including symlink target bytes.
-Write external archive SHA-256 files beside the ZIP. Preserve executable mode
-0755 and required hidden bundle/signature files. Reject unexpected staging files,
+Compare decompressed file digests with staged payloads and check ZIP CRCs.
+Print the archive SHA-256 and record it in release evidence. Preserve executable
+mode 0755 and the required code signature. Reject unexpected staging files,
 VCS, OS metadata, caches, private settings/fixtures and personal build paths.
 Detailed usage ledgers are not in the current package allowlist. Existing version
 folders must not be overwritten; choose a new version for a changed payload.
@@ -1594,7 +1601,7 @@ Any new product expansion requires user direction.
 
 ## 13. Current delivery and remaining validation
 
-Current normal delivery is0.2.8, authorized on2026-12-06 for real local-model
+Current release target is 0.2.9. The preceding release was 0.2.8, authorized on 2026-12-06 for real local-model
 checks, fresh screenshots, updated documentation and GitHub release publication.
 It incorporates the approved theme, provider/model, metadata, audio identity,
 image controls and divider corrections. Actual outcomes and publication state
@@ -1660,8 +1667,7 @@ expandable sections; no settings contract is removed.
 Every newly packaged release includes offline `README.html` with embedded images
 and reference appendices, the standalone `provider-configuration-skill.md` guide,
 and validated credential-free `settings.example.json`. These are explicit
-allowlisted ZIP members with manifest hashes and are also placed beside the
-packaged app. The developer example is a sanitized CLI export: private endpoints, credentials,
+allowlisted ZIP members beside the app inside the single archive. The developer example is a sanitized CLI export: private endpoints, credentials,
 names, prompts, headers and extra JSON are replaced with public defaults and
 example.invalid placeholders; nonidentifying numeric preferences are retained.
 It is not a guarantee of available inference services.
@@ -1775,3 +1781,80 @@ server model and does not request model loading. New Z-Image presets use native
 steps9 with no guidance declaration/field; existing saved endpoints stay intact.
 Explicit metadata health on the checked server reports supports_guidance:false.
 The setup skill explains health/schema evidence and existing-profile conversion.
+
+
+### 2026-12-16 — User-authorized local UAT amendment
+
+R-03/R-10 use a model-row star to commit the provider and model pair via
+defaultChatProviderID and selectedModelID. Verify Clear preserves nondefault
+choices and the wider menu gear opens the selected model. Preserve inheritance.
+R-09/R-04 use RAM wire thumbnails (768 → 512 → 320 → 192 → 96 longest side
+when required) and estimate each image as 64 plus padded 16×16 patches,
+excluding base64 text. Reserve the resolved output cap before trimming.
+R-07 Match image takes one reference and a prompt, compares local 16×16 RGB
+mean absolute error and ranks attempts. Send quadrant color hints ordered by
+error from the best candidate through the captured prompt-only image API.
+Stop on equal grid, failure, cancellation or min(5, image batch limit).
+Keep attempts and the source draft attachment. Verify using synthetic images.
+
+### 2026-12-16 — Vision-guided recreation correction (R-07, R-09)
+
+Supersedes the local RGB search and special button. Ordinary Send with one
+photo and explicit recreation plus turn count starts a serial session.
+Ask locally for clarification when repetition is unclear, preserving the
+photo for a short answer. Never silently reduce a requested count. Capture
+the selected vision and generation routes. Analyze the source, then alternate
+numbered generation and two-image review. Each review returns JSON review,
+score (0–100) and prompt. Allow one format retry. Exclude intermediate
+turns from ordinary chat context. Keep the highest-scoring prompt for
+feedback and report the three best attempt numbers, earlier first on ties.
+Verify 40-turn shorthand, 50-turn tail emphasis, clarification, Stop, late
+callbacks and ranking. External vision providers receive both images.
+
+### 2026-12-16 — Sent photo and score correction (R-07, R-09)
+
+Show sent photos after the user text with sanitized basename and, when
+resized, orientation-correct source dimensions -> actual first submitted
+dimensions. Check multiple photos, unchanged sizes, enlargement and explicit
+HTML export. Ask the judge for similarity_score (0–100), accepting legacy
+score as fallback. Retain the numeric value per reviewed candidate in RAM.
+Show the three best numbers and scores. Include the most recent scored
+batch in later bounded chat history as text without its attachment bytes.
+
+### 2026-12-16 — Candidate prompt visibility (R-07)
+
+Each numbered recreation shows the exact prompt sent to the image provider
+beneath its picture. Select part of the text or use **Copy generation prompt**
+to copy it all. Explicit HTML exports keep each prompt with its candidate.
+Verify differing prompts against the immutable generation requests. Exclude
+the unused suggestion from the last review. No automatic clipboard write.
+
+### 2026-12-16 — Composer and prompt presentation (R-07, R-13)
+
+Ordinary images and loop candidates show the exact generation prompt beneath
+the picture in smaller, secondary text with a thin vertical rule. Select the
+text or use **Copy generation prompt**. With history enabled, start with Up
+in an empty composer. Up and Down browse until you edit the recalled text.
+End moves to the end of the current line. Shift+End extends the selection.
+Verify typed drafts, multiline Unicode, empty lines, editing after recall,
+ordinary image tool turns, batches and loop output. Omit paired duplicate
+prompt bubbles while retaining distinct instructions and queued rows.
+
+### 2026-12-17 — Release 0.2.9 and review corrections
+
+The user authorized the review fixes, specification and README updates,
+one five-item release ZIP, source push and GitHub release publication.
+The package contract in §11 supersedes earlier packaging amendments.
+
+For a photo recreation, require direct English recreation intent or a reply
+to the local clarification. Explicit vector source requests bypass recreation.
+Do not treat “single sentence” as a generation count. Clarify negated counts,
+ranges and competing alternatives locally before invoking a provider.
+A definite positive count must fit the configured limit. See §3.3 for
+deletion and failed vision recovery.
+
+Vision builds reserve 40 MiB for preparation including the 10 MiB wire limit.
+Downsample from retained bytes before base64 encoding, recompress inputs
+above 2 MiB and limit the cumulative image URLs before constructing them.
+Retry smaller sides from the originals. Reservations are logical payload
+allowances and do not measure ImageIO allocations or process RSS.

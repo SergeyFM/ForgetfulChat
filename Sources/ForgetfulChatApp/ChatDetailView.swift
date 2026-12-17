@@ -64,6 +64,10 @@ struct ChatDetailView: View {
                     HStack(spacing: 10) {
                         providerPicker(chat: chat, settings: committedSettings)
                         modelPicker(chat: chat, models: eligibleModels)
+                        Button { shell.openSettings(for: chat) } label: { Image(systemName: "gearshape") }
+                            .disabled(!chatSelectionValid(chat, in: committedSettings))
+                            .accessibilityLabel("Selected model settings")
+                            .reliableHelp("Edit selected model settings")
                     }
                     .font(.callout)
                     HStack(spacing: 10) {
@@ -126,7 +130,7 @@ struct ChatDetailView: View {
                                         .frame(maxWidth: .infinity, minHeight: max(0, viewport.size.height - 20), alignment: .center)
                                         .accessibilityIdentifier("chat-empty-transcript")
                                     } else {
-                                        ForEach(chat.messages) { message in
+                                        ForEach(chat.transcriptMessages) { message in
                                             messageBubble(message, latestAssistantID: chat.messages.last(where: { $0.role == .assistant })?.id,
                                                           settings: settings, isBusy: hasActiveOperation)
                                                 .background {
@@ -224,7 +228,7 @@ struct ChatDetailView: View {
                                 availableHeight: Double(layout.size.height), onCommit: saveComposerHeight)
                 VStack(alignment: .leading, spacing: 8) {
                     SelectedTextEditor(text: draftBinding(chatID: chatID), actions: textActions(chatName: chat.title),
-                                       promptHistory: chat.messages.filter { $0.role == .user }.map(\.answerText),
+                                       promptHistory: chat.messages.filter { $0.role == .user && !$0.answerText.isEmpty }.map(\.answerText),
                                        promptHistoryEnabled: shell.settingsStore.current.promptHistoryEnabled,
                                        focusOnOpen: chat.messages.isEmpty,
                                        onFilesDropped: { urls in
@@ -604,7 +608,8 @@ struct ChatDetailView: View {
                 return providerID
             },
             set: { providerID in
-                let selected = settings.providers.first(where: { $0.id == providerID })?.selectedModelID
+                let provider = settings.providers.first { $0.id == providerID }
+                let selected = provider?.selectedModelID ?? provider?.models.first?.id
                 shell.chatsStore.setSelection(chatID: chatID, providerID: providerID, modelID: selected)
                 shell.refresh()
             }
@@ -638,9 +643,9 @@ struct ChatDetailView: View {
                 .tag(model.id)
             }
         }
-        .frame(width: 180)
+        .frame(minWidth: 220, idealWidth: 380, maxWidth: 520)
         .disabled(models.isEmpty)
-        .reliableHelp("Chat model")
+        .reliableHelp(chat.modelID ?? "Chat model")
         .accessibilityIdentifier("chat-model-picker")
     }
 

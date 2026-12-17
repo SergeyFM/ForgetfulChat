@@ -36,8 +36,7 @@ def render() -> None:
 
     body = re.sub(r'src="(img/[^"<>]+)"', image, body)
     replacements = {'docs/configuration.md': 'provider-configuration-skill.md',
-                    'docs/settings.example.json': 'settings.example.json',
-                    'docs/release/RELEASE_NOTES.md': 'RELEASE_NOTES.md'}
+                    'docs/settings.example.json': 'settings.example.json'}
     for original, target in replacements.items():
         body = body.replace('href="' + original + '"', 'href="' + target + '"')
     # Include every directly linked text document as an offline appendix, avoiding invented remote URLs.

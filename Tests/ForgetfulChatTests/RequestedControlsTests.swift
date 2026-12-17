@@ -20,24 +20,51 @@ struct RequestedControlsTests {
         }
     }
 
-    /// Recall preserves an unfinished draft and Home/End position the insertion point in Unicode text.
-    @Test func recallRestoresDraftAndHomeEndMoveCaret() throws {
-        let view = ActionTextView()
+    /// Native arrows preserve typed text. End stays on the current line, including UTF-16 and empty lines.
+    @Test func arrowsPreserveDraftAndEndMovesWithinLine() throws {
+        let view = ActionTextView(frame: NSRect(x: 0, y: 0, width: 500, height: 150))
         view.isEditable = true
         view.promptHistory = ["Previous prompt"]
         view.string = "Unfinished 🦋 draft"
-        for (code, expected) in [(126, "Previous prompt"), (125, "Unfinished 🦋 draft")] {
+        for (code, expected) in [(126, "Unfinished 🦋 draft"), (125, "Unfinished 🦋 draft")] {
             let event = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0,
                 windowNumber: 0, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: UInt16(code)))
             view.keyDown(with: event)
             #expect(view.string == expected)
         }
-        for (code, location) in [(115, 0), (119, (view.string as NSString).length)] {
+        let first = "Unfinished 🦋 draft"
+        view.string = first + "\n\nLast"
+        let end = first.utf16.count
+        for (code, start, location) in [(115, 3, 0), (119, 3, end), (119, end+1, end+1), (119, end+2, end+6)] {
+            view.setSelectedRange(NSRange(location: start, length: 0))
             let event = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0,
                 windowNumber: 0, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: UInt16(code)))
             view.keyDown(with: event)
             #expect(view.selectedRange().location == location)
         }
+        view.setSelectedRange(NSRange(location: 3, length: 0))
+        let shiftEnd = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .shift, timestamp: 0,
+            windowNumber: 0, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: 119))
+        view.keyDown(with: shiftEnd)
+        #expect(view.selectedRange() == NSRange(location: 3, length: end-3))
+    }
+
+    /// Editing a recalled entry ends browsing even if the user later restores its previous characters.
+    @Test func editingRecalledTextExitsHistory() throws {
+        let view = ActionTextView()
+        view.isEditable = true
+        view.promptHistory = ["Older", "Latest"]
+        let up = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0,
+            windowNumber: 0, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: 126))
+        view.keyDown(with: up)
+        #expect(view.string == "Latest")
+        view.string = "Latest edit"
+        view.didChangeText()
+        view.keyDown(with: up)
+        #expect(view.string == "Latest edit")
+        view.string = "Latest"
+        view.keyDown(with: up)
+        #expect(view.string == "Latest")
     }
 
     /// Disabling history preserves the draft and the preference survives encoding and legacy loads.

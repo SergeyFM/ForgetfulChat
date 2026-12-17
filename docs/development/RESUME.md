@@ -1,3 +1,51 @@
+# 2026-12-17 — ForgetfulChat 0.2.9
+
+Review fixes, photo recreation, model controls and composer updates passed
+553 tests across 78 runs and the release build on macOS 26.7.1 arm64.
+The release delivers a single ZIP with five top-level entries. See the
+[release record](evidence/release-20261217.md) for package validation,
+publication state and remaining platform checks.
+
+# 2026-12-16 — Local 0.2.9-uat.20261216.5
+
+Empty-input recall, native line End and subdued prompts for ordinary images
+and loop candidates. Release build, 24 focused tests and extracted native
+keyboard/image checks pass. See [composer evidence](evidence/uat-20261216/composer.md).
+Next is user UAT. Prior Voice Mode test completion issue remains open.
+
+# 2026-12-16 — Local 0.2.9-uat.20261216.4
+
+Candidate prompts now appear beneath the pictures and in explicit HTML
+exports. Release build, 15 focused tests, fresh package and two-turn native
+mock run pass. See [prompt evidence](evidence/uat-20261216/prompts.md).
+Next is user UAT. Prior Voice Mode test completion issue remains open.
+
+# 2026-12-16 — Local 0.2.9-uat.20261216.3
+
+Sent photo thumbnails, caption dimensions, export and reusable similarity
+scores are in the local package. Build, fresh package integrity, native
+photo drag/Send/enlargement, live dog and scripted ranking passed. 548 of
+549 test results confirmed across runs. Investigate missing Swift Testing
+completion for Voice Mode layout despite a passing AX driver. See
+[photo evidence](evidence/uat-20261216/photos.md).
+
+# 2026-12-16 — Local 0.2.9-uat.20261216.2
+
+ReferenceMatch and ChatsStore now alternate vision analysis and generation
+through Send. Removed the button and RGB search. Updated tests and guides.
+549/78 pass including a live synthetic dog test and scripted 50-turn run.
+Release build, package integrity and native launch pass. Next is user UAT
+with a real photo. See [vision evidence](evidence/uat-20261216/vision.md).
+
+# 2026-12-16 — Local 0.2.9-uat.20261216.1
+
+Model star, gear, wider picker and Clear retention in the app, VisionBudget
+in RequestBuilder and statistics, ReferenceMatch in ChatsStore, tests and
+guides updated. Full core including live Splash and Z-Image 547/78, release
+build, local packaging, fresh integrity and native model controls passed.
+Next is user UAT of the new controls and image quality. See the
+[report](evidence/uat-20261216/report.md) for limitations and diagnostic runs.
+
 # 2026-12-06 — Normal0.2.8 release and publication
 
 Six real local chat models pass selected-default app-core turns; two Qwen TTS

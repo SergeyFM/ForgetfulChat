@@ -3,7 +3,7 @@
 This matrix defines observable expected outcomes; it is not a claim that every
 case has run. Some cases have scoped implementation and UAT evidence, recorded in
 the dated sections below and the [requirement register](../requirements-and-tests.md).
-Current normal delivery is **0.2.8**, authorized for publication on2026-12-06.
+Current release target is **0.2.9**, authorized on 2026-12-17.
 The [release report](../development/evidence/release-20261206/report.md) records
 actual local chat/image/speech checks and screenshot capture on macOS26.7.1
 (25G241), arm64. Earlier dated candidate/baseline results remain historical.
@@ -96,7 +96,7 @@ explicitly describes an authorized local-provider run.
 | UI-10 | Open Providers; add/edit/select TTS and STT profiles and separate defaults; Dictate, Voice Mode, answer Speak, selected-text Read Aloud and “Speak thoughts”; deny microphone permission; VoiceOver and keyboard navigation | Independent provider kinds/defaults and per-action selections are clear; profile fields and validation are usable; microphone is requested only after activation; denial is explained without blocking typing; audio actions use compact icons with accessible labels/help; one Speak action appears per answer; per-chat thought toggle is discoverable and session-only; Voice Mode Stop stays visible and accessible; older settings remain intact |
 | UI-11 | Slow streamed and queued Markdown responses; scroll upward during streaming, allow delayed Markdown/layout changes, press Jump to Latest, scroll down to the exact end, continue streaming | Manual upward scroll remains fixed through token and asynchronous row-height updates; no overlapping auto-follow animations or jumps; Jump to Latest reaches the final row and resumes following; proximity/overscroll alone never re-arms; a deliberate downward scroll re-arms only at measured bottom and stays stable there |
 | REL-01 | Full swift test and release build; assembled app signature; LaunchServices launch >=5 s and close | Actual transcripts/build hashes; app stays alive, exits cleanly, no attributable crash; not just executable startup |
-| REL-02 | Clean allowlist staging, ZIP list/permissions, checksum manifests and archive digest | No secrets/private fixtures/VCS/system metadata; executable/symlink preservation; manifest bytes match |
+| REL-02 | Clean allowlist staging, ZIP list/permissions, payload digests and archive digest | No secrets/private fixtures/VCS/system metadata; five approved entries, no hidden files or symlinks, executable modes and payload hashes match |
 | REL-03 | Fresh extract, signature recheck and smoke/quit; repeat on minimum/current supported macOS | Extracted app behaves correctly; tested OS and architecture explicitly listed; untested Intel not claimed |
 | REL-04 | Download quarantined artifact, first launch and trusted Open Anyway workflow | Actual macOS prompt/recovery documented; no global Gatekeeper disable; notarization not claimed |
 | DOC-01 | Run python3 scripts/check_docs.py | Requirement totals/status/acceptance links and all diagram label/source pairs consistent |
@@ -606,3 +606,61 @@ speech pause/stop. Full545/78 and native44/5/memory30/4 checks pass; precise fin
 build/signature/archive/publication results and remaining gates are in
 [the report](../development/evidence/release-20261206/report.md). Trace begins after
 launch and filters only the test PID because the user's app remains running.
+
+
+### 2026-12-16 — User-authorized local UAT amendment
+
+R-03/R-10 use a model-row star to commit the provider and model pair via
+defaultChatProviderID and selectedModelID. Verify Clear preserves nondefault
+choices and the wider menu gear opens the selected model. Preserve inheritance.
+R-09/R-04 use RAM wire thumbnails (768 → 512 → 320 → 192 → 96 longest side
+when required) and estimate each image as 64 plus padded 16×16 patches,
+excluding base64 text. Reserve the resolved output cap before trimming.
+R-07 Match image takes one reference and a prompt, compares local 16×16 RGB
+mean absolute error and ranks attempts. Send quadrant color hints ordered by
+error from the best candidate through the captured prompt-only image API.
+Stop on equal grid, failure, cancellation or min(5, image batch limit).
+Keep attempts and the source draft attachment. Verify using synthetic images.
+
+### 2026-12-16 — Vision-guided recreation correction (R-07, R-09)
+
+Supersedes the local RGB search and special button. Ordinary Send with one
+photo and explicit recreation plus turn count starts a serial session.
+Ask locally for clarification when repetition is unclear, preserving the
+photo for a short answer. Never silently reduce a requested count. Capture
+the selected vision and generation routes. Analyze the source, then alternate
+numbered generation and two-image review. Each review returns JSON review,
+score (0–100) and prompt. Allow one format retry. Exclude intermediate
+turns from ordinary chat context. Keep the highest-scoring prompt for
+feedback and report the three best attempt numbers, earlier first on ties.
+Verify 40-turn shorthand, 50-turn tail emphasis, clarification, Stop, late
+callbacks and ranking. External vision providers receive both images.
+
+### 2026-12-16 — Sent photo and score correction (R-07, R-09)
+
+Show sent photos after the user text with sanitized basename and, when
+resized, orientation-correct source dimensions -> actual first submitted
+dimensions. Check multiple photos, unchanged sizes, enlargement and explicit
+HTML export. Ask the judge for similarity_score (0–100), accepting legacy
+score as fallback. Retain the numeric value per reviewed candidate in RAM.
+Show the three best numbers and scores. Include the most recent scored
+batch in later bounded chat history as text without its attachment bytes.
+
+### 2026-12-16 — Candidate prompt visibility (R-07)
+
+Each numbered recreation shows the exact prompt sent to the image provider
+beneath its picture. Select part of the text or use **Copy generation prompt**
+to copy it all. Explicit HTML exports keep each prompt with its candidate.
+Verify differing prompts against the immutable generation requests. Exclude
+the unused suggestion from the last review. No automatic clipboard write.
+
+### 2026-12-16 — Composer and prompt presentation (R-07, R-13)
+
+Ordinary images and loop candidates show the exact generation prompt beneath
+the picture in smaller, secondary text with a thin vertical rule. Select the
+text or use **Copy generation prompt**. With history enabled, start with Up
+in an empty composer. Up and Down browse until you edit the recalled text.
+End moves to the end of the current line. Shift+End extends the selection.
+Verify typed drafts, multiline Unicode, empty lines, editing after recall,
+ordinary image tool turns, batches and loop output. Omit paired duplicate
+prompt bubbles while retaining distinct instructions and queued rows.

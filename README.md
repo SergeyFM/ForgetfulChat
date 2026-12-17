@@ -18,16 +18,78 @@ Provider settings and interface preferences persist.
 
 [User guide](USER_GUIDE.md) · [Agent configuration](docs/configuration.md) · [Release notes](docs/release/RELEASE_NOTES.md)
 
-Release **0.2.8** adds a saved light/dark switch, curated model catalogs and
-metadata, explicit provider/model labels, model-specific voices, conditional
-Guidance/Steps controls, and a stable input/output divider. All release archives
-include an offline HTML README, a portable configuration skill and a sanitized
-settings example.
+[Download ForgetfulChat 0.2.9 for Apple silicon](https://github.com/SergeyFM/ForgetfulChat/releases/download/0.2.9/ForgetfulChat-0.2.9-arm64.zip) · macOS 14 or later · Ad-hoc signed, unnotarized
+
+**New in 0.2.9** — Choose a default model, compare generated images with
+a reference photo and copy the exact prompt beneath each picture. Press Up
+in an empty composer to recall a prompt when history is enabled.
+
+The ZIP contains only `ForgetfulChat.app`, `LICENSE`, `README.html`,
+`provider-configuration-skill.md` and `settings.example.json`.
+The illustrated HTML includes the guide, release notes and
+[third-party notices](docs/release/THIRD_PARTY_NOTICES.md).
 
 The screenshots show real local-model output with synthetic demonstration
 prompts: Inkling's woodland story and pictures from Z-Image Turbo and Stable
 Diffusion. Six chat models, two TTS models and Whisper were checked through the
 app's production components. See [the release report and limits](docs/development/evidence/release-20261206/report.md).
+
+## Model and image controls in 0.2.9
+
+In Settings → Providers, star a model and save. Its provider and model become
+the startup default. New Chat still inherits a valid current selection. Clear
+Chat keeps the chat and image model choices. The gear beside the wider model
+menu opens that model's settings.
+
+For vision chat, large uploads are resized in memory for sending. The longest
+side starts at 768 pixels and may drop to 96 to fit the context after reserving
+configured output tokens. Text, framing and visual patch counts are estimates.
+A provider can use a different tokenizer or reject an image.
+
+Sent photos appear below your message. Click a preview to enlarge it. The
+caption shows the filename. If the photo was resized, it also shows the original
+and submitted pixel dimensions, for example `picture.png (1200x800 -> 768x512)`.
+The preview uses the sanitized in-memory copy. Explicit HTML exports include
+the caption.
+
+Each numbered recreation shows the exact prompt sent to the image provider
+beneath its picture. Select part of the text or use **Copy generation prompt**
+to copy it all. Explicit HTML exports keep each prompt with its candidate.
+
+Each reviewed candidate keeps its numeric similarity score in this chat.
+The final reply includes the top three numbers and scores. You can ask which
+images scored highest later. The latest run's scores enter normal chat context
+without resending its photos. Context trimming and message deletion can
+remove results.
+
+### Recreate an attached photo
+
+Choose a chat model that can compare two photos and an image provider. Attach
+one photo and press **Send** with a request like “Recreate this image, 40 turns”
+or “Generate images in a loop as close as possible to the attached photo.
+Pay special attention to the tail. 50 turns.” For an unclear recreation
+request, answer the question in chat with “once” or a count such as “40 turns”.
+
+The selected chat provider receives the original for analysis, then the
+original and each numbered candidate for review. The image provider receives
+generated prompts. The app asks the vision model to weight your emphasized
+detail as half the score, correct the prompt and compare again. The final
+reply lists up to three highest-scoring image numbers. Scores are subjective.
+The model can miss details and later attempts can be worse.
+
+A 50-turn run uses 50 generations and 51 vision requests, plus at most one
+retry per malformed review. Provider charges and session memory limits apply.
+Use **Stop** to interrupt. The configured image batch limit caps the count
+at up to 99. Direct English recreation requests are recognized locally.
+
+Use a definite count such as “Recreate this photo in 3 turns”. Ranges,
+alternatives and negative instructions can trigger a clarification. Asking
+for a description or SVG does not start the photo recreation loop. If visual
+analysis fails, reattach the photo and send the request again. This starts a
+new run and may incur additional charges.
+
+If you delete a question, you cannot rebuild its reply with current settings.
+Send a new question and attach only the files you want that provider to see.
 
 ## Interface and setup updates
 
@@ -208,11 +270,10 @@ sh scripts/test-core.sh --filter AppShellTests
 python3 scripts/check_docs.py
 
 # Choose an unused version; existing release directories are preserved.
-python3 scripts/package_release.py --version 0.2.8
+python3 scripts/package_release.py --version 0.2.9
 ```
 
-Packaging creates the host-architecture app, a metadata-clean ZIP and checksum
-manifests under `release/<version>/`. Its explicit allowlist excludes repository
+Packaging writes one ZIP under `release/<version>/` and prints its SHA-256 digest. Its explicit allowlist excludes repository
 history, private fixtures and credentials. Packaging does not publish anything.
 The [acceptance matrix](docs/testing/acceptance.md),
 [requirements register](docs/requirements-and-tests.md) and

@@ -99,3 +99,42 @@ Check authorized health metadata to establish it. Existing saved profiles are
 preserved; new Z-Image presets use the native endpoint. mfluxible0.9.3's separate
 OpenAI route ignores steps, so a200 alone does not establish parameter support.
 See [the server contract](https://github.com/wesbiggs/mfluxible/blob/main/docs/api.md).
+
+
+### 2026-12-16 — User-authorized local UAT amendment
+
+R-03/R-10 use a model-row star to commit the provider and model pair via
+defaultChatProviderID and selectedModelID. Verify Clear preserves nondefault
+choices and the wider menu gear opens the selected model. Preserve inheritance.
+R-09/R-04 use RAM wire thumbnails (768 → 512 → 320 → 192 → 96 longest side
+when required) and estimate each image as 64 plus padded 16×16 patches,
+excluding base64 text. Reserve the resolved output cap before trimming.
+R-07 Match image takes one reference and a prompt, compares local 16×16 RGB
+mean absolute error and ranks attempts. Send quadrant color hints ordered by
+error from the best candidate through the captured prompt-only image API.
+Stop on equal grid, failure, cancellation or min(5, image batch limit).
+Keep attempts and the source draft attachment. Verify using synthetic images.
+
+### 2026-12-16 — Vision-guided recreation correction (R-07, R-09)
+
+Supersedes the local RGB search and special button. Ordinary Send with one
+photo and explicit recreation plus turn count starts a serial session.
+Ask locally for clarification when repetition is unclear, preserving the
+photo for a short answer. Never silently reduce a requested count. Capture
+the selected vision and generation routes. Analyze the source, then alternate
+numbered generation and two-image review. Each review returns JSON review,
+score (0–100) and prompt. Allow one format retry. Exclude intermediate
+turns from ordinary chat context. Keep the highest-scoring prompt for
+feedback and report the three best attempt numbers, earlier first on ties.
+Verify 40-turn shorthand, 50-turn tail emphasis, clarification, Stop, late
+callbacks and ranking. External vision providers receive both images.
+
+### 2026-12-16 — Sent photo and score correction (R-07, R-09)
+
+Show sent photos after the user text with sanitized basename and, when
+resized, orientation-correct source dimensions -> actual first submitted
+dimensions. Check multiple photos, unchanged sizes, enlargement and explicit
+HTML export. Ask the judge for similarity_score (0–100), accepting legacy
+score as fallback. Retain the numeric value per reviewed candidate in RAM.
+Show the three best numbers and scores. Include the most recent scored
+batch in later bounded chat history as text without its attachment bytes.

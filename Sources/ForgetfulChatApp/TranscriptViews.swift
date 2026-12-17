@@ -3,6 +3,7 @@ import AppKit
 import Combine
 import ForgetfulChat
 import SwiftUI
+import ImageIO
 
 /// Rotates a small pure-SwiftUI response indicator without AppKit progress-view layout.
 /// AppKit-hosted `NSProgressIndicator` can re-enter SwiftUI layout and fail in constraint updates.
@@ -126,10 +127,15 @@ struct MessageBubble: View {
                     assistantAttribution
                 }
                 if isUser {
-                    SelectedTextView(text: answer, font: nativeAppearanceFont(appearance.messageFont, size: appearance.messageFontSize), actions: textActions)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                        .padding(8)
-                        .background(Color.accentColor.opacity(0.16), in: RoundedRectangle(cornerRadius: 10))
+                    if !answer.isEmpty || message.photos.isEmpty {
+                        SelectedTextView(text: answer, font: nativeAppearanceFont(appearance.messageFont, size: appearance.messageFontSize), actions: textActions)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .padding(8)
+                            .background(Color.accentColor.opacity(0.16), in: RoundedRectangle(cornerRadius: 10))
+                    }
+                    ForEach(message.photos) { photo in
+                        SentPhotoView(photo: photo)
+                    }
                     if let notice = message.error { SanitizedErrorView(notice: notice, actions: textActions) }
                 } else {
                     if thoughtDisclosureIsAvailable(hasThought: !thought.isEmpty) {
@@ -181,6 +187,29 @@ struct MessageBubble: View {
                                 else if let nativeImage = NSImage(data: image.data) { ImagePreviewController.shared.show(nativeImage) }
                             })
                     }
+                    if let prompt = message.candidatePrompt {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 8) {
+                                Text("Generation prompt").font(.caption)
+                                Button { textActions.copy(prompt) } label: { Image(systemName: "doc.on.doc") }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityLabel("Copy generation prompt")
+                                    .reliableHelp("Copy generation prompt")
+                            }
+                            Text(verbatim: prompt)
+                                .font(.callout.weight(.regular))
+                                .textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("candidate-generation-prompt")
+                        }
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, 10)
+                        .overlay(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 1).fill(.quaternary).frame(width: 2)
+                        }
+                        .padding(.vertical, 6)
+                    }
                     HStack(spacing: 12) {
                         Button { textActions.copy(answer) } label: { Image(systemName: "doc.on.doc") }
                             .reliableHelp("Copy reply").accessibilityLabel("Copy reply").disabled(answer.isEmpty)
@@ -208,12 +237,14 @@ struct MessageBubble: View {
                             .accessibilityLabel("Delete message")
                             .accessibilityIdentifier(deleteMessageAccessibilityIdentifier(message.id))
                         if isLatestAssistant, !isBusy {
-                            if message.error?.isRetryable == true {
+                            if message.requestSnapshot != nil, message.error?.isRetryable == true {
                                 Button("Retry", action: onRetry)
                                     .reliableHelp("Retry Request")
                                     .accessibilityLabel("Retry request; this may incur a charge")
                             }
-                            if message.error != nil {
+                            if message.error != nil, message.requestSnapshot == nil {
+                                Text("To restart, attach the photo and send the request again.")
+                            } else if message.error != nil {
                                 Button("Use Current Settings", action: onRegenerateWithCurrentSettings).reliableHelp("Retry with Current Settings")
                             }
                             if message.error != nil, message.error?.isRetryable != true {
@@ -556,6 +587,49 @@ private struct CodeFenceView: View {
     /// Places the complete code-fence source on the system pasteboard after an explicit user action.
     private func copyCode() {
         pasteboardOwner.copy(string: source)
+    }
+}
+
+/// Displays a bounded thumbnail below the sender's text, with original name and sent dimensions.
+private struct SentPhotoView: View {
+    let photo: Attachment
+    @State private var thumbnail: NSImage?
+
+    /// Enlarges the sanitized RAM copy only on click. No source path is needed after ingestion.
+    var body: some View {
+        VStack(alignment: .trailing, spacing: 5) {
+            if let thumbnail {
+                Button {
+                    if let bytes = photo.photoData, let full = NSImage(data: bytes) {
+                        ImagePreviewController.shared.show(full)
+                    }
+                } label: {
+                    Image(nsImage: thumbnail)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 320, maxHeight: 280, alignment: .trailing)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open attached photo " + photo.fileName)
+                .reliableHelp("Open enlarged photo")
+            } else {
+                Image(systemName: "photo").foregroundStyle(.secondary)
+            }
+            Text(verbatim: photo.photoCaption)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .accessibilityIdentifier("sent-photo-caption")
+        }
+        .padding(.vertical, 4)
+        .task(id: photo.id) {
+            let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceThumbnailMaxPixelSize: 640, kCGImageSourceCreateThumbnailWithTransform: true]
+            guard let bytes = photo.photoData, let source = CGImageSourceCreateWithData(bytes as CFData, nil),
+                  let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return }
+            thumbnail = NSImage(cgImage: image, size: .zero)
+        }
     }
 }
 

@@ -58,26 +58,48 @@ public struct RequestBuilder: RequestBuilding {
         // Capability metadata is advisory; the provider decides whether its model accepts this request.
         try validateProvider(provider)
 
-        var messages: [JSONValue] = []
-        let scopedSystem = chat.systemOverride ?? provider.systemPrompt
-        let system = [settings.globalSystemPrompt, scopedSystem].filter { !$0.isEmpty }.joined(separator: "\n\n")
-        if !system.isEmpty {
-            messages.append(message(role: "system", content: .string(system)))
-        }
-
         let override = provider.modelOverrides[modelID]
-        for chatMessage in chat.messages where chatMessage.imagePrompt == nil && !chatMessage.isImagePreparation && chatMessage.state != .queued {
-            switch chatMessage.role {
-            case .user:
-                guard chatMessage.state == .completed else { continue }
-                let userContent = try userContent(for: chatMessage)
-                if let userContent {
-                    messages.append(message(role: "user", content: userContent))
-                }
-            case .assistant:
-                guard chatMessage.state == .completed, !chatMessage.answerText.isEmpty else { continue }
-                messages.append(message(role: "assistant", content: .string(chatMessage.answerText)))
+        /// Encode each size directly from retained bytes, never materializing full-size data URLs first.
+        func history(side: Int) throws -> [JSONValue] {
+            var remaining = Limits.requestBodyMaxBytes
+            var messages: [JSONValue] = []
+            let scopedSystem = chat.systemOverride ?? provider.systemPrompt
+            let system = [settings.globalSystemPrompt, scopedSystem].filter { !$0.isEmpty }.joined(separator: "\n\n")
+            if !system.isEmpty {
+                messages.append(message(role: "system", content: .string(system)))
             }
+
+            // Preserve the most recent scored run as a trimmable exchange, without resending the
+            // reference, candidates, private judge instructions or a full transcript of critiques.
+            let latest = chat.messages.last { $0.similarityScore != nil }
+            for chatMessage in chat.messages where chatMessage.state != .queued {
+                if chatMessage.id == latest?.id, let batchID = chatMessage.referenceBatchID {
+                    let scores = chat.messages.compactMap { candidate -> (Int, Double)? in
+                        guard candidate.referenceBatchID == batchID, let number = candidate.referenceNumber,
+                              let score = candidate.similarityScore else { return nil }
+                        return (number, score)
+                    }.sorted { $0.1 == $1.1 ? $0.0 < $1.0 : $0.1 > $1.1 }
+                    let results = scores.map { "#\($0.0)=\($0.1)" }.joined(separator: ", ")
+                    if let original = chat.messages.first(where: { $0.role == .user && $0.referenceBatchID == batchID }) {
+                        messages.append(message(role: "user", content: .string(original.answerText)))
+                    }
+                    messages.append(message(role: "assistant", content: .string("Image similarity_score out of 100, best first: " + results)))
+                }
+                guard chatMessage.imagePrompt == nil, !chatMessage.isImagePreparation else { continue }
+                switch chatMessage.role {
+                case .user:
+                    guard chatMessage.state == .completed else { continue }
+                    let userContent = try userContent(for: chatMessage, side: side, remaining: &remaining)
+                    if let userContent {
+                        messages.append(message(role: "user", content: userContent))
+                    }
+                case .assistant:
+                    guard chatMessage.state == .completed, !chatMessage.answerText.isEmpty else { continue }
+                    messages.append(message(role: "assistant", content: .string(chatMessage.answerText)))
+                }
+            }
+
+            return messages
         }
 
         var parameters = try resolvedParameters(provider: provider, override: override)
@@ -93,9 +115,23 @@ public struct RequestBuilder: RequestBuilding {
         }
         let configuredWindow = override?.contextWindowTokens ?? provider.parameters.contextWindowTokens
         let contextWindow = configuredWindow.map { min($0, model.reportedContextWindow ?? $0) } ?? model.reportedContextWindow
-        if let contextWindow {
-            messages = try boundedContext(messages, window: contextWindow, outputTokens: outputTokens ?? 0,
-                imageActions: provider.imageActionMode != .disabled)
+        var messages: [JSONValue] = []
+        let hasPhotos = chat.messages.contains { !$0.photos.isEmpty && !$0.isImagePreparation }
+        for side in [768, 512, 320, 192, 96] {
+            do {
+                let attempt = try history(side: side)
+                if let contextWindow {
+                    messages = try boundedContext(attempt, window: contextWindow, outputTokens: outputTokens ?? 0,
+                        imageActions: provider.imageActionMode != .disabled)
+                } else {
+                    messages = attempt
+                }
+                break
+            } catch RequestBuildError.contextBudgetExceeded where side > 96 && hasPhotos {
+                continue
+            } catch RequestBuildError.bodyTooLarge where side > 96 && hasPhotos {
+                continue
+            }
         }
 
         var body: [String: JSONValue] = [
@@ -181,8 +217,7 @@ public struct RequestBuilder: RequestBuilding {
     private func contextCost(_ messages: [JSONValue]) throws -> Int {
         var total = 0
         for message in messages {
-            let encoded = try JsonHelpers.data(from: message)
-            let next = total.addingReportingOverflow(encoded.count + 32)
+            let next = try total.addingReportingOverflow(VisionBudget.cost(message))
             guard !next.overflow else { throw RequestBuildError.bodyTooLarge(Limits.requestBodyMaxBytes + 1) }
             total = next.partialValue
         }
@@ -363,7 +398,7 @@ public struct RequestBuilder: RequestBuilding {
     /// Text files and locally extracted PDF text join the user message; images use image_url data URLs.
     /// Base64 is transport encoding, not text understanding: generic binary blocks need provider/model support.
     /// Provider-native file uploads/IDs are a different API and are intentionally not created by this serializer.
-    private func userContent(for message: Message) throws -> JSONValue? {
+    private func userContent(for message: Message, side: Int, remaining: inout Int) throws -> JSONValue? {
         var textParts: [String] = []
         if !message.answerText.isEmpty { textParts.append(message.answerText) }
         let images: [(Data, String)] = message.attachments.compactMap { attachment in
@@ -394,7 +429,11 @@ public struct RequestBuilder: RequestBuilding {
         if !combinedText.isEmpty {
             parts.append(.object(["type": .string("text"), "text": .string(combinedText)]))
         }
-        for (bytes, mime) in images {
+        for (source, type) in images {
+            let (bytes, mime) = try VisionBudget.compact(source, mime: type, side: side)
+            let cost = ((bytes.count + 2) / 3) * 4 + mime.utf8.count + 13
+            guard cost <= remaining else { throw RequestBuildError.bodyTooLarge(Limits.requestBodyMaxBytes + 1) }
+            remaining -= cost
             let url = "data:\(mime);base64,\(bytes.base64EncodedString())"
             parts.append(.object([
                 "type": .string("image_url"),

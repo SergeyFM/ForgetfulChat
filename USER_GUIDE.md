@@ -1,6 +1,6 @@
 # ForgetfulChat user guide
 
-This guide covers ForgetfulChat **0.2.8**. Current screenshots come from the app
+This guide covers ForgetfulChat **0.2.9**. Current screenshots come from the app
 using local Inkling, Z-Image Turbo, Stable Diffusion and configured speech models
 with synthetic demonstration content. Historical test evidence remains dated.
 
@@ -14,11 +14,68 @@ preferences are saved separately.
 [Save results](#save-and-export-results) · [Controls and menus](#controls-and-menus) ·
 [Troubleshooting](#troubleshooting)
 
+## Model and image controls in 0.2.9
+
+In Settings → Providers, star a model and save. Its provider and model become
+the startup default. New Chat still inherits a valid current selection. Clear
+Chat keeps the chat and image model choices. The gear beside the wider model
+menu opens that model's settings.
+
+For vision chat, large uploads are resized in memory for sending. The longest
+side starts at 768 pixels and may drop to 96 to fit the context after reserving
+configured output tokens. Text, framing and visual patch counts are estimates.
+A provider can use a different tokenizer or reject an image.
+
+Sent photos appear below your message. Click a preview to enlarge it. The
+caption shows the filename. If the photo was resized, it also shows the original
+and submitted pixel dimensions, for example `picture.png (1200x800 -> 768x512)`.
+The preview uses the sanitized in-memory copy. Explicit HTML exports include
+the caption.
+
+Each numbered recreation shows the exact prompt sent to the image provider
+beneath its picture. Select part of the text or use **Copy generation prompt**
+to copy it all. Explicit HTML exports keep each prompt with its candidate.
+
+Each reviewed candidate keeps its numeric similarity score in this chat.
+The final reply includes the top three numbers and scores. You can ask which
+images scored highest later. The latest run's scores enter normal chat context
+without resending its photos. Context trimming and message deletion can
+remove results.
+
+### Recreate an attached photo
+
+Choose a chat model that can compare two photos and an image provider. Attach
+one photo and press **Send** with a request like “Recreate this image, 40 turns”
+or “Generate images in a loop as close as possible to the attached photo.
+Pay special attention to the tail. 50 turns.” For an unclear recreation
+request, answer the question in chat with “once” or a count such as “40 turns”.
+
+The selected chat provider receives the original for analysis, then the
+original and each numbered candidate for review. The image provider receives
+generated prompts. The app asks the vision model to weight your emphasized
+detail as half the score, correct the prompt and compare again. The final
+reply lists up to three highest-scoring image numbers. Scores are subjective.
+The model can miss details and later attempts can be worse.
+
+A 50-turn run uses 50 generations and 51 vision requests, plus at most one
+retry per malformed review. Provider charges and session memory limits apply.
+Use **Stop** to interrupt. The configured image batch limit caps the count
+at up to 99. Direct English recreation requests are recognized locally.
+
+Use a definite count such as “Recreate this photo in 3 turns”. Ranges,
+alternatives and negative instructions can trigger a clarification. Asking
+for a description or SVG does not start the photo recreation loop. If visual
+analysis fails, reattach the photo and send the request again. This starts a
+new run and may incur additional charges.
+
+If you delete a question, you cannot rebuild its reply with current settings.
+Send a new question and attach only the files you want that provider to see.
+
 ## Install and configure
 
 ### Install the application
 
-1. Extract `ForgetfulChat-0.2.8-arm64.zip`.
+1. Extract `ForgetfulChat-0.2.9-arm64.zip`.
 2. Move `ForgetfulChat.app` to Applications.
 3. Open the app. The packaged build is for Apple silicon and targets macOS 14+.
 
@@ -59,7 +116,7 @@ Select a provider in the list to edit it.
 
 For a chat provider, enter the service's base URL, authentication and model ID.
 Configure request paths, headers or advanced parameters only as required by that
-service. Choose a default provider and model, then click **Save**. **Cancel**
+service. Star a default model, then click **Save**. **Cancel**
 discards draft changes, including live appearance previews.
 
 Fresh installations include credential-free local presets. They are examples of
@@ -486,10 +543,11 @@ confirmation preferences, prompt history, memory allowance and related controls.
 The optional completion sound defaults to successful tasks taking at least 60
 seconds; its threshold can be changed. Failed or stopped work does not beep.
 
-Optional **Up/Down prompt history** recalls submitted prompts while the app is
-running. Editing a recalled prompt exits recall; moving beyond the newest prompt
-restores the draft you had before recall. This is session memory, not stored chat
-history.
+Ordinary images and loop candidates show the exact generation prompt beneath
+the picture in smaller, secondary text with a thin vertical rule. Select the
+text or use **Copy generation prompt**. With history enabled, start with Up
+in an empty composer. Up and Down browse until you edit the recalled text.
+End moves to the end of the current line. Shift+End extends the selection.
 
 **System Prompts** exposes the global LLM instruction and image action/prompt/
 scene instructions. **Context & Generation Limits** in provider settings controls
@@ -531,7 +589,7 @@ defaults are retained. The model gear can apply reported sampling defaults
 explicitly; missing information stays unreported. Discovery does not prove that
 generation succeeds, and it preserves manual overrides.
 
-**Default for new chats** selects the default LLM provider; **Default for image
+The model star selects the default LLM and provider; **Default for image
 generation** does the same for images. Audio has **Default TTS provider** and
 **Default STT provider** pickers. Choosing **First configured profile** leaves the
 default unset and uses the first available profile of that kind. In a chat, the
@@ -714,8 +772,8 @@ or explicit Share/Search destinations may keep their own copies.
 | Shift+Return | Newline |
 | Escape | Stop selected chat generation and audio, outside marked-text input; in image viewer close; in inline rename cancel |
 | Left / Right in image viewer | Previous / next image |
-| Up / Down in composer | Recall prompts when prompt history is enabled |
-| Home / End in composer | Beginning / end of draft; Shift extends selection |
+| Up / Down in composer | Start recall from empty input when enabled, then browse until edited |
+| Home / End in composer | Beginning of draft / end of current line. Shift extends selection |
 | Command+C / X / V / A / Z | Native copy / cut / paste / select all / composer undo, where applicable |
 | Command+W / Command+Q | Close the main window / quit and forget the session, with confirmation when enabled |
 

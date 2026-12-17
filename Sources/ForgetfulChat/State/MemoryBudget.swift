@@ -153,7 +153,7 @@ private final class MemoryBudgetLedger: @unchecked Sendable {
         case .image: Int64(Limits.perAssetMaxBytes)
         case .fileDownload: Int64(Limits.perAssetMaxBytes)
         case .operationPeak: Int64.max
-        case .requestBuild: Int64(Limits.requestBodyMaxBytes)
+        case .requestBuild: Int64(4 * Limits.requestBodyMaxBytes)
         case .audioOperation: Int64(AudioLimits.operationPeakMaxBytes)
         }
     }
@@ -196,8 +196,9 @@ public actor MemoryBudget {
     }
 
     /// Reserves the encoded request ceiling while a store builds a new captured request snapshot.
-    nonisolated func reserveRequestBuildPeak() throws -> Reservation {
-        try ledger.reserve(kind: .requestBuild, bytes: Int64(Limits.requestBodyMaxBytes))
+    nonisolated func reserveRequestBuildPeak(vision: Bool = false) throws -> Reservation {
+        // Allow for bounded data URLs, thumbnail work, JSON encoding and transient serialization copies.
+        try ledger.reserve(kind: .requestBuild, bytes: Int64((vision ? 4 : 1) * Limits.requestBodyMaxBytes))
     }
 
     /// Releases a synchronous request-build reservation after its temporary encoding work has ended.

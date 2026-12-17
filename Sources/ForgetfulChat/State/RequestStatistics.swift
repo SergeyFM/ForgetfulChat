@@ -16,8 +16,8 @@ public struct RequestStatistics: Sendable {
     init(snapshot: RequestSnapshot, now: TimeInterval = ProcessInfo.processInfo.systemUptime) {
         state = snapshot.operationKind == .image ? "Generating" : "Waiting"
         startedUptime = now - max(0, Date().timeIntervalSince(snapshot.createdAt))
-        if let messages = snapshot.body["messages"], let bytes = try? JsonHelpers.data(from: messages) {
-            contextEstimate = bytes.count + 32 + (snapshot.body["tools"] == nil ? 0 : 4096)
+        if case .array(let messages)? = snapshot.body["messages"], let costs = try? messages.map(VisionBudget.cost) {
+            contextEstimate = costs.reduce(32, +) + (snapshot.providerConfiguration?.imageActionMode == .disabled ? 0 : 4096)
         } else { contextEstimate = nil }
         if let provider = snapshot.providerConfiguration,
            let model = provider.models.first(where: { $0.id == snapshot.modelID }) {

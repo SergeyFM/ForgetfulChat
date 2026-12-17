@@ -1,5 +1,5 @@
 // LocalModelMetadataTests.swift — opt-in, serialized local discovery and short real-model app requests.
-// Ordinary test runs return before networking; explicit FC_RUN_LOCAL_MODEL_TESTS=1 uses only synthetic input.
+// Ordinary runs skip networking. FC_RUN_LOCAL_MODEL_TESTS or FC_RUN_SPLASH opts into synthetic loopback checks.
 import AVFoundation
 import Foundation
 import Testing
@@ -131,7 +131,8 @@ struct LocalModelMetadataTests {
 
     /// Adds fetched metadata to isolated settings and checks consecutive arithmetic turns on available local models.
     @Test func authorizedLocalModels() async throws {
-        guard ProcessInfo.processInfo.environment["FC_RUN_LOCAL_MODEL_TESTS"] == "1" else { return }
+        let splash = ProcessInfo.processInfo.environment["FC_RUN_SPLASH"] == "1"
+        guard splash || ProcessInfo.processInfo.environment["FC_RUN_LOCAL_MODEL_TESTS"] == "1" else { return }
         var provider = ProviderConfig(name: "Synthetic local compatibility", baseURL: "http://127.0.0.1:1235/v1")
         provider.firstByteTimeoutSeconds = 120
         provider.idleTimeoutSeconds = 60
@@ -142,7 +143,7 @@ struct LocalModelMetadataTests {
         provider.parameters.outputLimitValue = 1024
         let discovery = try await ModelDiscovery(transport: EphemeralStreamTransport()).discover(provider: provider)
         var records: [[String: Any]] = []
-        for modelID in ["Inkling-2-Mini-U-MLX", "Inkling-2-Mini-U-MLX-mtp", "Qwen3.8-27B-U-MLX-8bit"] {
+        for modelID in (splash ? ["Qwen4-35B-A3B-OUnc-oQ6e-splash"] : ["Inkling-2-Mini-U-MLX", "Inkling-2-Mini-U-MLX-mtp", "Qwen3.8-27B-U-MLX-8bit"]) {
             let model = try #require(discovery.models.first { $0.id == modelID })
             #expect(model.reportedContextWindow != nil)
             provider.models = [model]

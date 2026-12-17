@@ -174,8 +174,9 @@ struct AttachmentProcessor {
             let input = try await read(fileDescriptor, targetByteCount: Int(sourceBytes))
             try Self.requireUnchanged(fileDescriptor, initial: initialMetadata)
             try Task.checkCancellation()
-            let (bytes, mime) = try Self.transformImage(input)
-            return Attachment(id: UUID(), kind: .image(fileName: fileName, bytes: bytes, mime: mime), reservedBytes: sourceBytes)
+            let (bytes, mime, original, processed) = try Self.transformImage(input)
+            return Attachment(id: UUID(), kind: .image(fileName: fileName, bytes: bytes, mime: mime), reservedBytes: sourceBytes,
+                              originalPixels: original, deliveredPixels: processed)
         }
 
         if suffix == ".pdf" {
@@ -270,7 +271,7 @@ struct AttachmentProcessor {
 
     /// Decodes one supported image after source metadata bounds, downsamples it,
     /// and re-encodes without source metadata using the actual output MIME type.
-    private static func transformImage(_ input: Data) throws -> (Data, String) {
+    private static func transformImage(_ input: Data) throws -> (Data, String, PhotoDimensions, PhotoDimensions) {
         guard let source = CGImageSourceCreateWithData(input as CFData, nil),
               CGImageSourceGetCount(source) > 0,
               let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
@@ -317,7 +318,10 @@ struct AttachmentProcessor {
               let mime = Self.mimeType(for: actualType) else {
             throw ProcessingFailure.imageEncodeFailed
         }
-        return (encoded, mime)
+        // EXIF orientations 5–8 exchange axes when ImageIO applies the display transform.
+        let rotated = (5...8).contains(properties[kCGImagePropertyOrientation] as? Int ?? 1)
+        let original = PhotoDimensions(width: rotated ? height : width, height: rotated ? width : height)
+        return (encoded, mime, original, PhotoDimensions(width: image.width, height: image.height))
     }
 
     /// Selects a metadata-free output format supported by the source image family.

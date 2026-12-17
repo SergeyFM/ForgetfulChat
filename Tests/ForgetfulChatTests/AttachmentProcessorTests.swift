@@ -69,6 +69,18 @@ struct AttachmentProcessorTests {
         let result = await AttachmentProcessor().process([pngURL, jpegURL])
         #expect(result.rejections.isEmpty)
         #expect(result.attachments.count == 2)
+        #expect(result.attachments.first?.photoCaption == "input.png (2400x900 -> 2048x768)")
+        let settings = LocalProviderPresets.settings
+        let store = ChatsStore(requestBuilding: RequestBuilder(), settingsProvider: { settings }, engine: PhotoAdmissionEngine())
+        let id = store.newChat()
+        store.updateDraft(chatID: id) { $0.text = "Describe"; $0.attachments = result.attachments }
+        try #require(store.send(chatID: id) == .started)
+        let photos = try #require(store.chats.first?.messages.first?.photos)
+        #expect(photos.map(\.photoCaption) == ["input.png (2400x900 -> 768x288)", "input.jpg (2400x900 -> 768x288)"])
+        #expect(photos.first?.photoData == result.attachments.first?.photoData)
+        let html = String(decoding: try ChatHTMLExporter.data(for: store.chats[0]), as: UTF8.self)
+        #expect(html.contains("input.png (2400x900 -&gt; 768x288)"))
+        store.stop(chatID: id)
         for (attachment, expectedMIME) in zip(result.attachments, ["image/png", "image/jpeg"]) {
             guard case .image(_, let bytes, let mime) = attachment.kind else {
                 Issue.record("An image input did not produce an image payload.")
@@ -472,4 +484,12 @@ struct AttachmentProcessorTests {
         case encodingFailed
         case fileCreationFailed
     }
+}
+
+/// Stops after admission so the test inspects the actual request without networking.
+@MainActor private final class PhotoAdmissionEngine: OperationEngine {
+    /// Leaves the admitted photo request pending.
+    func start(handle: OperationHandle, observer: any OperationObserver) {}
+    /// No transport resources are held.
+    func cancel(chatID: UUID) {}
 }

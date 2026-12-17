@@ -237,6 +237,7 @@ struct SettingsView: View {
         .disclosureGroupStyle(WholeRowDisclosureStyle())
         .onAppear {
             shell.settingsStore.beginDraft()
+            if let destination = shell.modelDestination { selectedProvider = .chat(destination.provider) }
             selectFirstProviderIfNeeded()
             shell.refresh()
         }
@@ -286,7 +287,7 @@ struct SettingsView: View {
                     Section("LLM Providers") {
                         ForEach(settings.providers) { provider in
                             providerSelectionRow(.chat(provider.id), name: provider.name.isEmpty ? "Unnamed provider" : provider.name,
-                                subtitle: "OpenAI-compatible chat", defaultLabel: provider.id == settings.resolvedDefaultChatProviderID ? "Default for new chats" : nil,
+                                subtitle: "OpenAI-compatible chat", defaultLabel: nil,
                                 identifier: "settings-provider-\(provider.id)")
                         }
                     }
@@ -1060,7 +1061,6 @@ struct ProviderEditorRow: View {
         if let provider = shell.settingsStore.draftSettings.providers.first(where: { $0.id == providerID }) {
             GroupBox(provider.name.isEmpty ? "Provider" : provider.name) {
                 VStack(alignment: .leading, spacing: 12) {
-                    defaultProviderToggle
                     NamedSettingsTextField("Base URL", text: providerBinding(\.baseURL, fallback: "")).textContentType(.URL)
                     GroupBox("Authentication & Headers") {
                         VStack(alignment: .leading, spacing: 8) {
@@ -1098,16 +1098,13 @@ struct ProviderEditorRow: View {
                                     Text(model.name).lineLimit(1)
                                     if model.name != model.id { Text(model.id).font(.caption).foregroundStyle(.secondary) }
                                     Spacer()
+                                    defaultModelButton(model, provider: provider)
                                     Button { editingModelID = model.id } label: { Image(systemName: "gearshape") }
                                         .reliableHelp("Settings for " + model.id).accessibilityLabel("Settings for " + model.id)
                                     Button { removeModel(model.id) } label: { Image(systemName: "trash") }
                                         .reliableHelp("Remove " + model.id).accessibilityLabel("Remove " + model.id)
                                 }.padding(.vertical, 4)
                                 Divider()
-                            }
-                            Picker("Selected chat model", selection: providerBinding(\.selectedModelID, fallback: nil)) {
-                                Text("Choose model").tag(Optional<String>.none)
-                                ForEach(provider.models) { model in Text(model.id).tag(Optional(model.id)) }
                             }
                             HStack {
                                 Button(isDiscovering ? "Fetching…" : "Fetch Models") { discoverModels() }
@@ -1179,6 +1176,12 @@ struct ProviderEditorRow: View {
                     }
                 }
                 .textFieldStyle(.roundedBorder)
+            }
+            .onAppear {
+                if let destination = shell.modelDestination, destination.provider == providerID {
+                    editingModelID = destination.model
+                    shell.modelDestination = nil
+                }
             }
             .sheet(isPresented: $showsCatalog) { modelCatalog }
             .sheet(isPresented: Binding(get: { editingModelID != nil }, set: { if !$0 { editingModelID = nil } })) {
@@ -1294,21 +1297,21 @@ struct ProviderEditorRow: View {
         })
     }
 
-    /// Selects this chat provider as the single default for new chats without inherited choices.
-    private var defaultProviderToggle: some View {
-        let isDefault = providerID == shell.settingsStore.draftSettings.resolvedDefaultChatProviderID
-        return Toggle("Default for new chats", isOn: Binding(
-            get: { providerID == shell.settingsStore.draftSettings.resolvedDefaultChatProviderID },
-            set: { selected in
-                guard selected else { return }
-                shell.settingsStore.updateDraft { $0.defaultChatProviderID = providerID }
-                shell.refresh()
+    /// Stores the complete default pair atomically in the existing settings schema.
+    private func defaultModelButton(_ model: ModelEntry, provider: ProviderConfig) -> some View {
+        let active = providerID == shell.settingsStore.draftSettings.resolvedDefaultChatProviderID &&
+            model.id == (provider.selectedModelID ?? provider.models.first?.id)
+        return Button {
+            shell.settingsStore.updateDraft { settings in
+                guard let index = settings.providers.firstIndex(where: { $0.id == providerID }) else { return }
+                settings.defaultChatProviderID = providerID
+                settings.providers[index].selectedModelID = model.id
             }
-        ))
-        .toggleStyle(.checkbox)
-        .disabled(isDefault)
-        .reliableHelp("Default chat provider")
-        .accessibilityIdentifier("chat-provider-default")
+            shell.refresh()
+        } label: { Image(systemName: active ? "star.fill" : "star") }
+        .disabled(active || model.id.isEmpty)
+        .accessibilityLabel(active ? "Default model" : "Make default model")
+        .reliableHelp(active ? "Default model" : "Make default model")
     }
 
     /// Binds any provider field to the in-memory SettingsStore draft.

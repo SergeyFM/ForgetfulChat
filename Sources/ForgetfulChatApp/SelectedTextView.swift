@@ -160,7 +160,6 @@ final class ActionTextView: NSTextView {
     var promptHistoryEnabled = true
     private var historyIndex: Int?
     private var recalledText: String?
-    private var historyDraft = ""
     private var sharingPicker: NSSharingServicePicker?
 
     var onFilesDropped: (([URL]) -> Void)?
@@ -304,12 +303,24 @@ final class ActionTextView: NSTextView {
         replaceSelection(with: text)
     }
 
-    /// Submits unmodified Return only when the chat accepts it, preserving IME composition and Shift-Return.
+    /// Editing a recalled prompt hands arrow keys back to the native multiline editor.
+    override func didChangeText() {
+        historyIndex = nil
+        recalledText = nil
+        super.didChangeText()
+    }
+
+    /// Starts history only from empty input and leaves editing, selections and IME handling native.
     override func keyDown(with event: NSEvent) {
         let modifiers = event.modifierFlags.intersection([.shift, .option, .command, .control])
         if isEditable, !hasMarkedText(), modifiers.subtracting(.shift).isEmpty,
            event.keyCode == 115 || event.keyCode == 119 {
-            let destination = event.keyCode == 115 ? 0 : (string as NSString).length
+            if event.keyCode == 119 {
+                if modifiers.contains(.shift) { moveToEndOfLineAndModifySelection(nil) }
+                else { moveToEndOfLine(nil) }
+                return
+            }
+            let destination = 0
             if modifiers.contains(.shift) {
                 let anchor = selectedRange().location
                 setSelectedRange(NSRange(location: min(anchor, destination), length: abs(destination - anchor)))
@@ -320,15 +331,14 @@ final class ActionTextView: NSTextView {
         if isEditable, promptHistoryEnabled, !hasMarkedText(), modifiers.isEmpty,
            event.keyCode == 126 || event.keyCode == 125 {
             if let recalledText, recalledText != string { historyIndex = nil; self.recalledText = nil }
-            if !promptHistory.isEmpty, event.keyCode == 126 || historyIndex != nil {
-                if historyIndex == nil { historyDraft = string }
+            if !promptHistory.isEmpty, historyIndex != nil || (string.isEmpty && event.keyCode == 126) {
                 let current = min(historyIndex ?? promptHistory.count, promptHistory.count)
                 let next = event.keyCode == 126 ? max(0, current - 1) : min(promptHistory.count, current + 1)
-                historyIndex = next == promptHistory.count ? nil : next
-                string = next < promptHistory.count ? promptHistory[next] : historyDraft
-                recalledText = string
+                string = next < promptHistory.count ? promptHistory[next] : ""
                 setSelectedRange(NSRange(location: (string as NSString).length, length: 0))
                 didChangeText()
+                historyIndex = next == promptHistory.count ? nil : next
+                recalledText = historyIndex == nil ? nil : string
                 return
             }
         }

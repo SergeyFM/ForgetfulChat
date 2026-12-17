@@ -24,9 +24,10 @@ public enum ChatHTMLExporter {
             estimate = next
         }
         try include(chat.title.utf8.count)
-        for message in chat.messages {
+        for message in chat.transcriptMessages {
             try Task.checkCancellation()
             try include(4096, multiplier: 1)
+            if let prompt = message.candidatePrompt { try include(prompt.utf8.count) }
             for part in message.parts {
                 switch part {
                 case .thought(let text), .answer(let text): try include(text.utf8.count)
@@ -35,7 +36,7 @@ public enum ChatHTMLExporter {
                 }
             }
             for attachment in message.attachments {
-                try include(attachment.fileName.utf8.count)
+                try include(attachment.photoCaption.utf8.count, multiplier: 12)
                 switch attachment.kind {
                 case .image(_, let bytes, _): try include(bytes.count, multiplier: 2)
                 case .text(_, let text, _): try include(text.utf8.count)
@@ -58,10 +59,11 @@ public enum ChatHTMLExporter {
         body{font:16px system-ui,sans-serif;line-height:1.5;margin:24px auto;padding:0 20px;max-width:1000px;color:#222;background:#fff}
         article{padding:12px 0;border-bottom:1px solid #ddd}h2{font-size:14px;color:#555;margin:0 0 6px}
         pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0}.thoughts{color:#777;font-size:14px}
+        .generation{border-left:2px solid #ddd;padding-left:10px;font-size:14px;color:#666}.generation strong{font-weight:400;font-size:12px}
         img{max-width:100%;height:auto}.notice{color:#a33}.attachment{border-left:2px solid #ddd;padding-left:12px}
         </style></head><body><h1>\(escape(chat.title))</h1>
         """
-        for message in chat.messages {
+        for message in chat.transcriptMessages {
             try Task.checkCancellation()
             let destination = message.requestSnapshot.map { $0.operationKind == .image ? "You → Image model" : "You → LLM" }
             let role = (message.role == .user ? (destination ?? "You") : "Assistant") +
@@ -75,10 +77,16 @@ public enum ChatHTMLExporter {
                 case .image(let image): html += imageTag(bytes: image.data, mime: image.mimeType, name: "Generated image")
                 }
             }
+            if let prompt = message.candidatePrompt {
+                html += "<section class=\"generation\"><strong>Generation prompt</strong><pre>\(escape(prompt))</pre></section>"
+            }
             for attachment in message.attachments {
-                html += "<section class=\"attachment\"><strong>\(escape(attachment.fileName))</strong>"
+                html += "<section class=\"attachment\">"
+                if !attachment.isReferenceImage { html += "<strong>\(escape(attachment.fileName))</strong>" }
                 switch attachment.kind {
-                case .image(_, let bytes, let mime): html += imageTag(bytes: bytes, mime: mime, name: attachment.fileName)
+                case .image(_, let bytes, let mime):
+                    html += imageTag(bytes: bytes, mime: mime, name: attachment.fileName)
+                    html += "<div>\(escape(attachment.photoCaption))</div>"
                 case .text(_, let text, let truncated):
                     html += "<pre>\(escape(text))</pre>" + (truncated ? "<p>Attachment truncated during original intake.</p>" : "")
                 case .binary(_, let base64):
